@@ -234,6 +234,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var chemin_t: String = "res://docs/fiches/ancredrill.md"
 func _t_encod_run(args: Dictionary) -> Dictionary:
 	var met: MetierEncod = MetierEncod.new()
 	var a: Dictionary = {}

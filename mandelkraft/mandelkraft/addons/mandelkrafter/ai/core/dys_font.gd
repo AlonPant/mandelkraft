@@ -95,7 +95,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	actif.clear()
+	actif = false
 	police = ""
 	if has_method("_sauver"):
 		_sauver()

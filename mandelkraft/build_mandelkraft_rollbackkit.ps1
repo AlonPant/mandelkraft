@@ -645,13 +645,13 @@ func snapshot(dossier: String, nom: String) -> Dictionary:
 			total += 1
 	var manifeste: Dictionary = {"nom": nom, "stamp": stamp, "total": total, "fichiers": []}
 	for e in fichiers:
-		f = e
+		var f2: Dictionary = e
 		var taille: int = 0
-		var fa: FileAccess = FileAccess.open(str(f.get("plein", "")), FileAccess.READ)
+		var fa: FileAccess = FileAccess.open(str(f2.get("plein", "")), FileAccess.READ)
 		if fa != null:
 			taille = fa.get_length()
 			fa.close()
-		manifeste["fichiers"].append({"chemin": str(f.get("rel", "")), "taille": taille})
+		manifeste["fichiers"].append({"chemin": str(f2.get("rel", "")), "taille": taille})
 	var fm: FileAccess = FileAccess.open(dest_dir.path_join("manifeste.json"), FileAccess.WRITE)
 	if fm != null:
 		fm.store_string(JSON.stringify(manifeste))

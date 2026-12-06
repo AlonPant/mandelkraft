@@ -66,6 +66,8 @@ extends RefCounted
 const TAUX: int = 22050
 const ENTETE: int = 44
 
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+
 func run(args: Dictionary) -> Dictionary:
 	var type: String = str(args.get("type", "bip"))
 	if not ["bip", "explosion", "pickup", "laser"].has(type):

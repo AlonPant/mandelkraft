@@ -503,10 +503,10 @@ class MetierMemSearch5:
 			memory_loaded.emit(key, false)
 			return {}
 		var root: Dictionary = {}
-		var data: Dictionary = {}
 		var parsed: Variant = json.data
 		if parsed is Dictionary:
 			root = parsed
+		var data: Dictionary = {}
 		var content_val: Variant = root.get("content", {})
 		if content_val is Dictionary:
 			data = content_val
@@ -691,7 +691,7 @@ func _t_memsearch_run(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(null, str(a.get("query", "")), int(a.get("limit", 5)))
 	if bool(r.get("ok", false)):
 		entrees.append("memsearch_run : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -714,7 +714,7 @@ func _t_memsearch_bilan(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(null, str(a.get("query", "")), int(a.get("limit", 5)))
 	if bool(r.get("ok", false)):
 		entrees.append("memsearch_bilan : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -868,6 +868,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

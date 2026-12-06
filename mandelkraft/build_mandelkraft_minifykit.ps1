@@ -105,31 +105,43 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_minify_run({"texte": "var a = 1  \n\n# commentaire\nvar b = 2"})
+	var r1: Dictionary = run({"action": "minify_run", "texte": "var a = 1  \n\n# commentaire\nvar b = 2"})
 	if not bool(r1.get("ok", false)) or int(r1.get("gain", -1)) <= 0:
 		echecs += 1
 		notes.append("gain attendu")
-	var r2: Dictionary = _t_minify_run({"texte": ""})
+	var r2: Dictionary = run({"action": "minify_run", "texte": ""})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("texte vide accepte")
-	var r3: Dictionary = _t_minify_run({"texte": "var a = 1", "retire_commentaires": true})
+	var r3: Dictionary = run({"action": "minify_run", "texte": "var a = 1", "retire_commentaires": true})
 	if not bool(r3.get("ok", false)):
 		echecs += 1
 		notes.append("option commentaires attendue")
-		var rex: Dictionary = _t_minify_export({})
-		if not bool(rex.get("ok", false)):
-			echecs += 1
-			notes.append("export en echec")
-		var vch: Dictionary = vers_dico()
-		var vc: Minify = Minify.new()
-		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-			echecs += 1
-			notes.append("aller-retour dico en echec")
-		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+	var rex: Dictionary = run({"action": "minify_export"})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: Minify = Minify.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "gains": gains, "entrees": entrees}

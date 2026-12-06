@@ -28,7 +28,7 @@ func _t_plandrift_compare(args: Dictionary) -> Dictionary:
 			plan_liste.append(x)
 	var realise_liste: Array = []
 	for e: String in realise.split(";"):
-		x = e.strip_edges()
+		var x: String = e.strip_edges()
 		if x != "":
 			realise_liste.append(x)
 	manquants = plan_liste.filter(func(e: String) -> bool: return not realise_liste.has(e))

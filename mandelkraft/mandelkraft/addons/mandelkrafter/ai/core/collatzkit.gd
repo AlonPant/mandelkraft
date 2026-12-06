@@ -35,8 +35,7 @@ class MetierCollatz:
 		if n != 1:
 			return {"ok": false, "error": "plafond de " + str(PLAFOND_ETAPES) + " etapes depasse"}
 		suite.append(1)
-		return {"ok": true, "suite": Array(suite), "etapes": etapes, "resultat": "1 -> 1 en " + str(etapes) + " etape(s), sommet " + str(suite.max())}
-
+		return {"ok": true, "suite": Array(suite), "etapes": etapes, "resultat": "1 -> 1 en " + str(etapes) + " etape(s), sommet " + str(Array(suite).max())}
 	func self_test() -> Dictionary:
 		var echecs: int = 0
 		var notes: PackedStringArray = PackedStringArray()

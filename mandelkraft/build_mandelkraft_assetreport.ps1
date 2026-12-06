@@ -47,7 +47,7 @@ class MetierAssetreport:
 				if not EXCLUS.has(nom) and not nom.begins_with("."):
 					_parcourir(chemin, fichiers)
 			else:
-				fichiers.append({"chemin": chemin, "octets": FileAccess.get_len(chemin) if FileAccess.file_exists(chemin) else 0, "extension": nom.get_extension().to_lower()})
+				fichiers.append({"chemin": chemin, "octets": (FileAccess.open(chemin, FileAccess.READ).get_length() if FileAccess.file_exists(chemin) else 0), "extension": nom.get_extension().to_lower()})
 			nom = dir.get_next()
 		dir.list_dir_end()
 
@@ -166,7 +166,7 @@ class MetierAssetreport2:
 				if nom != ".godot" and nom != ".git" and not nom.begins_with("."):
 					_parcourir(chemin, fichiers)
 			else:
-				fichiers.append({"chemin": chemin, "octets": FileAccess.get_len(chemin) if FileAccess.file_exists(chemin) else 0})
+				fichiers.append({"chemin": chemin, "octets": (FileAccess.open(chemin, FileAccess.READ).get_length() if FileAccess.file_exists(chemin) else 0)})
 			nom = dir.get_next()
 		dir.list_dir_end()
 
@@ -444,6 +444,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

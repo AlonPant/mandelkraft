@@ -97,31 +97,43 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_agentconflict_check({"agent": "a", "fichier": "f.gd", "priorite": 1})
+	var r1: Dictionary = run({"action": "agentconflict_check", "agent": "a", "fichier": "f.gd", "priorite": 1})
 	if not bool(r1.get("ok", false)) or bool(r1.get("conflit", true)):
 		echecs += 1
 		notes.append("premier verrou sans conflit attendu")
-	var r2: Dictionary = _t_agentconflict_check({"agent": "b", "fichier": "f.gd", "priorite": 2})
+	var r2: Dictionary = run({"action": "agentconflict_check", "agent": "b", "fichier": "f.gd", "priorite": 2})
 	if not bool(r2.get("ok", false)) or not bool(r2.get("conflit", false)):
 		echecs += 1
 		notes.append("conflit attendu")
-	var r3: Dictionary = _t_agentconflict_check({"agent": "", "fichier": ""})
+	var r3: Dictionary = run({"action": "agentconflict_check", "agent": "", "fichier": ""})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("agent vide accepte")
-		var rex: Dictionary = _t_agentconflict_export({})
-		if not bool(rex.get("ok", false)):
-			echecs += 1
-			notes.append("export en echec")
-		var vch: Dictionary = vers_dico()
-		var vc: AgentConflict = AgentConflict.new()
-		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-			echecs += 1
-			notes.append("aller-retour dico en echec")
-		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+	var rex: Dictionary = run({"action": "agentconflict_export"})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: AgentConflict = AgentConflict.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "verrous": verrous, "journal": journal, "entrees": entrees}

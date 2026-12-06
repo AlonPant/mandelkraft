@@ -124,6 +124,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var m: Dictionary = {"le": PackedStringArray(["chat", "dort"]), "chat": PackedStringArray(["le"]), "dort": PackedStringArray(["le"])}
 func _t_markov_run(args: Dictionary) -> Dictionary:
 	var met: MetierMarkov = MetierMarkov.new()
 	var a: Dictionary = {}

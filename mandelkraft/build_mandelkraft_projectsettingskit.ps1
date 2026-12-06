@@ -26,9 +26,9 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ProjectSettings = @'
-# addons/mandelkrafter/ai/tools/project_settings_audit.gd - classe ProjectSettings - Kit 467 projectsettingskit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
+# addons/mandelkrafter/ai/tools/project_settings_audit.gd - classe ProjectSettingsKit - Kit 467 projectsettingskit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
 # audit : cles declarees, cles connues, valeurs par defaut, sections ; inconnues, inutiles, orphelines ; lecture seule.
-class_name ProjectSettings
+class_name ProjectSettingsKit
 extends RefCounted
 
 const MARQUEUR: String = "projectsettingskit-v1-2"
@@ -120,10 +120,22 @@ func reset_etat() -> String:
 
 func rapport() -> String:
 	var lignes: Array = []
-	lignes.append("ProjectSettings v1-2")
+	lignes.append("ProjectSettingsKit v1-2")
 	lignes.append("plafond cles : " + str(PLAFOND_CLES))
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
 
 func self_test() -> Dictionary:
 	var echecs: int = 0
@@ -150,6 +162,7 @@ func self_test() -> Dictionary:
 		echecs += 1
 		notes.append("aller-retour dico en echec")
 	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
 

@@ -82,31 +82,43 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_agenttaskboard_show({"taches": [{"titre": "t1", "agent": "a1", "statut": "en_cours", "progres": 50}]})
+	var r1: Dictionary = run({"action": "agenttaskboard_show", "taches": [{"titre": "t1", "agent": "a1", "statut": "en_cours", "progres": 50}]})
 	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("[en_cours] t1 (a1) : 50%"):
 		echecs += 1
 		notes.append("ligne de tache attendue")
-	var r2: Dictionary = _t_agenttaskboard_show({"taches": []})
+	var r2: Dictionary = run({"action": "agenttaskboard_show", "taches": []})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("tableau vide accepte")
-	var r3: Dictionary = _t_agenttaskboard_show({"taches": [{"titre": "x", "statut": "bizarre"}]})
+	var r3: Dictionary = run({"action": "agenttaskboard_show", "taches": [{"titre": "x", "statut": "bizarre"}]})
 	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("inconnu : 1"):
 		echecs += 1
 		notes.append("statut inconnu compte attendu")
-		var rex: Dictionary = _t_agenttaskboard_export({})
-		if not bool(rex.get("ok", false)):
-			echecs += 1
-			notes.append("export en echec")
-		var vch: Dictionary = vers_dico()
-		var vc: AgentTaskBoard = AgentTaskBoard.new()
-		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-			echecs += 1
-			notes.append("aller-retour dico en echec")
-		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+	var rex: Dictionary = run({"action": "agenttaskboard_export"})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: AgentTaskBoard = AgentTaskBoard.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}

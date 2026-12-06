@@ -107,6 +107,7 @@ class MetierFav:
 				return {"ok": true, "favori": est, "resultat": chemin_e + " : " + ("favori" if est else "non favori")}
 			_:
 				return {"ok": false, "error": "action inconnue : " + action + " (ajouter, retirer, lister, est_favori)"}
+
 	func self_test() -> Dictionary:
 		var echecs: int = 0
 		var notes: PackedStringArray = PackedStringArray()
@@ -180,7 +181,7 @@ class MetierFav2:
 				var note: String = str(args.get("note", "")).substr(0, NOTE_MAX)
 				if chemin == "":
 					return {"ok": false, "error": "argument path manquant"}
-				donnees = _charger()
+				var donnees: Dictionary = _charger()
 				if not donnees.has(chemin) and donnees.size() >= PLAFOND:
 					return {"ok": false, "error": "plafond de " + str(PLAFOND) + " notes atteint"}
 				donnees[chemin] = note
@@ -191,7 +192,7 @@ class MetierFav2:
 				var chemin_l: String = str(args.get("path", ""))
 				if chemin_l == "":
 					return {"ok": false, "error": "argument path manquant"}
-				donnees = _charger()
+				var donnees: Dictionary = _charger()
 				if not donnees.has(chemin_l):
 					return {"ok": true, "note": "", "resultat": "aucune note pour " + chemin_l}
 				return {"ok": true, "note": str(donnees[chemin_l]), "resultat": chemin_l + " : " + str(donnees[chemin_l])}
@@ -199,7 +200,7 @@ class MetierFav2:
 				var chemin_s: String = str(args.get("path", ""))
 				if chemin_s == "":
 					return {"ok": false, "error": "argument path manquant"}
-				donnees = _charger()
+				var donnees: Dictionary = _charger()
 				if donnees.erase(chemin_s):
 					if not _sauver(donnees):
 						return {"ok": false, "error": "sauvegarde impossible : " + FICHIER}
@@ -433,6 +434,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

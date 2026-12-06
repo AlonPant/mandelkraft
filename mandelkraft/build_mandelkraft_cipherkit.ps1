@@ -139,7 +139,7 @@ var journal: Array = []
 func _t_cipher_run(args: Dictionary) -> Dictionary:
 	var met: MetierCipher = MetierCipher.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"texte": "Hello, "decalage": 3}
+	var defauts: Dictionary = {"texte": "Hello, ", "decalage": 3}
 	var cles: Array = ["texte", "decalage"]
 	var i: int = 0
 	while i < cles.size():
@@ -331,6 +331,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

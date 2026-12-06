@@ -143,6 +143,7 @@ class MetierIgnore:
 				return {"ok": true, "resultat": "regles reinitialisees"}
 			_:
 				return {"ok": false, "error": "action inconnue : " + action + " (lister, ajouter, retirer, tester, reinitialiser)"}
+
 	func self_test() -> Dictionary:
 		var echecs: int = 0
 		var notes: PackedStringArray = PackedStringArray()
@@ -234,7 +235,7 @@ class MetierIgnore2:
 		var exclus: PackedStringArray = PackedStringArray()
 		_parcours(dossier, retenus, exclus)
 		var lignes: PackedStringArray = PackedStringArray()
-		lignes.append(str(_regles.size()) + " regle(s) active(s), " + str(retenus.size()) + " retenu(s), " + str(exclus.size()) + " exclu(s)" + (" (plafond atteint)" if tronque else ""))
+		lignes.append(str(_regles.size()) + " regle(s) active(s), " + str(retenus.size()) + " retenu(s), " + str(exclus.size()) + " exclu(s)" + (" (plafond atteint)" if _tronque else ""))
 		for v in retenus:
 			lignes.append("  RETENU " + str(v))
 		for v in exclus:
@@ -507,6 +508,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

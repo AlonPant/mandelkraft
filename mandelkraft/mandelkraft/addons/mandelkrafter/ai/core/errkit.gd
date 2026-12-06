@@ -131,7 +131,7 @@ class MetierErr2:
 		var lignes: PackedStringArray = PackedStringArray()
 		lignes.append(str(paires.size()) + " message(s) unique(s)")
 		for p in paires:
-			entree = p
+			var entree: Dictionary = p
 			lignes.append("  [" + str(entree.get("niveau", "")).to_upper() + "] x" + str(entree.get("nb", 0)) + " : " + str(entree.get("message", "")) + "  (" + ", ".join(entree.get("fichiers", PackedStringArray())) + ")")
 		return {"ok": true, "catalogue": paires, "resultat": "\n".join(lignes)}
 
@@ -170,6 +170,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var tmp: String = "res://addons/mandelkrafter/ai/core"
 func _t_err_run(args: Dictionary) -> Dictionary:
 	var met: MetierErr = MetierErr.new()
 	var a: Dictionary = {}
@@ -365,6 +366,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

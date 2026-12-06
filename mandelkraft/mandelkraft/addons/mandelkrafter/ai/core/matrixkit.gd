@@ -66,12 +66,12 @@ class MetierMatriceTool:
 		var ca: Array = a[0]
 		var lb0: Array = b[0]
 		if typeof(ca) != TYPE_ARRAY or typeof(lb0) != TYPE_ARRAY:
-			var ligne: Array = []
 			return {"ok": false, "erreur": "ligne invalide", "matrice": []}
 		if ca.size() != b.size():
 			return {"ok": false, "erreur": "dimensions incompatibles", "matrice": []}
 		var m: Array = []
 		for i: int in range(a.size()):
+			var ligne: Array = []
 			ligne.resize(lb0.size())
 			for j: int in range(lb0.size()):
 				var total: float = 0.0
@@ -80,23 +80,21 @@ class MetierMatriceTool:
 				ligne[j] = total
 			m.append(ligne)
 		return {"ok": true, "erreur": "", "matrice": m}
-
 	func transposee(a: Array) -> Dictionary:
 		## transposee (refus si vide ou ligne non tableau).
 		if a.size() == 0:
 			return {"ok": false, "erreur": "matrice vide", "matrice": []}
 		var l0: Array = a[0]
 		if typeof(l0) != TYPE_ARRAY:
-			var ligne: Array = []
 			return {"ok": false, "erreur": "ligne invalide", "matrice": []}
 		var m: Array = []
 		for j: int in range(l0.size()):
+			var ligne: Array = []
 			ligne.resize(a.size())
 			for i: int in range(a.size()):
 				ligne[i] = float(a[i][j])
 			m.append(ligne)
 		return {"ok": true, "erreur": "", "matrice": m}
-
 	func determinant(a: Array) -> Dictionary:
 		## determinant 2x2 ou 3x3 (refus pour les autres tailles).
 		if not est_carree(a):

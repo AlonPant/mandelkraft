@@ -102,7 +102,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	zone = ""
-	facteur.clear()
+	facteur = 0
 	cible = ""
 	if has_method("_sauver"):
 		_sauver()

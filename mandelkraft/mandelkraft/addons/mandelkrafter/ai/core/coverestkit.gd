@@ -141,7 +141,8 @@ func _t_coverest_est(args: Dictionary) -> Dictionary:
 	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_coverest_est_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierCoverEst = MetierCoverEst.new()
-	var rep: Dictionary = met.self_test()
+	var rs: String = met.self_test()
+	var rep: Dictionary = {"ok": rs == "", "resultat": rs, "error": rs}
 	if bool(rep.get("ok", false)):
 		entrees.append("coverest_est_bilan : metier sain")
 		var rb: String = str(rep.get("resultat", ""))

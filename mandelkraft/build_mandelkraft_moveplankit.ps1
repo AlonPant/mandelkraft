@@ -144,31 +144,43 @@ func rapport() -> String:
 	lignes.append("journal : " + str(journal.size()) + " ligne(s)")
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_moveplan_plan({"deplacements": {"a.gd": "res://core"}, "autorisees": ["res://core", "res://tools"]})
+	var r1: Dictionary = run({"action": "moveplan_plan", "deplacements": {"a.gd": "res://core"}, "autorisees": ["res://core", "res://tools"]})
 	if not bool(r1.get("ok", false)) or int(r1.get("plan", {}).size()) != 1:
 		echecs += 1
 		notes.append("plan de 1 attendu")
-	var r2: Dictionary = _t_moveplan_plan({"deplacements": {"b.gd": "res://interdit"}, "autorisees": ["res://core"]})
+	var r2: Dictionary = run({"action": "moveplan_plan", "deplacements": {"b.gd": "res://interdit"}, "autorisees": ["res://core"]})
 	if not bool(r2.get("ok", false)) or int(r2.get("refuses", []).size()) != 1:
 		echecs += 1
 		notes.append("refus hors liste attendu")
-	var r3: Dictionary = _t_moveplan_apply({"simulate": true})
+	var r3: Dictionary = run({"action": "moveplan_apply", "simulate": true})
 	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("[SIM]"):
 		echecs += 1
 		notes.append("simulation attendue")
-		var rex: Dictionary = _t_moveplan_export({})
-		if not bool(rex.get("ok", false)):
-			echecs += 1
-			notes.append("export en echec")
-		var vch: Dictionary = vers_dico()
-		var vc: MovePlan = MovePlan.new()
-		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-			echecs += 1
-			notes.append("aller-retour dico en echec")
-		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+	var rex: Dictionary = run({"action": "moveplan_export"})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: MovePlan = MovePlan.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "plan": plan, "journal": journal, "appliques": appliques, "entrees": entrees}

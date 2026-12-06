@@ -129,31 +129,43 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_signaldecl_scan({"declares": {"a.gd": ["termine"]}, "emissions": {"a.gd": ["termine"]}})
+	var r1: Dictionary = run({"action": "signaldecl_scan", "declares": {"a.gd": ["termine"]}, "emissions": {"a.gd": ["termine"]}})
 	if not bool(r1.get("ok", false)) or int(r1.get("jamais_emis", []).size()) != 0 or int(r1.get("sans_declaration", []).size()) != 0:
 		echecs += 1
 		notes.append("signal coherent attendu")
-	var r2: Dictionary = _t_signaldecl_scan({"declares": {"a.gd": ["jamais"]}, "emissions": {"a.gd": []}})
+	var r2: Dictionary = run({"action": "signaldecl_scan", "declares": {"a.gd": ["jamais"]}, "emissions": {"a.gd": []}})
 	if not bool(r2.get("ok", false)) or int(r2.get("jamais_emis", []).size()) != 1:
 		echecs += 1
 		notes.append("signal jamais emis attendu")
-	var r3: Dictionary = _t_signaldecl_scan({"declares": {"a.gd": []}, "emissions": {"a.gd": ["Fantome"]}})
+	var r3: Dictionary = run({"action": "signaldecl_scan", "declares": {"a.gd": []}, "emissions": {"a.gd": ["Fantome"]}})
 	if not bool(r3.get("ok", false)) or int(r3.get("sans_declaration", []).size()) != 1:
 		echecs += 1
 		notes.append("emission sans declaration attendue")
-		var rex: Dictionary = _t_signaldecl_export({})
-		if not bool(rex.get("ok", false)):
-			echecs += 1
-			notes.append("export en echec")
-		var vch: Dictionary = vers_dico()
-		var vc: SignalDecl = SignalDecl.new()
-		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-			echecs += 1
-			notes.append("aller-retour dico en echec")
-		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+	var rex: Dictionary = run({"action": "signaldecl_export"})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: SignalDecl = SignalDecl.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}

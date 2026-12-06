@@ -382,7 +382,7 @@ func _t_liveops_run(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(a.get("ops", []) as Array, {} as Dictionary)
 	if bool(r.get("ok", false)):
 		entrees.append("liveops_run : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -405,7 +405,7 @@ func _t_liveops_bilan(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(a.get("ops", []) as Array, {} as Dictionary)
 	if bool(r.get("ok", false)):
 		entrees.append("liveops_bilan : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -559,6 +559,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

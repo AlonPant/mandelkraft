@@ -101,7 +101,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	derive.clear()
+	derive = 0
 	candidates.clear()
 	if has_method("_sauver"):
 		_sauver()

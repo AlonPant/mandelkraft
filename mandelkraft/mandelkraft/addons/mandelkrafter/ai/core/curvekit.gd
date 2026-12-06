@@ -1,10 +1,10 @@
-# addons/mandelkrafter/ai/core/curvekit.gd - classe Curve - curvekit - OUTILS - v18b-1111
+# addons/mandelkrafter/ai/core/curvekit.gd - classe CourbeKit - curvekit - OUTILS - v18b-1111
 # OUTILS : metier historique conserve en classe interne MetierCurve,
 # outils historiques relies au socle (configuration, journal, statistiques,
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
 # enrichi v18b-1111 : config cle/valeur, journal horodate borne (64), export d etat
 # JSON, recherche interne, audit, calibrage, 25 tests automatiques.
-class_name Curve
+class_name CourbeKit
 extends RefCounted
 const PLAFOND: int = 128
 const PROBE: String = "probe alpha|probe beta gamma|probe delta epsilon"
@@ -124,7 +124,7 @@ var journal: Array = []
 func _t_curve_run(args: Dictionary) -> Dictionary:
 	var met: MetierCurve = MetierCurve.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"p0": [0, "p1": [0, "p2": [10, "p3": [10, "n": 11}
+	var defauts: Dictionary = {"p0": [0, 0], "p1": [0, 10], "p2": [10, 10], "p3": [10, 0], "n": 11}
 	var cles: Array = ["p0", "p1", "p2", "p3", "n"]
 	var i: int = 0
 	while i < cles.size():
@@ -152,7 +152,7 @@ func _t_curve_run(args: Dictionary) -> Dictionary:
 func _t_curve_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierCurve2 = MetierCurve2.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"points": [[0, "segments": 8}
+	var defauts: Dictionary = {"points": [[0, 0], [5, 5], [10, 0]], "segments": 8}
 	var cles: Array = ["points", "segments"]
 	var i: int = 0
 	while i < cles.size():
@@ -330,7 +330,7 @@ func _journaliser(action: String) -> void:
 		journal = journal.slice(journal.size() - 64)
 func rapport() -> String:
 	var lignes: Array = []
-	lignes.append("Curve v18b-1111")
+	lignes.append("CourbeKit v18b-1111")
 	lignes.append("config : " + str(config))
 	lignes.append("entrees : " + str(entrees.size()) + "/" + str(PLAFOND))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
@@ -350,7 +350,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"action": "curve_run"}, true], [{"action": "curve_bilan", "points": [[0, "segments": 8}, false]]
+	var plan: Array = [[{"action": "curve_run"}, true], [{"action": "curve_bilan", "points": [[0, 0]], "segments": 8}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
