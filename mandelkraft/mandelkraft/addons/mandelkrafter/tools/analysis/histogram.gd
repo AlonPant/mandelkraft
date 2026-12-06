@@ -6,7 +6,7 @@
 class_name Histogram
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "1 5 5 9 12 14 18 25"
+const ITEMS: String = "1|5|5|9|12|14|18|25"
 const BAC_HAUT: int = 9
 const CATS: Array = ["bas", "milieu", "haut"]
 var chemin_fichier: String = ""
@@ -15,6 +15,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+const CIBLE: int = 5
 func _t_histogram_run(args: Dictionary) -> Dictionary:
 	var brut: String = str(args.get("items", ITEMS)).strip_edges()
 	if brut == "":

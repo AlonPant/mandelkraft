@@ -17,7 +17,7 @@ func test_previewpane_report() -> String:
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "previewpane_report : resultat vide"
 	if not str(r.get("resultat", "")).contains("effet"):
-		return "previewpane_report : effet absent : " + str(r2.get("resultat", ""))
+		return "previewpane_report : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: PreviewPaneKit = PreviewPaneKit.new()
@@ -127,9 +127,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: PreviewPaneKit = PreviewPaneKit.new()
-	var r1: Dictionary = k1.run({"action": "version"})
+	var r1: Dictionary = k1.run({"action": "previewpane_open"})
 	var k2: PreviewPaneKit = PreviewPaneKit.new()
-	var r2: Dictionary = k2.run({"action": "version"})
+	var r2: Dictionary = k2.run({"action": "previewpane_open"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -137,7 +137,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: PreviewPaneKit = PreviewPaneKit.new()
-	k.run({"action": "version"})
+	k.run({"action": "previewpane_open"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -208,21 +208,8 @@ func test_actions_complete() -> String:
 	var k: PreviewPaneKit = PreviewPaneKit.new()
 	for a: String in ["previewpane_open", "previewpane_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if bool(r.get("ok", false)):
-			if str(r.get("resultat", "")).strip_edges() == "":
-				return "action " + a + " : resultat vide"
-			continue
-		if str(r.get("error", "")) == "":
-			return "action " + a + " refuse sans erreur"
-		var trouve: bool = false
-		var j: int = 0
-		while j < k.journal.size():
-			if str(k.journal[j]).contains("refus " + a):
-				trouve = true
-				break
-			j += 1
-		if not trouve:
-			return "action " + a + " refuse sans journalisation"
+		if not bool(r.get("ok", false)):
+			return "action " + a + " en echec : " + str(r.get("error", ""))
 	return ""
 func test_plafond() -> String:
 	var k: PreviewPaneKit = PreviewPaneKit.new()

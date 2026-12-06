@@ -649,10 +649,16 @@ static func run_tests() -> String:
 	return TestRunner.run()
 
 static func list_symbols(path: String) -> String:
-	return GDSParser.list_symbols_file(path)
+	var gs_l: GDScript = load("res://addons/mandelkrafter/ai/core/gds_parser.gd")
+	if gs_l == null:
+		return "module gds_parser absent"
+	return String(gs_l.call("list_symbols_file", path))
 
 static func map_deps() -> String:
-	return GDSParser.project_deps()
+	var gs_d: GDScript = load("res://addons/mandelkrafter/ai/core/gds_parser.gd")
+	if gs_d == null:
+		return "module gds_parser absent"
+	return String(gs_d.call("project_deps"))
 
 static func map_deps_async() -> String:
 	## v6.15 : carte de dependances deleguee au pool de threads (HeavyRunner

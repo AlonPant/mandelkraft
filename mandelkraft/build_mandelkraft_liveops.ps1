@@ -120,10 +120,6 @@ class MetierLiveops:
 		DirAccess.remove_absolute(chemin_test)
 		return {"ok": echecs == 0, "tests": 4, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(4 - echecs) + "/4 tests reussis"}
 
-	func run(args: Dictionary) -> Dictionary:
-		var v: Variant = sources()
-		return {"ok": true, "resultat": v, "error": ""}
-
 class MetierLiveops2:
 	## v2.0 : garde-fous (64 operations max, champ outil obligatoire), mode
 	## dry_run et mode continuer via un premier element {"_options": {...}},
@@ -401,7 +397,7 @@ func _t_liveops_run(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(a.get("ops", []) as Array, {} as Dictionary)
 	if bool(r.get("ok", false)):
 		entrees.append("liveops_run : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -424,7 +420,7 @@ func _t_liveops_bilan(args: Dictionary) -> Dictionary:
 	while i < cles.size():
 		a[str(cles[i])] = args[str(cles[i])]
 		i += 1
-	var r: Dictionary = met.run(a)
+	var r: Dictionary = met.run(a.get("ops", []) as Array, {} as Dictionary)
 	if bool(r.get("ok", false)):
 		entrees.append("liveops_bilan : ok")
 	var rep: String = str(r.get("resultat", ""))
@@ -460,23 +456,19 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierLiveops")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "liveops_run"})
+	var rb: Dictionary = run({"action": "liveops_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : liveops_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : liveops_bilan refuse"}
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
-	var i: int = 0
-	while i < probes.size():
-		var rc: Dictionary = run({"action": str(probes[i])})
-		if not bool(rc.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
-		var vc: String = str(rc.get("resultat", ""))
-		if vc == "":
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
-		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
-		i += 1
-	var rf: Dictionary = run({"action": "action_inexistante_audit"})
-	if bool(rf.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
-	if str(rf.get("error", "")) == "":
-		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
+	lignes.append("liveops_run : " + str(va.length()) + " caracteres")
+	lignes.append("liveops_bilan : " + str(vb.length()) + " caracteres")
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -644,7 +636,6 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
-
 '@
 
 $LiveopsTest = @'

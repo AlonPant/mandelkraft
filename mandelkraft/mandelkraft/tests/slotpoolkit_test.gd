@@ -70,3 +70,4 @@ func test_determinisme() -> String:
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
 		return "determinisme : resultats differents"
 	return ""
+

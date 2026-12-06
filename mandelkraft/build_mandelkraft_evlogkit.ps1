@@ -177,7 +177,6 @@ func self_test() -> String:
 
 $EvLogTest = @'
 extends RefCounted
-extends RefCounted
 func test_evlog_add() -> String:
 	var k: EvLog = EvLog.new()
 	var r: Dictionary = k.run({"evenement": "acces refuse", "action": "evlog_add"})

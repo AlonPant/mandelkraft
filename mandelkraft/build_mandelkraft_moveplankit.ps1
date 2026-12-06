@@ -331,7 +331,7 @@ func test_rollback_journal() -> bool:
 	k.run({"action": "moveplan_apply", "simulate": false})
 	if k.journal.size() != 1:
 		return false
-	if not str(rapport()).contains("journal : 1"):
+	if not str(k.rapport()).contains("journal : 1"):
 		return false
 	return true
 

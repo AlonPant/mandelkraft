@@ -159,7 +159,7 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_mainloop_status(args: Dictionary) -> Dictionary:
-	var met: MetierMainLoop = MetierMainLoopKit.new()
+	var met: MetierMainLoop = MetierMainLoop.new()
 	var a: Dictionary = {"action": "mainloop_status"}
 	var cles: Array = args.keys()
 	var i: int = 0
@@ -182,7 +182,7 @@ func _t_mainloop_status(args: Dictionary) -> Dictionary:
 			ri += 1
 	return {"ok": bool(r.get("ok", false)), "resultat": rep, "error": str(r.get("error", ""))}
 func _t_mainloop_set_budget(args: Dictionary) -> Dictionary:
-	var met: MetierMainLoop = MetierMainLoopKit.new()
+	var met: MetierMainLoop = MetierMainLoop.new()
 	var a: Dictionary = {"action": "mainloop_set_budget"}
 	var cles: Array = args.keys()
 	var i: int = 0
@@ -409,3 +409,4 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+

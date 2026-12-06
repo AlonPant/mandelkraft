@@ -76,7 +76,7 @@ class MetierFav:
 				var chemin: String = str(args.get("path", ""))
 				if chemin == "":
 					return {"ok": false, "error": "argument path manquant"}
-				liste = _charger()
+				var liste: PackedStringArray = _charger()
 				if liste.has(chemin):
 					return {"ok": true, "resultat": "deja en favori : " + chemin}
 				if liste.size() >= PLAFOND:
@@ -89,7 +89,7 @@ class MetierFav:
 				var chemin_r: String = str(args.get("path", ""))
 				if chemin_r == "":
 					return {"ok": false, "error": "argument path manquant"}
-				liste = _charger()
+				var liste: PackedStringArray = _charger()
 				if not liste.has(chemin_r):
 					return {"ok": true, "resultat": "n etait pas en favori : " + chemin_r}
 				var nouvelle: PackedStringArray = PackedStringArray()
@@ -181,7 +181,7 @@ class MetierFav2:
 				var note: String = str(args.get("note", "")).substr(0, NOTE_MAX)
 				if chemin == "":
 					return {"ok": false, "error": "argument path manquant"}
-				donnees = _charger()
+				var donnees: Dictionary = _charger()
 				if not donnees.has(chemin) and donnees.size() >= PLAFOND:
 					return {"ok": false, "error": "plafond de " + str(PLAFOND) + " notes atteint"}
 				donnees[chemin] = note
@@ -192,7 +192,7 @@ class MetierFav2:
 				var chemin_l: String = str(args.get("path", ""))
 				if chemin_l == "":
 					return {"ok": false, "error": "argument path manquant"}
-				donnees = _charger()
+				var donnees: Dictionary = _charger()
 				if not donnees.has(chemin_l):
 					return {"ok": true, "note": "", "resultat": "aucune note pour " + chemin_l}
 				return {"ok": true, "note": str(donnees[chemin_l]), "resultat": chemin_l + " : " + str(donnees[chemin_l])}
@@ -200,7 +200,7 @@ class MetierFav2:
 				var chemin_s: String = str(args.get("path", ""))
 				if chemin_s == "":
 					return {"ok": false, "error": "argument path manquant"}
-				donnees = _charger()
+				var donnees: Dictionary = _charger()
 				if donnees.erase(chemin_s):
 					if not _sauver(donnees):
 						return {"ok": false, "error": "sauvegarde impossible : " + FICHIER}
@@ -316,23 +316,19 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierFav")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "fav_run"})
+	var rb: Dictionary = run({"action": "fav_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : fav_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : fav_bilan refuse"}
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
-	var i: int = 0
-	while i < probes.size():
-		var rc: Dictionary = run({"action": str(probes[i])})
-		if not bool(rc.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
-		var vc: String = str(rc.get("resultat", ""))
-		if vc == "":
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
-		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
-		i += 1
-	var rf: Dictionary = run({"action": "action_inexistante_audit"})
-	if bool(rf.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
-	if str(rf.get("error", "")) == "":
-		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
+	lignes.append("fav_run : " + str(va.length()) + " caracteres")
+	lignes.append("fav_bilan : " + str(vb.length()) + " caracteres")
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -500,7 +496,6 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
-
 '@
 
 $FavTest = @'

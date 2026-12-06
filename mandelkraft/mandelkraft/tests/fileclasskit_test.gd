@@ -66,7 +66,7 @@ func test_scan_plafond() -> bool:
 	for i: int in range(600):
 		chemins.append("f" + str(i) + ".gd")
 	k.run({"action": "fileclass_scan", "chemins": chemins})
-	if k.classes.size() != PLAFOND_FICHIERS:
+	if k.classes.size() != FileClass.PLAFOND_FICHIERS:
 		return false
 	return true
 

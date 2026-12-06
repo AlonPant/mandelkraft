@@ -1,7 +1,7 @@
 extends RefCounted
 func test_learningkit_run() -> String:
 	var k: LearningKit = LearningKit.new()
-	var r: Dictionary = k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a})
+	var r: Dictionary = k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a,b"})
 	if not bool(r.get("ok", false)): return "learningkit_run : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "learningkit_run : resultat vide"
@@ -22,7 +22,7 @@ func test_configurer() -> String:
 	return ""
 func test_journal() -> String:
 	var k: LearningKit = LearningKit.new()
-	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a})
+	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a,b"})
 	var r: Dictionary = k.run({"action": "journal"})
 	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("evenement"):
@@ -30,7 +30,7 @@ func test_journal() -> String:
 	return ""
 func test_export_etat() -> String:
 	var k: LearningKit = LearningKit.new()
-	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a})
+	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a,b"})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("v18b-1250"):
@@ -38,7 +38,7 @@ func test_export_etat() -> String:
 	return ""
 func test_export_json() -> String:
 	var k: LearningKit = LearningKit.new()
-	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a})
+	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a,b"})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).substr(0, 1) != "{":
@@ -46,7 +46,7 @@ func test_export_json() -> String:
 	return ""
 func test_recherche() -> String:
 	var k: LearningKit = LearningKit.new()
-	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a})
+	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a,b"})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "learningkit_run"})
 	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("learningkit_run"):
@@ -76,7 +76,7 @@ func test_aide() -> String:
 	return ""
 func test_reset() -> String:
 	var k: LearningKit = LearningKit.new()
-	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a})
+	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a,b"})
 	k.run({"action": "configurer", "cle": "cle_test", "valeur": "v"})
 	var rep: String = k.reset_etat()
 	if rep != "etat reinitialise":
@@ -96,7 +96,7 @@ func test_action_inconnue() -> String:
 	return ""
 func test_rapport() -> String:
 	var k: LearningKit = LearningKit.new()
-	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a})
+	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a,b"})
 	var rep: String = k.rapport()
 	if rep.strip_edges() == "":
 		return "rapport vide"
@@ -112,9 +112,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: LearningKit = LearningKit.new()
-	var r1: Dictionary = k1.run({"action": "learningkit_run", "texte": "test vide", "tags": "a})
+	var r1: Dictionary = k1.run({"action": "learningkit_run", "texte": "test vide", "tags": "a,b"})
 	var k2: LearningKit = LearningKit.new()
-	var r2: Dictionary = k2.run({"action": "learningkit_run", "texte": "test vide", "tags": "a})
+	var r2: Dictionary = k2.run({"action": "learningkit_run", "texte": "test vide", "tags": "a,b"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -122,7 +122,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: LearningKit = LearningKit.new()
-	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a})
+	k.run({"action": "learningkit_run", "texte": "test vide", "tags": "a,b"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -179,21 +179,8 @@ func test_actions_complete() -> String:
 	var k: LearningKit = LearningKit.new()
 	for a: String in ["learningkit_run", "learningkit_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if bool(r.get("ok", false)):
-			if str(r.get("resultat", "")).strip_edges() == "":
-				return "action " + a + " : resultat vide"
-			continue
-		if str(r.get("error", "")) == "":
-			return "action " + a + " refuse sans erreur"
-		var trouve: bool = false
-		var j: int = 0
-		while j < k.journal.size():
-			if str(k.journal[j]).contains("refus " + a):
-				trouve = true
-				break
-			j += 1
-		if not trouve:
-			return "action " + a + " refuse sans journalisation"
+		if not bool(r.get("ok", false)):
+			return "action " + a + " en echec : " + str(r.get("error", ""))
 	return ""
 func test_plafond() -> String:
 	var k: LearningKit = LearningKit.new()

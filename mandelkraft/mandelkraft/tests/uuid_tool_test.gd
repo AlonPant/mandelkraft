@@ -78,3 +78,4 @@ func test_report() -> String:
 	if not str(t.call("report", r)).begins_with("uuid : "):
 		return "le report devrait citer les uuids"
 	return ""
+

@@ -115,7 +115,7 @@ func test_rapport() -> String:
 
 func _init() -> void:
 	var echecs: Array = []
-	for m in [:
+	for m in [
 		"test_motif_vide", "test_motif_invalide", "test_dossier_absent",
 		"test_correspondance_simple", "test_insensible_casse",
 		"test_sensible_casse", "test_extension_ignoree", "test_rapport"

@@ -33,14 +33,14 @@ func _k() -> FeedbackWeight:
 func test_confirme_monte() -> bool:
 	var k: FeedbackWeight = _k()
 	var r: Dictionary = k.run({"action": "feedbackweight_update", "texte": "a", "event": "confirme"})
-	if int(r.get("poids", 0)) != POIDS_DEFAUT + PAS_DEFAUT:
+	if int(r.get("poids", 0)) != FeedbackWeight.POIDS_DEFAUT + FeedbackWeight.PAS_DEFAUT:
 		return false
 	return true
 
 func test_infirme_descend() -> bool:
 	var k: FeedbackWeight = _k()
 	var r: Dictionary = k.run({"action": "feedbackweight_update", "texte": "a", "event": "infirme"})
-	if int(r.get("poids", 0)) != POIDS_DEFAUT - PAS_DEFAUT:
+	if int(r.get("poids", 0)) != FeedbackWeight.POIDS_DEFAUT - FeedbackWeight.PAS_DEFAUT:
 		return false
 	return true
 
@@ -49,7 +49,7 @@ func test_bornes_poids() -> bool:
 	for i: int in range(20):
 		k.run({"action": "feedbackweight_update", "texte": "a", "event": "infirme"})
 	var l: Dictionary = k.lecons["l1"] as Dictionary
-	if int(l.get("poids", -1)) != POIDS_MIN:
+	if int(l.get("poids", -1)) != FeedbackWeight.POIDS_MIN:
 		return false
 	return true
 

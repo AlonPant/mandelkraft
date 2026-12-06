@@ -292,7 +292,7 @@ func test_plafond() -> bool:
 	for i: int in range(50):
 		taches.append({"titre": "t" + str(i), "statut": "a_faire"})
 	var r: Dictionary = k.run({"action": "agenttaskboard_show", "taches": taches})
-	if not str(r.get("resultat", "")).contains("taches affichees : " + str(PLAFOND_AFFICHAGE) + "/"):
+	if not str(r.get("resultat", "")).contains("taches affichees : " + str(AgentTaskBoard.PLAFOND_AFFICHAGE) + "/"):
 		return false
 	return true
 

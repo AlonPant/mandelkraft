@@ -95,7 +95,7 @@ func render(entetes: Array, lignes: Array, largeur_max: int = MAX_CELLULE) -> Di
 	sortie.append(ligne_h)
 	sortie.append(separateur)
 	for ligne: Variant in lignes:
-		vals = ligne as Array
+		var vals: Array = ligne as Array
 		var l2: String = "|"
 		for i: int in range(vals.size()):
 			l2 += " " + _cellule(vals[i], int(largeurs[i])) + " |"

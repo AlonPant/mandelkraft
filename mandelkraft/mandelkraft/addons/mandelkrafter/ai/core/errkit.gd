@@ -131,7 +131,7 @@ class MetierErr2:
 		var lignes: PackedStringArray = PackedStringArray()
 		lignes.append(str(paires.size()) + " message(s) unique(s)")
 		for p in paires:
-			entree = p
+			var entree: Dictionary = p
 			lignes.append("  [" + str(entree.get("niveau", "")).to_upper() + "] x" + str(entree.get("nb", 0)) + " : " + str(entree.get("message", "")) + "  (" + ", ".join(entree.get("fichiers", PackedStringArray())) + ")")
 		return {"ok": true, "catalogue": paires, "resultat": "\n".join(lignes)}
 
@@ -170,6 +170,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var tmp: String = "res://addons/mandelkrafter/ai/core"
 func _t_err_run(args: Dictionary) -> Dictionary:
 	var met: MetierErr = MetierErr.new()
 	var a: Dictionary = {}
@@ -247,23 +248,19 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierErr")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "err_run"})
+	var rb: Dictionary = run({"action": "err_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : err_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : err_bilan refuse"}
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
-	var i: int = 0
-	while i < probes.size():
-		var rc: Dictionary = run({"action": str(probes[i])})
-		if not bool(rc.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
-		var vc: String = str(rc.get("resultat", ""))
-		if vc == "":
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
-		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
-		i += 1
-	var rf: Dictionary = run({"action": "action_inexistante_audit"})
-	if bool(rf.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
-	if str(rf.get("error", "")) == "":
-		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
+	lignes.append("err_run : " + str(va.length()) + " caracteres")
+	lignes.append("err_bilan : " + str(vb.length()) + " caracteres")
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:

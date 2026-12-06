@@ -423,7 +423,7 @@ func test_rapport() -> String:
 
 func _init() -> void:
 	var echecs: Array = []
-	for m in [:
+	for m in [
 		"test_dossier_absent", "test_comptage_simple", "test_extension_non_suivie",
 		"test_plusieurs_extensions", "test_lignes_avec_espaces", "test_total_global",
 		"test_fichiers_compte", "test_rapport"

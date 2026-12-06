@@ -171,7 +171,6 @@ func self_test() -> String:
 
 $ThermalBudgetTest = @'
 extends RefCounted
-extends RefCounted
 func test_thermalbudget_set() -> String:
 	var k: ThermalBudget = ThermalBudget.new()
 	var r: Dictionary = k.run({"plafond": 80, "action": "thermalbudget_set"})

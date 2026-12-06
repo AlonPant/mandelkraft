@@ -613,13 +613,13 @@ func test_release_tout() -> String:
 	t.call("acquire", "res://workspace/f1.gd", "agent9")
 
 	t.call("acquire", "res://workspace/f2.gd", "agent9")
-		t.call("acquire", "res://workspace/f3.gd", "agent8")
-		var n: int = t.call("release_tout", "agent9")
-		if n != 2:
-			return "release_tout : 2 attendus, obtenu " + str(n)
-		if str(t.call("titulaire", "res://workspace/f3.gd")) != "agent8":
-			return "release_tout : verrou d autrui conserve attendu"
-		return ""
+	t.call("acquire", "res://workspace/f3.gd", "agent8")
+	var n: int = t.call("release_tout", "agent9")
+	if n != 2:
+		return "release_tout : 2 attendus, obtenu " + str(n)
+	if str(t.call("titulaire", "res://workspace/f3.gd")) != "agent8":
+		return "release_tout : verrou d autrui conserve attendu"
+	return ""
 
 func test_titulaire() -> String:
 	var t: RefCounted = _tool()

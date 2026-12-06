@@ -113,3 +113,4 @@ func test_corrompu_vide() -> String:
 		return "un fichier corrompu devrait donner une liste vide"
 	_clean()
 	return ""
+

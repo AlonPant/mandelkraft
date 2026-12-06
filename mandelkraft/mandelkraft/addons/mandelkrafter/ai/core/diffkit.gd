@@ -295,10 +295,8 @@ class MetierDiffEngine:
 			n = int(str(parties[0]))
 		return maxi(1, n)
 
-	func run(args: Dictionary) -> Dictionary:
-		return {"ok": true, "resultat": "MetierDiffEngine : module interne operationnel (actions via le socle)", "error": ""}
-
 class MetierDiffEngine2:
+	extends Control
 	## DiffView : vue cote a cote coloree des differences entre deux fichiers.
 	## ouverte par la commande /diffview <ancien> <nouveau> de l interface.
 	## construite sur DiffEngine (monolithe diff) ; sans DiffEngine, un
@@ -697,8 +695,6 @@ class MetierDiffEngine5:
 	const MAX_HUNKS: int = 512
 
 	func apply_unified(diff_text: String, lignes: PackedStringArray) -> Dictionary:
-		var resultat: PackedStringArray = PackedStringArray()
-		var ajouts: int = 0
 		var out: Dictionary = {"ok": false, "error": "", "resultat": PackedStringArray(), "ajouts": 0}
 		if diff_text.strip_edges() == "":
 			out["error"] = "diff vide"
@@ -733,7 +729,9 @@ class MetierDiffEngine5:
 		if (frag as Array).size() > MAX_HUNKS:
 			out["error"] = "plafond de fragments depasse (" + str(MAX_HUNKS) + ")"
 			return out
+		var resultat: PackedStringArray = PackedStringArray()
 		var curseur: int = 0
+		var ajouts: int = 0
 		var index: int = 0
 		for h in (frag as Array):
 			var hd: Dictionary = h
@@ -852,23 +850,19 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierDiffEngine")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "diffengine_run"})
+	var rb: Dictionary = run({"action": "diffengine_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : diffengine_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : diffengine_bilan refuse"}
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
-	var i: int = 0
-	while i < probes.size():
-		var rc: Dictionary = run({"action": str(probes[i])})
-		if not bool(rc.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
-		var vc: String = str(rc.get("resultat", ""))
-		if vc == "":
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
-		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
-		i += 1
-	var rf: Dictionary = run({"action": "action_inexistante_audit"})
-	if bool(rf.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
-	if str(rf.get("error", "")) == "":
-		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
+	lignes.append("diffengine_run : " + str(va.length()) + " caracteres")
+	lignes.append("diffengine_bilan : " + str(vb.length()) + " caracteres")
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:

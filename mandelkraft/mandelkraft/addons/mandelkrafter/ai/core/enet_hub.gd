@@ -108,9 +108,9 @@ func client_pong() -> void:
 		manques[id] = 0
 
 func arreter() -> void:
-	if multiplayer != null and multiplayer.multiplayer_peer != null:
+	if multiplayer.multiplayer_peer != null:
 		multiplayer.multiplayer_peer.close()
-		multiplayer.multiplayer_peer = null
+	multiplayer.multiplayer_peer = null
 	actif = false
 	est_serveur = false
 	manques.clear()

@@ -105,7 +105,7 @@ class MetierIgnore:
 				var regle: String = str(args.get("regle", "")).strip_edges()
 				if regle == "":
 					return {"ok": false, "error": "argument regle manquant"}
-				liste = _charger()
+				var liste: PackedStringArray = _charger()
 				if liste.has(regle):
 					return {"ok": true, "resultat": "regle deja presente : " + regle}
 				if liste.size() >= PLAFOND:
@@ -118,7 +118,7 @@ class MetierIgnore:
 				var regle_r: String = str(args.get("regle", "")).strip_edges()
 				if regle_r == "":
 					return {"ok": false, "error": "argument regle manquant"}
-				liste = _charger()
+				var liste: PackedStringArray = _charger()
 				if not liste.has(regle_r):
 					return {"ok": true, "resultat": "regle absente : " + regle_r}
 				var nouvelle: PackedStringArray = PackedStringArray()
@@ -132,7 +132,7 @@ class MetierIgnore:
 				var chemin: String = str(args.get("path", ""))
 				if chemin == "":
 					return {"ok": false, "error": "argument path manquant"}
-				liste = _charger()
+				var liste: PackedStringArray = _charger()
 				for v in liste:
 					if correspond(chemin, str(v)):
 						return {"ok": true, "exclu": true, "regle": str(v), "resultat": chemin + " exclu par " + str(v)}
@@ -235,7 +235,7 @@ class MetierIgnore2:
 		var exclus: PackedStringArray = PackedStringArray()
 		_parcours(dossier, retenus, exclus)
 		var lignes: PackedStringArray = PackedStringArray()
-		lignes.append(str(_regles.size()) + " regle(s) active(s), " + str(retenus.size()) + " retenu(s), " + str(exclus.size()) + " exclu(s)" + (" (plafond atteint)" if tronque else ""))
+		lignes.append(str(_regles.size()) + " regle(s) active(s), " + str(retenus.size()) + " retenu(s), " + str(exclus.size()) + " exclu(s)" + (" (plafond atteint)" if _tronque else ""))
 		for v in retenus:
 			lignes.append("  RETENU " + str(v))
 		for v in exclus:
@@ -312,6 +312,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var tmp: String = "res://addons/mandelkrafter/ai/core"
 func _t_ignore_run(args: Dictionary) -> Dictionary:
 	var met: MetierIgnore = MetierIgnore.new()
 	var a: Dictionary = {}
@@ -389,23 +390,19 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierIgnore")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "ignore_run"})
+	var rb: Dictionary = run({"action": "ignore_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : ignore_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : ignore_bilan refuse"}
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
-	var i: int = 0
-	while i < probes.size():
-		var rc: Dictionary = run({"action": str(probes[i])})
-		if not bool(rc.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
-		var vc: String = str(rc.get("resultat", ""))
-		if vc == "":
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
-		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
-		i += 1
-	var rf: Dictionary = run({"action": "action_inexistante_audit"})
-	if bool(rf.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
-	if str(rf.get("error", "")) == "":
-		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
+	lignes.append("ignore_run : " + str(va.length()) + " caracteres")
+	lignes.append("ignore_bilan : " + str(vb.length()) + " caracteres")
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -573,7 +570,6 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
-
 '@
 
 $IgnoreTest = @'

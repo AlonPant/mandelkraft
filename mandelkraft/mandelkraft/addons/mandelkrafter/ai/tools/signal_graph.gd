@@ -35,17 +35,17 @@ func run(args: Dictionary) -> Dictionary:
 	var noms: PackedStringArray = PackedStringArray()
 	for nom_signal in index:
 		noms.append(str(nom_signal))
-	noms.sort_custom(_tri_alpha)
+	noms.sort()
 	if noms.size() > PLAFOND:
 		noms = noms.slice(0, PLAFOND)
 	var lignes: PackedStringArray = PackedStringArray()
 	lignes.append(str(noms.size()) + " signal(aux)")
 	for nom_signal in noms:
-		fiche = index[nom_signal]
+		var fiche2: Dictionary = index[nom_signal]
 		lignes.append("  signal " + str(nom_signal) + " :")
-		lignes.append("    declare  : " + (", ".join(fiche.get("declare", PackedStringArray())) if (fiche.get("declare", PackedStringArray()) as PackedStringArray).size() > 0 else "-"))
-		lignes.append("    emis     : " + (", ".join(fiche.get("emis", PackedStringArray())) if (fiche.get("emis", PackedStringArray()) as PackedStringArray).size() > 0 else "-"))
-		lignes.append("    connecte : " + (", ".join(fiche.get("connecte", PackedStringArray())) if (fiche.get("connecte", PackedStringArray()) as PackedStringArray).size() > 0 else "-"))
+		lignes.append("    declare  : " + (", ".join(fiche2.get("declare", PackedStringArray())) if (fiche2.get("declare", PackedStringArray()) as PackedStringArray).size() > 0 else "-"))
+		lignes.append("    emis     : " + (", ".join(fiche2.get("emis", PackedStringArray())) if (fiche2.get("emis", PackedStringArray()) as PackedStringArray).size() > 0 else "-"))
+		lignes.append("    connecte : " + (", ".join(fiche2.get("connecte", PackedStringArray())) if (fiche2.get("connecte", PackedStringArray()) as PackedStringArray).size() > 0 else "-"))
 	return {"ok": true, "signaux": Array(noms), "resultat": "\n".join(lignes)}
 
 ## comparateur nomme (convention : pas de lambda).

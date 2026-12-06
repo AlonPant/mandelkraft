@@ -26,9 +26,9 @@ Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory
 function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
 
 $ProjectSettings = @'
-# addons/mandelkrafter/ai/tools/project_settings_audit.gd - classe ProjectSettings - Kit 467 projectsettingskit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
+# addons/mandelkrafter/ai/tools/project_settings_audit.gd - classe ProjectSettingsKit - Kit 467 projectsettingskit - lot 47 - GODOT SPECIFIQUE V2 - v1-2
 # audit : cles declarees, cles connues, valeurs par defaut, sections ; inconnues, inutiles, orphelines ; lecture seule.
-class_name ProjectSettings
+class_name ProjectSettingsKit
 extends RefCounted
 
 const MARQUEUR: String = "projectsettingskit-v1-2"
@@ -102,28 +102,6 @@ func _t_projectsettings_audit(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["projectsettings_audit", "projectsettings_export", "projectsettings_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"projectsettings_audit": "_t_projectsettings_audit", "projectsettings_export": "_t_projectsettings_export", "projectsettings_import": "_t_projectsettings_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
-var journal: Array = []
-
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
-	if journal.size() > 64:
-		journal = journal.slice(journal.size() - 64)
-
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
-	else:
-		_journaliser("refus " + action)
-	return r
-
-
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -142,32 +120,44 @@ func reset_etat() -> String:
 
 func rapport() -> String:
 	var lignes: Array = []
-	lignes.append("ProjectSettings v1-2")
+	lignes.append("ProjectSettingsKit v1-2")
 	lignes.append("plafond cles : " + str(PLAFOND_CLES))
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_projectsettings_audit({"cles": {"application/run/main_scene": "res://main.tscn"}, "connues": ["application/run/main_scene"], "defauts": {}})
+	var r1: Dictionary = run({"action": "projectsettings_audit", "cles": {"application/run/main_scene": "res://main.tscn"}, "connues": ["application/run/main_scene"], "defauts": {}})
 	if not bool(r1.get("ok", false)) or int(r1.get("inconnues", []).size()) != 0:
 		echecs += 1
 		notes.append("cle connue attendue")
-	var r2: Dictionary = _t_projectsettings_audit({"cles": {"inconnue/x": "1"}, "connues": [], "defauts": {}})
+	var r2: Dictionary = run({"action": "projectsettings_audit", "cles": {"inconnue/x": "1"}, "connues": [], "defauts": {}})
 	if not bool(r2.get("ok", false)) or int(r2.get("inconnues", []).size()) != 1:
 		echecs += 1
 		notes.append("cle inconnue attendue")
-	var r3: Dictionary = _t_projectsettings_audit({"cles": {"a/b": "defaut"}, "connues": ["a/b"], "defauts": {"a/b": "defaut"}})
+	var r3: Dictionary = run({"action": "projectsettings_audit", "cles": {"a/b": "defaut"}, "connues": ["a/b"], "defauts": {"a/b": "defaut"}})
 	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("defaut inutiles : 1"):
 		echecs += 1
 		notes.append("valeur par defaut inutile attendue")
-	var rex: Dictionary = _t_projectsettings_export({})
+	var rex: Dictionary = run({"action": "projectsettings_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
 	var vch: Dictionary = vers_dico()
-	var vc: ProjectSettings = ProjectSettings.new()
+	var vc: ProjectSettingsKit = ProjectSettingsKit.new()
 	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
 		echecs += 1
 		notes.append("aller-retour dico en echec")
@@ -236,7 +226,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-
 '@
 
 $ProjectSettingsTest = @'
@@ -269,46 +258,46 @@ func _preparer() -> void:
 		for f: String in DirAccess.get_files_at(dossier):
 			DirAccess.remove_absolute(dossier + "/" + f)
 
-func _k() -> ProjectSettings:
-	return ProjectSettings.new("user://t_projectsettingskit/etat.json", Callable())
+func _k() -> ProjectSettingsKit:
+	return ProjectSettingsKit.new("user://t_projectsettingskit/etat.json", Callable())
 
 func test_cle_connue() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {"a/b": "1"}, "connues": ["a/b"], "defauts": {}})
 	if int(r.get("inconnues", []).size()) != 0:
 		return false
 	return true
 
 func test_cle_inconnue() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {"x/y": "1"}, "connues": [], "defauts": {}})
 	if int(r.get("inconnues", []).size()) != 1:
 		return false
 	return true
 
 func test_defaut_inutile() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {"a/b": "v"}, "connues": ["a/b"], "defauts": {"a/b": "v"}})
 	if not str(r.get("resultat", "")).contains("defaut inutiles : 1"):
 		return false
 	return true
 
 func test_section_orpheline() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {"zone/cle": "1"}, "connues": [], "defauts": {}})
 	if int(r.get("orphelines", []).size()) != 1:
 		return false
 	return true
 
 func test_section_vivante() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {"zone/cle": "1"}, "connues": ["zone/cle"], "defauts": {}})
 	if int(r.get("orphelines", []).size()) != 0:
 		return false
 	return true
 
 func test_audit_vide() -> bool:
-	var k: ProjectSettings = _k()
+	var k: ProjectSettingsKit = _k()
 	var r: Dictionary = k.run({"action": "projectsettings_audit", "cles": {}, "connues": [], "defauts": {}})
 	if bool(r.get("ok", true)):
 		return false
@@ -316,27 +305,27 @@ func test_audit_vide() -> bool:
 
 func test_persistence() -> bool:
 	var chemin_etat: String = "user://t_projectsettingskit/persist.json"
-	var k1: ProjectSettings = ProjectSettings.new(chemin_etat, Callable())
+	var k1: ProjectSettingsKit = ProjectSettingsKit.new(chemin_etat, Callable())
 	k1.run({"action": "projectsettings_audit", "cles": {"a/b": "1"}, "connues": [], "defauts": {}})
-	var k2: ProjectSettings = ProjectSettings.new(chemin_etat, Callable())
+	var k2: ProjectSettingsKit = ProjectSettingsKit.new(chemin_etat, Callable())
 	if k2.dernier_rapport == "":
 		return false
 	return true
 
 func test_self_test() -> bool:
-	var k: ProjectSettings = ProjectSettings.new("user://t_projectsettingskit/selftest.json", Callable())
+	var k: ProjectSettingsKit = ProjectSettingsKit.new("user://t_projectsettingskit/selftest.json", Callable())
 	var r: Dictionary = k.self_test()
 	if not bool(r.get("ok", false)):
 		return false
 	return true
 
 func test_export_import() -> bool:
-	var k1: ProjectSettings = ProjectSettings.new("user://t_projectsettingskit/roundtrip.json", Callable())
+	var k1: ProjectSettingsKit = ProjectSettingsKit.new("user://t_projectsettingskit/roundtrip.json", Callable())
 	var r1: Dictionary = k1.run({"action": "projectsettings_export"})
 	if not bool(r1.get("ok", false)):
 		return false
 	var instantane: String = str(r1.get("resultat", ""))
-	var k2: ProjectSettings = ProjectSettings.new("user://t_projectsettingskit/roundtrip2.json", Callable())
+	var k2: ProjectSettingsKit = ProjectSettingsKit.new("user://t_projectsettingskit/roundtrip2.json", Callable())
 	if not bool(k2.run({"action": "projectsettings_import", "instantane": instantane}).get("ok", false)):
 		return false
 	var r3: Dictionary = k2.run({"action": "projectsettings_export"})
@@ -345,7 +334,7 @@ func test_export_import() -> bool:
 	return true
 
 func test_import_invalide() -> bool:
-	var k: ProjectSettings = ProjectSettings.new("user://t_projectsettingskit/invalide.json", Callable())
+	var k: ProjectSettingsKit = ProjectSettingsKit.new("user://t_projectsettingskit/invalide.json", Callable())
 	var r1: Dictionary = k.run({"action": "projectsettings_import", "instantane": "pas du json"})
 	if bool(r1.get("ok", true)):
 		return false

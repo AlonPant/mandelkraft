@@ -29,7 +29,7 @@ class MetierCharmap:
 				var car: String = String.chr(code)
 				return {"ok": true, "caractere": car, "resultat": str(code) + " -> \"" + car + "\" (" + _echap(code) + ")"}
 			"car_vers_code":
-				car = str(args.get("caractere", ""))
+				var car: String = str(args.get("caractere", ""))
 				if car.length() != 1:
 					return {"ok": false, "error": "un seul caractere attendu"}
 				var code_c: int = car.unicode_at(0)
@@ -63,7 +63,6 @@ class MetierCharmap:
 				return {"ok": true, "echappe": " + ".join(morceaux), "resultat": " + ".join(morceaux)}
 			_:
 				return {"ok": false, "error": "action inconnue : " + action + " (code_vers_car, car_vers_code, plage, echap)"}
-
 	func self_test() -> Dictionary:
 		var echecs: int = 0
 		var notes: PackedStringArray = PackedStringArray()
@@ -424,3 +423,4 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+

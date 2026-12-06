@@ -69,7 +69,7 @@ func test_type_inconnu() -> bool:
 func test_longueur() -> bool:
 	var k: HashId = _k()
 	var r: Dictionary = k.run({"action": "hashid_make", "type": "fichier", "contenu": "a.gd"})
-	if str(r.get("id", "")).length() != 2 + LONGUEUR_EMPREINTE:
+	if str(r.get("id", "")).length() != 2 + HashId.LONGUEUR_EMPREINTE:
 		return false
 	return true
 

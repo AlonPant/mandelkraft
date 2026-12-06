@@ -144,3 +144,4 @@ func self_test() -> String:
 	if bool(r2.get("ok", true)):
 		return "action inconnue acceptee"
 	return ""
+

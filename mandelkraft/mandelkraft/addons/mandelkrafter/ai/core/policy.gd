@@ -33,7 +33,7 @@ func _t_policy_add(args: Dictionary) -> Dictionary:
 	## declare une politique : domaine + condition + action.
 	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	var condition: String = str(args.get("condition", "")).strip_edges()
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("action_cible", args.get("action", ""))).strip_edges()
 	if domaine == "" or condition == "" or action == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "domaine, condition et action requis"}
@@ -237,3 +237,4 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+

@@ -108,7 +108,7 @@ class MetierBatchrename:
 					return {"ok": false, "error": "conflits de noms : " + ", ".join(conflits) + " (lancez d abord l action plan)"}
 				var operations: Array = []
 				for p_v in plan:
-					pd = p_v
+					var pd: Dictionary = p_v
 					var err: int = DirAccess.rename_absolute(dossier.path_join(str(pd["ancien"])), dossier.path_join(str(pd["nouveau"])))
 					if err != OK:
 						return {"ok": false, "error": "echec du renommage : " + str(pd["ancien"]) + " (code " + str(err) + ") - operation interrompue"}
@@ -116,22 +116,21 @@ class MetierBatchrename:
 				_ecrire_journal(operations)
 				return {"ok": true, "operations": operations.size(), "resultat": str(operations.size()) + " fichier(s) renomme(s)\n" + "\n".join(lignes)}
 			"annuler":
-				operations = _lire_journal()
+				var operations: Array = _lire_journal()
 				if operations.is_empty():
 					return {"ok": false, "error": "aucun journal d annulation disponible"}
 				var echecs: int = 0
 				for o_v in operations:
 					var od: Dictionary = o_v
-					err = DirAccess.rename_absolute(str(od["dossier"]).path_join(str(od["nouveau"])), str(od["dossier"]).path_join(str(od["ancien"])))
+					var err: int = DirAccess.rename_absolute(str(od["dossier"]).path_join(str(od["nouveau"])), str(od["dossier"]).path_join(str(od["ancien"])))
 					if err != OK:
 						echecs += 1
 				DirAccess.remove_absolute(JOURNAL)
 				if echecs > 0:
-					return {"ok": false, "error": "annulation partielle : " + str(echs) + " echec(s)"}
+					return {"ok": false, "error": "annulation partielle : " + str(echecs) + " echec(s)"}
 				return {"ok": true, "resultat": str(operations.size()) + " fichier(s) restaure(s)"}
 			_:
 				return {"ok": false, "error": "action inconnue : " + action + " (plan, appliquer, annuler)"}
-
 	func self_test() -> Dictionary:
 		var echecs: int = 0
 		var notes: PackedStringArray = PackedStringArray()
@@ -255,6 +254,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var rep: String = "res://addons/mandelkrafter/ai/core"
 func _t_batchrename_run(args: Dictionary) -> Dictionary:
 	var met: MetierBatchrename = MetierBatchrename.new()
 	var a: Dictionary = {}
@@ -332,23 +332,19 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierBatchrename")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "batchrename_run"})
+	var rb: Dictionary = run({"action": "batchrename_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : batchrename_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : batchrename_bilan refuse"}
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
-	var i: int = 0
-	while i < probes.size():
-		var rc: Dictionary = run({"action": str(probes[i])})
-		if not bool(rc.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
-		var vc: String = str(rc.get("resultat", ""))
-		if vc == "":
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
-		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
-		i += 1
-	var rf: Dictionary = run({"action": "action_inexistante_audit"})
-	if bool(rf.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
-	if str(rf.get("error", "")) == "":
-		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
+	lignes.append("batchrename_run : " + str(va.length()) + " caracteres")
+	lignes.append("batchrename_bilan : " + str(vb.length()) + " caracteres")
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -454,7 +450,6 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

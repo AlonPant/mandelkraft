@@ -31,7 +31,7 @@ func run(args: Dictionary) -> Dictionary:
 	md.append("")
 	var courant: String = ""
 	for e_v in cible:
-		ed = e_v
+		var ed: Dictionary = e_v
 		if str(ed["fichier"]) != courant:
 			courant = str(ed["fichier"])
 			md.append("## " + courant)

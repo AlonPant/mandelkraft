@@ -101,3 +101,4 @@ func test_objet_et_tableau_vides() -> String:
 	if not bool(ra.get("ok", false)) or (ra.get("valeur", null) as Array).size() != 0:
 		return "un tableau vide devrait parser en tableau vide : " + str(ra)
 	return ""
+

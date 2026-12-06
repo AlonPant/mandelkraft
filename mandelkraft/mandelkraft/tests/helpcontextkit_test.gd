@@ -92,3 +92,4 @@ func test_formats() -> String:
 
 func _wipe() -> void:
 	return
+
