@@ -49834,7 +49834,7 @@ Write-Host "kit 4256 : $cheminGd ecrit, $nbOutils outils, $nbTests tests egalise
 # Mandelkraft - volet 81 - kit 8018/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardedrill.gd
-# Metier : metier outardedrill : Nacares de coquillage : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardedrill : Outardes de steppe : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -49867,7 +49867,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9017`n"
-$FicheTxt = $FicheTxt + "resume=metier outardedrill : Nacares de coquillage : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardedrill : Outardes de steppe : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardedrill.md" -Contenu ("fiche outardedrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -50242,7 +50242,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardedrill_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8018, den 9000, ver 9017, mf OUTARDEDRILLKIT
-# note r3 14 : metier metier outardedrill : Nacares de coquillage : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardedrill : Outardes de steppe : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -50348,7 +50348,7 @@ Write-Host "monolithe outardedrillkit termine : outardedrillkit r3 9017 (kit 801
 # Mandelkraft - volet 81 - kit 8014/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardefold.gd
-# Metier : metier outardefold : Nacares de coquillage : pliage de cas identiques avec consommation pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardefold : Outardes de steppe : pliage de cas identiques avec consommation pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -50381,7 +50381,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9013`n"
-$FicheTxt = $FicheTxt + "resume=metier outardefold : Nacares de coquillage : pliage de cas identiques avec consommation pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardefold : Outardes de steppe : pliage de cas identiques avec consommation pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardefold.md" -Contenu ("fiche outardefoldkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -50756,7 +50756,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardefold_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8014, den 9000, ver 9013, mf OUTARDEFOLDKIT
-# note r3 14 : metier metier outardefold : Nacares de coquillage : pliage de cas identiques avec consommation pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardefold : Outardes de steppe : pliage de cas identiques avec consommation pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -50862,7 +50862,7 @@ Write-Host "monolithe outardefoldkit termine : outardefoldkit r3 9013 (kit 8014,
 # Mandelkraft - volet 81 - kit 8011/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardegate.gd
-# Metier : metier outardegate : Nacares de coquillage : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardegate : Outardes de steppe : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -50895,7 +50895,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9010`n"
-$FicheTxt = $FicheTxt + "resume=metier outardegate : Nacares de coquillage : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardegate : Outardes de steppe : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardegate.md" -Contenu ("fiche outardegatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -51270,7 +51270,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardegate_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8011, den 9000, ver 9010, mf OUTARDEGATEKIT
-# note r3 14 : metier metier outardegate : Nacares de coquillage : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardegate : Outardes de steppe : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -51376,7 +51376,7 @@ Write-Host "monolithe outardegatekit termine : outardegatekit r3 9010 (kit 8011,
 # Mandelkraft - volet 81 - kit 8016/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardeguard.gd
-# Metier : metier outardeguard : Nacares de coquillage : sentinelle a seuils avec reprise mesuree pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardeguard : Outardes de steppe : sentinelle a seuils avec reprise mesuree pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -51409,7 +51409,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9015`n"
-$FicheTxt = $FicheTxt + "resume=metier outardeguard : Nacares de coquillage : sentinelle a seuils avec reprise mesuree pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardeguard : Outardes de steppe : sentinelle a seuils avec reprise mesuree pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardeguard.md" -Contenu ("fiche outardeguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -51784,7 +51784,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardeguard_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8016, den 9000, ver 9015, mf OUTARDEGUARDKIT
-# note r3 14 : metier metier outardeguard : Nacares de coquillage : sentinelle a seuils avec reprise mesuree pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardeguard : Outardes de steppe : sentinelle a seuils avec reprise mesuree pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -51890,7 +51890,7 @@ Write-Host "monolithe outardeguardkit termine : outardeguardkit r3 9015 (kit 801
 # Mandelkraft - volet 81 - kit 8017/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardeledger.gd
-# Metier : metier outardeledger : Nacares de coquillage : etat des evenements horodate pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardeledger : Outardes de steppe : etat des evenements horodate pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -51923,7 +51923,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9016`n"
-$FicheTxt = $FicheTxt + "resume=metier outardeledger : Nacares de coquillage : etat des evenements horodate pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardeledger : Outardes de steppe : etat des evenements horodate pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardeledger.md" -Contenu ("fiche outardeledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -52298,7 +52298,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardeledger_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8017, den 9000, ver 9016, mf OUTARDELEDGERKIT
-# note r3 14 : metier metier outardeledger : Nacares de coquillage : etat des evenements horodate pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardeledger : Outardes de steppe : etat des evenements horodate pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -52404,7 +52404,7 @@ Write-Host "monolithe outardeledgerkit termine : outardeledgerkit r3 9016 (kit 8
 # Mandelkraft - volet 81 - kit 8012/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardelog.gd
-# Metier : metier outardelog : Nacares de coquillage : journal avec rotation et lecture rejouable pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardelog : Outardes de steppe : journal avec rotation et lecture rejouable pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -52437,7 +52437,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9011`n"
-$FicheTxt = $FicheTxt + "resume=metier outardelog : Nacares de coquillage : journal avec rotation et lecture rejouable pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardelog : Outardes de steppe : journal avec rotation et lecture rejouable pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardelog.md" -Contenu ("fiche outardelogkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -52812,7 +52812,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardelog_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8012, den 9000, ver 9011, mf OUTARDELOGKIT
-# note r3 14 : metier metier outardelog : Nacares de coquillage : journal avec rotation et lecture rejouable pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardelog : Outardes de steppe : journal avec rotation et lecture rejouable pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -52918,7 +52918,7 @@ Write-Host "monolithe outardelogkit termine : outardelogkit r3 9011 (kit 8012, l
 # Mandelkraft - volet 81 - kit 8015/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardemark.gd
-# Metier : metier outardemark : Nacares de coquillage : marqueur et recherche rapide par empreinte pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardemark : Outardes de steppe : marqueur et recherche rapide par empreinte pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -52951,7 +52951,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9014`n"
-$FicheTxt = $FicheTxt + "resume=metier outardemark : Nacares de coquillage : marqueur et recherche rapide par empreinte pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardemark : Outardes de steppe : marqueur et recherche rapide par empreinte pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardemark.md" -Contenu ("fiche outardemarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -53326,7 +53326,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardemark_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8015, den 9000, ver 9014, mf OUTARDEMARKKIT
-# note r3 14 : metier metier outardemark : Nacares de coquillage : marqueur et recherche rapide par empreinte pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardemark : Outardes de steppe : marqueur et recherche rapide par empreinte pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -53432,7 +53432,7 @@ Write-Host "monolithe outardemarkkit termine : outardemarkkit r3 9014 (kit 8015,
 # Mandelkraft - volet 81 - kit 8013/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardepick.gd
-# Metier : metier outardepick : Nacares de coquillage : echantillonneur selectif pondere pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardepick : Outardes de steppe : echantillonneur selectif pondere pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -53465,7 +53465,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9012`n"
-$FicheTxt = $FicheTxt + "resume=metier outardepick : Nacares de coquillage : echantillonneur selectif pondere pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardepick : Outardes de steppe : echantillonneur selectif pondere pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardepick.md" -Contenu ("fiche outardepickkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -53840,7 +53840,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardepick_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8013, den 9000, ver 9012, mf OUTARDEPICKKIT
-# note r3 14 : metier metier outardepick : Nacares de coquillage : echantillonneur selectif pondere pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardepick : Outardes de steppe : echantillonneur selectif pondere pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -53946,7 +53946,7 @@ Write-Host "monolithe outardepickkit termine : outardepickkit r3 9012 (kit 8013,
 # Mandelkraft - volet 81 - kit 8019/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardeplank.gd
-# Metier : metier outardeplank : Nacares de coquillage : cadre de resultats planifies et revus pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardeplank : Outardes de steppe : cadre de resultats planifies et revus pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -53979,7 +53979,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9018`n"
-$FicheTxt = $FicheTxt + "resume=metier outardeplank : Nacares de coquillage : cadre de resultats planifies et revus pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardeplank : Outardes de steppe : cadre de resultats planifies et revus pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardeplank.md" -Contenu ("fiche outardeplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -54354,7 +54354,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardeplank_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8019, den 9000, ver 9018, mf OUTARDEPLANKKIT
-# note r3 14 : metier metier outardeplank : Nacares de coquillage : cadre de resultats planifies et revus pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardeplank : Outardes de steppe : cadre de resultats planifies et revus pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -54460,7 +54460,7 @@ Write-Host "monolithe outardeplankkit termine : outardeplankkit r3 9018 (kit 801
 # Mandelkraft - volet 81 - kit 8020/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardeseal.gd
-# Metier : metier outardeseal : Nacares de coquillage : registre canonique signe pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardeseal : Outardes de steppe : registre canonique signe pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -54493,7 +54493,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9019`n"
-$FicheTxt = $FicheTxt + "resume=metier outardeseal : Nacares de coquillage : registre canonique signe pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardeseal : Outardes de steppe : registre canonique signe pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardeseal.md" -Contenu ("fiche outardesealkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -54868,7 +54868,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardeseal_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8020, den 9000, ver 9019, mf OUTARDESEALKIT
-# note r3 14 : metier metier outardeseal : Nacares de coquillage : registre canonique signe pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardeseal : Outardes de steppe : registre canonique signe pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

@@ -11543,7 +11543,7 @@ Write-Host "OK kit 6329 r2 7000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 81 - kit 8036/9000 - lot 804
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/quointeau/quointeaudrill.gd
-# Metier : metier quointeaudrill : Piments de garde : exercice complet de bout en bout avec rapport pour la famille quointeau, acteur direct du volet 81
+# Metier : metier quointeaudrill : Quointeaux de coin : exercice complet de bout en bout avec rapport pour la famille quointeau, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -11576,7 +11576,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=804`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9035`n"
-$FicheTxt = $FicheTxt + "resume=metier quointeaudrill : Piments de garde : exercice complet de bout en bout avec rapport pour la famille quointeau, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier quointeaudrill : Quointeaux de coin : exercice complet de bout en bout avec rapport pour la famille quointeau, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/quointeaudrill.md" -Contenu ("fiche quointeaudrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -11951,7 +11951,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/quointeaudrill_verdicts.txt
 # note r3 13 : volet 81, lot 804, kit 8036, den 9000, ver 9035, mf QUOINTEAUDRILLKIT
-# note r3 14 : metier metier quointeaudrill : Piments de garde : exercice complet de bout en bout avec rapport pour la famille quointeau, acteur direct du volet 81
+# note r3 14 : metier metier quointeaudrill : Quointeaux de coin : exercice complet de bout en bout avec rapport pour la famille quointeau, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -12057,7 +12057,7 @@ Write-Host "monolithe quointeaudrillkit termine : quointeaudrillkit r3 9035 (kit
 # Mandelkraft - volet 81 - kit 8032/9000 - lot 804
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/quointeau/quointeaufold.gd
-# Metier : metier quointeaufold : Piments de garde : pliage de cas identiques avec consommation pour la famille quointeau, acteur direct du volet 81
+# Metier : metier quointeaufold : Quointeaux de coin : pliage de cas identiques avec consommation pour la famille quointeau, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -12090,7 +12090,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=804`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9031`n"
-$FicheTxt = $FicheTxt + "resume=metier quointeaufold : Piments de garde : pliage de cas identiques avec consommation pour la famille quointeau, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier quointeaufold : Quointeaux de coin : pliage de cas identiques avec consommation pour la famille quointeau, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/quointeaufold.md" -Contenu ("fiche quointeaufoldkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -12465,7 +12465,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/quointeaufold_verdicts.txt
 # note r3 13 : volet 81, lot 804, kit 8032, den 9000, ver 9031, mf QUOINTEAUFOLDKIT
-# note r3 14 : metier metier quointeaufold : Piments de garde : pliage de cas identiques avec consommation pour la famille quointeau, acteur direct du volet 81
+# note r3 14 : metier metier quointeaufold : Quointeaux de coin : pliage de cas identiques avec consommation pour la famille quointeau, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -12571,7 +12571,7 @@ Write-Host "monolithe quointeaufoldkit termine : quointeaufoldkit r3 9031 (kit 8
 # Mandelkraft - volet 81 - kit 8039/9000 - lot 804
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/quointeau/quointeaugate.gd
-# Metier : metier quointeaugate : Piments de garde : porte d acces avec erreurs explicites et reprise a la barre pour la famille quointeau, acteur direct du volet 81
+# Metier : metier quointeaugate : Quointeaux de coin : porte d acces avec erreurs explicites et reprise a la barre pour la famille quointeau, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -12604,7 +12604,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=804`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9038`n"
-$FicheTxt = $FicheTxt + "resume=metier quointeaugate : Piments de garde : porte d acces avec erreurs explicites et reprise a la barre pour la famille quointeau, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier quointeaugate : Quointeaux de coin : porte d acces avec erreurs explicites et reprise a la barre pour la famille quointeau, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/quointeaugate.md" -Contenu ("fiche quointeaugatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -12979,7 +12979,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/quointeaugate_verdicts.txt
 # note r3 13 : volet 81, lot 804, kit 8039, den 9000, ver 9038, mf QUOINTEAUGATEKIT
-# note r3 14 : metier metier quointeaugate : Piments de garde : porte d acces avec erreurs explicites et reprise a la barre pour la famille quointeau, acteur direct du volet 81
+# note r3 14 : metier metier quointeaugate : Quointeaux de coin : porte d acces avec erreurs explicites et reprise a la barre pour la famille quointeau, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -13085,7 +13085,7 @@ Write-Host "monolithe quointeaugatekit termine : quointeaugatekit r3 9038 (kit 8
 # Mandelkraft - volet 81 - kit 8034/9000 - lot 804
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/quointeau/quointeauguard.gd
-# Metier : metier quointeauguard : Piments de garde : sentinelle a seuils avec reprise mesuree pour la famille quointeau, acteur direct du volet 81
+# Metier : metier quointeauguard : Quointeaux de coin : sentinelle a seuils avec reprise mesuree pour la famille quointeau, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -13118,7 +13118,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=804`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9033`n"
-$FicheTxt = $FicheTxt + "resume=metier quointeauguard : Piments de garde : sentinelle a seuils avec reprise mesuree pour la famille quointeau, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier quointeauguard : Quointeaux de coin : sentinelle a seuils avec reprise mesuree pour la famille quointeau, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/quointeauguard.md" -Contenu ("fiche quointeauguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -13493,7 +13493,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/quointeauguard_verdicts.txt
 # note r3 13 : volet 81, lot 804, kit 8034, den 9000, ver 9033, mf QUOINTEAUGUARDKIT
-# note r3 14 : metier metier quointeauguard : Piments de garde : sentinelle a seuils avec reprise mesuree pour la famille quointeau, acteur direct du volet 81
+# note r3 14 : metier metier quointeauguard : Quointeaux de coin : sentinelle a seuils avec reprise mesuree pour la famille quointeau, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -13599,7 +13599,7 @@ Write-Host "monolithe quointeauguardkit termine : quointeauguardkit r3 9033 (kit
 # Mandelkraft - volet 81 - kit 8035/9000 - lot 804
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/quointeau/quointeauledger.gd
-# Metier : metier quointeauledger : Piments de garde : etat des evenements horodate pour la famille quointeau, acteur direct du volet 81
+# Metier : metier quointeauledger : Quointeaux de coin : etat des evenements horodate pour la famille quointeau, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -13632,7 +13632,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=804`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9034`n"
-$FicheTxt = $FicheTxt + "resume=metier quointeauledger : Piments de garde : etat des evenements horodate pour la famille quointeau, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier quointeauledger : Quointeaux de coin : etat des evenements horodate pour la famille quointeau, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/quointeauledger.md" -Contenu ("fiche quointeauledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -14007,7 +14007,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/quointeauledger_verdicts.txt
 # note r3 13 : volet 81, lot 804, kit 8035, den 9000, ver 9034, mf QUOINTEAULEDGERKIT
-# note r3 14 : metier metier quointeauledger : Piments de garde : etat des evenements horodate pour la famille quointeau, acteur direct du volet 81
+# note r3 14 : metier metier quointeauledger : Quointeaux de coin : etat des evenements horodate pour la famille quointeau, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -14113,7 +14113,7 @@ Write-Host "monolithe quointeauledgerkit termine : quointeauledgerkit r3 9034 (k
 # Mandelkraft - volet 81 - kit 8040/9000 - lot 804
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/quointeau/quointeaulog.gd
-# Metier : metier quointeaulog : Piments de garde : journal avec rotation et lecture rejouable pour la famille quointeau, acteur direct du volet 81
+# Metier : metier quointeaulog : Quointeaux de coin : journal avec rotation et lecture rejouable pour la famille quointeau, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -14146,7 +14146,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=804`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9039`n"
-$FicheTxt = $FicheTxt + "resume=metier quointeaulog : Piments de garde : journal avec rotation et lecture rejouable pour la famille quointeau, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier quointeaulog : Quointeaux de coin : journal avec rotation et lecture rejouable pour la famille quointeau, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/quointeaulog.md" -Contenu ("fiche quointeaulogkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -14521,7 +14521,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/quointeaulog_verdicts.txt
 # note r3 13 : volet 81, lot 804, kit 8040, den 9000, ver 9039, mf QUOINTEAULOGKIT
-# note r3 14 : metier metier quointeaulog : Piments de garde : journal avec rotation et lecture rejouable pour la famille quointeau, acteur direct du volet 81
+# note r3 14 : metier metier quointeaulog : Quointeaux de coin : journal avec rotation et lecture rejouable pour la famille quointeau, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -14627,7 +14627,7 @@ Write-Host "monolithe quointeaulogkit termine : quointeaulogkit r3 9039 (kit 804
 # Mandelkraft - volet 81 - kit 8033/9000 - lot 804
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/quointeau/quointeaumark.gd
-# Metier : metier quointeaumark : Piments de garde : marqueur et recherche rapide par empreinte pour la famille quointeau, acteur direct du volet 81
+# Metier : metier quointeaumark : Quointeaux de coin : marqueur et recherche rapide par empreinte pour la famille quointeau, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -14660,7 +14660,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=804`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9032`n"
-$FicheTxt = $FicheTxt + "resume=metier quointeaumark : Piments de garde : marqueur et recherche rapide par empreinte pour la famille quointeau, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier quointeaumark : Quointeaux de coin : marqueur et recherche rapide par empreinte pour la famille quointeau, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/quointeaumark.md" -Contenu ("fiche quointeaumarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -15035,7 +15035,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/quointeaumark_verdicts.txt
 # note r3 13 : volet 81, lot 804, kit 8033, den 9000, ver 9032, mf QUOINTEAUMARKKIT
-# note r3 14 : metier metier quointeaumark : Piments de garde : marqueur et recherche rapide par empreinte pour la famille quointeau, acteur direct du volet 81
+# note r3 14 : metier metier quointeaumark : Quointeaux de coin : marqueur et recherche rapide par empreinte pour la famille quointeau, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -15141,7 +15141,7 @@ Write-Host "monolithe quointeaumarkkit termine : quointeaumarkkit r3 9032 (kit 8
 # Mandelkraft - volet 81 - kit 8031/9000 - lot 804
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/quointeau/quointeaupick.gd
-# Metier : metier quointeaupick : Piments de garde : echantillonneur selectif pondere pour la famille quointeau, acteur direct du volet 81
+# Metier : metier quointeaupick : Quointeaux de coin : echantillonneur selectif pondere pour la famille quointeau, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -15174,7 +15174,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=804`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9030`n"
-$FicheTxt = $FicheTxt + "resume=metier quointeaupick : Piments de garde : echantillonneur selectif pondere pour la famille quointeau, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier quointeaupick : Quointeaux de coin : echantillonneur selectif pondere pour la famille quointeau, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/quointeaupick.md" -Contenu ("fiche quointeaupickkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -15549,7 +15549,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/quointeaupick_verdicts.txt
 # note r3 13 : volet 81, lot 804, kit 8031, den 9000, ver 9030, mf QUOINTEAUPICKKIT
-# note r3 14 : metier metier quointeaupick : Piments de garde : echantillonneur selectif pondere pour la famille quointeau, acteur direct du volet 81
+# note r3 14 : metier metier quointeaupick : Quointeaux de coin : echantillonneur selectif pondere pour la famille quointeau, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -15655,7 +15655,7 @@ Write-Host "monolithe quointeaupickkit termine : quointeaupickkit r3 9030 (kit 8
 # Mandelkraft - volet 81 - kit 8037/9000 - lot 804
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/quointeau/quointeauplank.gd
-# Metier : metier quointeauplank : Piments de garde : cadre de resultats planifies et revus pour la famille quointeau, acteur direct du volet 81
+# Metier : metier quointeauplank : Quointeaux de coin : cadre de resultats planifies et revus pour la famille quointeau, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -15688,7 +15688,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=804`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9036`n"
-$FicheTxt = $FicheTxt + "resume=metier quointeauplank : Piments de garde : cadre de resultats planifies et revus pour la famille quointeau, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier quointeauplank : Quointeaux de coin : cadre de resultats planifies et revus pour la famille quointeau, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/quointeauplank.md" -Contenu ("fiche quointeauplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -16063,7 +16063,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/quointeauplank_verdicts.txt
 # note r3 13 : volet 81, lot 804, kit 8037, den 9000, ver 9036, mf QUOINTEAUPLANKKIT
-# note r3 14 : metier metier quointeauplank : Piments de garde : cadre de resultats planifies et revus pour la famille quointeau, acteur direct du volet 81
+# note r3 14 : metier metier quointeauplank : Quointeaux de coin : cadre de resultats planifies et revus pour la famille quointeau, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -16169,7 +16169,7 @@ Write-Host "monolithe quointeauplankkit termine : quointeauplankkit r3 9036 (kit
 # Mandelkraft - volet 81 - kit 8038/9000 - lot 804
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/quointeau/quointeauseal.gd
-# Metier : metier quointeauseal : Piments de garde : registre canonique signe pour la famille quointeau, acteur direct du volet 81
+# Metier : metier quointeauseal : Quointeaux de coin : registre canonique signe pour la famille quointeau, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -16202,7 +16202,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=804`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9037`n"
-$FicheTxt = $FicheTxt + "resume=metier quointeauseal : Piments de garde : registre canonique signe pour la famille quointeau, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier quointeauseal : Quointeaux de coin : registre canonique signe pour la famille quointeau, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/quointeauseal.md" -Contenu ("fiche quointeausealkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -16577,7 +16577,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/quointeauseal_verdicts.txt
 # note r3 13 : volet 81, lot 804, kit 8038, den 9000, ver 9037, mf QUOINTEAUSEALKIT
-# note r3 14 : metier metier quointeauseal : Piments de garde : registre canonique signe pour la famille quointeau, acteur direct du volet 81
+# note r3 14 : metier metier quointeauseal : Quointeaux de coin : registre canonique signe pour la famille quointeau, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

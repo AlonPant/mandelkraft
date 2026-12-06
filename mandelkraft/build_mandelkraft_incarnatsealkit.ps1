@@ -1,5 +1,5 @@
 # Mandelkraft - volet 80 - kit 7956/8000 - lot 796
-# Fiche : metier incarnatseal : Hochetons de congelay : registre canonique signe pour la famille incarnat, acteur direct du volet 80
+# Fiche : metier incarnatseal : Incarnats de teinte : registre canonique signe pour la famille incarnat, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : INCARNATSEALKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/incarnat/incarnatseal.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -35,7 +35,7 @@ $NomFiche = "docs/fiches/incarnatseal.md"
 Write-Host "== build incarnatsealkit (kit 7956/8000, volet 80, lot 796, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale incarnatseal : metier incarnatseal : Hochetons de congelay : registre canonique signe pour la famille incarnat, acteur direct du volet 80
+# IA locale incarnatseal : metier incarnatseal : Incarnats de teinte : registre canonique signe pour la famille incarnat, acteur direct du volet 80
 # Script genere par build_mandelkraft_incarnatsealkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/incarnat/incarnatseal.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -143,7 +143,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit incarnatsealkit volet 80 lot 796 ver 8955")
-	lignes.append("resume : metier incarnatseal : Hochetons de congelay : registre canonique signe pour la famille incarnat, acteur direct du volet 80")
+	lignes.append("resume : metier incarnatseal : Incarnats de teinte : registre canonique signe pour la famille incarnat, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/incarnat/incarnatseal.gd")
 	lignes.append("commande : /incarnatseal")
 	return str(String.chr(10)).join(lignes)
@@ -429,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit incarnatsealkit volet 80 lot 796`nresume : metier incarnatseal : Hochetons de congelay : registre canonique signe pour la famille incarnat, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/incarnat/incarnatseal.gd`nversion : 8955`n"
+$TxtFiche = "kit incarnatsealkit volet 80 lot 796`nresume : metier incarnatseal : Incarnats de teinte : registre canonique signe pour la famille incarnat, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/incarnat/incarnatseal.gd`nversion : 8955`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7956 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

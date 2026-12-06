@@ -1,5 +1,5 @@
 # Mandelkraft - volet 80 - kit 7988/8000 - lot 799
-# Fiche : metier lunetiermark : Kermesses de porte : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80
+# Fiche : metier lunetiermark : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : LUNETIERMARKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/lunetier/lunetiermark.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -35,7 +35,7 @@ $NomFiche = "docs/fiches/lunetiermark.md"
 Write-Host "== build lunetiermarkkit (kit 7988/8000, volet 80, lot 799, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale lunetiermark : metier lunetiermark : Kermesses de porte : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80
+# IA locale lunetiermark : metier lunetiermark : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80
 # Script genere par build_mandelkraft_lunetiermarkkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/lunetier/lunetiermark.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -143,7 +143,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit lunetiermarkkit volet 80 lot 799 ver 8987")
-	lignes.append("resume : metier lunetiermark : Kermesses de porte : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80")
+	lignes.append("resume : metier lunetiermark : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/lunetier/lunetiermark.gd")
 	lignes.append("commande : /lunetiermark")
 	return str(String.chr(10)).join(lignes)
@@ -429,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit lunetiermarkkit volet 80 lot 799`nresume : metier lunetiermark : Kermesses de porte : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/lunetier/lunetiermark.gd`nversion : 8987`n"
+$TxtFiche = "kit lunetiermarkkit volet 80 lot 799`nresume : metier lunetiermark : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/lunetier/lunetiermark.gd`nversion : 8987`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7988 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

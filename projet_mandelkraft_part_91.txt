@@ -32727,7 +32727,7 @@ exit 0
 # Mandelkraft - volet 81 - kit 8045/9000 - lot 805
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/ravelin/ravelindrill.gd
-# Metier : metier ravelindrill : Quointeaux de coin : exercice complet de bout en bout avec rapport pour la famille ravelin, acteur direct du volet 81
+# Metier : metier ravelindrill : Ravelins d avant-pot : exercice complet de bout en bout avec rapport pour la famille ravelin, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -32760,7 +32760,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=805`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9044`n"
-$FicheTxt = $FicheTxt + "resume=metier ravelindrill : Quointeaux de coin : exercice complet de bout en bout avec rapport pour la famille ravelin, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier ravelindrill : Ravelins d avant-pot : exercice complet de bout en bout avec rapport pour la famille ravelin, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/ravelindrill.md" -Contenu ("fiche ravelindrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -33135,7 +33135,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/ravelindrill_verdicts.txt
 # note r3 13 : volet 81, lot 805, kit 8045, den 9000, ver 9044, mf RAVELINDRILLKIT
-# note r3 14 : metier metier ravelindrill : Quointeaux de coin : exercice complet de bout en bout avec rapport pour la famille ravelin, acteur direct du volet 81
+# note r3 14 : metier metier ravelindrill : Ravelins d avant-pot : exercice complet de bout en bout avec rapport pour la famille ravelin, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -33241,7 +33241,7 @@ Write-Host "monolithe ravelindrillkit termine : ravelindrillkit r3 9044 (kit 804
 # Mandelkraft - volet 81 - kit 8041/9000 - lot 805
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/ravelin/ravelinfold.gd
-# Metier : metier ravelinfold : Quointeaux de coin : pliage de cas identiques avec consommation pour la famille ravelin, acteur direct du volet 81
+# Metier : metier ravelinfold : Ravelins d avant-pot : pliage de cas identiques avec consommation pour la famille ravelin, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -33274,7 +33274,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=805`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9040`n"
-$FicheTxt = $FicheTxt + "resume=metier ravelinfold : Quointeaux de coin : pliage de cas identiques avec consommation pour la famille ravelin, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier ravelinfold : Ravelins d avant-pot : pliage de cas identiques avec consommation pour la famille ravelin, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/ravelinfold.md" -Contenu ("fiche ravelinfoldkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -33649,7 +33649,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/ravelinfold_verdicts.txt
 # note r3 13 : volet 81, lot 805, kit 8041, den 9000, ver 9040, mf RAVELINFOLDKIT
-# note r3 14 : metier metier ravelinfold : Quointeaux de coin : pliage de cas identiques avec consommation pour la famille ravelin, acteur direct du volet 81
+# note r3 14 : metier metier ravelinfold : Ravelins d avant-pot : pliage de cas identiques avec consommation pour la famille ravelin, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -33755,7 +33755,7 @@ Write-Host "monolithe ravelinfoldkit termine : ravelinfoldkit r3 9040 (kit 8041,
 # Mandelkraft - volet 81 - kit 8048/9000 - lot 805
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/ravelin/ravelingate.gd
-# Metier : metier ravelingate : Quointeaux de coin : porte d acces avec erreurs explicites et reprise a la barre pour la famille ravelin, acteur direct du volet 81
+# Metier : metier ravelingate : Ravelins d avant-pot : porte d acces avec erreurs explicites et reprise a la barre pour la famille ravelin, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -33788,7 +33788,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=805`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9047`n"
-$FicheTxt = $FicheTxt + "resume=metier ravelingate : Quointeaux de coin : porte d acces avec erreurs explicites et reprise a la barre pour la famille ravelin, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier ravelingate : Ravelins d avant-pot : porte d acces avec erreurs explicites et reprise a la barre pour la famille ravelin, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/ravelingate.md" -Contenu ("fiche ravelingatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -34163,7 +34163,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/ravelingate_verdicts.txt
 # note r3 13 : volet 81, lot 805, kit 8048, den 9000, ver 9047, mf RAVELINGATEKIT
-# note r3 14 : metier metier ravelingate : Quointeaux de coin : porte d acces avec erreurs explicites et reprise a la barre pour la famille ravelin, acteur direct du volet 81
+# note r3 14 : metier metier ravelingate : Ravelins d avant-pot : porte d acces avec erreurs explicites et reprise a la barre pour la famille ravelin, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -34269,7 +34269,7 @@ Write-Host "monolithe ravelingatekit termine : ravelingatekit r3 9047 (kit 8048,
 # Mandelkraft - volet 81 - kit 8043/9000 - lot 805
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/ravelin/ravelinguard.gd
-# Metier : metier ravelinguard : Quointeaux de coin : sentinelle a seuils avec reprise mesuree pour la famille ravelin, acteur direct du volet 81
+# Metier : metier ravelinguard : Ravelins d avant-pot : sentinelle a seuils avec reprise mesuree pour la famille ravelin, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -34302,7 +34302,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=805`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9042`n"
-$FicheTxt = $FicheTxt + "resume=metier ravelinguard : Quointeaux de coin : sentinelle a seuils avec reprise mesuree pour la famille ravelin, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier ravelinguard : Ravelins d avant-pot : sentinelle a seuils avec reprise mesuree pour la famille ravelin, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/ravelinguard.md" -Contenu ("fiche ravelinguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -34677,7 +34677,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/ravelinguard_verdicts.txt
 # note r3 13 : volet 81, lot 805, kit 8043, den 9000, ver 9042, mf RAVELINGUARDKIT
-# note r3 14 : metier metier ravelinguard : Quointeaux de coin : sentinelle a seuils avec reprise mesuree pour la famille ravelin, acteur direct du volet 81
+# note r3 14 : metier metier ravelinguard : Ravelins d avant-pot : sentinelle a seuils avec reprise mesuree pour la famille ravelin, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -34783,7 +34783,7 @@ Write-Host "monolithe ravelinguardkit termine : ravelinguardkit r3 9042 (kit 804
 # Mandelkraft - volet 81 - kit 8044/9000 - lot 805
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/ravelin/ravelinledger.gd
-# Metier : metier ravelinledger : Quointeaux de coin : etat des evenements horodate pour la famille ravelin, acteur direct du volet 81
+# Metier : metier ravelinledger : Ravelins d avant-pot : etat des evenements horodate pour la famille ravelin, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -34816,7 +34816,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=805`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9043`n"
-$FicheTxt = $FicheTxt + "resume=metier ravelinledger : Quointeaux de coin : etat des evenements horodate pour la famille ravelin, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier ravelinledger : Ravelins d avant-pot : etat des evenements horodate pour la famille ravelin, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/ravelinledger.md" -Contenu ("fiche ravelinledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -35191,7 +35191,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/ravelinledger_verdicts.txt
 # note r3 13 : volet 81, lot 805, kit 8044, den 9000, ver 9043, mf RAVELINLEDGERKIT
-# note r3 14 : metier metier ravelinledger : Quointeaux de coin : etat des evenements horodate pour la famille ravelin, acteur direct du volet 81
+# note r3 14 : metier metier ravelinledger : Ravelins d avant-pot : etat des evenements horodate pour la famille ravelin, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -35297,7 +35297,7 @@ Write-Host "monolithe ravelinledgerkit termine : ravelinledgerkit r3 9043 (kit 8
 # Mandelkraft - volet 81 - kit 8049/9000 - lot 805
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/ravelin/ravelinlog.gd
-# Metier : metier ravelinlog : Quointeaux de coin : journal avec rotation et lecture rejouable pour la famille ravelin, acteur direct du volet 81
+# Metier : metier ravelinlog : Ravelins d avant-pot : journal avec rotation et lecture rejouable pour la famille ravelin, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -35330,7 +35330,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=805`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9048`n"
-$FicheTxt = $FicheTxt + "resume=metier ravelinlog : Quointeaux de coin : journal avec rotation et lecture rejouable pour la famille ravelin, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier ravelinlog : Ravelins d avant-pot : journal avec rotation et lecture rejouable pour la famille ravelin, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/ravelinlog.md" -Contenu ("fiche ravelinlogkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -35705,7 +35705,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/ravelinlog_verdicts.txt
 # note r3 13 : volet 81, lot 805, kit 8049, den 9000, ver 9048, mf RAVELINLOGKIT
-# note r3 14 : metier metier ravelinlog : Quointeaux de coin : journal avec rotation et lecture rejouable pour la famille ravelin, acteur direct du volet 81
+# note r3 14 : metier metier ravelinlog : Ravelins d avant-pot : journal avec rotation et lecture rejouable pour la famille ravelin, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -35811,7 +35811,7 @@ Write-Host "monolithe ravelinlogkit termine : ravelinlogkit r3 9048 (kit 8049, l
 # Mandelkraft - volet 81 - kit 8042/9000 - lot 805
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/ravelin/ravelinmark.gd
-# Metier : metier ravelinmark : Quointeaux de coin : marqueur et recherche rapide par empreinte pour la famille ravelin, acteur direct du volet 81
+# Metier : metier ravelinmark : Ravelins d avant-pot : marqueur et recherche rapide par empreinte pour la famille ravelin, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -35844,7 +35844,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=805`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9041`n"
-$FicheTxt = $FicheTxt + "resume=metier ravelinmark : Quointeaux de coin : marqueur et recherche rapide par empreinte pour la famille ravelin, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier ravelinmark : Ravelins d avant-pot : marqueur et recherche rapide par empreinte pour la famille ravelin, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/ravelinmark.md" -Contenu ("fiche ravelinmarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -36219,7 +36219,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/ravelinmark_verdicts.txt
 # note r3 13 : volet 81, lot 805, kit 8042, den 9000, ver 9041, mf RAVELINMARKKIT
-# note r3 14 : metier metier ravelinmark : Quointeaux de coin : marqueur et recherche rapide par empreinte pour la famille ravelin, acteur direct du volet 81
+# note r3 14 : metier metier ravelinmark : Ravelins d avant-pot : marqueur et recherche rapide par empreinte pour la famille ravelin, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -36325,7 +36325,7 @@ Write-Host "monolithe ravelinmarkkit termine : ravelinmarkkit r3 9041 (kit 8042,
 # Mandelkraft - volet 81 - kit 8050/9000 - lot 805
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/ravelin/ravelinpick.gd
-# Metier : metier ravelinpick : Quointeaux de coin : echantillonneur selectif pondere pour la famille ravelin, acteur direct du volet 81
+# Metier : metier ravelinpick : Ravelins d avant-pot : echantillonneur selectif pondere pour la famille ravelin, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -36358,7 +36358,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=805`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9049`n"
-$FicheTxt = $FicheTxt + "resume=metier ravelinpick : Quointeaux de coin : echantillonneur selectif pondere pour la famille ravelin, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier ravelinpick : Ravelins d avant-pot : echantillonneur selectif pondere pour la famille ravelin, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/ravelinpick.md" -Contenu ("fiche ravelinpickkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -36733,7 +36733,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/ravelinpick_verdicts.txt
 # note r3 13 : volet 81, lot 805, kit 8050, den 9000, ver 9049, mf RAVELINPICKKIT
-# note r3 14 : metier metier ravelinpick : Quointeaux de coin : echantillonneur selectif pondere pour la famille ravelin, acteur direct du volet 81
+# note r3 14 : metier metier ravelinpick : Ravelins d avant-pot : echantillonneur selectif pondere pour la famille ravelin, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -36839,7 +36839,7 @@ Write-Host "monolithe ravelinpickkit termine : ravelinpickkit r3 9049 (kit 8050,
 # Mandelkraft - volet 81 - kit 8046/9000 - lot 805
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/ravelin/ravelinplank.gd
-# Metier : metier ravelinplank : Quointeaux de coin : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81
+# Metier : metier ravelinplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -36872,7 +36872,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=805`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9045`n"
-$FicheTxt = $FicheTxt + "resume=metier ravelinplank : Quointeaux de coin : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier ravelinplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/ravelinplank.md" -Contenu ("fiche ravelinplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -37247,7 +37247,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/ravelinplank_verdicts.txt
 # note r3 13 : volet 81, lot 805, kit 8046, den 9000, ver 9045, mf RAVELINPLANKKIT
-# note r3 14 : metier metier ravelinplank : Quointeaux de coin : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81
+# note r3 14 : metier metier ravelinplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -37353,7 +37353,7 @@ Write-Host "monolithe ravelinplankkit termine : ravelinplankkit r3 9045 (kit 804
 # Mandelkraft - volet 81 - kit 8047/9000 - lot 805
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/ravelin/ravelinseal.gd
-# Metier : metier ravelinseal : Quointeaux de coin : registre canonique signe pour la famille ravelin, acteur direct du volet 81
+# Metier : metier ravelinseal : Ravelins d avant-pot : registre canonique signe pour la famille ravelin, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -37386,7 +37386,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=805`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9046`n"
-$FicheTxt = $FicheTxt + "resume=metier ravelinseal : Quointeaux de coin : registre canonique signe pour la famille ravelin, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier ravelinseal : Ravelins d avant-pot : registre canonique signe pour la famille ravelin, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/ravelinseal.md" -Contenu ("fiche ravelinsealkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -37761,7 +37761,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/ravelinseal_verdicts.txt
 # note r3 13 : volet 81, lot 805, kit 8047, den 9000, ver 9046, mf RAVELINSEALKIT
-# note r3 14 : metier metier ravelinseal : Quointeaux de coin : registre canonique signe pour la famille ravelin, acteur direct du volet 81
+# note r3 14 : metier metier ravelinseal : Ravelins d avant-pot : registre canonique signe pour la famille ravelin, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

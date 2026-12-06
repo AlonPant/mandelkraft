@@ -1,5 +1,5 @@
 # Mandelkraft - volet 80 - kit 7970/8000 - lot 797
-# Fiche : metier jaseurmark : Incarnats de teinte : marqueur et recherche rapide par empreinte pour la famille jaseur, acteur direct du volet 80
+# Fiche : metier jaseurmark : Jaseurs de bosquet : marqueur et recherche rapide par empreinte pour la famille jaseur, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : JASEURMARKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/jaseur/jaseurmark.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -35,7 +35,7 @@ $NomFiche = "docs/fiches/jaseurmark.md"
 Write-Host "== build jaseurmarkkit (kit 7970/8000, volet 80, lot 797, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale jaseurmark : metier jaseurmark : Incarnats de teinte : marqueur et recherche rapide par empreinte pour la famille jaseur, acteur direct du volet 80
+# IA locale jaseurmark : metier jaseurmark : Jaseurs de bosquet : marqueur et recherche rapide par empreinte pour la famille jaseur, acteur direct du volet 80
 # Script genere par build_mandelkraft_jaseurmarkkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/jaseur/jaseurmark.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -143,7 +143,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit jaseurmarkkit volet 80 lot 797 ver 8969")
-	lignes.append("resume : metier jaseurmark : Incarnats de teinte : marqueur et recherche rapide par empreinte pour la famille jaseur, acteur direct du volet 80")
+	lignes.append("resume : metier jaseurmark : Jaseurs de bosquet : marqueur et recherche rapide par empreinte pour la famille jaseur, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/jaseur/jaseurmark.gd")
 	lignes.append("commande : /jaseurmark")
 	return str(String.chr(10)).join(lignes)
@@ -429,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit jaseurmarkkit volet 80 lot 797`nresume : metier jaseurmark : Incarnats de teinte : marqueur et recherche rapide par empreinte pour la famille jaseur, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/jaseur/jaseurmark.gd`nversion : 8969`n"
+$TxtFiche = "kit jaseurmarkkit volet 80 lot 797`nresume : metier jaseurmark : Jaseurs de bosquet : marqueur et recherche rapide par empreinte pour la famille jaseur, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/jaseur/jaseurmark.gd`nversion : 8969`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7970 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

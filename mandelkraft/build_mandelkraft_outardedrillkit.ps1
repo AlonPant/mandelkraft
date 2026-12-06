@@ -1,7 +1,7 @@
 # Mandelkraft - volet 81 - kit 8018/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardedrill.gd
-# Metier : metier outardedrill : Nacares de coquillage : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardedrill : Outardes de steppe : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -34,7 +34,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9017`n"
-$FicheTxt = $FicheTxt + "resume=metier outardedrill : Nacares de coquillage : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardedrill : Outardes de steppe : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardedrill.md" -Contenu ("fiche outardedrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -409,7 +409,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardedrill_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8018, den 9000, ver 9017, mf OUTARDEDRILLKIT
-# note r3 14 : metier metier outardedrill : Nacares de coquillage : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardedrill : Outardes de steppe : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

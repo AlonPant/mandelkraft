@@ -1,5 +1,5 @@
 # Mandelkraft - volet 80 - kit 7955/8000 - lot 796
-# Fiche : metier incarnatplank : Hochetons de congelay : cadre de resultats planifies et revus pour la famille incarnat, acteur direct du volet 80
+# Fiche : metier incarnatplank : Incarnats de teinte : cadre de resultats planifies et revus pour la famille incarnat, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : INCARNATPLANKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/incarnat/incarnatplank.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -35,7 +35,7 @@ $NomFiche = "docs/fiches/incarnatplank.md"
 Write-Host "== build incarnatplankkit (kit 7955/8000, volet 80, lot 796, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale incarnatplank : metier incarnatplank : Hochetons de congelay : cadre de resultats planifies et revus pour la famille incarnat, acteur direct du volet 80
+# IA locale incarnatplank : metier incarnatplank : Incarnats de teinte : cadre de resultats planifies et revus pour la famille incarnat, acteur direct du volet 80
 # Script genere par build_mandelkraft_incarnatplankkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/incarnat/incarnatplank.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -143,7 +143,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit incarnatplankkit volet 80 lot 796 ver 8954")
-	lignes.append("resume : metier incarnatplank : Hochetons de congelay : cadre de resultats planifies et revus pour la famille incarnat, acteur direct du volet 80")
+	lignes.append("resume : metier incarnatplank : Incarnats de teinte : cadre de resultats planifies et revus pour la famille incarnat, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/incarnat/incarnatplank.gd")
 	lignes.append("commande : /incarnatplank")
 	return str(String.chr(10)).join(lignes)
@@ -429,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit incarnatplankkit volet 80 lot 796`nresume : metier incarnatplank : Hochetons de congelay : cadre de resultats planifies et revus pour la famille incarnat, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/incarnat/incarnatplank.gd`nversion : 8954`n"
+$TxtFiche = "kit incarnatplankkit volet 80 lot 796`nresume : metier incarnatplank : Incarnats de teinte : cadre de resultats planifies et revus pour la famille incarnat, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/incarnat/incarnatplank.gd`nversion : 8954`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7955 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

@@ -1,7 +1,7 @@
 # Mandelkraft - volet 81 - kit 8046/9000 - lot 805
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/ravelin/ravelinplank.gd
-# Metier : metier ravelinplank : Quointeaux de coin : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81
+# Metier : metier ravelinplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -34,7 +34,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=805`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9045`n"
-$FicheTxt = $FicheTxt + "resume=metier ravelinplank : Quointeaux de coin : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier ravelinplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/ravelinplank.md" -Contenu ("fiche ravelinplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -409,7 +409,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/ravelinplank_verdicts.txt
 # note r3 13 : volet 81, lot 805, kit 8046, den 9000, ver 9045, mf RAVELINPLANKKIT
-# note r3 14 : metier metier ravelinplank : Quointeaux de coin : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81
+# note r3 14 : metier metier ravelinplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille ravelin, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

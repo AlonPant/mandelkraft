@@ -1,7 +1,7 @@
 # Mandelkraft - volet 81 - kit 8055/9000 - lot 806
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/sorbeeur/sorbeeurplank.gd
-# Metier : metier sorbeeurplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81
+# Metier : metier sorbeeurplank : Sorbeeurs de passeur : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -34,7 +34,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=806`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9054`n"
-$FicheTxt = $FicheTxt + "resume=metier sorbeeurplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier sorbeeurplank : Sorbeeurs de passeur : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/sorbeeurplank.md" -Contenu ("fiche sorbeeurplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -409,7 +409,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sorbeeurplank_verdicts.txt
 # note r3 13 : volet 81, lot 806, kit 8055, den 9000, ver 9054, mf SORBEEURPLANKKIT
-# note r3 14 : metier metier sorbeeurplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81
+# note r3 14 : metier metier sorbeeurplank : Sorbeeurs de passeur : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

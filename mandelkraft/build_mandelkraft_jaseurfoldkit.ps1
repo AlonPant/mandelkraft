@@ -1,5 +1,5 @@
 # Mandelkraft - volet 80 - kit 7969/8000 - lot 797
-# Fiche : metier jaseurfold : Incarnats de teinte : pliage de cas identiques avec consommation pour la famille jaseur, acteur direct du volet 80
+# Fiche : metier jaseurfold : Jaseurs de bosquet : pliage de cas identiques avec consommation pour la famille jaseur, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : JASEURFOLDKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/jaseur/jaseurfold.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -35,7 +35,7 @@ $NomFiche = "docs/fiches/jaseurfold.md"
 Write-Host "== build jaseurfoldkit (kit 7969/8000, volet 80, lot 797, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale jaseurfold : metier jaseurfold : Incarnats de teinte : pliage de cas identiques avec consommation pour la famille jaseur, acteur direct du volet 80
+# IA locale jaseurfold : metier jaseurfold : Jaseurs de bosquet : pliage de cas identiques avec consommation pour la famille jaseur, acteur direct du volet 80
 # Script genere par build_mandelkraft_jaseurfoldkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/jaseur/jaseurfold.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -143,7 +143,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit jaseurfoldkit volet 80 lot 797 ver 8968")
-	lignes.append("resume : metier jaseurfold : Incarnats de teinte : pliage de cas identiques avec consommation pour la famille jaseur, acteur direct du volet 80")
+	lignes.append("resume : metier jaseurfold : Jaseurs de bosquet : pliage de cas identiques avec consommation pour la famille jaseur, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/jaseur/jaseurfold.gd")
 	lignes.append("commande : /jaseurfold")
 	return str(String.chr(10)).join(lignes)
@@ -429,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit jaseurfoldkit volet 80 lot 797`nresume : metier jaseurfold : Incarnats de teinte : pliage de cas identiques avec consommation pour la famille jaseur, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/jaseur/jaseurfold.gd`nversion : 8968`n"
+$TxtFiche = "kit jaseurfoldkit volet 80 lot 797`nresume : metier jaseurfold : Jaseurs de bosquet : pliage de cas identiques avec consommation pour la famille jaseur, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/jaseur/jaseurfold.gd`nversion : 8968`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7969 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

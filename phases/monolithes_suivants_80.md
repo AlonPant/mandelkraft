@@ -18,11 +18,11 @@ devinaille|Devinailles de veillee
 esperance|Esperances de relance
 flamand|Flamands d etang
 gavot|Gavots de village
-hocheton|Hochetons de congelay
 incarnat|Incarnats de teinte
 jaseur|Jaseurs de bosquet
 kermesse|Kermesses de porte
 lunetier|Lunetiers de traverse
+moulage|Moulages d atelier
 
 ## Lot 791 (Corridas d are) (monolithes 7901 a 7910) —
 ### 7901 corridasealkit
@@ -329,307 +329,307 @@ lunetier|Lunetiers de traverse
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille gavot gagne un mode differentiel avec poids ajustables.
-## Lot 796 (Hochetons de congelay) (monolithes 7951 a 7960) —
+## Lot 796 (Incarnats de teinte) (monolithes 7951 a 7960) —
 ### 7951 incarnatmarkkit
-- Role : Hochetons de congelay : marqueur et recherche rapide par empreinte pour la famille incarnat, acteur direct du volet 80.
+- Role : Incarnats de teinte : marqueur et recherche rapide par empreinte pour la famille incarnat, acteur direct du volet 80.
 - D : learningkit, wanlafoldkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille incarnat gagne un mode differentiel avec empreintes stables.
 ### 7952 incarnatguardkit
-- Role : Hochetons de congelay : sentinelle a seuils avec reprise mesuree pour la famille incarnat, acteur direct du volet 80.
+- Role : Incarnats de teinte : sentinelle a seuils avec reprise mesuree pour la famille incarnat, acteur direct du volet 80.
 - D : incarnatmarkkit, wanlafoldkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille incarnat gagne un mode differentiel avec escalation encadree.
 ### 7953 incarnatledgerkit
-- Role : Hochetons de congelay : etat des evenements horodate pour la famille incarnat, acteur direct du volet 80.
+- Role : Incarnats de teinte : etat des evenements horodate pour la famille incarnat, acteur direct du volet 80.
 - D : incarnatguardkit, wanlafoldkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille incarnat gagne un mode differentiel avec export nettoye.
 ### 7954 incarnatdrillkit
-- Role : Hochetons de congelay : exercice complet de bout en bout avec rapport pour la famille incarnat, acteur direct du volet 80.
+- Role : Incarnats de teinte : exercice complet de bout en bout avec rapport pour la famille incarnat, acteur direct du volet 80.
 - D : incarnatledgerkit, wanlafoldkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
 - Evolution : apres validation du volet, la famille incarnat gagne un mode differentiel avec scenarios tournes.
 ### 7955 incarnatplankkit
-- Role : Hochetons de congelay : cadre de resultats planifies et revus pour la famille incarnat, acteur direct du volet 80.
+- Role : Incarnats de teinte : cadre de resultats planifies et revus pour la famille incarnat, acteur direct du volet 80.
 - D : incarnatdrillkit, wanlafoldkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille incarnat gagne un mode differentiel avec jalons coches.
 ### 7956 incarnatsealkit
-- Role : Hochetons de congelay : registre canonique signe pour la famille incarnat, acteur direct du volet 80.
+- Role : Incarnats de teinte : registre canonique signe pour la famille incarnat, acteur direct du volet 80.
 - D : incarnatplankkit, wanlafoldkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille incarnat gagne un mode differentiel avec signature locale.
 ### 7957 incarnatgatekit
-- Role : Hochetons de congelay : porte d acces avec erreurs explicites et reprise a la barre pour la famille incarnat, acteur direct du volet 80.
+- Role : Incarnats de teinte : porte d acces avec erreurs explicites et reprise a la barre pour la famille incarnat, acteur direct du volet 80.
 - D : incarnatsealkit, wanlafoldkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille incarnat gagne un mode differentiel avec permissions explicites.
 ### 7958 incarnatlogkit
-- Role : Hochetons de congelay : journal avec rotation et lecture rejouable pour la famille incarnat, acteur direct du volet 80.
+- Role : Incarnats de teinte : journal avec rotation et lecture rejouable pour la famille incarnat, acteur direct du volet 80.
 - D : incarnatgatekit, wanlafoldkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille incarnat gagne un mode differentiel avec retention parametree.
 ### 7959 incarnatpickkit
-- Role : Hochetons de congelay : echantillonneur selectif pondere pour la famille incarnat, acteur direct du volet 80.
+- Role : Incarnats de teinte : echantillonneur selectif pondere pour la famille incarnat, acteur direct du volet 80.
 - D : incarnatlogkit, wanlafoldkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille incarnat gagne un mode differentiel avec poids ajustables.
 ### 7960 incarnatfoldkit
-- Role : Hochetons de congelay : pliage de cas identiques avec consommation pour la famille incarnat, acteur direct du volet 80.
+- Role : Incarnats de teinte : pliage de cas identiques avec consommation pour la famille incarnat, acteur direct du volet 80.
 - D : incarnatpickkit, wanlafoldkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille incarnat gagne un mode differentiel avec prises finies.
-## Lot 797 (Incarnats de teinte) (monolithes 7961 a 7970) —
+## Lot 797 (Jaseurs de bosquet) (monolithes 7961 a 7970) —
 ### 7961 jaseurguardkit
-- Role : Incarnats de teinte : sentinelle a seuils avec reprise mesuree pour la famille jaseur, acteur direct du volet 80.
+- Role : Jaseurs de bosquet : sentinelle a seuils avec reprise mesuree pour la famille jaseur, acteur direct du volet 80.
 - D : learningkit, xanthiummarkkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille jaseur gagne un mode differentiel avec escalation encadree.
 ### 7962 jaseurledgerkit
-- Role : Incarnats de teinte : etat des evenements horodate pour la famille jaseur, acteur direct du volet 80.
+- Role : Jaseurs de bosquet : etat des evenements horodate pour la famille jaseur, acteur direct du volet 80.
 - D : jaseurguardkit, xanthiummarkkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille jaseur gagne un mode differentiel avec export nettoye.
 ### 7963 jaseurdrillkit
-- Role : Incarnats de teinte : exercice complet de bout en bout avec rapport pour la famille jaseur, acteur direct du volet 80.
+- Role : Jaseurs de bosquet : exercice complet de bout en bout avec rapport pour la famille jaseur, acteur direct du volet 80.
 - D : jaseurledgerkit, xanthiummarkkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
 - Evolution : apres validation du volet, la famille jaseur gagne un mode differentiel avec scenarios tournes.
 ### 7964 jaseurplankkit
-- Role : Incarnats de teinte : cadre de resultats planifies et revus pour la famille jaseur, acteur direct du volet 80.
+- Role : Jaseurs de bosquet : cadre de resultats planifies et revus pour la famille jaseur, acteur direct du volet 80.
 - D : jaseurdrillkit, xanthiummarkkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille jaseur gagne un mode differentiel avec jalons coches.
 ### 7965 jaseursealkit
-- Role : Incarnats de teinte : registre canonique signe pour la famille jaseur, acteur direct du volet 80.
+- Role : Jaseurs de bosquet : registre canonique signe pour la famille jaseur, acteur direct du volet 80.
 - D : jaseurplankkit, xanthiummarkkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille jaseur gagne un mode differentiel avec signature locale.
 ### 7966 jaseurgatekit
-- Role : Incarnats de teinte : porte d acces avec erreurs explicites et reprise a la barre pour la famille jaseur, acteur direct du volet 80.
+- Role : Jaseurs de bosquet : porte d acces avec erreurs explicites et reprise a la barre pour la famille jaseur, acteur direct du volet 80.
 - D : jaseursealkit, xanthiummarkkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille jaseur gagne un mode differentiel avec permissions explicites.
 ### 7967 jaseurlogkit
-- Role : Incarnats de teinte : journal avec rotation et lecture rejouable pour la famille jaseur, acteur direct du volet 80.
+- Role : Jaseurs de bosquet : journal avec rotation et lecture rejouable pour la famille jaseur, acteur direct du volet 80.
 - D : jaseurgatekit, xanthiummarkkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille jaseur gagne un mode differentiel avec retention parametree.
 ### 7968 jaseurpickkit
-- Role : Incarnats de teinte : echantillonneur selectif pondere pour la famille jaseur, acteur direct du volet 80.
+- Role : Jaseurs de bosquet : echantillonneur selectif pondere pour la famille jaseur, acteur direct du volet 80.
 - D : jaseurlogkit, xanthiummarkkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille jaseur gagne un mode differentiel avec poids ajustables.
 ### 7969 jaseurfoldkit
-- Role : Incarnats de teinte : pliage de cas identiques avec consommation pour la famille jaseur, acteur direct du volet 80.
+- Role : Jaseurs de bosquet : pliage de cas identiques avec consommation pour la famille jaseur, acteur direct du volet 80.
 - D : jaseurpickkit, xanthiummarkkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille jaseur gagne un mode differentiel avec prises finies.
 ### 7970 jaseurmarkkit
-- Role : Incarnats de teinte : marqueur et recherche rapide par empreinte pour la famille jaseur, acteur direct du volet 80.
+- Role : Jaseurs de bosquet : marqueur et recherche rapide par empreinte pour la famille jaseur, acteur direct du volet 80.
 - D : jaseurfoldkit, xanthiummarkkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille jaseur gagne un mode differentiel avec empreintes stables.
-## Lot 798 (Jaseurs de bosquet) (monolithes 7971 a 7980) —
+## Lot 798 (Kermesses de porte) (monolithes 7971 a 7980) —
 ### 7971 kermesseledgerkit
-- Role : Jaseurs de bosquet : etat des evenements horodate pour la famille kermesse, acteur direct du volet 80.
+- Role : Kermesses de porte : etat des evenements horodate pour la famille kermesse, acteur direct du volet 80.
 - D : learningkit, yorubaguardkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille kermesse gagne un mode differentiel avec export nettoye.
 ### 7972 kermessedrillkit
-- Role : Jaseurs de bosquet : exercice complet de bout en bout avec rapport pour la famille kermesse, acteur direct du volet 80.
+- Role : Kermesses de porte : exercice complet de bout en bout avec rapport pour la famille kermesse, acteur direct du volet 80.
 - D : kermesseledgerkit, yorubaguardkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
 - Evolution : apres validation du volet, la famille kermesse gagne un mode differentiel avec scenarios tournes.
 ### 7973 kermesseplankkit
-- Role : Jaseurs de bosquet : cadre de resultats planifies et revus pour la famille kermesse, acteur direct du volet 80.
+- Role : Kermesses de porte : cadre de resultats planifies et revus pour la famille kermesse, acteur direct du volet 80.
 - D : kermessedrillkit, yorubaguardkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille kermesse gagne un mode differentiel avec jalons coches.
 ### 7974 kermessesealkit
-- Role : Jaseurs de bosquet : registre canonique signe pour la famille kermesse, acteur direct du volet 80.
+- Role : Kermesses de porte : registre canonique signe pour la famille kermesse, acteur direct du volet 80.
 - D : kermesseplankkit, yorubaguardkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille kermesse gagne un mode differentiel avec signature locale.
 ### 7975 kermessegatekit
-- Role : Jaseurs de bosquet : porte d acces avec erreurs explicites et reprise a la barre pour la famille kermesse, acteur direct du volet 80.
+- Role : Kermesses de porte : porte d acces avec erreurs explicites et reprise a la barre pour la famille kermesse, acteur direct du volet 80.
 - D : kermessesealkit, yorubaguardkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille kermesse gagne un mode differentiel avec permissions explicites.
 ### 7976 kermesselogkit
-- Role : Jaseurs de bosquet : journal avec rotation et lecture rejouable pour la famille kermesse, acteur direct du volet 80.
+- Role : Kermesses de porte : journal avec rotation et lecture rejouable pour la famille kermesse, acteur direct du volet 80.
 - D : kermessegatekit, yorubaguardkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille kermesse gagne un mode differentiel avec retention parametree.
 ### 7977 kermessepickkit
-- Role : Jaseurs de bosquet : echantillonneur selectif pondere pour la famille kermesse, acteur direct du volet 80.
+- Role : Kermesses de porte : echantillonneur selectif pondere pour la famille kermesse, acteur direct du volet 80.
 - D : kermesselogkit, yorubaguardkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille kermesse gagne un mode differentiel avec poids ajustables.
 ### 7978 kermessefoldkit
-- Role : Jaseurs de bosquet : pliage de cas identiques avec consommation pour la famille kermesse, acteur direct du volet 80.
+- Role : Kermesses de porte : pliage de cas identiques avec consommation pour la famille kermesse, acteur direct du volet 80.
 - D : kermessepickkit, yorubaguardkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille kermesse gagne un mode differentiel avec prises finies.
 ### 7979 kermessemarkkit
-- Role : Jaseurs de bosquet : marqueur et recherche rapide par empreinte pour la famille kermesse, acteur direct du volet 80.
+- Role : Kermesses de porte : marqueur et recherche rapide par empreinte pour la famille kermesse, acteur direct du volet 80.
 - D : kermessefoldkit, yorubaguardkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille kermesse gagne un mode differentiel avec empreintes stables.
 ### 7980 kermesseguardkit
-- Role : Jaseurs de bosquet : sentinelle a seuils avec reprise mesuree pour la famille kermesse, acteur direct du volet 80.
+- Role : Kermesses de porte : sentinelle a seuils avec reprise mesuree pour la famille kermesse, acteur direct du volet 80.
 - D : kermessemarkkit, yorubaguardkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille kermesse gagne un mode differentiel avec escalation encadree.
-## Lot 799 (Kermesses de porte) (monolithes 7981 a 7990) —
+## Lot 799 (Lunetiers de traverse) (monolithes 7981 a 7990) —
 ### 7981 lunetierdrillkit
-- Role : Kermesses de porte : exercice complet de bout en bout avec rapport pour la famille lunetier, acteur direct du volet 80.
+- Role : Lunetiers de traverse : exercice complet de bout en bout avec rapport pour la famille lunetier, acteur direct du volet 80.
 - D : learningkit, zoukalledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).
 - Evolution : apres validation du volet, la famille lunetier gagne un mode differentiel avec scenarios tournes.
 ### 7982 lunetierplankkit
-- Role : Kermesses de porte : cadre de resultats planifies et revus pour la famille lunetier, acteur direct du volet 80.
+- Role : Lunetiers de traverse : cadre de resultats planifies et revus pour la famille lunetier, acteur direct du volet 80.
 - D : lunetierdrillkit, zoukalledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille lunetier gagne un mode differentiel avec jalons coches.
 ### 7983 lunetiersealkit
-- Role : Kermesses de porte : registre canonique signe pour la famille lunetier, acteur direct du volet 80.
+- Role : Lunetiers de traverse : registre canonique signe pour la famille lunetier, acteur direct du volet 80.
 - D : lunetierplankkit, zoukalledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille lunetier gagne un mode differentiel avec signature locale.
 ### 7984 lunetiergatekit
-- Role : Kermesses de porte : porte d acces avec erreurs explicites et reprise a la barre pour la famille lunetier, acteur direct du volet 80.
+- Role : Lunetiers de traverse : porte d acces avec erreurs explicites et reprise a la barre pour la famille lunetier, acteur direct du volet 80.
 - D : lunetiersealkit, zoukalledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille lunetier gagne un mode differentiel avec permissions explicites.
 ### 7985 lunetierlogkit
-- Role : Kermesses de porte : journal avec rotation et lecture rejouable pour la famille lunetier, acteur direct du volet 80.
+- Role : Lunetiers de traverse : journal avec rotation et lecture rejouable pour la famille lunetier, acteur direct du volet 80.
 - D : lunetiergatekit, zoukalledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille lunetier gagne un mode differentiel avec retention parametree.
 ### 7986 lunetierpickkit
-- Role : Kermesses de porte : echantillonneur selectif pondere pour la famille lunetier, acteur direct du volet 80.
+- Role : Lunetiers de traverse : echantillonneur selectif pondere pour la famille lunetier, acteur direct du volet 80.
 - D : lunetierlogkit, zoukalledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille lunetier gagne un mode differentiel avec poids ajustables.
 ### 7987 lunetierfoldkit
-- Role : Kermesses de porte : pliage de cas identiques avec consommation pour la famille lunetier, acteur direct du volet 80.
+- Role : Lunetiers de traverse : pliage de cas identiques avec consommation pour la famille lunetier, acteur direct du volet 80.
 - D : lunetierpickkit, zoukalledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille lunetier gagne un mode differentiel avec prises finies.
 ### 7988 lunetiermarkkit
-- Role : Kermesses de porte : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80.
+- Role : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80.
 - D : lunetierfoldkit, zoukalledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille lunetier gagne un mode differentiel avec empreintes stables.
 ### 7989 lunetierguardkit
-- Role : Kermesses de porte : sentinelle a seuils avec reprise mesuree pour la famille lunetier, acteur direct du volet 80.
+- Role : Lunetiers de traverse : sentinelle a seuils avec reprise mesuree pour la famille lunetier, acteur direct du volet 80.
 - D : lunetiermarkkit, zoukalledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille lunetier gagne un mode differentiel avec escalation encadree.
 ### 7990 lunetierledgerkit
-- Role : Kermesses de porte : etat des evenements horodate pour la famille lunetier, acteur direct du volet 80.
+- Role : Lunetiers de traverse : etat des evenements horodate pour la famille lunetier, acteur direct du volet 80.
 - D : lunetierguardkit, zoukalledgerkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille lunetier gagne un mode differentiel avec export nettoye.
 ## Lot 800 (gouvernance bilan des 8000) (monolithes 7991 a 8000) —
 ### 7991 moulageplankkit
-- Role : Lunetiers de traverse : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80.
+- Role : Moulages d atelier : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80.
 - D : learningkit, bistillerdrillkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec jalons coches.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille moulage gagne un mode differentiel avec jalons coches.
 ### 7992 moulagesealkit
-- Role : Lunetiers de traverse : registre canonique signe pour la famille moulage, acteur direct du volet 80.
+- Role : Moulages d atelier : registre canonique signe pour la famille moulage, acteur direct du volet 80.
 - D : moulageplankkit, bistillerdrillkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec signature locale.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille moulage gagne un mode differentiel avec signature locale.
 ### 7993 moulagegatekit
-- Role : Lunetiers de traverse : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80.
+- Role : Moulages d atelier : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80.
 - D : moulagesealkit, bistillerdrillkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec permissions explicites.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille moulage gagne un mode differentiel avec permissions explicites.
 ### 7994 moulagelogkit
-- Role : Lunetiers de traverse : journal avec rotation et lecture rejouable pour la famille moulage, acteur direct du volet 80.
+- Role : Moulages d atelier : journal avec rotation et lecture rejouable pour la famille moulage, acteur direct du volet 80.
 - D : moulagegatekit, bistillerdrillkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec retention parametree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille moulage gagne un mode differentiel avec retention parametree.
 ### 7995 moulagepickkit
-- Role : Lunetiers de traverse : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80.
+- Role : Moulages d atelier : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80.
 - D : moulagelogkit, bistillerdrillkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec poids ajustables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille moulage gagne un mode differentiel avec poids ajustables.
 ### 7996 moulagefoldkit
-- Role : Lunetiers de traverse : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80.
+- Role : Moulages d atelier : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80.
 - D : moulagepickkit, bistillerdrillkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec prises finies.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille moulage gagne un mode differentiel avec prises finies.
 ### 7997 moulagemarkkit
-- Role : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille moulage, acteur direct du volet 80.
+- Role : Moulages d atelier : marqueur et recherche rapide par empreinte pour la famille moulage, acteur direct du volet 80.
 - D : moulagefoldkit, bistillerdrillkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec empreintes stables.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille moulage gagne un mode differentiel avec empreintes stables.
 ### 7998 moulageguardkit
-- Role : Lunetiers de traverse : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80.
+- Role : Moulages d atelier : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80.
 - D : moulagemarkkit, bistillerdrillkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec escalation encadree.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille moulage gagne un mode differentiel avec escalation encadree.
 ### 7999 moulageledgerkit
-- Role : Lunetiers de traverse : etat des evenements horodate pour la famille moulage, acteur direct du volet 80.
+- Role : Moulages d atelier : etat des evenements horodate pour la famille moulage, acteur direct du volet 80.
 - D : moulageguardkit, bistillerdrillkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec export nettoye.
 - Tests : 6 cas headless (nominal, vide, debordement, etat invalide, rejoue, cloture).
 - Evolution : apres validation du volet, la famille moulage gagne un mode differentiel avec export nettoye.
 ### 8000 moulagedrillkit
-- Role : Lunetiers de traverse : exercice complet de bout en bout avec rapport pour la famille moulage, acteur direct du volet 80.
+- Role : Moulages d atelier : exercice complet de bout en bout avec rapport pour la famille moulage, acteur direct du volet 80.
 - D : moulageledgerkit, bistillerdrillkit
 - Sortie : snippet socle commun du volet : run(entree) -> sortie avec etats tyes et ascii, sans walrus ni allocation externe, avec scenarios tournes.
 - Tests : 8 cas headless sur le chemin d exercice complet (nominal, vide, debordement, etat invalide, reprise, rejoue, cloture).

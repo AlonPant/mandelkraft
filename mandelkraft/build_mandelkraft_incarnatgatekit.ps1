@@ -1,5 +1,5 @@
 # Mandelkraft - volet 80 - kit 7957/8000 - lot 796
-# Fiche : metier incarnatgate : Hochetons de congelay : porte d acces avec erreurs explicites et reprise a la barre pour la famille incarnat, acteur direct du volet 80
+# Fiche : metier incarnatgate : Incarnats de teinte : porte d acces avec erreurs explicites et reprise a la barre pour la famille incarnat, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : INCARNATGATEKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/incarnat/incarnatgate.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -35,7 +35,7 @@ $NomFiche = "docs/fiches/incarnatgate.md"
 Write-Host "== build incarnatgatekit (kit 7957/8000, volet 80, lot 796, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale incarnatgate : metier incarnatgate : Hochetons de congelay : porte d acces avec erreurs explicites et reprise a la barre pour la famille incarnat, acteur direct du volet 80
+# IA locale incarnatgate : metier incarnatgate : Incarnats de teinte : porte d acces avec erreurs explicites et reprise a la barre pour la famille incarnat, acteur direct du volet 80
 # Script genere par build_mandelkraft_incarnatgatekit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/incarnat/incarnatgate.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -143,7 +143,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit incarnatgatekit volet 80 lot 796 ver 8956")
-	lignes.append("resume : metier incarnatgate : Hochetons de congelay : porte d acces avec erreurs explicites et reprise a la barre pour la famille incarnat, acteur direct du volet 80")
+	lignes.append("resume : metier incarnatgate : Incarnats de teinte : porte d acces avec erreurs explicites et reprise a la barre pour la famille incarnat, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/incarnat/incarnatgate.gd")
 	lignes.append("commande : /incarnatgate")
 	return str(String.chr(10)).join(lignes)
@@ -429,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit incarnatgatekit volet 80 lot 796`nresume : metier incarnatgate : Hochetons de congelay : porte d acces avec erreurs explicites et reprise a la barre pour la famille incarnat, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/incarnat/incarnatgate.gd`nversion : 8956`n"
+$TxtFiche = "kit incarnatgatekit volet 80 lot 796`nresume : metier incarnatgate : Incarnats de teinte : porte d acces avec erreurs explicites et reprise a la barre pour la famille incarnat, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/incarnat/incarnatgate.gd`nversion : 8956`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7957 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

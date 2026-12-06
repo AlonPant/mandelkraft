@@ -75286,7 +75286,7 @@ exit 0
 # Mandelkraft - volet 81 - kit 8063/9000 - lot 807
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/toupiller/toupillerdrill.gd
-# Metier : metier toupillerdrill : Sorbeeurs de passeur : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81
+# Metier : metier toupillerdrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -75319,7 +75319,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=807`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9062`n"
-$FicheTxt = $FicheTxt + "resume=metier toupillerdrill : Sorbeeurs de passeur : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier toupillerdrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/toupillerdrill.md" -Contenu ("fiche toupillerdrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -75694,7 +75694,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/toupillerdrill_verdicts.txt
 # note r3 13 : volet 81, lot 807, kit 8063, den 9000, ver 9062, mf TOUPILLERDRILLKIT
-# note r3 14 : metier metier toupillerdrill : Sorbeeurs de passeur : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81
+# note r3 14 : metier metier toupillerdrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -75800,7 +75800,7 @@ Write-Host "monolithe toupillerdrillkit termine : toupillerdrillkit r3 9062 (kit
 # Mandelkraft - volet 81 - kit 8069/9000 - lot 807
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/toupiller/toupillerfold.gd
-# Metier : metier toupillerfold : Sorbeeurs de passeur : pliage de cas identiques avec consommation pour la famille toupiller, acteur direct du volet 81
+# Metier : metier toupillerfold : Toupilleurs de ligne : pliage de cas identiques avec consommation pour la famille toupiller, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -75833,7 +75833,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=807`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9068`n"
-$FicheTxt = $FicheTxt + "resume=metier toupillerfold : Sorbeeurs de passeur : pliage de cas identiques avec consommation pour la famille toupiller, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier toupillerfold : Toupilleurs de ligne : pliage de cas identiques avec consommation pour la famille toupiller, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/toupillerfold.md" -Contenu ("fiche toupillerfoldkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -76208,7 +76208,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/toupillerfold_verdicts.txt
 # note r3 13 : volet 81, lot 807, kit 8069, den 9000, ver 9068, mf TOUPILLERFOLDKIT
-# note r3 14 : metier metier toupillerfold : Sorbeeurs de passeur : pliage de cas identiques avec consommation pour la famille toupiller, acteur direct du volet 81
+# note r3 14 : metier metier toupillerfold : Toupilleurs de ligne : pliage de cas identiques avec consommation pour la famille toupiller, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -76314,7 +76314,7 @@ Write-Host "monolithe toupillerfoldkit termine : toupillerfoldkit r3 9068 (kit 8
 # Mandelkraft - volet 81 - kit 8066/9000 - lot 807
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/toupiller/toupillergate.gd
-# Metier : metier toupillergate : Sorbeeurs de passeur : porte d acces avec erreurs explicites et reprise a la barre pour la famille toupiller, acteur direct du volet 81
+# Metier : metier toupillergate : Toupilleurs de ligne : porte d acces avec erreurs explicites et reprise a la barre pour la famille toupiller, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -76347,7 +76347,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=807`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9065`n"
-$FicheTxt = $FicheTxt + "resume=metier toupillergate : Sorbeeurs de passeur : porte d acces avec erreurs explicites et reprise a la barre pour la famille toupiller, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier toupillergate : Toupilleurs de ligne : porte d acces avec erreurs explicites et reprise a la barre pour la famille toupiller, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/toupillergate.md" -Contenu ("fiche toupillergatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -76722,7 +76722,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/toupillergate_verdicts.txt
 # note r3 13 : volet 81, lot 807, kit 8066, den 9000, ver 9065, mf TOUPILLERGATEKIT
-# note r3 14 : metier metier toupillergate : Sorbeeurs de passeur : porte d acces avec erreurs explicites et reprise a la barre pour la famille toupiller, acteur direct du volet 81
+# note r3 14 : metier metier toupillergate : Toupilleurs de ligne : porte d acces avec erreurs explicites et reprise a la barre pour la famille toupiller, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -76828,7 +76828,7 @@ Write-Host "monolithe toupillergatekit termine : toupillergatekit r3 9065 (kit 8
 # Mandelkraft - volet 81 - kit 8061/9000 - lot 807
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/toupiller/toupillerguard.gd
-# Metier : metier toupillerguard : Sorbeeurs de passeur : sentinelle a seuils avec reprise mesuree pour la famille toupiller, acteur direct du volet 81
+# Metier : metier toupillerguard : Toupilleurs de ligne : sentinelle a seuils avec reprise mesuree pour la famille toupiller, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -76861,7 +76861,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=807`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9060`n"
-$FicheTxt = $FicheTxt + "resume=metier toupillerguard : Sorbeeurs de passeur : sentinelle a seuils avec reprise mesuree pour la famille toupiller, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier toupillerguard : Toupilleurs de ligne : sentinelle a seuils avec reprise mesuree pour la famille toupiller, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/toupillerguard.md" -Contenu ("fiche toupillerguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -77236,7 +77236,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/toupillerguard_verdicts.txt
 # note r3 13 : volet 81, lot 807, kit 8061, den 9000, ver 9060, mf TOUPILLERGUARDKIT
-# note r3 14 : metier metier toupillerguard : Sorbeeurs de passeur : sentinelle a seuils avec reprise mesuree pour la famille toupiller, acteur direct du volet 81
+# note r3 14 : metier metier toupillerguard : Toupilleurs de ligne : sentinelle a seuils avec reprise mesuree pour la famille toupiller, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -77342,7 +77342,7 @@ Write-Host "monolithe toupillerguardkit termine : toupillerguardkit r3 9060 (kit
 # Mandelkraft - volet 81 - kit 8062/9000 - lot 807
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/toupiller/toupillerledger.gd
-# Metier : metier toupillerledger : Sorbeeurs de passeur : etat des evenements horodate pour la famille toupiller, acteur direct du volet 81
+# Metier : metier toupillerledger : Toupilleurs de ligne : etat des evenements horodate pour la famille toupiller, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -77375,7 +77375,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=807`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9061`n"
-$FicheTxt = $FicheTxt + "resume=metier toupillerledger : Sorbeeurs de passeur : etat des evenements horodate pour la famille toupiller, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier toupillerledger : Toupilleurs de ligne : etat des evenements horodate pour la famille toupiller, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/toupillerledger.md" -Contenu ("fiche toupillerledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -77750,7 +77750,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/toupillerledger_verdicts.txt
 # note r3 13 : volet 81, lot 807, kit 8062, den 9000, ver 9061, mf TOUPILLERLEDGERKIT
-# note r3 14 : metier metier toupillerledger : Sorbeeurs de passeur : etat des evenements horodate pour la famille toupiller, acteur direct du volet 81
+# note r3 14 : metier metier toupillerledger : Toupilleurs de ligne : etat des evenements horodate pour la famille toupiller, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -77856,7 +77856,7 @@ Write-Host "monolithe toupillerledgerkit termine : toupillerledgerkit r3 9061 (k
 # Mandelkraft - volet 81 - kit 8067/9000 - lot 807
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/toupiller/toupillerlog.gd
-# Metier : metier toupillerlog : Sorbeeurs de passeur : journal avec rotation et lecture rejouable pour la famille toupiller, acteur direct du volet 81
+# Metier : metier toupillerlog : Toupilleurs de ligne : journal avec rotation et lecture rejouable pour la famille toupiller, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -77889,7 +77889,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=807`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9066`n"
-$FicheTxt = $FicheTxt + "resume=metier toupillerlog : Sorbeeurs de passeur : journal avec rotation et lecture rejouable pour la famille toupiller, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier toupillerlog : Toupilleurs de ligne : journal avec rotation et lecture rejouable pour la famille toupiller, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/toupillerlog.md" -Contenu ("fiche toupillerlogkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -78264,7 +78264,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/toupillerlog_verdicts.txt
 # note r3 13 : volet 81, lot 807, kit 8067, den 9000, ver 9066, mf TOUPILLERLOGKIT
-# note r3 14 : metier metier toupillerlog : Sorbeeurs de passeur : journal avec rotation et lecture rejouable pour la famille toupiller, acteur direct du volet 81
+# note r3 14 : metier metier toupillerlog : Toupilleurs de ligne : journal avec rotation et lecture rejouable pour la famille toupiller, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -78370,7 +78370,7 @@ Write-Host "monolithe toupillerlogkit termine : toupillerlogkit r3 9066 (kit 806
 # Mandelkraft - volet 81 - kit 8070/9000 - lot 807
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/toupiller/toupillermark.gd
-# Metier : metier toupillermark : Sorbeeurs de passeur : marqueur et recherche rapide par empreinte pour la famille toupiller, acteur direct du volet 81
+# Metier : metier toupillermark : Toupilleurs de ligne : marqueur et recherche rapide par empreinte pour la famille toupiller, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -78403,7 +78403,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=807`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9069`n"
-$FicheTxt = $FicheTxt + "resume=metier toupillermark : Sorbeeurs de passeur : marqueur et recherche rapide par empreinte pour la famille toupiller, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier toupillermark : Toupilleurs de ligne : marqueur et recherche rapide par empreinte pour la famille toupiller, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/toupillermark.md" -Contenu ("fiche toupillermarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -78778,7 +78778,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/toupillermark_verdicts.txt
 # note r3 13 : volet 81, lot 807, kit 8070, den 9000, ver 9069, mf TOUPILLERMARKKIT
-# note r3 14 : metier metier toupillermark : Sorbeeurs de passeur : marqueur et recherche rapide par empreinte pour la famille toupiller, acteur direct du volet 81
+# note r3 14 : metier metier toupillermark : Toupilleurs de ligne : marqueur et recherche rapide par empreinte pour la famille toupiller, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -78884,7 +78884,7 @@ Write-Host "monolithe toupillermarkkit termine : toupillermarkkit r3 9069 (kit 8
 # Mandelkraft - volet 81 - kit 8068/9000 - lot 807
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/toupiller/toupillerpick.gd
-# Metier : metier toupillerpick : Sorbeeurs de passeur : echantillonneur selectif pondere pour la famille toupiller, acteur direct du volet 81
+# Metier : metier toupillerpick : Toupilleurs de ligne : echantillonneur selectif pondere pour la famille toupiller, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -78917,7 +78917,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=807`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9067`n"
-$FicheTxt = $FicheTxt + "resume=metier toupillerpick : Sorbeeurs de passeur : echantillonneur selectif pondere pour la famille toupiller, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier toupillerpick : Toupilleurs de ligne : echantillonneur selectif pondere pour la famille toupiller, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/toupillerpick.md" -Contenu ("fiche toupillerpickkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -79292,7 +79292,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/toupillerpick_verdicts.txt
 # note r3 13 : volet 81, lot 807, kit 8068, den 9000, ver 9067, mf TOUPILLERPICKKIT
-# note r3 14 : metier metier toupillerpick : Sorbeeurs de passeur : echantillonneur selectif pondere pour la famille toupiller, acteur direct du volet 81
+# note r3 14 : metier metier toupillerpick : Toupilleurs de ligne : echantillonneur selectif pondere pour la famille toupiller, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -79398,7 +79398,7 @@ Write-Host "monolithe toupillerpickkit termine : toupillerpickkit r3 9067 (kit 8
 # Mandelkraft - volet 81 - kit 8064/9000 - lot 807
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/toupiller/toupillerplank.gd
-# Metier : metier toupillerplank : Sorbeeurs de passeur : cadre de resultats planifies et revus pour la famille toupiller, acteur direct du volet 81
+# Metier : metier toupillerplank : Toupilleurs de ligne : cadre de resultats planifies et revus pour la famille toupiller, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -79431,7 +79431,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=807`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9063`n"
-$FicheTxt = $FicheTxt + "resume=metier toupillerplank : Sorbeeurs de passeur : cadre de resultats planifies et revus pour la famille toupiller, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier toupillerplank : Toupilleurs de ligne : cadre de resultats planifies et revus pour la famille toupiller, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/toupillerplank.md" -Contenu ("fiche toupillerplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -79806,7 +79806,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/toupillerplank_verdicts.txt
 # note r3 13 : volet 81, lot 807, kit 8064, den 9000, ver 9063, mf TOUPILLERPLANKKIT
-# note r3 14 : metier metier toupillerplank : Sorbeeurs de passeur : cadre de resultats planifies et revus pour la famille toupiller, acteur direct du volet 81
+# note r3 14 : metier metier toupillerplank : Toupilleurs de ligne : cadre de resultats planifies et revus pour la famille toupiller, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -79912,7 +79912,7 @@ Write-Host "monolithe toupillerplankkit termine : toupillerplankkit r3 9063 (kit
 # Mandelkraft - volet 81 - kit 8065/9000 - lot 807
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/toupiller/toupillerseal.gd
-# Metier : metier toupillerseal : Sorbeeurs de passeur : registre canonique signe pour la famille toupiller, acteur direct du volet 81
+# Metier : metier toupillerseal : Toupilleurs de ligne : registre canonique signe pour la famille toupiller, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -79945,7 +79945,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=807`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9064`n"
-$FicheTxt = $FicheTxt + "resume=metier toupillerseal : Sorbeeurs de passeur : registre canonique signe pour la famille toupiller, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier toupillerseal : Toupilleurs de ligne : registre canonique signe pour la famille toupiller, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/toupillerseal.md" -Contenu ("fiche toupillersealkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -80320,7 +80320,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/toupillerseal_verdicts.txt
 # note r3 13 : volet 81, lot 807, kit 8065, den 9000, ver 9064, mf TOUPILLERSEALKIT
-# note r3 14 : metier metier toupillerseal : Sorbeeurs de passeur : registre canonique signe pour la famille toupiller, acteur direct du volet 81
+# note r3 14 : metier metier toupillerseal : Toupilleurs de ligne : registre canonique signe pour la famille toupiller, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

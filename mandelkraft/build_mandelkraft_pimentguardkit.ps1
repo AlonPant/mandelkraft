@@ -1,7 +1,7 @@
 # Mandelkraft - volet 81 - kit 8025/9000 - lot 803
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/piment/pimentguard.gd
-# Metier : metier pimentguard : Outardes de steppe : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81
+# Metier : metier pimentguard : Piments de garde : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -34,7 +34,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=803`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9024`n"
-$FicheTxt = $FicheTxt + "resume=metier pimentguard : Outardes de steppe : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier pimentguard : Piments de garde : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/pimentguard.md" -Contenu ("fiche pimentguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -409,7 +409,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/pimentguard_verdicts.txt
 # note r3 13 : volet 81, lot 803, kit 8025, den 9000, ver 9024, mf PIMENTGUARDKIT
-# note r3 14 : metier metier pimentguard : Outardes de steppe : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81
+# note r3 14 : metier metier pimentguard : Piments de garde : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

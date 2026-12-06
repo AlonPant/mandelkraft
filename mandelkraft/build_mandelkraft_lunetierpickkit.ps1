@@ -1,5 +1,5 @@
 # Mandelkraft - volet 80 - kit 7986/8000 - lot 799
-# Fiche : metier lunetierpick : Kermesses de porte : echantillonneur selectif pondere pour la famille lunetier, acteur direct du volet 80
+# Fiche : metier lunetierpick : Lunetiers de traverse : echantillonneur selectif pondere pour la famille lunetier, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : LUNETIERPICKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/lunetier/lunetierpick.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -35,7 +35,7 @@ $NomFiche = "docs/fiches/lunetierpick.md"
 Write-Host "== build lunetierpickkit (kit 7986/8000, volet 80, lot 799, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale lunetierpick : metier lunetierpick : Kermesses de porte : echantillonneur selectif pondere pour la famille lunetier, acteur direct du volet 80
+# IA locale lunetierpick : metier lunetierpick : Lunetiers de traverse : echantillonneur selectif pondere pour la famille lunetier, acteur direct du volet 80
 # Script genere par build_mandelkraft_lunetierpickkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/lunetier/lunetierpick.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -143,7 +143,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit lunetierpickkit volet 80 lot 799 ver 8985")
-	lignes.append("resume : metier lunetierpick : Kermesses de porte : echantillonneur selectif pondere pour la famille lunetier, acteur direct du volet 80")
+	lignes.append("resume : metier lunetierpick : Lunetiers de traverse : echantillonneur selectif pondere pour la famille lunetier, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/lunetier/lunetierpick.gd")
 	lignes.append("commande : /lunetierpick")
 	return str(String.chr(10)).join(lignes)
@@ -429,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit lunetierpickkit volet 80 lot 799`nresume : metier lunetierpick : Kermesses de porte : echantillonneur selectif pondere pour la famille lunetier, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/lunetier/lunetierpick.gd`nversion : 8985`n"
+$TxtFiche = "kit lunetierpickkit volet 80 lot 799`nresume : metier lunetierpick : Lunetiers de traverse : echantillonneur selectif pondere pour la famille lunetier, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/lunetier/lunetierpick.gd`nversion : 8985`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7986 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

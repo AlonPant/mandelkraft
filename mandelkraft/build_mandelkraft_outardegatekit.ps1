@@ -1,7 +1,7 @@
 # Mandelkraft - volet 81 - kit 8011/9000 - lot 802
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/outarde/outardegate.gd
-# Metier : metier outardegate : Nacares de coquillage : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81
+# Metier : metier outardegate : Outardes de steppe : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -34,7 +34,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=802`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9010`n"
-$FicheTxt = $FicheTxt + "resume=metier outardegate : Nacares de coquillage : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier outardegate : Outardes de steppe : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/outardegate.md" -Contenu ("fiche outardegatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -409,7 +409,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/outardegate_verdicts.txt
 # note r3 13 : volet 81, lot 802, kit 8011, den 9000, ver 9010, mf OUTARDEGATEKIT
-# note r3 14 : metier metier outardegate : Nacares de coquillage : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81
+# note r3 14 : metier metier outardegate : Outardes de steppe : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

@@ -33105,7 +33105,7 @@ Write-Host "OK kit 6629 r2 7000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 81 - kit 8072/9000 - lot 808
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/usure/usuredrill.gd
-# Metier : metier usuredrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81
+# Metier : metier usuredrill : Usures de mesure : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -33138,7 +33138,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=808`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9071`n"
-$FicheTxt = $FicheTxt + "resume=metier usuredrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier usuredrill : Usures de mesure : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/usuredrill.md" -Contenu ("fiche usuredrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -33513,7 +33513,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/usuredrill_verdicts.txt
 # note r3 13 : volet 81, lot 808, kit 8072, den 9000, ver 9071, mf USUREDRILLKIT
-# note r3 14 : metier metier usuredrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81
+# note r3 14 : metier metier usuredrill : Usures de mesure : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -33619,7 +33619,7 @@ Write-Host "monolithe usuredrillkit termine : usuredrillkit r3 9071 (kit 8072, l
 # Mandelkraft - volet 81 - kit 8078/9000 - lot 808
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/usure/usurefold.gd
-# Metier : metier usurefold : Toupilleurs de ligne : pliage de cas identiques avec consommation pour la famille usure, acteur direct du volet 81
+# Metier : metier usurefold : Usures de mesure : pliage de cas identiques avec consommation pour la famille usure, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -33652,7 +33652,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=808`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9077`n"
-$FicheTxt = $FicheTxt + "resume=metier usurefold : Toupilleurs de ligne : pliage de cas identiques avec consommation pour la famille usure, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier usurefold : Usures de mesure : pliage de cas identiques avec consommation pour la famille usure, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/usurefold.md" -Contenu ("fiche usurefoldkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -34027,7 +34027,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/usurefold_verdicts.txt
 # note r3 13 : volet 81, lot 808, kit 8078, den 9000, ver 9077, mf USUREFOLDKIT
-# note r3 14 : metier metier usurefold : Toupilleurs de ligne : pliage de cas identiques avec consommation pour la famille usure, acteur direct du volet 81
+# note r3 14 : metier metier usurefold : Usures de mesure : pliage de cas identiques avec consommation pour la famille usure, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -34133,7 +34133,7 @@ Write-Host "monolithe usurefoldkit termine : usurefoldkit r3 9077 (kit 8078, lot
 # Mandelkraft - volet 81 - kit 8075/9000 - lot 808
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/usure/usuregate.gd
-# Metier : metier usuregate : Toupilleurs de ligne : porte d acces avec erreurs explicites et reprise a la barre pour la famille usure, acteur direct du volet 81
+# Metier : metier usuregate : Usures de mesure : porte d acces avec erreurs explicites et reprise a la barre pour la famille usure, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -34166,7 +34166,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=808`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9074`n"
-$FicheTxt = $FicheTxt + "resume=metier usuregate : Toupilleurs de ligne : porte d acces avec erreurs explicites et reprise a la barre pour la famille usure, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier usuregate : Usures de mesure : porte d acces avec erreurs explicites et reprise a la barre pour la famille usure, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/usuregate.md" -Contenu ("fiche usuregatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -34541,7 +34541,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/usuregate_verdicts.txt
 # note r3 13 : volet 81, lot 808, kit 8075, den 9000, ver 9074, mf USUREGATEKIT
-# note r3 14 : metier metier usuregate : Toupilleurs de ligne : porte d acces avec erreurs explicites et reprise a la barre pour la famille usure, acteur direct du volet 81
+# note r3 14 : metier metier usuregate : Usures de mesure : porte d acces avec erreurs explicites et reprise a la barre pour la famille usure, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -34647,7 +34647,7 @@ Write-Host "monolithe usuregatekit termine : usuregatekit r3 9074 (kit 8075, lot
 # Mandelkraft - volet 81 - kit 8080/9000 - lot 808
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/usure/usureguard.gd
-# Metier : metier usureguard : Toupilleurs de ligne : sentinelle a seuils avec reprise mesuree pour la famille usure, acteur direct du volet 81
+# Metier : metier usureguard : Usures de mesure : sentinelle a seuils avec reprise mesuree pour la famille usure, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -34680,7 +34680,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=808`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9079`n"
-$FicheTxt = $FicheTxt + "resume=metier usureguard : Toupilleurs de ligne : sentinelle a seuils avec reprise mesuree pour la famille usure, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier usureguard : Usures de mesure : sentinelle a seuils avec reprise mesuree pour la famille usure, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/usureguard.md" -Contenu ("fiche usureguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -35055,7 +35055,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/usureguard_verdicts.txt
 # note r3 13 : volet 81, lot 808, kit 8080, den 9000, ver 9079, mf USUREGUARDKIT
-# note r3 14 : metier metier usureguard : Toupilleurs de ligne : sentinelle a seuils avec reprise mesuree pour la famille usure, acteur direct du volet 81
+# note r3 14 : metier metier usureguard : Usures de mesure : sentinelle a seuils avec reprise mesuree pour la famille usure, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -35161,7 +35161,7 @@ Write-Host "monolithe usureguardkit termine : usureguardkit r3 9079 (kit 8080, l
 # Mandelkraft - volet 81 - kit 8071/9000 - lot 808
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/usure/usureledger.gd
-# Metier : metier usureledger : Toupilleurs de ligne : etat des evenements horodate pour la famille usure, acteur direct du volet 81
+# Metier : metier usureledger : Usures de mesure : etat des evenements horodate pour la famille usure, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -35194,7 +35194,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=808`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9070`n"
-$FicheTxt = $FicheTxt + "resume=metier usureledger : Toupilleurs de ligne : etat des evenements horodate pour la famille usure, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier usureledger : Usures de mesure : etat des evenements horodate pour la famille usure, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/usureledger.md" -Contenu ("fiche usureledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -35569,7 +35569,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/usureledger_verdicts.txt
 # note r3 13 : volet 81, lot 808, kit 8071, den 9000, ver 9070, mf USURELEDGERKIT
-# note r3 14 : metier metier usureledger : Toupilleurs de ligne : etat des evenements horodate pour la famille usure, acteur direct du volet 81
+# note r3 14 : metier metier usureledger : Usures de mesure : etat des evenements horodate pour la famille usure, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -35675,7 +35675,7 @@ Write-Host "monolithe usureledgerkit termine : usureledgerkit r3 9070 (kit 8071,
 # Mandelkraft - volet 81 - kit 8076/9000 - lot 808
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/usure/usurelog.gd
-# Metier : metier usurelog : Toupilleurs de ligne : journal avec rotation et lecture rejouable pour la famille usure, acteur direct du volet 81
+# Metier : metier usurelog : Usures de mesure : journal avec rotation et lecture rejouable pour la famille usure, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -35708,7 +35708,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=808`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9075`n"
-$FicheTxt = $FicheTxt + "resume=metier usurelog : Toupilleurs de ligne : journal avec rotation et lecture rejouable pour la famille usure, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier usurelog : Usures de mesure : journal avec rotation et lecture rejouable pour la famille usure, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/usurelog.md" -Contenu ("fiche usurelogkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -36083,7 +36083,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/usurelog_verdicts.txt
 # note r3 13 : volet 81, lot 808, kit 8076, den 9000, ver 9075, mf USURELOGKIT
-# note r3 14 : metier metier usurelog : Toupilleurs de ligne : journal avec rotation et lecture rejouable pour la famille usure, acteur direct du volet 81
+# note r3 14 : metier metier usurelog : Usures de mesure : journal avec rotation et lecture rejouable pour la famille usure, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -36189,7 +36189,7 @@ Write-Host "monolithe usurelogkit termine : usurelogkit r3 9075 (kit 8076, lot 8
 # Mandelkraft - volet 81 - kit 8079/9000 - lot 808
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/usure/usuremark.gd
-# Metier : metier usuremark : Toupilleurs de ligne : marqueur et recherche rapide par empreinte pour la famille usure, acteur direct du volet 81
+# Metier : metier usuremark : Usures de mesure : marqueur et recherche rapide par empreinte pour la famille usure, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -36222,7 +36222,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=808`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9078`n"
-$FicheTxt = $FicheTxt + "resume=metier usuremark : Toupilleurs de ligne : marqueur et recherche rapide par empreinte pour la famille usure, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier usuremark : Usures de mesure : marqueur et recherche rapide par empreinte pour la famille usure, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/usuremark.md" -Contenu ("fiche usuremarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -36597,7 +36597,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/usuremark_verdicts.txt
 # note r3 13 : volet 81, lot 808, kit 8079, den 9000, ver 9078, mf USUREMARKKIT
-# note r3 14 : metier metier usuremark : Toupilleurs de ligne : marqueur et recherche rapide par empreinte pour la famille usure, acteur direct du volet 81
+# note r3 14 : metier metier usuremark : Usures de mesure : marqueur et recherche rapide par empreinte pour la famille usure, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -36703,7 +36703,7 @@ Write-Host "monolithe usuremarkkit termine : usuremarkkit r3 9078 (kit 8079, lot
 # Mandelkraft - volet 81 - kit 8077/9000 - lot 808
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/usure/usurepick.gd
-# Metier : metier usurepick : Toupilleurs de ligne : echantillonneur selectif pondere pour la famille usure, acteur direct du volet 81
+# Metier : metier usurepick : Usures de mesure : echantillonneur selectif pondere pour la famille usure, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -36736,7 +36736,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=808`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9076`n"
-$FicheTxt = $FicheTxt + "resume=metier usurepick : Toupilleurs de ligne : echantillonneur selectif pondere pour la famille usure, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier usurepick : Usures de mesure : echantillonneur selectif pondere pour la famille usure, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/usurepick.md" -Contenu ("fiche usurepickkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -37111,7 +37111,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/usurepick_verdicts.txt
 # note r3 13 : volet 81, lot 808, kit 8077, den 9000, ver 9076, mf USUREPICKKIT
-# note r3 14 : metier metier usurepick : Toupilleurs de ligne : echantillonneur selectif pondere pour la famille usure, acteur direct du volet 81
+# note r3 14 : metier metier usurepick : Usures de mesure : echantillonneur selectif pondere pour la famille usure, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -37217,7 +37217,7 @@ Write-Host "monolithe usurepickkit termine : usurepickkit r3 9076 (kit 8077, lot
 # Mandelkraft - volet 81 - kit 8073/9000 - lot 808
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/usure/usureplank.gd
-# Metier : metier usureplank : Toupilleurs de ligne : cadre de resultats planifies et revus pour la famille usure, acteur direct du volet 81
+# Metier : metier usureplank : Usures de mesure : cadre de resultats planifies et revus pour la famille usure, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -37250,7 +37250,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=808`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9072`n"
-$FicheTxt = $FicheTxt + "resume=metier usureplank : Toupilleurs de ligne : cadre de resultats planifies et revus pour la famille usure, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier usureplank : Usures de mesure : cadre de resultats planifies et revus pour la famille usure, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/usureplank.md" -Contenu ("fiche usureplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -37625,7 +37625,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/usureplank_verdicts.txt
 # note r3 13 : volet 81, lot 808, kit 8073, den 9000, ver 9072, mf USUREPLANKKIT
-# note r3 14 : metier metier usureplank : Toupilleurs de ligne : cadre de resultats planifies et revus pour la famille usure, acteur direct du volet 81
+# note r3 14 : metier metier usureplank : Usures de mesure : cadre de resultats planifies et revus pour la famille usure, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -37731,7 +37731,7 @@ Write-Host "monolithe usureplankkit termine : usureplankkit r3 9072 (kit 8073, l
 # Mandelkraft - volet 81 - kit 8074/9000 - lot 808
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/usure/usureseal.gd
-# Metier : metier usureseal : Toupilleurs de ligne : registre canonique signe pour la famille usure, acteur direct du volet 81
+# Metier : metier usureseal : Usures de mesure : registre canonique signe pour la famille usure, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -37764,7 +37764,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=808`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9073`n"
-$FicheTxt = $FicheTxt + "resume=metier usureseal : Toupilleurs de ligne : registre canonique signe pour la famille usure, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier usureseal : Usures de mesure : registre canonique signe pour la famille usure, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/usureseal.md" -Contenu ("fiche usuresealkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -38139,7 +38139,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/usureseal_verdicts.txt
 # note r3 13 : volet 81, lot 808, kit 8074, den 9000, ver 9073, mf USURESEALKIT
-# note r3 14 : metier metier usureseal : Toupilleurs de ligne : registre canonique signe pour la famille usure, acteur direct du volet 81
+# note r3 14 : metier metier usureseal : Usures de mesure : registre canonique signe pour la famille usure, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -84043,7 +84043,7 @@ Write-Host "OK kit 7292 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 81 - kit 8081/9000 - lot 809
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/vanneron/vannerondrill.gd
-# Metier : metier vannerondrill : Usures de mesure : exercice complet de bout en bout avec rapport pour la famille vanneron, acteur direct du volet 81
+# Metier : metier vannerondrill : Vannerons de vanne : exercice complet de bout en bout avec rapport pour la famille vanneron, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -84076,7 +84076,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=809`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9080`n"
-$FicheTxt = $FicheTxt + "resume=metier vannerondrill : Usures de mesure : exercice complet de bout en bout avec rapport pour la famille vanneron, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier vannerondrill : Vannerons de vanne : exercice complet de bout en bout avec rapport pour la famille vanneron, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/vannerondrill.md" -Contenu ("fiche vannerondrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -84451,7 +84451,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/vannerondrill_verdicts.txt
 # note r3 13 : volet 81, lot 809, kit 8081, den 9000, ver 9080, mf VANNERONDRILLKIT
-# note r3 14 : metier metier vannerondrill : Usures de mesure : exercice complet de bout en bout avec rapport pour la famille vanneron, acteur direct du volet 81
+# note r3 14 : metier metier vannerondrill : Vannerons de vanne : exercice complet de bout en bout avec rapport pour la famille vanneron, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -84557,7 +84557,7 @@ Write-Host "monolithe vannerondrillkit termine : vannerondrillkit r3 9080 (kit 8
 # Mandelkraft - volet 81 - kit 8087/9000 - lot 809
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/vanneron/vanneronfold.gd
-# Metier : metier vanneronfold : Usures de mesure : pliage de cas identiques avec consommation pour la famille vanneron, acteur direct du volet 81
+# Metier : metier vanneronfold : Vannerons de vanne : pliage de cas identiques avec consommation pour la famille vanneron, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -84590,7 +84590,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=809`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9086`n"
-$FicheTxt = $FicheTxt + "resume=metier vanneronfold : Usures de mesure : pliage de cas identiques avec consommation pour la famille vanneron, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier vanneronfold : Vannerons de vanne : pliage de cas identiques avec consommation pour la famille vanneron, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/vanneronfold.md" -Contenu ("fiche vanneronfoldkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -84965,7 +84965,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/vanneronfold_verdicts.txt
 # note r3 13 : volet 81, lot 809, kit 8087, den 9000, ver 9086, mf VANNERONFOLDKIT
-# note r3 14 : metier metier vanneronfold : Usures de mesure : pliage de cas identiques avec consommation pour la famille vanneron, acteur direct du volet 81
+# note r3 14 : metier metier vanneronfold : Vannerons de vanne : pliage de cas identiques avec consommation pour la famille vanneron, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -85071,7 +85071,7 @@ Write-Host "monolithe vanneronfoldkit termine : vanneronfoldkit r3 9086 (kit 808
 # Mandelkraft - volet 81 - kit 8084/9000 - lot 809
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/vanneron/vannerongate.gd
-# Metier : metier vannerongate : Usures de mesure : porte d acces avec erreurs explicites et reprise a la barre pour la famille vanneron, acteur direct du volet 81
+# Metier : metier vannerongate : Vannerons de vanne : porte d acces avec erreurs explicites et reprise a la barre pour la famille vanneron, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -85104,7 +85104,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=809`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9083`n"
-$FicheTxt = $FicheTxt + "resume=metier vannerongate : Usures de mesure : porte d acces avec erreurs explicites et reprise a la barre pour la famille vanneron, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier vannerongate : Vannerons de vanne : porte d acces avec erreurs explicites et reprise a la barre pour la famille vanneron, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/vannerongate.md" -Contenu ("fiche vannerongatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -85479,7 +85479,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/vannerongate_verdicts.txt
 # note r3 13 : volet 81, lot 809, kit 8084, den 9000, ver 9083, mf VANNERONGATEKIT
-# note r3 14 : metier metier vannerongate : Usures de mesure : porte d acces avec erreurs explicites et reprise a la barre pour la famille vanneron, acteur direct du volet 81
+# note r3 14 : metier metier vannerongate : Vannerons de vanne : porte d acces avec erreurs explicites et reprise a la barre pour la famille vanneron, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -85585,7 +85585,7 @@ Write-Host "monolithe vannerongatekit termine : vannerongatekit r3 9083 (kit 808
 # Mandelkraft - volet 81 - kit 8089/9000 - lot 809
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/vanneron/vanneronguard.gd
-# Metier : metier vanneronguard : Usures de mesure : sentinelle a seuils avec reprise mesuree pour la famille vanneron, acteur direct du volet 81
+# Metier : metier vanneronguard : Vannerons de vanne : sentinelle a seuils avec reprise mesuree pour la famille vanneron, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -85618,7 +85618,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=809`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9088`n"
-$FicheTxt = $FicheTxt + "resume=metier vanneronguard : Usures de mesure : sentinelle a seuils avec reprise mesuree pour la famille vanneron, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier vanneronguard : Vannerons de vanne : sentinelle a seuils avec reprise mesuree pour la famille vanneron, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/vanneronguard.md" -Contenu ("fiche vanneronguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -85993,7 +85993,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/vanneronguard_verdicts.txt
 # note r3 13 : volet 81, lot 809, kit 8089, den 9000, ver 9088, mf VANNERONGUARDKIT
-# note r3 14 : metier metier vanneronguard : Usures de mesure : sentinelle a seuils avec reprise mesuree pour la famille vanneron, acteur direct du volet 81
+# note r3 14 : metier metier vanneronguard : Vannerons de vanne : sentinelle a seuils avec reprise mesuree pour la famille vanneron, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -86099,7 +86099,7 @@ Write-Host "monolithe vanneronguardkit termine : vanneronguardkit r3 9088 (kit 8
 # Mandelkraft - volet 81 - kit 8090/9000 - lot 809
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/vanneron/vanneronledger.gd
-# Metier : metier vanneronledger : Usures de mesure : etat des evenements horodate pour la famille vanneron, acteur direct du volet 81
+# Metier : metier vanneronledger : Vannerons de vanne : etat des evenements horodate pour la famille vanneron, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -86132,7 +86132,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=809`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9089`n"
-$FicheTxt = $FicheTxt + "resume=metier vanneronledger : Usures de mesure : etat des evenements horodate pour la famille vanneron, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier vanneronledger : Vannerons de vanne : etat des evenements horodate pour la famille vanneron, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/vanneronledger.md" -Contenu ("fiche vanneronledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -86507,7 +86507,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/vanneronledger_verdicts.txt
 # note r3 13 : volet 81, lot 809, kit 8090, den 9000, ver 9089, mf VANNERONLEDGERKIT
-# note r3 14 : metier metier vanneronledger : Usures de mesure : etat des evenements horodate pour la famille vanneron, acteur direct du volet 81
+# note r3 14 : metier metier vanneronledger : Vannerons de vanne : etat des evenements horodate pour la famille vanneron, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -86613,7 +86613,7 @@ Write-Host "monolithe vanneronledgerkit termine : vanneronledgerkit r3 9089 (kit
 # Mandelkraft - volet 81 - kit 8085/9000 - lot 809
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/vanneron/vanneronlog.gd
-# Metier : metier vanneronlog : Usures de mesure : journal avec rotation et lecture rejouable pour la famille vanneron, acteur direct du volet 81
+# Metier : metier vanneronlog : Vannerons de vanne : journal avec rotation et lecture rejouable pour la famille vanneron, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -86646,7 +86646,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=809`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9084`n"
-$FicheTxt = $FicheTxt + "resume=metier vanneronlog : Usures de mesure : journal avec rotation et lecture rejouable pour la famille vanneron, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier vanneronlog : Vannerons de vanne : journal avec rotation et lecture rejouable pour la famille vanneron, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/vanneronlog.md" -Contenu ("fiche vanneronlogkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -87021,7 +87021,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/vanneronlog_verdicts.txt
 # note r3 13 : volet 81, lot 809, kit 8085, den 9000, ver 9084, mf VANNERONLOGKIT
-# note r3 14 : metier metier vanneronlog : Usures de mesure : journal avec rotation et lecture rejouable pour la famille vanneron, acteur direct du volet 81
+# note r3 14 : metier metier vanneronlog : Vannerons de vanne : journal avec rotation et lecture rejouable pour la famille vanneron, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -87127,7 +87127,7 @@ Write-Host "monolithe vanneronlogkit termine : vanneronlogkit r3 9084 (kit 8085,
 # Mandelkraft - volet 81 - kit 8088/9000 - lot 809
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/vanneron/vanneronmark.gd
-# Metier : metier vanneronmark : Usures de mesure : marqueur et recherche rapide par empreinte pour la famille vanneron, acteur direct du volet 81
+# Metier : metier vanneronmark : Vannerons de vanne : marqueur et recherche rapide par empreinte pour la famille vanneron, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -87160,7 +87160,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=809`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9087`n"
-$FicheTxt = $FicheTxt + "resume=metier vanneronmark : Usures de mesure : marqueur et recherche rapide par empreinte pour la famille vanneron, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier vanneronmark : Vannerons de vanne : marqueur et recherche rapide par empreinte pour la famille vanneron, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/vanneronmark.md" -Contenu ("fiche vanneronmarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -87535,7 +87535,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/vanneronmark_verdicts.txt
 # note r3 13 : volet 81, lot 809, kit 8088, den 9000, ver 9087, mf VANNERONMARKKIT
-# note r3 14 : metier metier vanneronmark : Usures de mesure : marqueur et recherche rapide par empreinte pour la famille vanneron, acteur direct du volet 81
+# note r3 14 : metier metier vanneronmark : Vannerons de vanne : marqueur et recherche rapide par empreinte pour la famille vanneron, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -87641,7 +87641,7 @@ Write-Host "monolithe vanneronmarkkit termine : vanneronmarkkit r3 9087 (kit 808
 # Mandelkraft - volet 81 - kit 8086/9000 - lot 809
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/vanneron/vanneronpick.gd
-# Metier : metier vanneronpick : Usures de mesure : echantillonneur selectif pondere pour la famille vanneron, acteur direct du volet 81
+# Metier : metier vanneronpick : Vannerons de vanne : echantillonneur selectif pondere pour la famille vanneron, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -87674,7 +87674,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=809`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9085`n"
-$FicheTxt = $FicheTxt + "resume=metier vanneronpick : Usures de mesure : echantillonneur selectif pondere pour la famille vanneron, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier vanneronpick : Vannerons de vanne : echantillonneur selectif pondere pour la famille vanneron, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/vanneronpick.md" -Contenu ("fiche vanneronpickkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -88049,7 +88049,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/vanneronpick_verdicts.txt
 # note r3 13 : volet 81, lot 809, kit 8086, den 9000, ver 9085, mf VANNERONPICKKIT
-# note r3 14 : metier metier vanneronpick : Usures de mesure : echantillonneur selectif pondere pour la famille vanneron, acteur direct du volet 81
+# note r3 14 : metier metier vanneronpick : Vannerons de vanne : echantillonneur selectif pondere pour la famille vanneron, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -88155,7 +88155,7 @@ Write-Host "monolithe vanneronpickkit termine : vanneronpickkit r3 9085 (kit 808
 # Mandelkraft - volet 81 - kit 8082/9000 - lot 809
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/vanneron/vanneronplank.gd
-# Metier : metier vanneronplank : Usures de mesure : cadre de resultats planifies et revus pour la famille vanneron, acteur direct du volet 81
+# Metier : metier vanneronplank : Vannerons de vanne : cadre de resultats planifies et revus pour la famille vanneron, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -88188,7 +88188,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=809`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9081`n"
-$FicheTxt = $FicheTxt + "resume=metier vanneronplank : Usures de mesure : cadre de resultats planifies et revus pour la famille vanneron, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier vanneronplank : Vannerons de vanne : cadre de resultats planifies et revus pour la famille vanneron, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/vanneronplank.md" -Contenu ("fiche vanneronplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -88563,7 +88563,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/vanneronplank_verdicts.txt
 # note r3 13 : volet 81, lot 809, kit 8082, den 9000, ver 9081, mf VANNERONPLANKKIT
-# note r3 14 : metier metier vanneronplank : Usures de mesure : cadre de resultats planifies et revus pour la famille vanneron, acteur direct du volet 81
+# note r3 14 : metier metier vanneronplank : Vannerons de vanne : cadre de resultats planifies et revus pour la famille vanneron, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -88669,7 +88669,7 @@ Write-Host "monolithe vanneronplankkit termine : vanneronplankkit r3 9081 (kit 8
 # Mandelkraft - volet 81 - kit 8083/9000 - lot 809
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/vanneron/vanneronseal.gd
-# Metier : metier vanneronseal : Usures de mesure : registre canonique signe pour la famille vanneron, acteur direct du volet 81
+# Metier : metier vanneronseal : Vannerons de vanne : registre canonique signe pour la famille vanneron, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -88702,7 +88702,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=809`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9082`n"
-$FicheTxt = $FicheTxt + "resume=metier vanneronseal : Usures de mesure : registre canonique signe pour la famille vanneron, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier vanneronseal : Vannerons de vanne : registre canonique signe pour la famille vanneron, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/vanneronseal.md" -Contenu ("fiche vanneronsealkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -89077,7 +89077,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/vanneronseal_verdicts.txt
 # note r3 13 : volet 81, lot 809, kit 8083, den 9000, ver 9082, mf VANNERONSEALKIT
-# note r3 14 : metier metier vanneronseal : Usures de mesure : registre canonique signe pour la famille vanneron, acteur direct du volet 81
+# note r3 14 : metier metier vanneronseal : Vannerons de vanne : registre canonique signe pour la famille vanneron, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

@@ -87240,7 +87240,7 @@ exit 0
 
 [START/build_mandelkraft_moulagedrillkit.ps1]
 # Mandelkraft - volet 80 - kit 8000/8000 - lot 800
-# Fiche : metier moulagedrill : Lunetiers de traverse : exercice complet de bout en bout avec rapport pour la famille moulage, acteur direct du volet 80
+# Fiche : metier moulagedrill : Moulages d atelier : exercice complet de bout en bout avec rapport pour la famille moulage, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : MOULAGEDRILLKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/moulage/moulagedrill.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -87276,7 +87276,7 @@ $NomFiche = "docs/fiches/moulagedrill.md"
 Write-Host "== build moulagedrillkit (kit 8000/8000, volet 80, lot 800, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale moulagedrill : metier moulagedrill : Lunetiers de traverse : exercice complet de bout en bout avec rapport pour la famille moulage, acteur direct du volet 80
+# IA locale moulagedrill : metier moulagedrill : Moulages d atelier : exercice complet de bout en bout avec rapport pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulagedrillkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulagedrill.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -87384,7 +87384,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulagedrillkit volet 80 lot 800 ver 8999")
-	lignes.append("resume : metier moulagedrill : Lunetiers de traverse : exercice complet de bout en bout avec rapport pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulagedrill : Moulages d atelier : exercice complet de bout en bout avec rapport pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulagedrill.gd")
 	lignes.append("commande : /moulagedrill")
 	return str(String.chr(10)).join(lignes)
@@ -87670,7 +87670,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit moulagedrillkit volet 80 lot 800`nresume : metier moulagedrill : Lunetiers de traverse : exercice complet de bout en bout avec rapport pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagedrill.gd`nversion : 8999`n"
+$TxtFiche = "kit moulagedrillkit volet 80 lot 800`nresume : metier moulagedrill : Moulages d atelier : exercice complet de bout en bout avec rapport pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagedrill.gd`nversion : 8999`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 8000 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -87678,7 +87678,7 @@ Write-Host "OK kit 8000 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 
 [START/build_mandelkraft_moulagefoldkit.ps1]
 # Mandelkraft - volet 80 - kit 7996/8000 - lot 800
-# Fiche : metier moulagefold : Lunetiers de traverse : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80
+# Fiche : metier moulagefold : Moulages d atelier : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : MOULAGEFOLDKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/moulage/moulagefold.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -87714,7 +87714,7 @@ $NomFiche = "docs/fiches/moulagefold.md"
 Write-Host "== build moulagefoldkit (kit 7996/8000, volet 80, lot 800, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale moulagefold : metier moulagefold : Lunetiers de traverse : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80
+# IA locale moulagefold : metier moulagefold : Moulages d atelier : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulagefoldkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulagefold.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -87822,7 +87822,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulagefoldkit volet 80 lot 800 ver 8995")
-	lignes.append("resume : metier moulagefold : Lunetiers de traverse : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulagefold : Moulages d atelier : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulagefold.gd")
 	lignes.append("commande : /moulagefold")
 	return str(String.chr(10)).join(lignes)
@@ -88108,7 +88108,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit moulagefoldkit volet 80 lot 800`nresume : metier moulagefold : Lunetiers de traverse : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagefold.gd`nversion : 8995`n"
+$TxtFiche = "kit moulagefoldkit volet 80 lot 800`nresume : metier moulagefold : Moulages d atelier : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagefold.gd`nversion : 8995`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7996 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -88116,7 +88116,7 @@ Write-Host "OK kit 7996 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 
 [START/build_mandelkraft_moulagegatekit.ps1]
 # Mandelkraft - volet 80 - kit 7993/8000 - lot 800
-# Fiche : metier moulagegate : Lunetiers de traverse : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80
+# Fiche : metier moulagegate : Moulages d atelier : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : MOULAGEGATEKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/moulage/moulagegate.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -88152,7 +88152,7 @@ $NomFiche = "docs/fiches/moulagegate.md"
 Write-Host "== build moulagegatekit (kit 7993/8000, volet 80, lot 800, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale moulagegate : metier moulagegate : Lunetiers de traverse : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80
+# IA locale moulagegate : metier moulagegate : Moulages d atelier : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulagegatekit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulagegate.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -88260,7 +88260,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulagegatekit volet 80 lot 800 ver 8992")
-	lignes.append("resume : metier moulagegate : Lunetiers de traverse : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulagegate : Moulages d atelier : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulagegate.gd")
 	lignes.append("commande : /moulagegate")
 	return str(String.chr(10)).join(lignes)
@@ -88546,7 +88546,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit moulagegatekit volet 80 lot 800`nresume : metier moulagegate : Lunetiers de traverse : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagegate.gd`nversion : 8992`n"
+$TxtFiche = "kit moulagegatekit volet 80 lot 800`nresume : metier moulagegate : Moulages d atelier : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagegate.gd`nversion : 8992`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7993 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -88554,7 +88554,7 @@ Write-Host "OK kit 7993 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 
 [START/build_mandelkraft_moulageguardkit.ps1]
 # Mandelkraft - volet 80 - kit 7998/8000 - lot 800
-# Fiche : metier moulageguard : Lunetiers de traverse : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80
+# Fiche : metier moulageguard : Moulages d atelier : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : MOULAGEGUARDKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/moulage/moulageguard.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -88590,7 +88590,7 @@ $NomFiche = "docs/fiches/moulageguard.md"
 Write-Host "== build moulageguardkit (kit 7998/8000, volet 80, lot 800, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale moulageguard : metier moulageguard : Lunetiers de traverse : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80
+# IA locale moulageguard : metier moulageguard : Moulages d atelier : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulageguardkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulageguard.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -88698,7 +88698,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulageguardkit volet 80 lot 800 ver 8997")
-	lignes.append("resume : metier moulageguard : Lunetiers de traverse : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulageguard : Moulages d atelier : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulageguard.gd")
 	lignes.append("commande : /moulageguard")
 	return str(String.chr(10)).join(lignes)
@@ -88984,7 +88984,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit moulageguardkit volet 80 lot 800`nresume : metier moulageguard : Lunetiers de traverse : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulageguard.gd`nversion : 8997`n"
+$TxtFiche = "kit moulageguardkit volet 80 lot 800`nresume : metier moulageguard : Moulages d atelier : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulageguard.gd`nversion : 8997`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7998 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -88992,7 +88992,7 @@ Write-Host "OK kit 7998 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 
 [START/build_mandelkraft_moulageledgerkit.ps1]
 # Mandelkraft - volet 80 - kit 7999/8000 - lot 800
-# Fiche : metier moulageledger : Lunetiers de traverse : etat des evenements horodate pour la famille moulage, acteur direct du volet 80
+# Fiche : metier moulageledger : Moulages d atelier : etat des evenements horodate pour la famille moulage, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : MOULAGELEDGERKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/moulage/moulageledger.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -89028,7 +89028,7 @@ $NomFiche = "docs/fiches/moulageledger.md"
 Write-Host "== build moulageledgerkit (kit 7999/8000, volet 80, lot 800, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale moulageledger : metier moulageledger : Lunetiers de traverse : etat des evenements horodate pour la famille moulage, acteur direct du volet 80
+# IA locale moulageledger : metier moulageledger : Moulages d atelier : etat des evenements horodate pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulageledgerkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulageledger.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -89136,7 +89136,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulageledgerkit volet 80 lot 800 ver 8998")
-	lignes.append("resume : metier moulageledger : Lunetiers de traverse : etat des evenements horodate pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulageledger : Moulages d atelier : etat des evenements horodate pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulageledger.gd")
 	lignes.append("commande : /moulageledger")
 	return str(String.chr(10)).join(lignes)
@@ -89422,7 +89422,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit moulageledgerkit volet 80 lot 800`nresume : metier moulageledger : Lunetiers de traverse : etat des evenements horodate pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulageledger.gd`nversion : 8998`n"
+$TxtFiche = "kit moulageledgerkit volet 80 lot 800`nresume : metier moulageledger : Moulages d atelier : etat des evenements horodate pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulageledger.gd`nversion : 8998`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7999 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -89430,7 +89430,7 @@ Write-Host "OK kit 7999 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 
 [START/build_mandelkraft_moulagelogkit.ps1]
 # Mandelkraft - volet 80 - kit 7994/8000 - lot 800
-# Fiche : metier moulagelog : Lunetiers de traverse : journal avec rotation et lecture rejouable pour la famille moulage, acteur direct du volet 80
+# Fiche : metier moulagelog : Moulages d atelier : journal avec rotation et lecture rejouable pour la famille moulage, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : MOULAGELOGKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/moulage/moulagelog.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -89466,7 +89466,7 @@ $NomFiche = "docs/fiches/moulagelog.md"
 Write-Host "== build moulagelogkit (kit 7994/8000, volet 80, lot 800, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale moulagelog : metier moulagelog : Lunetiers de traverse : journal avec rotation et lecture rejouable pour la famille moulage, acteur direct du volet 80
+# IA locale moulagelog : metier moulagelog : Moulages d atelier : journal avec rotation et lecture rejouable pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulagelogkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulagelog.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -89574,7 +89574,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulagelogkit volet 80 lot 800 ver 8993")
-	lignes.append("resume : metier moulagelog : Lunetiers de traverse : journal avec rotation et lecture rejouable pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulagelog : Moulages d atelier : journal avec rotation et lecture rejouable pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulagelog.gd")
 	lignes.append("commande : /moulagelog")
 	return str(String.chr(10)).join(lignes)
@@ -89860,7 +89860,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit moulagelogkit volet 80 lot 800`nresume : metier moulagelog : Lunetiers de traverse : journal avec rotation et lecture rejouable pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagelog.gd`nversion : 8993`n"
+$TxtFiche = "kit moulagelogkit volet 80 lot 800`nresume : metier moulagelog : Moulages d atelier : journal avec rotation et lecture rejouable pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagelog.gd`nversion : 8993`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7994 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -89868,7 +89868,7 @@ Write-Host "OK kit 7994 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 
 [START/build_mandelkraft_moulagemarkkit.ps1]
 # Mandelkraft - volet 80 - kit 7997/8000 - lot 800
-# Fiche : metier moulagemark : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille moulage, acteur direct du volet 80
+# Fiche : metier moulagemark : Moulages d atelier : marqueur et recherche rapide par empreinte pour la famille moulage, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : MOULAGEMARKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/moulage/moulagemark.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -89904,7 +89904,7 @@ $NomFiche = "docs/fiches/moulagemark.md"
 Write-Host "== build moulagemarkkit (kit 7997/8000, volet 80, lot 800, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale moulagemark : metier moulagemark : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille moulage, acteur direct du volet 80
+# IA locale moulagemark : metier moulagemark : Moulages d atelier : marqueur et recherche rapide par empreinte pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulagemarkkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulagemark.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -90012,7 +90012,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulagemarkkit volet 80 lot 800 ver 8996")
-	lignes.append("resume : metier moulagemark : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulagemark : Moulages d atelier : marqueur et recherche rapide par empreinte pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulagemark.gd")
 	lignes.append("commande : /moulagemark")
 	return str(String.chr(10)).join(lignes)
@@ -90298,7 +90298,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit moulagemarkkit volet 80 lot 800`nresume : metier moulagemark : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagemark.gd`nversion : 8996`n"
+$TxtFiche = "kit moulagemarkkit volet 80 lot 800`nresume : metier moulagemark : Moulages d atelier : marqueur et recherche rapide par empreinte pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagemark.gd`nversion : 8996`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7997 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -90306,7 +90306,7 @@ Write-Host "OK kit 7997 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 
 [START/build_mandelkraft_moulagepickkit.ps1]
 # Mandelkraft - volet 80 - kit 7995/8000 - lot 800
-# Fiche : metier moulagepick : Lunetiers de traverse : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80
+# Fiche : metier moulagepick : Moulages d atelier : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : MOULAGEPICKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/moulage/moulagepick.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -90342,7 +90342,7 @@ $NomFiche = "docs/fiches/moulagepick.md"
 Write-Host "== build moulagepickkit (kit 7995/8000, volet 80, lot 800, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale moulagepick : metier moulagepick : Lunetiers de traverse : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80
+# IA locale moulagepick : metier moulagepick : Moulages d atelier : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulagepickkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulagepick.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -90450,7 +90450,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulagepickkit volet 80 lot 800 ver 8994")
-	lignes.append("resume : metier moulagepick : Lunetiers de traverse : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulagepick : Moulages d atelier : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulagepick.gd")
 	lignes.append("commande : /moulagepick")
 	return str(String.chr(10)).join(lignes)
@@ -90736,7 +90736,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit moulagepickkit volet 80 lot 800`nresume : metier moulagepick : Lunetiers de traverse : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagepick.gd`nversion : 8994`n"
+$TxtFiche = "kit moulagepickkit volet 80 lot 800`nresume : metier moulagepick : Moulages d atelier : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulagepick.gd`nversion : 8994`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7995 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -90744,7 +90744,7 @@ Write-Host "OK kit 7995 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets G
 
 [START/build_mandelkraft_moulageplankkit.ps1]
 # Mandelkraft - volet 80 - kit 7991/8000 - lot 800
-# Fiche : metier moulageplank : Lunetiers de traverse : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80
+# Fiche : metier moulageplank : Moulages d atelier : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : MOULAGEPLANKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/moulage/moulageplank.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -90780,7 +90780,7 @@ $NomFiche = "docs/fiches/moulageplank.md"
 Write-Host "== build moulageplankkit (kit 7991/8000, volet 80, lot 800, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale moulageplank : metier moulageplank : Lunetiers de traverse : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80
+# IA locale moulageplank : metier moulageplank : Moulages d atelier : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulageplankkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulageplank.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -90888,7 +90888,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulageplankkit volet 80 lot 800 ver 8990")
-	lignes.append("resume : metier moulageplank : Lunetiers de traverse : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulageplank : Moulages d atelier : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulageplank.gd")
 	lignes.append("commande : /moulageplank")
 	return str(String.chr(10)).join(lignes)
@@ -91174,7 +91174,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit moulageplankkit volet 80 lot 800`nresume : metier moulageplank : Lunetiers de traverse : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulageplank.gd`nversion : 8990`n"
+$TxtFiche = "kit moulageplankkit volet 80 lot 800`nresume : metier moulageplank : Moulages d atelier : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulageplank.gd`nversion : 8990`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7991 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

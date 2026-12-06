@@ -35936,7 +35936,7 @@ Write-Host "monolithe pilgrimsealkit termine : pilgrimsealkit r3 5500 (kit 4501,
 # Mandelkraft - volet 81 - kit 8027/9000 - lot 803
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/piment/pimentdrill.gd
-# Metier : metier pimentdrill : Outardes de steppe : exercice complet de bout en bout avec rapport pour la famille piment, acteur direct du volet 81
+# Metier : metier pimentdrill : Piments de garde : exercice complet de bout en bout avec rapport pour la famille piment, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -35969,7 +35969,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=803`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9026`n"
-$FicheTxt = $FicheTxt + "resume=metier pimentdrill : Outardes de steppe : exercice complet de bout en bout avec rapport pour la famille piment, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier pimentdrill : Piments de garde : exercice complet de bout en bout avec rapport pour la famille piment, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/pimentdrill.md" -Contenu ("fiche pimentdrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -36344,7 +36344,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/pimentdrill_verdicts.txt
 # note r3 13 : volet 81, lot 803, kit 8027, den 9000, ver 9026, mf PIMENTDRILLKIT
-# note r3 14 : metier metier pimentdrill : Outardes de steppe : exercice complet de bout en bout avec rapport pour la famille piment, acteur direct du volet 81
+# note r3 14 : metier metier pimentdrill : Piments de garde : exercice complet de bout en bout avec rapport pour la famille piment, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -36450,7 +36450,7 @@ Write-Host "monolithe pimentdrillkit termine : pimentdrillkit r3 9026 (kit 8027,
 # Mandelkraft - volet 81 - kit 8023/9000 - lot 803
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/piment/pimentfold.gd
-# Metier : metier pimentfold : Outardes de steppe : pliage de cas identiques avec consommation pour la famille piment, acteur direct du volet 81
+# Metier : metier pimentfold : Piments de garde : pliage de cas identiques avec consommation pour la famille piment, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -36483,7 +36483,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=803`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9022`n"
-$FicheTxt = $FicheTxt + "resume=metier pimentfold : Outardes de steppe : pliage de cas identiques avec consommation pour la famille piment, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier pimentfold : Piments de garde : pliage de cas identiques avec consommation pour la famille piment, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/pimentfold.md" -Contenu ("fiche pimentfoldkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -36858,7 +36858,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/pimentfold_verdicts.txt
 # note r3 13 : volet 81, lot 803, kit 8023, den 9000, ver 9022, mf PIMENTFOLDKIT
-# note r3 14 : metier metier pimentfold : Outardes de steppe : pliage de cas identiques avec consommation pour la famille piment, acteur direct du volet 81
+# note r3 14 : metier metier pimentfold : Piments de garde : pliage de cas identiques avec consommation pour la famille piment, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -36964,7 +36964,7 @@ Write-Host "monolithe pimentfoldkit termine : pimentfoldkit r3 9022 (kit 8023, l
 # Mandelkraft - volet 81 - kit 8030/9000 - lot 803
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/piment/pimentgate.gd
-# Metier : metier pimentgate : Outardes de steppe : porte d acces avec erreurs explicites et reprise a la barre pour la famille piment, acteur direct du volet 81
+# Metier : metier pimentgate : Piments de garde : porte d acces avec erreurs explicites et reprise a la barre pour la famille piment, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -36997,7 +36997,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=803`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9029`n"
-$FicheTxt = $FicheTxt + "resume=metier pimentgate : Outardes de steppe : porte d acces avec erreurs explicites et reprise a la barre pour la famille piment, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier pimentgate : Piments de garde : porte d acces avec erreurs explicites et reprise a la barre pour la famille piment, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/pimentgate.md" -Contenu ("fiche pimentgatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -37372,7 +37372,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/pimentgate_verdicts.txt
 # note r3 13 : volet 81, lot 803, kit 8030, den 9000, ver 9029, mf PIMENTGATEKIT
-# note r3 14 : metier metier pimentgate : Outardes de steppe : porte d acces avec erreurs explicites et reprise a la barre pour la famille piment, acteur direct du volet 81
+# note r3 14 : metier metier pimentgate : Piments de garde : porte d acces avec erreurs explicites et reprise a la barre pour la famille piment, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -37478,7 +37478,7 @@ Write-Host "monolithe pimentgatekit termine : pimentgatekit r3 9029 (kit 8030, l
 # Mandelkraft - volet 81 - kit 8025/9000 - lot 803
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/piment/pimentguard.gd
-# Metier : metier pimentguard : Outardes de steppe : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81
+# Metier : metier pimentguard : Piments de garde : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -37511,7 +37511,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=803`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9024`n"
-$FicheTxt = $FicheTxt + "resume=metier pimentguard : Outardes de steppe : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier pimentguard : Piments de garde : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/pimentguard.md" -Contenu ("fiche pimentguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -37886,7 +37886,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/pimentguard_verdicts.txt
 # note r3 13 : volet 81, lot 803, kit 8025, den 9000, ver 9024, mf PIMENTGUARDKIT
-# note r3 14 : metier metier pimentguard : Outardes de steppe : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81
+# note r3 14 : metier metier pimentguard : Piments de garde : sentinelle a seuils avec reprise mesuree pour la famille piment, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -37992,7 +37992,7 @@ Write-Host "monolithe pimentguardkit termine : pimentguardkit r3 9024 (kit 8025,
 # Mandelkraft - volet 81 - kit 8026/9000 - lot 803
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/piment/pimentledger.gd
-# Metier : metier pimentledger : Outardes de steppe : etat des evenements horodate pour la famille piment, acteur direct du volet 81
+# Metier : metier pimentledger : Piments de garde : etat des evenements horodate pour la famille piment, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -38025,7 +38025,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=803`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9025`n"
-$FicheTxt = $FicheTxt + "resume=metier pimentledger : Outardes de steppe : etat des evenements horodate pour la famille piment, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier pimentledger : Piments de garde : etat des evenements horodate pour la famille piment, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/pimentledger.md" -Contenu ("fiche pimentledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -38400,7 +38400,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/pimentledger_verdicts.txt
 # note r3 13 : volet 81, lot 803, kit 8026, den 9000, ver 9025, mf PIMENTLEDGERKIT
-# note r3 14 : metier metier pimentledger : Outardes de steppe : etat des evenements horodate pour la famille piment, acteur direct du volet 81
+# note r3 14 : metier metier pimentledger : Piments de garde : etat des evenements horodate pour la famille piment, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -38506,7 +38506,7 @@ Write-Host "monolithe pimentledgerkit termine : pimentledgerkit r3 9025 (kit 802
 # Mandelkraft - volet 81 - kit 8021/9000 - lot 803
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/piment/pimentlog.gd
-# Metier : metier pimentlog : Outardes de steppe : journal avec rotation et lecture rejouable pour la famille piment, acteur direct du volet 81
+# Metier : metier pimentlog : Piments de garde : journal avec rotation et lecture rejouable pour la famille piment, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -38539,7 +38539,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=803`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9020`n"
-$FicheTxt = $FicheTxt + "resume=metier pimentlog : Outardes de steppe : journal avec rotation et lecture rejouable pour la famille piment, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier pimentlog : Piments de garde : journal avec rotation et lecture rejouable pour la famille piment, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/pimentlog.md" -Contenu ("fiche pimentlogkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -38914,7 +38914,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/pimentlog_verdicts.txt
 # note r3 13 : volet 81, lot 803, kit 8021, den 9000, ver 9020, mf PIMENTLOGKIT
-# note r3 14 : metier metier pimentlog : Outardes de steppe : journal avec rotation et lecture rejouable pour la famille piment, acteur direct du volet 81
+# note r3 14 : metier metier pimentlog : Piments de garde : journal avec rotation et lecture rejouable pour la famille piment, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -39020,7 +39020,7 @@ Write-Host "monolithe pimentlogkit termine : pimentlogkit r3 9020 (kit 8021, lot
 # Mandelkraft - volet 81 - kit 8024/9000 - lot 803
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/piment/pimentmark.gd
-# Metier : metier pimentmark : Outardes de steppe : marqueur et recherche rapide par empreinte pour la famille piment, acteur direct du volet 81
+# Metier : metier pimentmark : Piments de garde : marqueur et recherche rapide par empreinte pour la famille piment, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -39053,7 +39053,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=803`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9023`n"
-$FicheTxt = $FicheTxt + "resume=metier pimentmark : Outardes de steppe : marqueur et recherche rapide par empreinte pour la famille piment, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier pimentmark : Piments de garde : marqueur et recherche rapide par empreinte pour la famille piment, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/pimentmark.md" -Contenu ("fiche pimentmarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -39428,7 +39428,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/pimentmark_verdicts.txt
 # note r3 13 : volet 81, lot 803, kit 8024, den 9000, ver 9023, mf PIMENTMARKKIT
-# note r3 14 : metier metier pimentmark : Outardes de steppe : marqueur et recherche rapide par empreinte pour la famille piment, acteur direct du volet 81
+# note r3 14 : metier metier pimentmark : Piments de garde : marqueur et recherche rapide par empreinte pour la famille piment, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -39534,7 +39534,7 @@ Write-Host "monolithe pimentmarkkit termine : pimentmarkkit r3 9023 (kit 8024, l
 # Mandelkraft - volet 81 - kit 8022/9000 - lot 803
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/piment/pimentpick.gd
-# Metier : metier pimentpick : Outardes de steppe : echantillonneur selectif pondere pour la famille piment, acteur direct du volet 81
+# Metier : metier pimentpick : Piments de garde : echantillonneur selectif pondere pour la famille piment, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -39567,7 +39567,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=803`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9021`n"
-$FicheTxt = $FicheTxt + "resume=metier pimentpick : Outardes de steppe : echantillonneur selectif pondere pour la famille piment, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier pimentpick : Piments de garde : echantillonneur selectif pondere pour la famille piment, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/pimentpick.md" -Contenu ("fiche pimentpickkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -39942,7 +39942,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/pimentpick_verdicts.txt
 # note r3 13 : volet 81, lot 803, kit 8022, den 9000, ver 9021, mf PIMENTPICKKIT
-# note r3 14 : metier metier pimentpick : Outardes de steppe : echantillonneur selectif pondere pour la famille piment, acteur direct du volet 81
+# note r3 14 : metier metier pimentpick : Piments de garde : echantillonneur selectif pondere pour la famille piment, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -40048,7 +40048,7 @@ Write-Host "monolithe pimentpickkit termine : pimentpickkit r3 9021 (kit 8022, l
 # Mandelkraft - volet 81 - kit 8028/9000 - lot 803
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/piment/pimentplank.gd
-# Metier : metier pimentplank : Outardes de steppe : cadre de resultats planifies et revus pour la famille piment, acteur direct du volet 81
+# Metier : metier pimentplank : Piments de garde : cadre de resultats planifies et revus pour la famille piment, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -40081,7 +40081,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=803`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9027`n"
-$FicheTxt = $FicheTxt + "resume=metier pimentplank : Outardes de steppe : cadre de resultats planifies et revus pour la famille piment, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier pimentplank : Piments de garde : cadre de resultats planifies et revus pour la famille piment, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/pimentplank.md" -Contenu ("fiche pimentplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -40456,7 +40456,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/pimentplank_verdicts.txt
 # note r3 13 : volet 81, lot 803, kit 8028, den 9000, ver 9027, mf PIMENTPLANKKIT
-# note r3 14 : metier metier pimentplank : Outardes de steppe : cadre de resultats planifies et revus pour la famille piment, acteur direct du volet 81
+# note r3 14 : metier metier pimentplank : Piments de garde : cadre de resultats planifies et revus pour la famille piment, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -40562,7 +40562,7 @@ Write-Host "monolithe pimentplankkit termine : pimentplankkit r3 9027 (kit 8028,
 # Mandelkraft - volet 81 - kit 8029/9000 - lot 803
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/piment/pimentseal.gd
-# Metier : metier pimentseal : Outardes de steppe : registre canonique signe pour la famille piment, acteur direct du volet 81
+# Metier : metier pimentseal : Piments de garde : registre canonique signe pour la famille piment, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -40595,7 +40595,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=803`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9028`n"
-$FicheTxt = $FicheTxt + "resume=metier pimentseal : Outardes de steppe : registre canonique signe pour la famille piment, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier pimentseal : Piments de garde : registre canonique signe pour la famille piment, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/pimentseal.md" -Contenu ("fiche pimentsealkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -40970,7 +40970,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/pimentseal_verdicts.txt
 # note r3 13 : volet 81, lot 803, kit 8029, den 9000, ver 9028, mf PIMENTSEALKIT
-# note r3 14 : metier metier pimentseal : Outardes de steppe : registre canonique signe pour la famille piment, acteur direct du volet 81
+# note r3 14 : metier metier pimentseal : Piments de garde : registre canonique signe pour la famille piment, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

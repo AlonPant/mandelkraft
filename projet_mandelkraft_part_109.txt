@@ -59242,7 +59242,7 @@ exit 0
 # Mandelkraft - volet 81 - kit 8100/9000 - lot 810
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/wavellit/wavellitdrill.gd
-# Metier : metier wavellitdrill : Vannerons de vanne : exercice complet de bout en bout avec rapport pour la famille wavellit, acteur direct du volet 81
+# Metier : metier wavellitdrill : Wavellites de gisement : exercice complet de bout en bout avec rapport pour la famille wavellit, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -59275,7 +59275,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=810`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9099`n"
-$FicheTxt = $FicheTxt + "resume=metier wavellitdrill : Vannerons de vanne : exercice complet de bout en bout avec rapport pour la famille wavellit, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier wavellitdrill : Wavellites de gisement : exercice complet de bout en bout avec rapport pour la famille wavellit, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/wavellitdrill.md" -Contenu ("fiche wavellitdrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -59650,7 +59650,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/wavellitdrill_verdicts.txt
 # note r3 13 : volet 81, lot 810, kit 8100, den 9000, ver 9099, mf WAVELLITDRILLKIT
-# note r3 14 : metier metier wavellitdrill : Vannerons de vanne : exercice complet de bout en bout avec rapport pour la famille wavellit, acteur direct du volet 81
+# note r3 14 : metier metier wavellitdrill : Wavellites de gisement : exercice complet de bout en bout avec rapport pour la famille wavellit, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -59756,7 +59756,7 @@ Write-Host "monolithe wavellitdrillkit termine : wavellitdrillkit r3 9099 (kit 8
 # Mandelkraft - volet 81 - kit 8096/9000 - lot 810
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/wavellit/wavellitfold.gd
-# Metier : metier wavellitfold : Vannerons de vanne : pliage de cas identiques avec consommation pour la famille wavellit, acteur direct du volet 81
+# Metier : metier wavellitfold : Wavellites de gisement : pliage de cas identiques avec consommation pour la famille wavellit, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -59789,7 +59789,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=810`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9095`n"
-$FicheTxt = $FicheTxt + "resume=metier wavellitfold : Vannerons de vanne : pliage de cas identiques avec consommation pour la famille wavellit, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier wavellitfold : Wavellites de gisement : pliage de cas identiques avec consommation pour la famille wavellit, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/wavellitfold.md" -Contenu ("fiche wavellitfoldkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -60164,7 +60164,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/wavellitfold_verdicts.txt
 # note r3 13 : volet 81, lot 810, kit 8096, den 9000, ver 9095, mf WAVELLITFOLDKIT
-# note r3 14 : metier metier wavellitfold : Vannerons de vanne : pliage de cas identiques avec consommation pour la famille wavellit, acteur direct du volet 81
+# note r3 14 : metier metier wavellitfold : Wavellites de gisement : pliage de cas identiques avec consommation pour la famille wavellit, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -60270,7 +60270,7 @@ Write-Host "monolithe wavellitfoldkit termine : wavellitfoldkit r3 9095 (kit 809
 # Mandelkraft - volet 81 - kit 8093/9000 - lot 810
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/wavellit/wavellitgate.gd
-# Metier : metier wavellitgate : Vannerons de vanne : porte d acces avec erreurs explicites et reprise a la barre pour la famille wavellit, acteur direct du volet 81
+# Metier : metier wavellitgate : Wavellites de gisement : porte d acces avec erreurs explicites et reprise a la barre pour la famille wavellit, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -60303,7 +60303,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=810`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9092`n"
-$FicheTxt = $FicheTxt + "resume=metier wavellitgate : Vannerons de vanne : porte d acces avec erreurs explicites et reprise a la barre pour la famille wavellit, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier wavellitgate : Wavellites de gisement : porte d acces avec erreurs explicites et reprise a la barre pour la famille wavellit, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/wavellitgate.md" -Contenu ("fiche wavellitgatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -60678,7 +60678,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/wavellitgate_verdicts.txt
 # note r3 13 : volet 81, lot 810, kit 8093, den 9000, ver 9092, mf WAVELLITGATEKIT
-# note r3 14 : metier metier wavellitgate : Vannerons de vanne : porte d acces avec erreurs explicites et reprise a la barre pour la famille wavellit, acteur direct du volet 81
+# note r3 14 : metier metier wavellitgate : Wavellites de gisement : porte d acces avec erreurs explicites et reprise a la barre pour la famille wavellit, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -60784,7 +60784,7 @@ Write-Host "monolithe wavellitgatekit termine : wavellitgatekit r3 9092 (kit 809
 # Mandelkraft - volet 81 - kit 8098/9000 - lot 810
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/wavellit/wavellitguard.gd
-# Metier : metier wavellitguard : Vannerons de vanne : sentinelle a seuils avec reprise mesuree pour la famille wavellit, acteur direct du volet 81
+# Metier : metier wavellitguard : Wavellites de gisement : sentinelle a seuils avec reprise mesuree pour la famille wavellit, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -60817,7 +60817,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=810`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9097`n"
-$FicheTxt = $FicheTxt + "resume=metier wavellitguard : Vannerons de vanne : sentinelle a seuils avec reprise mesuree pour la famille wavellit, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier wavellitguard : Wavellites de gisement : sentinelle a seuils avec reprise mesuree pour la famille wavellit, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/wavellitguard.md" -Contenu ("fiche wavellitguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -61192,7 +61192,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/wavellitguard_verdicts.txt
 # note r3 13 : volet 81, lot 810, kit 8098, den 9000, ver 9097, mf WAVELLITGUARDKIT
-# note r3 14 : metier metier wavellitguard : Vannerons de vanne : sentinelle a seuils avec reprise mesuree pour la famille wavellit, acteur direct du volet 81
+# note r3 14 : metier metier wavellitguard : Wavellites de gisement : sentinelle a seuils avec reprise mesuree pour la famille wavellit, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -61298,7 +61298,7 @@ Write-Host "monolithe wavellitguardkit termine : wavellitguardkit r3 9097 (kit 8
 # Mandelkraft - volet 81 - kit 8099/9000 - lot 810
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/wavellit/wavellitledger.gd
-# Metier : metier wavellitledger : Vannerons de vanne : etat des evenements horodate pour la famille wavellit, acteur direct du volet 81
+# Metier : metier wavellitledger : Wavellites de gisement : etat des evenements horodate pour la famille wavellit, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -61331,7 +61331,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=810`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9098`n"
-$FicheTxt = $FicheTxt + "resume=metier wavellitledger : Vannerons de vanne : etat des evenements horodate pour la famille wavellit, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier wavellitledger : Wavellites de gisement : etat des evenements horodate pour la famille wavellit, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/wavellitledger.md" -Contenu ("fiche wavellitledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -61706,7 +61706,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/wavellitledger_verdicts.txt
 # note r3 13 : volet 81, lot 810, kit 8099, den 9000, ver 9098, mf WAVELLITLEDGERKIT
-# note r3 14 : metier metier wavellitledger : Vannerons de vanne : etat des evenements horodate pour la famille wavellit, acteur direct du volet 81
+# note r3 14 : metier metier wavellitledger : Wavellites de gisement : etat des evenements horodate pour la famille wavellit, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -61812,7 +61812,7 @@ Write-Host "monolithe wavellitledgerkit termine : wavellitledgerkit r3 9098 (kit
 # Mandelkraft - volet 81 - kit 8094/9000 - lot 810
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/wavellit/wavellitlog.gd
-# Metier : metier wavellitlog : Vannerons de vanne : journal avec rotation et lecture rejouable pour la famille wavellit, acteur direct du volet 81
+# Metier : metier wavellitlog : Wavellites de gisement : journal avec rotation et lecture rejouable pour la famille wavellit, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -61845,7 +61845,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=810`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9093`n"
-$FicheTxt = $FicheTxt + "resume=metier wavellitlog : Vannerons de vanne : journal avec rotation et lecture rejouable pour la famille wavellit, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier wavellitlog : Wavellites de gisement : journal avec rotation et lecture rejouable pour la famille wavellit, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/wavellitlog.md" -Contenu ("fiche wavellitlogkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -62220,7 +62220,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/wavellitlog_verdicts.txt
 # note r3 13 : volet 81, lot 810, kit 8094, den 9000, ver 9093, mf WAVELLITLOGKIT
-# note r3 14 : metier metier wavellitlog : Vannerons de vanne : journal avec rotation et lecture rejouable pour la famille wavellit, acteur direct du volet 81
+# note r3 14 : metier metier wavellitlog : Wavellites de gisement : journal avec rotation et lecture rejouable pour la famille wavellit, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -62326,7 +62326,7 @@ Write-Host "monolithe wavellitlogkit termine : wavellitlogkit r3 9093 (kit 8094,
 # Mandelkraft - volet 81 - kit 8097/9000 - lot 810
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/wavellit/wavellitmark.gd
-# Metier : metier wavellitmark : Vannerons de vanne : marqueur et recherche rapide par empreinte pour la famille wavellit, acteur direct du volet 81
+# Metier : metier wavellitmark : Wavellites de gisement : marqueur et recherche rapide par empreinte pour la famille wavellit, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -62359,7 +62359,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=810`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9096`n"
-$FicheTxt = $FicheTxt + "resume=metier wavellitmark : Vannerons de vanne : marqueur et recherche rapide par empreinte pour la famille wavellit, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier wavellitmark : Wavellites de gisement : marqueur et recherche rapide par empreinte pour la famille wavellit, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/wavellitmark.md" -Contenu ("fiche wavellitmarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -62734,7 +62734,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/wavellitmark_verdicts.txt
 # note r3 13 : volet 81, lot 810, kit 8097, den 9000, ver 9096, mf WAVELLITMARKKIT
-# note r3 14 : metier metier wavellitmark : Vannerons de vanne : marqueur et recherche rapide par empreinte pour la famille wavellit, acteur direct du volet 81
+# note r3 14 : metier metier wavellitmark : Wavellites de gisement : marqueur et recherche rapide par empreinte pour la famille wavellit, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -62840,7 +62840,7 @@ Write-Host "monolithe wavellitmarkkit termine : wavellitmarkkit r3 9096 (kit 809
 # Mandelkraft - volet 81 - kit 8095/9000 - lot 810
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/wavellit/wavellitpick.gd
-# Metier : metier wavellitpick : Vannerons de vanne : echantillonneur selectif pondere pour la famille wavellit, acteur direct du volet 81
+# Metier : metier wavellitpick : Wavellites de gisement : echantillonneur selectif pondere pour la famille wavellit, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -62873,7 +62873,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=810`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9094`n"
-$FicheTxt = $FicheTxt + "resume=metier wavellitpick : Vannerons de vanne : echantillonneur selectif pondere pour la famille wavellit, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier wavellitpick : Wavellites de gisement : echantillonneur selectif pondere pour la famille wavellit, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/wavellitpick.md" -Contenu ("fiche wavellitpickkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -63248,7 +63248,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/wavellitpick_verdicts.txt
 # note r3 13 : volet 81, lot 810, kit 8095, den 9000, ver 9094, mf WAVELLITPICKKIT
-# note r3 14 : metier metier wavellitpick : Vannerons de vanne : echantillonneur selectif pondere pour la famille wavellit, acteur direct du volet 81
+# note r3 14 : metier metier wavellitpick : Wavellites de gisement : echantillonneur selectif pondere pour la famille wavellit, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -63354,7 +63354,7 @@ Write-Host "monolithe wavellitpickkit termine : wavellitpickkit r3 9094 (kit 809
 # Mandelkraft - volet 81 - kit 8091/9000 - lot 810
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/wavellit/wavellitplank.gd
-# Metier : metier wavellitplank : Vannerons de vanne : cadre de resultats planifies et revus pour la famille wavellit, acteur direct du volet 81
+# Metier : metier wavellitplank : Wavellites de gisement : cadre de resultats planifies et revus pour la famille wavellit, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -63387,7 +63387,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=810`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9090`n"
-$FicheTxt = $FicheTxt + "resume=metier wavellitplank : Vannerons de vanne : cadre de resultats planifies et revus pour la famille wavellit, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier wavellitplank : Wavellites de gisement : cadre de resultats planifies et revus pour la famille wavellit, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/wavellitplank.md" -Contenu ("fiche wavellitplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -63762,7 +63762,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/wavellitplank_verdicts.txt
 # note r3 13 : volet 81, lot 810, kit 8091, den 9000, ver 9090, mf WAVELLITPLANKKIT
-# note r3 14 : metier metier wavellitplank : Vannerons de vanne : cadre de resultats planifies et revus pour la famille wavellit, acteur direct du volet 81
+# note r3 14 : metier metier wavellitplank : Wavellites de gisement : cadre de resultats planifies et revus pour la famille wavellit, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -63868,7 +63868,7 @@ Write-Host "monolithe wavellitplankkit termine : wavellitplankkit r3 9090 (kit 8
 # Mandelkraft - volet 81 - kit 8092/9000 - lot 810
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/wavellit/wavellitseal.gd
-# Metier : metier wavellitseal : Vannerons de vanne : registre canonique signe pour la famille wavellit, acteur direct du volet 81
+# Metier : metier wavellitseal : Wavellites de gisement : registre canonique signe pour la famille wavellit, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -63901,7 +63901,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=810`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9091`n"
-$FicheTxt = $FicheTxt + "resume=metier wavellitseal : Vannerons de vanne : registre canonique signe pour la famille wavellit, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier wavellitseal : Wavellites de gisement : registre canonique signe pour la famille wavellit, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/wavellitseal.md" -Contenu ("fiche wavellitsealkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -64276,7 +64276,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/wavellitseal_verdicts.txt
 # note r3 13 : volet 81, lot 810, kit 8092, den 9000, ver 9091, mf WAVELLITSEALKIT
-# note r3 14 : metier metier wavellitseal : Vannerons de vanne : registre canonique signe pour la famille wavellit, acteur direct du volet 81
+# note r3 14 : metier metier wavellitseal : Wavellites de gisement : registre canonique signe pour la famille wavellit, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

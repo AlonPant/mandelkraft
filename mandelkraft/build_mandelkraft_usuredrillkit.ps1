@@ -1,7 +1,7 @@
 # Mandelkraft - volet 81 - kit 8072/9000 - lot 808
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/usure/usuredrill.gd
-# Metier : metier usuredrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81
+# Metier : metier usuredrill : Usures de mesure : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -34,7 +34,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=808`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9071`n"
-$FicheTxt = $FicheTxt + "resume=metier usuredrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier usuredrill : Usures de mesure : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/usuredrill.md" -Contenu ("fiche usuredrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -409,7 +409,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/usuredrill_verdicts.txt
 # note r3 13 : volet 81, lot 808, kit 8072, den 9000, ver 9071, mf USUREDRILLKIT
-# note r3 14 : metier metier usuredrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81
+# note r3 14 : metier metier usuredrill : Usures de mesure : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

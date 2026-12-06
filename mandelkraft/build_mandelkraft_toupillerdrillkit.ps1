@@ -1,7 +1,7 @@
 # Mandelkraft - volet 81 - kit 8063/9000 - lot 807
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/toupiller/toupillerdrill.gd
-# Metier : metier toupillerdrill : Sorbeeurs de passeur : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81
+# Metier : metier toupillerdrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -34,7 +34,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=807`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9062`n"
-$FicheTxt = $FicheTxt + "resume=metier toupillerdrill : Sorbeeurs de passeur : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier toupillerdrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/toupillerdrill.md" -Contenu ("fiche toupillerdrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -409,7 +409,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/toupillerdrill_verdicts.txt
 # note r3 13 : volet 81, lot 807, kit 8063, den 9000, ver 9062, mf TOUPILLERDRILLKIT
-# note r3 14 : metier metier toupillerdrill : Sorbeeurs de passeur : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81
+# note r3 14 : metier metier toupillerdrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille toupiller, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

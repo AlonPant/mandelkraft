@@ -56593,7 +56593,7 @@ Write-Host "OK kit 6292 r2 7000 : $nbTests tests, $St fonctions r2, $Lg octets G
 # Mandelkraft - volet 81 - kit 8054/9000 - lot 806
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/sorbeeur/sorbeeurdrill.gd
-# Metier : metier sorbeeurdrill : Ravelins d avant-pot : exercice complet de bout en bout avec rapport pour la famille sorbeeur, acteur direct du volet 81
+# Metier : metier sorbeeurdrill : Sorbeeurs de passeur : exercice complet de bout en bout avec rapport pour la famille sorbeeur, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -56626,7 +56626,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=806`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9053`n"
-$FicheTxt = $FicheTxt + "resume=metier sorbeeurdrill : Ravelins d avant-pot : exercice complet de bout en bout avec rapport pour la famille sorbeeur, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier sorbeeurdrill : Sorbeeurs de passeur : exercice complet de bout en bout avec rapport pour la famille sorbeeur, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/sorbeeurdrill.md" -Contenu ("fiche sorbeeurdrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -57001,7 +57001,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sorbeeurdrill_verdicts.txt
 # note r3 13 : volet 81, lot 806, kit 8054, den 9000, ver 9053, mf SORBEEURDRILLKIT
-# note r3 14 : metier metier sorbeeurdrill : Ravelins d avant-pot : exercice complet de bout en bout avec rapport pour la famille sorbeeur, acteur direct du volet 81
+# note r3 14 : metier metier sorbeeurdrill : Sorbeeurs de passeur : exercice complet de bout en bout avec rapport pour la famille sorbeeur, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -57107,7 +57107,7 @@ Write-Host "monolithe sorbeeurdrillkit termine : sorbeeurdrillkit r3 9053 (kit 8
 # Mandelkraft - volet 81 - kit 8060/9000 - lot 806
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/sorbeeur/sorbeeurfold.gd
-# Metier : metier sorbeeurfold : Ravelins d avant-pot : pliage de cas identiques avec consommation pour la famille sorbeeur, acteur direct du volet 81
+# Metier : metier sorbeeurfold : Sorbeeurs de passeur : pliage de cas identiques avec consommation pour la famille sorbeeur, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -57140,7 +57140,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=806`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9059`n"
-$FicheTxt = $FicheTxt + "resume=metier sorbeeurfold : Ravelins d avant-pot : pliage de cas identiques avec consommation pour la famille sorbeeur, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier sorbeeurfold : Sorbeeurs de passeur : pliage de cas identiques avec consommation pour la famille sorbeeur, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/sorbeeurfold.md" -Contenu ("fiche sorbeeurfoldkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -57515,7 +57515,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sorbeeurfold_verdicts.txt
 # note r3 13 : volet 81, lot 806, kit 8060, den 9000, ver 9059, mf SORBEEURFOLDKIT
-# note r3 14 : metier metier sorbeeurfold : Ravelins d avant-pot : pliage de cas identiques avec consommation pour la famille sorbeeur, acteur direct du volet 81
+# note r3 14 : metier metier sorbeeurfold : Sorbeeurs de passeur : pliage de cas identiques avec consommation pour la famille sorbeeur, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -57621,7 +57621,7 @@ Write-Host "monolithe sorbeeurfoldkit termine : sorbeeurfoldkit r3 9059 (kit 806
 # Mandelkraft - volet 81 - kit 8057/9000 - lot 806
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/sorbeeur/sorbeeurgate.gd
-# Metier : metier sorbeeurgate : Ravelins d avant-pot : porte d acces avec erreurs explicites et reprise a la barre pour la famille sorbeeur, acteur direct du volet 81
+# Metier : metier sorbeeurgate : Sorbeeurs de passeur : porte d acces avec erreurs explicites et reprise a la barre pour la famille sorbeeur, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -57654,7 +57654,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=806`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9056`n"
-$FicheTxt = $FicheTxt + "resume=metier sorbeeurgate : Ravelins d avant-pot : porte d acces avec erreurs explicites et reprise a la barre pour la famille sorbeeur, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier sorbeeurgate : Sorbeeurs de passeur : porte d acces avec erreurs explicites et reprise a la barre pour la famille sorbeeur, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/sorbeeurgate.md" -Contenu ("fiche sorbeeurgatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -58029,7 +58029,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sorbeeurgate_verdicts.txt
 # note r3 13 : volet 81, lot 806, kit 8057, den 9000, ver 9056, mf SORBEEURGATEKIT
-# note r3 14 : metier metier sorbeeurgate : Ravelins d avant-pot : porte d acces avec erreurs explicites et reprise a la barre pour la famille sorbeeur, acteur direct du volet 81
+# note r3 14 : metier metier sorbeeurgate : Sorbeeurs de passeur : porte d acces avec erreurs explicites et reprise a la barre pour la famille sorbeeur, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -58135,7 +58135,7 @@ Write-Host "monolithe sorbeeurgatekit termine : sorbeeurgatekit r3 9056 (kit 805
 # Mandelkraft - volet 81 - kit 8052/9000 - lot 806
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/sorbeeur/sorbeeurguard.gd
-# Metier : metier sorbeeurguard : Ravelins d avant-pot : sentinelle a seuils avec reprise mesuree pour la famille sorbeeur, acteur direct du volet 81
+# Metier : metier sorbeeurguard : Sorbeeurs de passeur : sentinelle a seuils avec reprise mesuree pour la famille sorbeeur, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -58168,7 +58168,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=806`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9051`n"
-$FicheTxt = $FicheTxt + "resume=metier sorbeeurguard : Ravelins d avant-pot : sentinelle a seuils avec reprise mesuree pour la famille sorbeeur, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier sorbeeurguard : Sorbeeurs de passeur : sentinelle a seuils avec reprise mesuree pour la famille sorbeeur, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/sorbeeurguard.md" -Contenu ("fiche sorbeeurguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -58543,7 +58543,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sorbeeurguard_verdicts.txt
 # note r3 13 : volet 81, lot 806, kit 8052, den 9000, ver 9051, mf SORBEEURGUARDKIT
-# note r3 14 : metier metier sorbeeurguard : Ravelins d avant-pot : sentinelle a seuils avec reprise mesuree pour la famille sorbeeur, acteur direct du volet 81
+# note r3 14 : metier metier sorbeeurguard : Sorbeeurs de passeur : sentinelle a seuils avec reprise mesuree pour la famille sorbeeur, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -58649,7 +58649,7 @@ Write-Host "monolithe sorbeeurguardkit termine : sorbeeurguardkit r3 9051 (kit 8
 # Mandelkraft - volet 81 - kit 8053/9000 - lot 806
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/sorbeeur/sorbeeurledger.gd
-# Metier : metier sorbeeurledger : Ravelins d avant-pot : etat des evenements horodate pour la famille sorbeeur, acteur direct du volet 81
+# Metier : metier sorbeeurledger : Sorbeeurs de passeur : etat des evenements horodate pour la famille sorbeeur, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -58682,7 +58682,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=806`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9052`n"
-$FicheTxt = $FicheTxt + "resume=metier sorbeeurledger : Ravelins d avant-pot : etat des evenements horodate pour la famille sorbeeur, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier sorbeeurledger : Sorbeeurs de passeur : etat des evenements horodate pour la famille sorbeeur, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/sorbeeurledger.md" -Contenu ("fiche sorbeeurledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -59057,7 +59057,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sorbeeurledger_verdicts.txt
 # note r3 13 : volet 81, lot 806, kit 8053, den 9000, ver 9052, mf SORBEEURLEDGERKIT
-# note r3 14 : metier metier sorbeeurledger : Ravelins d avant-pot : etat des evenements horodate pour la famille sorbeeur, acteur direct du volet 81
+# note r3 14 : metier metier sorbeeurledger : Sorbeeurs de passeur : etat des evenements horodate pour la famille sorbeeur, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -59163,7 +59163,7 @@ Write-Host "monolithe sorbeeurledgerkit termine : sorbeeurledgerkit r3 9052 (kit
 # Mandelkraft - volet 81 - kit 8058/9000 - lot 806
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/sorbeeur/sorbeeurlog.gd
-# Metier : metier sorbeeurlog : Ravelins d avant-pot : journal avec rotation et lecture rejouable pour la famille sorbeeur, acteur direct du volet 81
+# Metier : metier sorbeeurlog : Sorbeeurs de passeur : journal avec rotation et lecture rejouable pour la famille sorbeeur, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -59196,7 +59196,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=806`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9057`n"
-$FicheTxt = $FicheTxt + "resume=metier sorbeeurlog : Ravelins d avant-pot : journal avec rotation et lecture rejouable pour la famille sorbeeur, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier sorbeeurlog : Sorbeeurs de passeur : journal avec rotation et lecture rejouable pour la famille sorbeeur, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/sorbeeurlog.md" -Contenu ("fiche sorbeeurlogkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -59571,7 +59571,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sorbeeurlog_verdicts.txt
 # note r3 13 : volet 81, lot 806, kit 8058, den 9000, ver 9057, mf SORBEEURLOGKIT
-# note r3 14 : metier metier sorbeeurlog : Ravelins d avant-pot : journal avec rotation et lecture rejouable pour la famille sorbeeur, acteur direct du volet 81
+# note r3 14 : metier metier sorbeeurlog : Sorbeeurs de passeur : journal avec rotation et lecture rejouable pour la famille sorbeeur, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -59677,7 +59677,7 @@ Write-Host "monolithe sorbeeurlogkit termine : sorbeeurlogkit r3 9057 (kit 8058,
 # Mandelkraft - volet 81 - kit 8051/9000 - lot 806
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/sorbeeur/sorbeeurmark.gd
-# Metier : metier sorbeeurmark : Ravelins d avant-pot : marqueur et recherche rapide par empreinte pour la famille sorbeeur, acteur direct du volet 81
+# Metier : metier sorbeeurmark : Sorbeeurs de passeur : marqueur et recherche rapide par empreinte pour la famille sorbeeur, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -59710,7 +59710,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=806`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9050`n"
-$FicheTxt = $FicheTxt + "resume=metier sorbeeurmark : Ravelins d avant-pot : marqueur et recherche rapide par empreinte pour la famille sorbeeur, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier sorbeeurmark : Sorbeeurs de passeur : marqueur et recherche rapide par empreinte pour la famille sorbeeur, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/sorbeeurmark.md" -Contenu ("fiche sorbeeurmarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -60085,7 +60085,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sorbeeurmark_verdicts.txt
 # note r3 13 : volet 81, lot 806, kit 8051, den 9000, ver 9050, mf SORBEEURMARKKIT
-# note r3 14 : metier metier sorbeeurmark : Ravelins d avant-pot : marqueur et recherche rapide par empreinte pour la famille sorbeeur, acteur direct du volet 81
+# note r3 14 : metier metier sorbeeurmark : Sorbeeurs de passeur : marqueur et recherche rapide par empreinte pour la famille sorbeeur, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -60191,7 +60191,7 @@ Write-Host "monolithe sorbeeurmarkkit termine : sorbeeurmarkkit r3 9050 (kit 805
 # Mandelkraft - volet 81 - kit 8059/9000 - lot 806
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/sorbeeur/sorbeeurpick.gd
-# Metier : metier sorbeeurpick : Ravelins d avant-pot : echantillonneur selectif pondere pour la famille sorbeeur, acteur direct du volet 81
+# Metier : metier sorbeeurpick : Sorbeeurs de passeur : echantillonneur selectif pondere pour la famille sorbeeur, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -60224,7 +60224,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=806`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9058`n"
-$FicheTxt = $FicheTxt + "resume=metier sorbeeurpick : Ravelins d avant-pot : echantillonneur selectif pondere pour la famille sorbeeur, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier sorbeeurpick : Sorbeeurs de passeur : echantillonneur selectif pondere pour la famille sorbeeur, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/sorbeeurpick.md" -Contenu ("fiche sorbeeurpickkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -60599,7 +60599,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sorbeeurpick_verdicts.txt
 # note r3 13 : volet 81, lot 806, kit 8059, den 9000, ver 9058, mf SORBEEURPICKKIT
-# note r3 14 : metier metier sorbeeurpick : Ravelins d avant-pot : echantillonneur selectif pondere pour la famille sorbeeur, acteur direct du volet 81
+# note r3 14 : metier metier sorbeeurpick : Sorbeeurs de passeur : echantillonneur selectif pondere pour la famille sorbeeur, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -60705,7 +60705,7 @@ Write-Host "monolithe sorbeeurpickkit termine : sorbeeurpickkit r3 9058 (kit 805
 # Mandelkraft - volet 81 - kit 8055/9000 - lot 806
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/sorbeeur/sorbeeurplank.gd
-# Metier : metier sorbeeurplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81
+# Metier : metier sorbeeurplank : Sorbeeurs de passeur : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -60738,7 +60738,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=806`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9054`n"
-$FicheTxt = $FicheTxt + "resume=metier sorbeeurplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier sorbeeurplank : Sorbeeurs de passeur : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/sorbeeurplank.md" -Contenu ("fiche sorbeeurplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -61113,7 +61113,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sorbeeurplank_verdicts.txt
 # note r3 13 : volet 81, lot 806, kit 8055, den 9000, ver 9054, mf SORBEEURPLANKKIT
-# note r3 14 : metier metier sorbeeurplank : Ravelins d avant-pot : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81
+# note r3 14 : metier metier sorbeeurplank : Sorbeeurs de passeur : cadre de resultats planifies et revus pour la famille sorbeeur, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -61219,7 +61219,7 @@ Write-Host "monolithe sorbeeurplankkit termine : sorbeeurplankkit r3 9054 (kit 8
 # Mandelkraft - volet 81 - kit 8056/9000 - lot 806
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/sorbeeur/sorbeeurseal.gd
-# Metier : metier sorbeeurseal : Ravelins d avant-pot : registre canonique signe pour la famille sorbeeur, acteur direct du volet 81
+# Metier : metier sorbeeurseal : Sorbeeurs de passeur : registre canonique signe pour la famille sorbeeur, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -61252,7 +61252,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=806`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9055`n"
-$FicheTxt = $FicheTxt + "resume=metier sorbeeurseal : Ravelins d avant-pot : registre canonique signe pour la famille sorbeeur, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier sorbeeurseal : Sorbeeurs de passeur : registre canonique signe pour la famille sorbeeur, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/sorbeeurseal.md" -Contenu ("fiche sorbeeursealkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -61627,7 +61627,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/sorbeeurseal_verdicts.txt
 # note r3 13 : volet 81, lot 806, kit 8056, den 9000, ver 9055, mf SORBEEURSEALKIT
-# note r3 14 : metier metier sorbeeurseal : Ravelins d avant-pot : registre canonique signe pour la famille sorbeeur, acteur direct du volet 81
+# note r3 14 : metier metier sorbeeurseal : Sorbeeurs de passeur : registre canonique signe pour la famille sorbeeur, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier

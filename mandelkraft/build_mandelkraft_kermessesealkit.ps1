@@ -1,5 +1,5 @@
 # Mandelkraft - volet 80 - kit 7974/8000 - lot 798
-# Fiche : metier kermesseseal : Jaseurs de bosquet : registre canonique signe pour la famille kermesse, acteur direct du volet 80
+# Fiche : metier kermesseseal : Kermesses de porte : registre canonique signe pour la famille kermesse, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : KERMESSESEALKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/kermesse/kermesseseal.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -35,7 +35,7 @@ $NomFiche = "docs/fiches/kermesseseal.md"
 Write-Host "== build kermessesealkit (kit 7974/8000, volet 80, lot 798, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale kermesseseal : metier kermesseseal : Jaseurs de bosquet : registre canonique signe pour la famille kermesse, acteur direct du volet 80
+# IA locale kermesseseal : metier kermesseseal : Kermesses de porte : registre canonique signe pour la famille kermesse, acteur direct du volet 80
 # Script genere par build_mandelkraft_kermessesealkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/kermesse/kermesseseal.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -143,7 +143,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit kermessesealkit volet 80 lot 798 ver 8973")
-	lignes.append("resume : metier kermesseseal : Jaseurs de bosquet : registre canonique signe pour la famille kermesse, acteur direct du volet 80")
+	lignes.append("resume : metier kermesseseal : Kermesses de porte : registre canonique signe pour la famille kermesse, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/kermesse/kermesseseal.gd")
 	lignes.append("commande : /kermesseseal")
 	return str(String.chr(10)).join(lignes)
@@ -429,7 +429,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit kermessesealkit volet 80 lot 798`nresume : metier kermesseseal : Jaseurs de bosquet : registre canonique signe pour la famille kermesse, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/kermesse/kermesseseal.gd`nversion : 8973`n"
+$TxtFiche = "kit kermessesealkit volet 80 lot 798`nresume : metier kermesseseal : Kermesses de porte : registre canonique signe pour la famille kermesse, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/kermesse/kermesseseal.gd`nversion : 8973`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7974 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build

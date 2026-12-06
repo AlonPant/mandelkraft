@@ -201,7 +201,7 @@ build_mandelkraft_nasiquefoldkit.ps1 : lignes 92133 a 92569
 
 [START/build_mandelkraft_moulagesealkit.ps1]
 # Mandelkraft - volet 80 - kit 7992/8000 - lot 800
-# Fiche : metier moulageseal : Lunetiers de traverse : registre canonique signe pour la famille moulage, acteur direct du volet 80
+# Fiche : metier moulageseal : Moulages d atelier : registre canonique signe pour la famille moulage, acteur direct du volet 80
 # Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
 # Endnote r2 : MOULAGESEALKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/moulage/moulageseal.gd sans double addons/mandelkrafter/ai/kits/
 Set-StrictMode -Version Latest
@@ -237,7 +237,7 @@ $NomFiche = "docs/fiches/moulageseal.md"
 Write-Host "== build moulagesealkit (kit 7992/8000, volet 80, lot 800, r2 8000) =="
 New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
 $Gd = @'
-# IA locale moulageseal : metier moulageseal : Lunetiers de traverse : registre canonique signe pour la famille moulage, acteur direct du volet 80
+# IA locale moulageseal : metier moulageseal : Moulages d atelier : registre canonique signe pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulagesealkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulageseal.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -345,7 +345,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulagesealkit volet 80 lot 800 ver 8991")
-	lignes.append("resume : metier moulageseal : Lunetiers de traverse : registre canonique signe pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulageseal : Moulages d atelier : registre canonique signe pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulageseal.gd")
 	lignes.append("commande : /moulageseal")
 	return str(String.chr(10)).join(lignes)
@@ -631,7 +631,7 @@ return $Compte
 }
 $St = statistiques -Code $Gd
 $Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit moulagesealkit volet 80 lot 800`nresume : metier moulageseal : Lunetiers de traverse : registre canonique signe pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulageseal.gd`nversion : 8991`n"
+$TxtFiche = "kit moulagesealkit volet 80 lot 800`nresume : metier moulageseal : Moulages d atelier : registre canonique signe pour la famille moulage, acteur direct du volet 80`nchemin : addons/mandelkrafter/ai/kits/moulage/moulageseal.gd`nversion : 8991`n"
 Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 7992 r2 8000 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
@@ -62294,7 +62294,7 @@ Write-Host "monolithe myrtillesealkit termine : myrtillesealkit r3 11900 (kit 10
 # Mandelkraft - volet 81 - kit 8009/9000 - lot 801
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/nacare/nacaredrill.gd
-# Metier : metier nacaredrill : Moulages d atelier : exercice complet de bout en bout avec rapport pour la famille nacare, acteur direct du volet 81
+# Metier : metier nacaredrill : Nacares de coquillage : exercice complet de bout en bout avec rapport pour la famille nacare, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -62327,7 +62327,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=801`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9008`n"
-$FicheTxt = $FicheTxt + "resume=metier nacaredrill : Moulages d atelier : exercice complet de bout en bout avec rapport pour la famille nacare, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier nacaredrill : Nacares de coquillage : exercice complet de bout en bout avec rapport pour la famille nacare, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/nacaredrill.md" -Contenu ("fiche nacaredrillkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -62702,7 +62702,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/nacaredrill_verdicts.txt
 # note r3 13 : volet 81, lot 801, kit 8009, den 9000, ver 9008, mf NACAREDRILLKIT
-# note r3 14 : metier metier nacaredrill : Moulages d atelier : exercice complet de bout en bout avec rapport pour la famille nacare, acteur direct du volet 81
+# note r3 14 : metier metier nacaredrill : Nacares de coquillage : exercice complet de bout en bout avec rapport pour la famille nacare, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -62808,7 +62808,7 @@ Write-Host "monolithe nacaredrillkit termine : nacaredrillkit r3 9008 (kit 8009,
 # Mandelkraft - volet 81 - kit 8005/9000 - lot 801
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/nacare/nacarefold.gd
-# Metier : metier nacarefold : Moulages d atelier : pliage de cas identiques avec consommation pour la famille nacare, acteur direct du volet 81
+# Metier : metier nacarefold : Nacares de coquillage : pliage de cas identiques avec consommation pour la famille nacare, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -62841,7 +62841,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=801`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9004`n"
-$FicheTxt = $FicheTxt + "resume=metier nacarefold : Moulages d atelier : pliage de cas identiques avec consommation pour la famille nacare, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier nacarefold : Nacares de coquillage : pliage de cas identiques avec consommation pour la famille nacare, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/nacarefold.md" -Contenu ("fiche nacarefoldkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -63216,7 +63216,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/nacarefold_verdicts.txt
 # note r3 13 : volet 81, lot 801, kit 8005, den 9000, ver 9004, mf NACAREFOLDKIT
-# note r3 14 : metier metier nacarefold : Moulages d atelier : pliage de cas identiques avec consommation pour la famille nacare, acteur direct du volet 81
+# note r3 14 : metier metier nacarefold : Nacares de coquillage : pliage de cas identiques avec consommation pour la famille nacare, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -63322,7 +63322,7 @@ Write-Host "monolithe nacarefoldkit termine : nacarefoldkit r3 9004 (kit 8005, l
 # Mandelkraft - volet 81 - kit 8002/9000 - lot 801
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/nacare/nacaregate.gd
-# Metier : metier nacaregate : Moulages d atelier : porte d acces avec erreurs explicites et reprise a la barre pour la famille nacare, acteur direct du volet 81
+# Metier : metier nacaregate : Nacares de coquillage : porte d acces avec erreurs explicites et reprise a la barre pour la famille nacare, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -63355,7 +63355,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=801`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9001`n"
-$FicheTxt = $FicheTxt + "resume=metier nacaregate : Moulages d atelier : porte d acces avec erreurs explicites et reprise a la barre pour la famille nacare, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier nacaregate : Nacares de coquillage : porte d acces avec erreurs explicites et reprise a la barre pour la famille nacare, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/nacaregate.md" -Contenu ("fiche nacaregatekit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -63730,7 +63730,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/nacaregate_verdicts.txt
 # note r3 13 : volet 81, lot 801, kit 8002, den 9000, ver 9001, mf NACAREGATEKIT
-# note r3 14 : metier metier nacaregate : Moulages d atelier : porte d acces avec erreurs explicites et reprise a la barre pour la famille nacare, acteur direct du volet 81
+# note r3 14 : metier metier nacaregate : Nacares de coquillage : porte d acces avec erreurs explicites et reprise a la barre pour la famille nacare, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -63836,7 +63836,7 @@ Write-Host "monolithe nacaregatekit termine : nacaregatekit r3 9001 (kit 8002, l
 # Mandelkraft - volet 81 - kit 8007/9000 - lot 801
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/nacare/nacareguard.gd
-# Metier : metier nacareguard : Moulages d atelier : sentinelle a seuils avec reprise mesuree pour la famille nacare, acteur direct du volet 81
+# Metier : metier nacareguard : Nacares de coquillage : sentinelle a seuils avec reprise mesuree pour la famille nacare, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -63869,7 +63869,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=801`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9006`n"
-$FicheTxt = $FicheTxt + "resume=metier nacareguard : Moulages d atelier : sentinelle a seuils avec reprise mesuree pour la famille nacare, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier nacareguard : Nacares de coquillage : sentinelle a seuils avec reprise mesuree pour la famille nacare, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/nacareguard.md" -Contenu ("fiche nacareguardkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -64244,7 +64244,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/nacareguard_verdicts.txt
 # note r3 13 : volet 81, lot 801, kit 8007, den 9000, ver 9006, mf NACAREGUARDKIT
-# note r3 14 : metier metier nacareguard : Moulages d atelier : sentinelle a seuils avec reprise mesuree pour la famille nacare, acteur direct du volet 81
+# note r3 14 : metier metier nacareguard : Nacares de coquillage : sentinelle a seuils avec reprise mesuree pour la famille nacare, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -64350,7 +64350,7 @@ Write-Host "monolithe nacareguardkit termine : nacareguardkit r3 9006 (kit 8007,
 # Mandelkraft - volet 81 - kit 8008/9000 - lot 801
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/nacare/nacareledger.gd
-# Metier : metier nacareledger : Moulages d atelier : etat des evenements horodate pour la famille nacare, acteur direct du volet 81
+# Metier : metier nacareledger : Nacares de coquillage : etat des evenements horodate pour la famille nacare, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -64383,7 +64383,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=801`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9007`n"
-$FicheTxt = $FicheTxt + "resume=metier nacareledger : Moulages d atelier : etat des evenements horodate pour la famille nacare, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier nacareledger : Nacares de coquillage : etat des evenements horodate pour la famille nacare, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/nacareledger.md" -Contenu ("fiche nacareledgerkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -64758,7 +64758,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/nacareledger_verdicts.txt
 # note r3 13 : volet 81, lot 801, kit 8008, den 9000, ver 9007, mf NACARELEDGERKIT
-# note r3 14 : metier metier nacareledger : Moulages d atelier : etat des evenements horodate pour la famille nacare, acteur direct du volet 81
+# note r3 14 : metier metier nacareledger : Nacares de coquillage : etat des evenements horodate pour la famille nacare, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -64864,7 +64864,7 @@ Write-Host "monolithe nacareledgerkit termine : nacareledgerkit r3 9007 (kit 800
 # Mandelkraft - volet 81 - kit 8003/9000 - lot 801
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/nacare/nacarelog.gd
-# Metier : metier nacarelog : Moulages d atelier : journal avec rotation et lecture rejouable pour la famille nacare, acteur direct du volet 81
+# Metier : metier nacarelog : Nacares de coquillage : journal avec rotation et lecture rejouable pour la famille nacare, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -64897,7 +64897,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=801`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9002`n"
-$FicheTxt = $FicheTxt + "resume=metier nacarelog : Moulages d atelier : journal avec rotation et lecture rejouable pour la famille nacare, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier nacarelog : Nacares de coquillage : journal avec rotation et lecture rejouable pour la famille nacare, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/nacarelog.md" -Contenu ("fiche nacarelogkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -65272,7 +65272,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/nacarelog_verdicts.txt
 # note r3 13 : volet 81, lot 801, kit 8003, den 9000, ver 9002, mf NACARELOGKIT
-# note r3 14 : metier metier nacarelog : Moulages d atelier : journal avec rotation et lecture rejouable pour la famille nacare, acteur direct du volet 81
+# note r3 14 : metier metier nacarelog : Nacares de coquillage : journal avec rotation et lecture rejouable pour la famille nacare, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -65378,7 +65378,7 @@ Write-Host "monolithe nacarelogkit termine : nacarelogkit r3 9002 (kit 8003, lot
 # Mandelkraft - volet 81 - kit 8006/9000 - lot 801
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/nacare/nacaremark.gd
-# Metier : metier nacaremark : Moulages d atelier : marqueur et recherche rapide par empreinte pour la famille nacare, acteur direct du volet 81
+# Metier : metier nacaremark : Nacares de coquillage : marqueur et recherche rapide par empreinte pour la famille nacare, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -65411,7 +65411,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=801`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9005`n"
-$FicheTxt = $FicheTxt + "resume=metier nacaremark : Moulages d atelier : marqueur et recherche rapide par empreinte pour la famille nacare, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier nacaremark : Nacares de coquillage : marqueur et recherche rapide par empreinte pour la famille nacare, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/nacaremark.md" -Contenu ("fiche nacaremarkkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -65786,7 +65786,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/nacaremark_verdicts.txt
 # note r3 13 : volet 81, lot 801, kit 8006, den 9000, ver 9005, mf NACAREMARKKIT
-# note r3 14 : metier metier nacaremark : Moulages d atelier : marqueur et recherche rapide par empreinte pour la famille nacare, acteur direct du volet 81
+# note r3 14 : metier metier nacaremark : Nacares de coquillage : marqueur et recherche rapide par empreinte pour la famille nacare, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -65892,7 +65892,7 @@ Write-Host "monolithe nacaremarkkit termine : nacaremarkkit r3 9005 (kit 8006, l
 # Mandelkraft - volet 81 - kit 8004/9000 - lot 801
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/nacare/nacarepick.gd
-# Metier : metier nacarepick : Moulages d atelier : echantillonneur selectif pondere pour la famille nacare, acteur direct du volet 81
+# Metier : metier nacarepick : Nacares de coquillage : echantillonneur selectif pondere pour la famille nacare, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -65925,7 +65925,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=801`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9003`n"
-$FicheTxt = $FicheTxt + "resume=metier nacarepick : Moulages d atelier : echantillonneur selectif pondere pour la famille nacare, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier nacarepick : Nacares de coquillage : echantillonneur selectif pondere pour la famille nacare, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/nacarepick.md" -Contenu ("fiche nacarepickkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -66300,7 +66300,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/nacarepick_verdicts.txt
 # note r3 13 : volet 81, lot 801, kit 8004, den 9000, ver 9003, mf NACAREPICKKIT
-# note r3 14 : metier metier nacarepick : Moulages d atelier : echantillonneur selectif pondere pour la famille nacare, acteur direct du volet 81
+# note r3 14 : metier metier nacarepick : Nacares de coquillage : echantillonneur selectif pondere pour la famille nacare, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -66406,7 +66406,7 @@ Write-Host "monolithe nacarepickkit termine : nacarepickkit r3 9003 (kit 8004, l
 # Mandelkraft - volet 81 - kit 8010/9000 - lot 801
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/nacare/nacareplank.gd
-# Metier : metier nacareplank : Moulages d atelier : cadre de resultats planifies et revus pour la famille nacare, acteur direct du volet 81
+# Metier : metier nacareplank : Nacares de coquillage : cadre de resultats planifies et revus pour la famille nacare, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -66439,7 +66439,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=801`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9009`n"
-$FicheTxt = $FicheTxt + "resume=metier nacareplank : Moulages d atelier : cadre de resultats planifies et revus pour la famille nacare, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier nacareplank : Nacares de coquillage : cadre de resultats planifies et revus pour la famille nacare, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/nacareplank.md" -Contenu ("fiche nacareplankkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -66814,7 +66814,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/nacareplank_verdicts.txt
 # note r3 13 : volet 81, lot 801, kit 8010, den 9000, ver 9009, mf NACAREPLANKKIT
-# note r3 14 : metier metier nacareplank : Moulages d atelier : cadre de resultats planifies et revus pour la famille nacare, acteur direct du volet 81
+# note r3 14 : metier metier nacareplank : Nacares de coquillage : cadre de resultats planifies et revus pour la famille nacare, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
@@ -66920,7 +66920,7 @@ Write-Host "monolithe nacareplankkit termine : nacareplankkit r3 9009 (kit 8010,
 # Mandelkraft - volet 81 - kit 8001/9000 - lot 801
 # Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
 # CheminGD : addons/mandelkrafter/ai/kits/nacare/nacareseal.gd
-# Metier : metier nacareseal : Moulages d atelier : registre canonique signe pour la famille nacare, acteur direct du volet 81
+# Metier : metier nacareseal : Nacares de coquillage : registre canonique signe pour la famille nacare, acteur direct du volet 81
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $Racine = Join-Path $PSScriptRoot "mandelkraft"
@@ -66953,7 +66953,7 @@ $FicheTxt = $FicheTxt + "volet=81`n"
 $FicheTxt = $FicheTxt + "lot=801`n"
 $FicheTxt = $FicheTxt + "den=9000`n"
 $FicheTxt = $FicheTxt + "ver=9000`n"
-$FicheTxt = $FicheTxt + "resume=metier nacareseal : Moulages d atelier : registre canonique signe pour la famille nacare, acteur direct du volet 81`n"
+$FicheTxt = $FicheTxt + "resume=metier nacareseal : Nacares de coquillage : registre canonique signe pour la famille nacare, acteur direct du volet 81`n"
 [void](Write-FileUtf8Kraft -Chemin "docs/fiches/nacareseal.md" -Contenu ("fiche nacaresealkit`n" + $FicheTxt))
 $GdCode = @'
 extends Node
@@ -67328,7 +67328,7 @@ func test_extension_19() -> bool:
 # note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
 # note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/nacareseal_verdicts.txt
 # note r3 13 : volet 81, lot 801, kit 8001, den 9000, ver 9000, mf NACARESEALKIT
-# note r3 14 : metier metier nacareseal : Moulages d atelier : registre canonique signe pour la famille nacare, acteur direct du volet 81
+# note r3 14 : metier metier nacareseal : Nacares de coquillage : registre canonique signe pour la famille nacare, acteur direct du volet 81
 # note r3 15 : zone reservee de calage, ne pas modifier
 # note r3 16 : zone reservee de calage, ne pas modifier
 # note r3 17 : zone reservee de calage, ne pas modifier
