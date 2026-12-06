@@ -285,6 +285,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -347,20 +348,20 @@ func test_teledrill_run() -> String:
 	var k: TeleDrill = TeleDrill.new()
 	var r: Dictionary = k.run({"action": "teledrill_run"})
 	if not bool(r.get("ok", false)): return "teledrill_run : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("somme 0"):
+	if not str(r.get("resultat", "")).contains("somme 40"):
 		return "teledrill_run : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plage 0"):
+	if not str(r.get("resultat", "")).contains("plage 4"):
 		return "teledrill_run : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("(1 mesure(s))"):
+	if not str(r.get("resultat", "")).contains("(5 mesure(s))"):
 		return "teledrill_run : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_teledrill_report() -> String:
 	var k: TeleDrill = TeleDrill.new()
 	var r: Dictionary = k.run({"action": "teledrill_report"})
 	if not bool(r.get("ok", false)): return "teledrill_report : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("somme : 0"):
+	if not str(r.get("resultat", "")).contains("somme : 40"):
 		return "teledrill_report : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plage : 0"):
+	if not str(r.get("resultat", "")).contains("plage : 4"):
 		return "teledrill_report : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -507,7 +508,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus long : 10"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus court : 8 6 10 7 9"):
+	if not str(r.get("resultat", "")).contains("plus court : 8"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

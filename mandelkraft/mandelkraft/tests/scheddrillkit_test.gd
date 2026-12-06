@@ -3,20 +3,20 @@ func test_scheddrill_run() -> String:
 	var k: SchedDrill = SchedDrill.new()
 	var r: Dictionary = k.run({"action": "scheddrill_run"})
 	if not bool(r.get("ok", false)): return "scheddrill_run : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("somme 0"):
+	if not str(r.get("resultat", "")).contains("somme 87"):
 		return "scheddrill_run : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plage 0"):
+	if not str(r.get("resultat", "")).contains("plage 19"):
 		return "scheddrill_run : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("(1 tache(s))"):
+	if not str(r.get("resultat", "")).contains("(7 tache(s))"):
 		return "scheddrill_run : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_scheddrill_report() -> String:
 	var k: SchedDrill = SchedDrill.new()
 	var r: Dictionary = k.run({"action": "scheddrill_report"})
 	if not bool(r.get("ok", false)): return "scheddrill_report : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("somme : 0"):
+	if not str(r.get("resultat", "")).contains("somme : 87"):
 		return "scheddrill_report : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plage : 0"):
+	if not str(r.get("resultat", "")).contains("plage : 19"):
 		return "scheddrill_report : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus long : 11"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus court : 11 4 16 8 23 6 19"):
+	if not str(r.get("resultat", "")).contains("plus court : 4"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

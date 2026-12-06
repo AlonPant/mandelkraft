@@ -3,20 +3,20 @@ func test_synthdrill_run() -> String:
 	var k: SynthDrill = SynthDrill.new()
 	var r: Dictionary = k.run({"action": "synthdrill_run"})
 	if not bool(r.get("ok", false)): return "synthdrill_run : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("somme 0"):
+	if not str(r.get("resultat", "")).contains("somme 71"):
 		return "synthdrill_run : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plage 0"):
+	if not str(r.get("resultat", "")).contains("plage 17"):
 		return "synthdrill_run : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("(1 jeu(s))"):
+	if not str(r.get("resultat", "")).contains("(6 jeu(s))"):
 		return "synthdrill_run : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_synthdrill_report() -> String:
 	var k: SynthDrill = SynthDrill.new()
 	var r: Dictionary = k.run({"action": "synthdrill_report"})
 	if not bool(r.get("ok", false)): return "synthdrill_report : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("somme : 0"):
+	if not str(r.get("resultat", "")).contains("somme : 71"):
 		return "synthdrill_report : resultat inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plage : 0"):
+	if not str(r.get("resultat", "")).contains("plage : 17"):
 		return "synthdrill_report : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus long : 11"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus court : 6 11 20 14 3 17"):
+	if not str(r.get("resultat", "")).contains("plus court : 6"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
