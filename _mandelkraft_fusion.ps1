@@ -152,7 +152,12 @@ foreach ($m in ($Exclure -split ",")) {
     if ($t -ne "") { [void]$ListeExclusion.Add($t) }
 }
 
-$Candidats = @(Get-ChildItem -LiteralPath $MonolithesDir -File -Filter "build_mandelkraft_*.ps1" -ErrorAction SilentlyContinue | Sort-Object Name)
+$Candidats = @(Get-ChildItem -LiteralPath $MonolithesDir -File -Filter "build_mandelkraft_*.ps1" -ErrorAction SilentlyContinue)
+if ($Candidats.Count -gt 1) {
+    $ClesTri = [string[]]@($Candidats | ForEach-Object { $_.Name })
+    [Array]::Sort($ClesTri, $Candidats, [System.StringComparer]::Ordinal)
+    $Candidats = @($Candidats)
+}
 if ($Candidats.Count -eq 0) {
     Write-Log "[FUSION] aucun build_mandelkraft_*.ps1 trouve dans $MonolithesDir" "Red"
     exit 1

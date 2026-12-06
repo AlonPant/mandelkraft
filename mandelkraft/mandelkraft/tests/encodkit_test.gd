@@ -1,4 +1,5 @@
 extends RefCounted
+var chemin_t: String = "res://docs/fiches/ancredrill.md"
 func test_encod_run() -> String:
 	var k: Encod = Encod.new()
 	var r: Dictionary = k.run({"action": "encod_run", "path": chemin_t})

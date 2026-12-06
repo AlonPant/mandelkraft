@@ -18,7 +18,7 @@
 #        if not bool(wn_res.get("ok", false)):
 #            return "ERROR: " + String(wn_res.get("error", ""))
 #        return "OK: " + String(wn_res.get("resultat", ""))
-#    "release_note": (même pattern avec addons/mandelkrafter/ai/tools/release_note.gd)
+#    "release_note": (meme pattern avec addons/mandelkrafter/ai/tools/release_note.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_whatsnewkit-v1-1"
@@ -119,7 +119,7 @@ func run(args: Dictionary) -> Dictionary:
 				return {"ok": false, "error": "aucun changelog trouve dans : " + dossier}
 			var par_version: Dictionary = {}
 			for e_v in tous:
-				ed = e_v
+				var ed: Dictionary = e_v
 				var v: String = str(ed["version"])
 				if not par_version.has(v):
 					par_version[v] = []
@@ -136,7 +136,6 @@ func run(args: Dictionary) -> Dictionary:
 			return {"ok": true, "versions": versions, "entrees": tous, "resultat": "\n".join(lignes_v)}
 		_:
 			return {"ok": false, "error": "action inconnue : " + action + " (fichier, dossier)"}
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
@@ -206,7 +205,7 @@ func run(args: Dictionary) -> Dictionary:
 	md.append("")
 	var courant: String = ""
 	for e_v in cible:
-		ed = e_v
+		var ed: Dictionary = e_v
 		if str(ed["fichier"]) != courant:
 			courant = str(ed["fichier"])
 			md.append("## " + courant)

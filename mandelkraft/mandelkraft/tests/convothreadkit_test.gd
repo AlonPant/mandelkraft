@@ -6,9 +6,9 @@ func test_convothread_group() -> String:
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "convothread_group : resultat vide"
 	var r2: Dictionary = k.run({"action": "convothread_group"})
-	if not bool(r2.get("ok", false)): return "convothread_group cible : " + str(r2.get("error", ""))
-	if not str(r2.get("resultat", "")).contains("effet"):
-		return "convothread_group : effet absent : " + str(r2.get("resultat", ""))
+	if not bool(r2.get("ok", false)): return "convothread_group cible : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("effet"):
+		return "convothread_group : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_convothread_report() -> String:
 	var k: ConvoThreadKit = ConvoThreadKit.new()
@@ -17,7 +17,7 @@ func test_convothread_report() -> String:
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "convothread_report : resultat vide"
 	if not str(r.get("resultat", "")).contains("effet"):
-		return "convothread_report : effet absent : " + str(r2.get("resultat", ""))
+		return "convothread_report : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: ConvoThreadKit = ConvoThreadKit.new()

@@ -92,6 +92,8 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)

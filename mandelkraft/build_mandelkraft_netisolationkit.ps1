@@ -41,6 +41,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var points: Dictionary = {}
 var fuites: Array = []
 var mode_isole: bool = false
@@ -52,6 +53,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -83,28 +88,6 @@ func _t_netisolation_check(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["netisolation_check", "netisolation_export", "netisolation_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"netisolation_check": "_t_netisolation_check", "netisolation_export": "_t_netisolation_export", "netisolation_import": "_t_netisolation_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
-var journal: Array = []
-
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
-	if journal.size() > 64:
-		journal = journal.slice(journal.size() - 64)
-
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
-	else:
-		_journaliser("refus " + action)
-	return r
-
-
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -132,25 +115,37 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	_t_netisolation_check({"point": "ollama_local", "autorise": true})
-	_t_netisolation_check({"point": "web", "autorise": false})
+	run({"action": "netisolation_check", "point": "ollama_local", "autorise": true})
+	run({"action": "netisolation_check", "point": "web", "autorise": false})
 	mode_isole = true
-	var r1: Dictionary = _t_netisolation_check({"point": "ollama_local"})
+	var r1: Dictionary = run({"action": "netisolation_check", "point": "ollama_local"})
 	if bool(r1.get("fuite", true)):
 		echecs += 1
 		notes.append("point autorise signale comme fuite")
-	var r2: Dictionary = _t_netisolation_check({"point": "web"})
+	var r2: Dictionary = run({"action": "netisolation_check", "point": "web"})
 	if not bool(r2.get("fuite", false)):
 		echecs += 1
 		notes.append("fuite non detectee")
-	var r3: Dictionary = _t_netisolation_check({"point": "inconnu"})
+	var r3: Dictionary = run({"action": "netisolation_check", "point": "inconnu"})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("point inconnu accepte")
-	var rex: Dictionary = _t_netisolation_export({})
+	var rex: Dictionary = run({"action": "netisolation_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
@@ -230,7 +225,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-
 '@
 
 $NetIsolationTest = @'

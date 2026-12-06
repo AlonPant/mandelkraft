@@ -109,7 +109,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	principes.clear()
-	version_charte = 1
+	version_charte = 0
 	verdicts.clear()
 	if has_method("_sauver"):
 		_sauver()

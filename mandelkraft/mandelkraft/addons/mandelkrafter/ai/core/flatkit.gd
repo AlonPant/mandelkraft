@@ -68,12 +68,6 @@ class MetierFlatKit:
 		var largeur: int
 		var hauteur: int
 
-		func _init(w: int, h: int) -> void:
-			largeur = clampi(w, 1, 1048576)
-			hauteur = clampi(h, 1, 1048576)
-			donnees = PackedByteArray()
-			donnees.resize((largeur * hauteur + 7) / 8)
-
 		func set_bit(x: int, y: int, val: bool) -> bool:
 			if x < 0 or y < 0 or x >= largeur or y >= hauteur:
 				return false
@@ -106,11 +100,6 @@ class MetierFlatKit:
 		var tete: int = 0
 		var nb: int = 0
 
-		func _init(cap: int) -> void:
-			capacite = clampi(cap, 2, 65536)
-			donnees = PackedInt32Array()
-			donnees.resize(capacite)
-
 		func push(v: int) -> bool:
 			if nb >= capacite:
 				return false
@@ -137,10 +126,6 @@ class MetierFlatKit:
 		func est_vide() -> bool:
 			return nb == 0
 
-		func clear() -> void:
-			tete = 0
-			nb = 0
-
 		func contenu() -> PackedInt32Array:
 			var res: PackedInt32Array = PackedInt32Array()
 			for i: int in range(nb):
@@ -152,28 +137,6 @@ class MetierFlatKit:
 		var valeurs: PackedInt32Array
 		var nb: int = 0
 		var capacite: int
-
-		func _init(cap: int) -> void:
-			capacite = clampi(cap, 1, 1048576)
-			priorites = PackedInt32Array()
-			priorites.resize(capacite)
-			valeurs = PackedInt32Array()
-			valeurs.resize(capacite)
-
-		func push(priorite: int, valeur: int) -> bool:
-			if nb >= capacite:
-				return false
-			var i: int = nb
-			nb += 1
-			priorites[i] = priorite
-			valeurs[i] = valeur
-			while i > 0:
-				var parent: int = (i - 1) / 2
-				if priorites[parent] <= priorites[i]:
-					break
-				_echange(parent, i)
-				i = parent
-			return true
 
 		func pop_min() -> int:
 			if nb == 0:
@@ -190,9 +153,6 @@ class MetierFlatKit:
 			if nb == 0:
 				return -1
 			return valeurs[0]
-
-		func count() -> int:
-			return nb
 
 		func _echange(a: int, b: int) -> void:
 			var tp: int = priorites[a]
@@ -224,51 +184,12 @@ class MetierFlatKit:
 		var capacite: int
 		var nb: int = 0
 
-		func _init(cap: int) -> void:
-			capacite = clampi(cap, 1, 1048576)
-			donnees = PackedInt32Array()
-			donnees.resize(capacite)
-
-		func push(v: int) -> bool:
-			if nb >= capacite:
-				return false
-			donnees[nb] = v
-			nb += 1
-			return true
-
-		func pop() -> int:
-			if nb == 0:
-				return -1
-			nb -= 1
-			return donnees[nb]
-
-		func peek() -> int:
-			if nb == 0:
-				return -1
-			return donnees[nb - 1]
-
-		func count() -> int:
-			return nb
-
-		func est_vide() -> bool:
-			return nb == 0
-
-
-	func run(args: Dictionary) -> Dictionary:
-		return {"ok": true, "resultat": "MetierFlatKit : module interne operationnel (actions via le socle)", "error": ""}
-
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
-
-	func self_test() -> Dictionary:
-		var r: Dictionary = run({})
-		if bool(r.get("ok", false)):
-			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
-		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_flatkit_run(args: Dictionary) -> Dictionary:
 	var met: MetierFlatKit = MetierFlatKit.new()
 	var a: Dictionary = {}

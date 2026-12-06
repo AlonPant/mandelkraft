@@ -1,5 +1,5 @@
 extends RefCounted
-var tmp: String = OS.get_user_data_dir()
+var tmp: String = "res://addons/mandelkrafter/ai/core"
 func test_err_run() -> String:
 	var k: Err = Err.new()
 	var r: Dictionary = k.run({"action": "err_run", "dir": tmp})

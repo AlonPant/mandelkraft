@@ -17,7 +17,7 @@ func test_convstats_report() -> String:
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "convstats_report : resultat vide"
 	if not str(r.get("resultat", "")).contains("effet"):
-		return "convstats_report : effet absent : " + str(r2.get("resultat", ""))
+		return "convstats_report : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: ConvStatsKit = ConvStatsKit.new()

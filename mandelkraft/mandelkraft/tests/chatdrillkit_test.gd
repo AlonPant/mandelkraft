@@ -6,9 +6,9 @@ func test_chatdrill_run() -> String:
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "chatdrill_run : resultat vide"
 	var r2: Dictionary = k.run({"action": "chatdrill_run"})
-	if not bool(r2.get("ok", false)): return "chatdrill_run cible : " + str(r2.get("error", ""))
-	if not str(r2.get("resultat", "")).contains("effet"):
-		return "chatdrill_run : effet absent : " + str(r2.get("resultat", ""))
+	if not bool(r2.get("ok", false)): return "chatdrill_run cible : " + str(r.get("error", ""))
+	if not str(r.get("resultat", "")).contains("effet"):
+		return "chatdrill_run : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_chatdrill_report() -> String:
 	var k: ChatDrillKit = ChatDrillKit.new()
@@ -17,7 +17,7 @@ func test_chatdrill_report() -> String:
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "chatdrill_report : resultat vide"
 	if not str(r.get("resultat", "")).contains("effet"):
-		return "chatdrill_report : effet absent : " + str(r2.get("resultat", ""))
+		return "chatdrill_report : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: ChatDrillKit = ChatDrillKit.new()

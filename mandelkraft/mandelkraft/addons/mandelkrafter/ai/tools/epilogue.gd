@@ -12,6 +12,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var bilans: Dictionary = {}
 var lecons: Array = []
 
@@ -22,6 +23,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -52,28 +57,6 @@ func _t_epilogue_build(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["epilogue_build", "epilogue_export", "epilogue_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"epilogue_build": "_t_epilogue_build", "epilogue_export": "_t_epilogue_export", "epilogue_import": "_t_epilogue_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
-var journal: Array = []
-
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
-	if journal.size() > 64:
-		journal = journal.slice(journal.size() - 64)
-
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
-	else:
-		_journaliser("refus " + action)
-	return r
-
-
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -103,22 +86,35 @@ func rapport() -> String:
 	lignes.append("lecons : " + str(lecons.size()))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_epilogue_build({"volet": "volet5", "livres": 100, "total": 100})
+	var r1: Dictionary = run({"action": "epilogue_build", "volet": "volet5", "livres": 100, "total": 100})
 	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("COMPLETE"):
 		echecs += 1
 		notes.append("volet complet attendu")
-	var r2: Dictionary = _t_epilogue_build({"volet": "volet9", "livres": 1})
+	var r2: Dictionary = run({"action": "epilogue_build", "volet": "volet9", "livres": 1})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("volet inconnu accepte")
-	var r3: Dictionary = _t_epilogue_build({"lecon": "plafonds partout"})
+	var r3: Dictionary = run({"action": "epilogue_build", "lecon": "plafonds partout"})
 	if not bool(r3.get("ok", false)) or lecons.size() != 1:
 		echecs += 1
 		notes.append("lecon attendue")
-	var rex: Dictionary = _t_epilogue_export({})
+	var rex: Dictionary = run({"action": "epilogue_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")

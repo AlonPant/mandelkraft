@@ -170,6 +170,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var tmp: String = "res://addons/mandelkrafter/ai/core/base.gd"
 func _t_doclint_run(args: Dictionary) -> Dictionary:
 	var met: MetierDoclint = MetierDoclint.new()
 	var a: Dictionary = {}

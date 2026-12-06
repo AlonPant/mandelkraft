@@ -49,6 +49,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var compteurs: Dictionary = {}
 
 func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
@@ -58,6 +59,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -96,28 +101,6 @@ func _t_statscenter_show(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["statscenter_show", "statscenter_record", "statscenter_export", "statscenter_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"statscenter_show": "_t_statscenter_show", "statscenter_record": "_t_statscenter_record", "statscenter_export": "_t_statscenter_export", "statscenter_import": "_t_statscenter_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
-var journal: Array = []
-
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
-	if journal.size() > 64:
-		journal = journal.slice(journal.size() - 64)
-
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
-	else:
-		_journaliser("refus " + action)
-	return r
-
-
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -141,22 +124,34 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_statscenter_record({"source": "toolperfkit", "valeur": 3})
+	var r1: Dictionary = run({"action": "statscenter_record", "source": "toolperfkit", "valeur": 3})
 	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("= 3"):
 		echecs += 1
 		notes.append("compteur attendu")
-	var r2: Dictionary = _t_statscenter_record({"source": "", "valeur": 1})
+	var r2: Dictionary = run({"action": "statscenter_record", "source": "", "valeur": 1})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("source vide acceptee")
-	var r3: Dictionary = _t_statscenter_show({})
+	var r3: Dictionary = run({"action": "statscenter_show"})
 	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("toolperfkit : 3"):
 		echecs += 1
 		notes.append("tableau attendu")
-	var rex: Dictionary = _t_statscenter_export({})
+	var rex: Dictionary = run({"action": "statscenter_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")
@@ -232,7 +227,6 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-
 '@
 
 $StatsCenterTest = @'

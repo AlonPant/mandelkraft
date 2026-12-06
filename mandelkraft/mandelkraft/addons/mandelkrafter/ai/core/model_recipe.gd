@@ -12,6 +12,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var recettes: Dictionary = {}
 var compteur: int = 0
 
@@ -22,6 +23,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -74,28 +79,6 @@ func _t_modelrecipe_report(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["modelrecipe_save", "modelrecipe_pick", "modelrecipe_report", "modelrecipe_export", "modelrecipe_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"modelrecipe_save": "_t_modelrecipe_save", "modelrecipe_pick": "_t_modelrecipe_pick", "modelrecipe_report": "_t_modelrecipe_report", "modelrecipe_export": "_t_modelrecipe_export", "modelrecipe_import": "_t_modelrecipe_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
-var journal: Array = []
-
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
-	if journal.size() > 64:
-		journal = journal.slice(journal.size() - 64)
-
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
-	else:
-		_journaliser("refus " + action)
-	return r
-
-
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -120,22 +103,35 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_modelrecipe_save({"tache": "patch", "modele": "local-mini", "sampling": "temp=0.2"})
+	var r1: Dictionary = run({"action": "modelrecipe_save", "tache": "patch", "modele": "local-mini", "sampling": "temp=0.2"})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("save en echec")
-	var r2: Dictionary = _t_modelrecipe_save({"tache": "x", "modele": "", "sampling": "s"})
+	var r2: Dictionary = run({"action": "modelrecipe_save", "tache": "x", "modele": "", "sampling": "s"})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("modele vide accepte")
-	var r3: Dictionary = _t_modelrecipe_pick({"tache": "patch"})
+	var r3: Dictionary = run({"action": "modelrecipe_pick", "tache": "patch"})
 	if not bool(r3.get("ok", false)) or not str(r3.get("resultat", "")).contains("local-mini"):
 		echecs += 1
 		notes.append("pick attendu")
-	var rex: Dictionary = _t_modelrecipe_export({})
+	var rex: Dictionary = run({"action": "modelrecipe_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")

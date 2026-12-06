@@ -144,10 +144,6 @@ class MetierBuild:
 			lignes.append(verdict + " " + str(hd.get("preset", "")) + " -> " + str(hd.get("dest", "")) + " (" + str(int(hd.get("octets", 0))) + " octets, " + str(int(hd.get("duree_s", 0))) + " s)")
 		return "builds (" + str(_history.size()) + ") : " + " | ".join(lignes)
 
-	func run(args: Dictionary) -> Dictionary:
-		var v: Variant = report()
-		return {"ok": true, "resultat": v, "error": ""}
-
 class MetierBuild2:
 	## 6, plafond 512 fichiers, dossiers caches et exclusions ignores), ecrit
 	## chaque fichier dans une archive ZIPPacker neuve (l existante est

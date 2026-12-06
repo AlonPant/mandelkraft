@@ -178,9 +178,6 @@ class MetierDocGen:
 			return "ECHEC : " + str(r.get("error", ""))
 		return "OK : " + str(r.get("sortie", "")) + " (" + str(int(r.get("fichiers", 0))) + " fichier(s) scanne(s), " + str(int(r.get("entrees", 0))) + " documente(s), " + str(int(r.get("octets", 0))) + " caracteres)"
 
-	func run(args: Dictionary) -> Dictionary:
-		return {"ok": true, "resultat": "MetierDocGen : module interne operationnel (actions via le socle)", "error": ""}
-
 class MetierDocGen2:
 	##    (signature + commentaire ## attache), signaux ; plafond 20000 lignes ;
 	##  - extract_dir(racine, profondeur) : scan recursif (profondeur 1-6,

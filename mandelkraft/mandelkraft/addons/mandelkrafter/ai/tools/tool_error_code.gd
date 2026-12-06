@@ -12,6 +12,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var codes: Dictionary = {}
 
 func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
@@ -21,6 +22,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -63,28 +68,6 @@ func _t_toolerrorcode_lookup(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["toolerrorcode_add", "toolerrorcode_lookup", "toolerrorcode_export", "toolerrorcode_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"toolerrorcode_add": "_t_toolerrorcode_add", "toolerrorcode_lookup": "_t_toolerrorcode_lookup", "toolerrorcode_export": "_t_toolerrorcode_export", "toolerrorcode_import": "_t_toolerrorcode_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
-var journal: Array = []
-
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
-	if journal.size() > 64:
-		journal = journal.slice(journal.size() - 64)
-
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
-	else:
-		_journaliser("refus " + action)
-	return r
-
-
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -108,22 +91,35 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_toolerrorcode_add({"tool": "patch", "code": "E1", "message_fr": "fichier absent", "message_en": "file missing", "remede": "verifier le chemin"})
+	var r1: Dictionary = run({"action": "toolerrorcode_add", "tool": "patch", "code": "E1", "message_fr": "fichier absent", "message_en": "file missing", "remede": "verifier le chemin"})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("add en echec")
-	var r2: Dictionary = _t_toolerrorcode_lookup({"tool": "patch", "code": "E1"})
+	var r2: Dictionary = run({"action": "toolerrorcode_lookup", "tool": "patch", "code": "E1"})
 	if not bool(r2.get("ok", false)) or not str(r2.get("resultat", "")).contains("file missing"):
 		echecs += 1
 		notes.append("lookup attendu")
-	var r3: Dictionary = _t_toolerrorcode_lookup({"tool": "patch", "code": "E9"})
+	var r3: Dictionary = run({"action": "toolerrorcode_lookup", "tool": "patch", "code": "E9"})
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("code inconnu accepte")
-	var rex: Dictionary = _t_toolerrorcode_export({})
+	var rex: Dictionary = run({"action": "toolerrorcode_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")

@@ -23,6 +23,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 		horloge = horloge_surchargee
 	_charger()
 
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid():
 		return str(horloge.call())
@@ -66,26 +70,6 @@ func _t_offlinequeue_flush(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["offlinequeue_enqueue", "offlinequeue_flush", "offlinequeue_export", "offlinequeue_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"offlinequeue_enqueue": "_t_offlinequeue_enqueue", "offlinequeue_flush": "_t_offlinequeue_flush", "offlinequeue_export": "_t_offlinequeue_export", "offlinequeue_import": "_t_offlinequeue_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
-	if journal.size() > 64:
-		journal = journal.slice(journal.size() - 64)
-
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
-	else:
-		_journaliser("refus " + action)
-	return r
-
-
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -111,22 +95,35 @@ func rapport() -> String:
 	lignes.append("stats : " + str(stats))
 	return "\n".join(lignes)
 
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+	else:
+		stats["refus"] = int(stats["refus"]) + 1
+	return r
+
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_offlinequeue_enqueue({"charge": "q1", "priorite": 2})
+	var r1: Dictionary = run({"action": "offlinequeue_enqueue", "charge": "q1", "priorite": 2})
 	if not bool(r1.get("ok", false)):
 		echecs += 1
 		notes.append("enqueue en echec")
-	var r2: Dictionary = _t_offlinequeue_enqueue({"charge": "q2", "priorite": 12})
+	var r2: Dictionary = run({"action": "offlinequeue_enqueue", "charge": "q2", "priorite": 12})
 	if bool(r2.get("ok", true)):
 		echecs += 1
 		notes.append("priorite invalide acceptee")
-	var r3: Dictionary = _t_offlinequeue_flush({})
+	var r3: Dictionary = run({"action": "offlinequeue_flush"})
 	if not bool(r3.get("ok", false)) or int(r3.get("traitees", 0)) != 1:
 		echecs += 1
 		notes.append("flush attendu : 1")
-	var rex: Dictionary = _t_offlinequeue_export({})
+	var rex: Dictionary = run({"action": "offlinequeue_export"})
 	if not bool(rex.get("ok", false)):
 		echecs += 1
 		notes.append("export en echec")

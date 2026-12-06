@@ -50,7 +50,7 @@ func test_scan_plafond_propositions() -> bool:
 	var k: BlindSpot = _k()
 	var inv: Array = ["f1", "f2", "f3", "f4", "f5", "f6", "f7"]
 	var r: Dictionary = k.run({"action": "blindspot_scan", "inventaire": inv})
-	if (r.get("jamais_visites", []) as Array).size() != PROPOSITIONS_MAX:
+	if (r.get("jamais_visites", []) as Array).size() != BlindSpot.PROPOSITIONS_MAX:
 		return false
 	return true
 

@@ -144,9 +144,6 @@ class MetierCalcit:
 			return str(int(roundf(v)))
 		return str(snappedf(v, 0.000001))
 
-	func run(args: Dictionary) -> Dictionary:
-		return {"ok": true, "resultat": "MetierCalcit : module interne operationnel (actions via le socle)", "error": ""}
-
 class MetierCalcit2:
 	## suffixe apres -, ordre semver : une pre-publication est ANTERIEURE a la
 	## version finale). compare(a, b) -> -1 / 0 / 1. tri(liste) croissant,

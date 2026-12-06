@@ -59,9 +59,6 @@ class MetierVoronoiTool:
 				pixels[y * largeur + x] = teintes[meilleur]
 		return {"ok": true, "pixels": pixels, "largeur": largeur, "hauteur": hauteur, "error": ""}
 
-	func run(args: Dictionary) -> Dictionary:
-		return {"ok": true, "resultat": "MetierVoronoiTool : module interne operationnel (actions via le socle)", "error": ""}
-
 class MetierVoronoiTool2:
 	## pur calcul, aucun fichier, aucun reseau, plafond 512x512.
 

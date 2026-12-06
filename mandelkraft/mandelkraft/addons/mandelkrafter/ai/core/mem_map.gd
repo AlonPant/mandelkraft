@@ -13,6 +13,8 @@ const PLAFOND_EXPORT: int = 2000
 
 var _stores: Dictionary = {}
 
+		# var nom: String = (t as Array)[0] as String
+		# var nom: String = (t as Array)[0] as String
 func _est_nom_valide(nom: String) -> bool:
 	if nom.length() < 1 or nom.length() > 32:
 		return false
@@ -112,7 +114,7 @@ func diff(carte_a: Dictionary, carte_b: Dictionary) -> Dictionary:
 			stores_b[str(s.get("nom", ""))] = s
 		var branche_a: Dictionary = arbre_a[domaine] as Dictionary
 		for store in branche_a.get("stores", []) as Array:
-			s = store as Dictionary
+			var s: Dictionary = store as Dictionary
 			var nom: String = str(s.get("nom", ""))
 			if not stores_b.has(nom):
 				supprimes.append(str(domaine) + "/" + nom)
@@ -124,17 +126,16 @@ func diff(carte_a: Dictionary, carte_b: Dictionary) -> Dictionary:
 		if not arbre_a.has(domaine):
 			ajoutes.append(str(domaine))
 			continue
-		branche_b = arbre_b[domaine] as Dictionary
+		var branche_b: Dictionary = arbre_b[domaine] as Dictionary
 		var stores_a: Dictionary = {}
-		branche_a = arbre_a[domaine] as Dictionary
+		var branche_a: Dictionary = arbre_a[domaine] as Dictionary
 		for store in branche_a.get("stores", []) as Array:
 			stores_a[str((store as Dictionary).get("nom", ""))] = true
 		for store in branche_b.get("stores", []) as Array:
-			nom = str((store as Dictionary).get("nom", ""))
+			var nom: String = str((store as Dictionary).get("nom", ""))
 			if not stores_a.has(nom):
 				ajoutes.append(str(domaine) + "/" + nom)
 	return {"ok": true, "resultat": {"ajoutes": ajoutes, "supprimes": supprimes, "changes": changes, "total": ajoutes.size() + supprimes.size() + changes.size()}, "error": ""}
-
 func aide() -> Array:
 	var methodes: Array = ["declarer_store(domaine: String, nom: String, taille: int, entrees: int) -> Dictionary", "carte() -> Dictionary", "export_texte(plafond_lignes: int = PLAFOND_EXPORT) -> Dictionary", "diff(carte_a: Dictionary, carte_b: Dictionary) -> Dictionary", "changelog() -> Array", "meta() -> Dictionary"]
 	return methodes

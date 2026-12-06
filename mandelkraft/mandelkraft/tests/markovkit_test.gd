@@ -1,4 +1,5 @@
 extends RefCounted
+var m: Dictionary = {"le": PackedStringArray(["chat", "dort"]), "chat": PackedStringArray(["le"]), "dort": PackedStringArray(["le"])}
 func test_markov_run() -> String:
 	var k: Markov = Markov.new()
 	var r: Dictionary = k.run({"action": "markov_run", "corpus": "le chat dort le chat mange"})

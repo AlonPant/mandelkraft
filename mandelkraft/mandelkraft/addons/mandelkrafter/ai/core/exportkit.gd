@@ -45,9 +45,6 @@ class MetierTtsQueue:
 	func stop() -> void:
 		DisplayServer.tts_stop()
 
-	func run(args: Dictionary) -> Dictionary:
-		return {"ok": true, "resultat": "MetierTtsQueue : module interne operationnel (actions via le socle)", "error": ""}
-
 class MetierTtsQueue2:
 	extends Node
 	## ExportManager : exports du projet par slug (autoload, accessible par

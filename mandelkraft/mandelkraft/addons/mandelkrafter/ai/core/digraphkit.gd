@@ -83,21 +83,12 @@ class MetierTopoSort:
 		return "topo pret : tri de Kahn, 512 noeuds et 4096 aretes au plus, cycle explique"
 
 
-	func run(args: Dictionary) -> Dictionary:
-		return {"ok": true, "resultat": "MetierTopoSort : module interne operationnel (actions via le socle)", "error": ""}
-
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
-
-	func self_test() -> Dictionary:
-		var r: Dictionary = run({})
-		if bool(r.get("ok", false)):
-			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
-		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_toposort_run(args: Dictionary) -> Dictionary:
 	var met: MetierTopoSort = MetierTopoSort.new()
 	var a: Dictionary = {}

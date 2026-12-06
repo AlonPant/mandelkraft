@@ -17,7 +17,7 @@ func test_sessionrecap_report() -> String:
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "sessionrecap_report : resultat vide"
 	if not str(r.get("resultat", "")).contains("effet"):
-		return "sessionrecap_report : effet absent : " + str(r2.get("resultat", ""))
+		return "sessionrecap_report : effet absent : " + str(r.get("resultat", ""))
 	return ""
 func test_configurer() -> String:
 	var k: SessionRecapKit = SessionRecapKit.new()

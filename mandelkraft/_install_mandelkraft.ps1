@@ -1,5 +1,5 @@
 # ============================================================================
-#  _install_mandelkraft.ps1 - SCRIPT DE BASE / INSTALLATEUR UNIVERSEL v3.0
+#  _install_mandelkraft.ps1 - SCRIPT DE BASE / INSTALLATEUR UNIVERSEL v3.1
 #
 #  REMPLACE DEFINITIVEMENT build_mandelkraft_base.ps1 comme point d entree
 #  du projet. La base v6.57 est desormais un SOCLE PUR : elle ne pose plus
@@ -12,6 +12,21 @@
 #    3. il enchaine LUI-MEME TOUS les build_mandelkraft_*.ps1 presents,
 #       par ordre alphabetique, y compris ceux que l ancienne base
 #       ignorait : plus aucun monolithe "hors kit" ignore.
+#
+#  NOUVEAUTES v3.1 :
+#    - -Purge : supprime le dossier projet cible SANS question avant
+#      l installation (equivalent de la reponse O en mode non interactif,
+#      pour l integration continue et les relances automatiques) ;
+#    - -Liste : n execute rien : affiche uniquement les noms des monolithes
+#      qui seraient executes (phase 1 standard, phase 2 scenes), un par
+#      ligne, pour le diff de kit et le pipelage vers d autres outils ;
+#    - controles finaux etendus : main.tscn ajoute aux fichiers cardinaux,
+#      presence du dossier addons/mandelkrafter (coeur de l IDE) et des
+#      10 autoloads attendus dans project.godot (alerte jaune par autoload
+#      manquant, non bloquant) ;
+#    - resume par famille : les durees d execution sont cumulees par
+#      famille de monolithes et les familles les plus longues sont listees
+#      au resume final (avec le rapport JSON durees_familles).
 #
 #  NOUVEAUTES v3.0 :
 #    - -Silencieux : aucune question, aucune pause finale (mode completion
@@ -142,6 +157,8 @@ param(
     [switch]$Auto,
     [switch]$PasserScnegen,
     [switch]$Simuler,
+    [switch]$Liste,
+    [switch]$Purge,
     [switch]$Silencieux,
     [switch]$Reprendre,
     [switch]$VerifierSeul,
@@ -194,7 +211,11 @@ function Duree([datetime]$De, [datetime]$A) {
 }
 
 # entree standard vide : chaque processus enfant repond seul aux invites
-$Vide = Join-Path $env:TEMP "mandelkraft_install_stdin.txt"
+# v3.1 : TEMP absent sous Linux/macOS : TMPDIR puis le temp .NET en repli.
+$RepTemp = $env:TEMP
+if ([string]::IsNullOrEmpty($RepTemp)) { $RepTemp = $env:TMPDIR }
+if ([string]::IsNullOrEmpty($RepTemp)) { $RepTemp = [System.IO.Path]::GetTempPath() }
+$Vide = Join-Path $RepTemp "mandelkraft_install_stdin.txt"
 Set-Content -LiteralPath $Vide -Value "" -Encoding ASCII
 
 # --- sortie propre : supprime le fichier temporaire puis quitte --------------
@@ -236,9 +257,9 @@ function Invoke-Mono([string]$Chemin) {
 }
 
 Write-Log "======================================================================" "Green"
-Write-Log "   MANDELKRAFT INSTALL v3.0 : SCRIPT DE BASE, TOUS les monolithes" "Green"
+Write-Log "   MANDELKRAFT INSTALL v3.1 : SCRIPT DE BASE, TOUS les monolithes" "Green"
 Write-Log "======================================================================" "Green"
-Write-Log "[INSTALL] v3.0 : kit = $KitDir, cible du socle = $CibleSocle, journal : $CheminLog" "Cyan"
+Write-Log "[INSTALL] v3.1 : kit = $KitDir, cible du socle = $CibleSocle, journal : $CheminLog" "Cyan"
 # v2.4 : le socle base v6.57 installe dans son propre dossier (<dossier du
 # socle>\mandelkraft) et n accepte pas de -ProjetDir ; prevenir si la cible
 # demandee ne correspond pas a ce que le socle produira reellement.
@@ -340,6 +361,23 @@ if ($Reprendre -and (Test-Path -LiteralPath $CheminLog)) {
 }
 
 # ---------------------------------------------------------------------------
+# -Liste (v3.1) : n execute rien : affiche uniquement les noms des monolithes
+# qui seraient executes, un par ligne, dans l ordre reel de chainage.
+# ---------------------------------------------------------------------------
+if ($Liste) {
+    foreach ($m in $CandidatsNoyau) {
+        $SuffixeListe = $m.BaseName
+        if ($SuffixeListe.StartsWith("build_mandelkraft_")) { $SuffixeListe = $SuffixeListe.Substring(18) }
+        if (-not $InclureRemplaces -and $ListeExclusion.Contains($SuffixeListe.ToLower())) { continue }
+        Write-Log "phase1 $($m.Name)"
+    }
+    if (-not $PasserScnegen) {
+        foreach ($m in $CandidatsScnegen) { Write-Log "phase2 $($m.Name)" }
+    }
+    Stop-Install 0
+}
+
+# ---------------------------------------------------------------------------
 # -Simuler (v2.6) : liste ce que ferait l installation, n execute RIEN.
 # ---------------------------------------------------------------------------
 if ($Simuler) {
@@ -385,9 +423,13 @@ if ($Simuler) {
 function Ecrire-RapportJson([int]$Code) {
     $EchecsJson = @()
     if ($null -ne $script:Echecs) { $EchecsJson = @($script:Echecs) }
+    $DureesJson = @{}
+    if ($null -ne $script:DureesFamilles) {
+        foreach ($k in $script:DureesFamilles.Keys) { $DureesJson[$k] = $script:DureesFamilles[$k] }
+    }
     $CheminRapport = Join-Path $Racine ($NomScript + "_rapport.json")
     $Rapport = [ordered]@{
-        version = "3.0"
+        version = "3.1"
         horodatage = (Get-Date -Format "yyyy-MM-dd HH:mm:ss")
         kit = $KitDir
         cible = $CibleSocle
@@ -401,6 +443,7 @@ function Ecrire-RapportJson([int]$Code) {
         scenes_tscn = $script:NbScenesProjet
         godot_trouve = [bool]$GodotTrouve
         ollama_trouve = [bool]$OllamaTrouve
+        durees_familles = $DureesJson
     }
     [System.IO.File]::WriteAllText($CheminRapport, ($Rapport | ConvertTo-Json) + [Environment]::NewLine)
     Write-Log "[INSTALL] rapport JSON : $CheminRapport" "Cyan"
@@ -419,13 +462,26 @@ function Ecrire-RapportJson([int]$Code) {
 # ---------------------------------------------------------------------------
 function Invoke-ControlesFinaux {
     $Manquants = New-Object 'System.Collections.Generic.List[string]'
-    foreach ($f in @("project.godot", "export_presets.cfg", "mod.json")) {
+    foreach ($f in @("project.godot", "export_presets.cfg", "mod.json", "main.tscn")) {
         if (-not (Test-Path -LiteralPath (Join-Path $CibleSocle $f))) { $Manquants.Add($f) }
     }
     if ($Manquants.Count -gt 0) {
         Write-Log "[INSTALL] [ECHEC] fichiers cardinaux absents du dossier projet : $($Manquants -join ', ')." "Red"
         Write-Log "[INSTALL] le socle ou un monolithe a supprime/deplace la configuration : corrigez avant d utiliser le projet." "Red"
         return $false
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $CibleSocle "addons\mandelkrafter"))) {
+        Write-Log "[INSTALL] [ECHEC] dossier addons/mandelkrafter absent : le coeur de l IDE (v6.24+) n a pas ete installe." "Red"
+        return $false
+    }
+    # v3.1 : autoloads attendus dans project.godot (liste = EXPECTED_AUTOLOADS
+    # du module debug v6) : un autoload manquant = l IDE demarrera degrade.
+    $CheminProjetGodot = Join-Path $CibleSocle "project.godot"
+    $TexteProjetGodot = [System.IO.File]::ReadAllText($CheminProjetGodot)
+    foreach ($a in @("AIDebogger", "AIMemoryStore", "OllamaClient", "SagaClient", "TTSService", "ExportManager", "AIAgentManager", "MissionControl", "AgentEventBus", "MemoryIndex")) {
+        if (-not $TexteProjetGodot.Contains($a + "=")) {
+            Write-Log "[INSTALL] [ATTENTION] autoload manquant dans project.godot : $a (l IDE demarrera degrade)." "Yellow"
+        }
     }
     $TousScriptsGd = @(Get-ChildItem -LiteralPath $CibleSocle -Recurse -File -Filter "*.gd" -ErrorAction SilentlyContinue)
     $script:NbScriptsProjet = $TousScriptsGd.Count
@@ -479,6 +535,19 @@ if ($VerifierSeul) {
     Stop-Install 1
 }
 
+
+# ---------------------------------------------------------------------------
+# -Purge (v3.1) : suppression silencieuse du dossier projet cible AVANT la
+# decision de regeneration : aucune question, relance automatique propre.
+# ---------------------------------------------------------------------------
+if ($Purge -and (Test-Path -LiteralPath $CibleSocle)) {
+    Remove-Item -LiteralPath $CibleSocle -Recurse -Force
+    if (Test-Path -LiteralPath $CibleSocle) {
+        Write-Log "[INSTALL] [ECHEC] -Purge : impossible de supprimer '$CibleSocle' (dossier ouvert dans Godot ou l explorateur ?). Fermez-le et relancez." "Red"
+        Stop-Install 1
+    }
+    Write-Log "[INSTALL] -Purge : dossier projet supprime, installation a neuf." "Cyan"
+}
 
 # ---------------------------------------------------------------------------
 # [0/2] decision de regeneration a neuf (reprise de l ancienne base).
@@ -543,6 +612,8 @@ $Total = 0
 $Reussis = 0
 $Sautes = 0
 $Echecs = New-Object 'System.Collections.Generic.List[string]'
+# v3.1 : durees cumulees par famille de monolithes (resume final + rapport JSON).
+$script:DureesFamilles = New-Object 'System.Collections.Generic.SortedList[string,int]'
 
 function Invoke-ChaineMonos($Liste) {
     foreach ($m in $Liste) {
@@ -562,7 +633,15 @@ function Invoke-ChaineMonos($Liste) {
         Write-Log "[INSTALL] execution : $($m.Name)" "Cyan"
         $T0 = Get-Date
         $Code = Invoke-Mono $m.FullName
+        $DureeSecondes = [int]([math]::Round(((Get-Date) - $T0).TotalSeconds))
         Write-Log "[INSTALL] duree : $($m.Name) : $(Duree $T0 (Get-Date))."
+        $FamilleCourante = $Suffixe
+        if ($FamilleCourante.Contains("_")) { $FamilleCourante = $FamilleCourante.Substring(0, $FamilleCourante.IndexOf("_")) }
+        if ($script:DureesFamilles.ContainsKey($FamilleCourante)) {
+            $script:DureesFamilles[$FamilleCourante] = $script:DureesFamilles[$FamilleCourante] + $DureeSecondes
+        } else {
+            $script:DureesFamilles[$FamilleCourante] = $DureeSecondes
+        }
         if ($Code -eq 0) {
             $script:Reussis++
             Write-Log "[INSTALL] OK : $($m.Name)" "Green"
@@ -609,6 +688,15 @@ Ecrire-RapportJson $(if ($Echecs.Count -gt 0) { 1 } else { 0 })
 Write-Log "   INSTALL TERMINEE : $Reussis reussi(s) / $Total execute(s), $($Echecs.Count) echec(s), $Sautes saute(s)" "Green"
 Write-Log "   duree totale : $(Duree $Debut (Get-Date))" "Green"
 Write-Log "   scenes : $NbScenesProjet .tscn pour $NbScriptsProjet .gd" "Green"
+# v3.1 : familles les plus longues (8 premieres par duree decroissante).
+$FamillesTriees = $script:DureesFamilles.GetEnumerator() | Sort-Object -Property Value -Descending
+foreach ($f in ($FamillesTriees | Select-Object -First 8)) {
+    $NomFamille = $f.Key
+    if ($NomFamille -eq "") { $NomFamille = "(sans famille)" }
+    $Sf = [int]$f.Value
+    $DureeFamille = ("{0:d2}:{1:d2}:{2:d2}" -f [int][math]::Floor($Sf / 3600), [int][math]::Floor(($Sf % 3600) / 60), ($Sf % 60))
+    Write-Log "   famille $NomFamille : $DureeFamille" "Cyan"
+}
 Write-Log "======================================================================" "Green"
 if ($Echecs.Count -gt 0) {
     Write-Log "monolithes en echec :" "Yellow"

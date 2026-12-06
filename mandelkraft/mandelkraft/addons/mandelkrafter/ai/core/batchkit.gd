@@ -152,21 +152,12 @@ class MetierBatch:
 		return "rendu par lots : " + str(_nb) + "/" + str(_pos.size()) + " quad(s) en attente, " + str(_total_pushes) + " pousse(s), " + str(_total_flush) + " flush"
 
 
-	func run(args: Dictionary) -> Dictionary:
-		return {"ok": true, "resultat": "MetierBatch : module interne operationnel (actions via le socle)", "error": ""}
-
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
-
-	func self_test() -> Dictionary:
-		var r: Dictionary = run({})
-		if bool(r.get("ok", false)):
-			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
-		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_batch_run(args: Dictionary) -> Dictionary:
 	var met: MetierBatch = MetierBatch.new()
 	var a: Dictionary = {}

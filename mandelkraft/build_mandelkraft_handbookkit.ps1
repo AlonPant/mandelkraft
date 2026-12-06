@@ -22,6 +22,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 const SECTIONS: Dictionary = {"demarrage": "lancer le boot puis F5, /tests pour le banc", "commandes": "Tab complete, /hist navigue, /aide liste", "tests": "godot --headless -s res://servers/testing/test_harness.gd", "depannage": "log_for_ai_.txt a la fermeture, /debug pour le diagnostic"}
 func _t_handbook_show(args: Dictionary) -> Dictionary:
 	var section: String = str(args.get("section", "")).strip_edges().to_lower()
@@ -65,6 +66,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -84,6 +86,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)

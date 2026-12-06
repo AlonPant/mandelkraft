@@ -33,7 +33,7 @@ func _k() -> TimeoutLib:
 func test_get_defaut() -> bool:
 	var k: TimeoutLib = _k()
 	var r: Dictionary = k.run({"action": "timeoutlib_get", "type": "x"})
-	if int(r.get("delai", -1)) != DELAI_DEFAUT:
+	if int(r.get("delai", -1)) != TimeoutLib.DELAI_DEFAUT:
 		return false
 	return true
 
@@ -47,8 +47,8 @@ func test_set_et_get() -> bool:
 
 func test_set_hors_bornes() -> bool:
 	var k: TimeoutLib = _k()
-	var r1: Dictionary = k.run({"action": "timeoutlib_set", "type": "a", "delai": DELAI_MIN - 1})
-	var r2: Dictionary = k.run({"action": "timeoutlib_set", "type": "a", "delai": DELAI_MAX + 1})
+	var r1: Dictionary = k.run({"action": "timeoutlib_set", "type": "a", "delai": TimeoutLib.DELAI_MIN - 1})
+	var r2: Dictionary = k.run({"action": "timeoutlib_set", "type": "a", "delai": TimeoutLib.DELAI_MAX + 1})
 	if bool(r1.get("ok", true)) or bool(r2.get("ok", true)):
 		return false
 	return true

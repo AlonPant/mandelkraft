@@ -20,7 +20,7 @@
 #        if not bool(rt_res.get("ok", false)):
 #            return "ERROR: " + String(rt_res.get("error", ""))
 #        return "OK: " + String(rt_res.get("resultat", ""))
-#    "regex_split": (même pattern avec addons/mandelkrafter/ai/tools/regex_split.gd)
+#    "regex_split": (meme pattern avec addons/mandelkrafter/ai/tools/regex_split.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_regextest-v1-0"
@@ -91,12 +91,11 @@ func run(args: Dictionary) -> Dictionary:
 	for i in range(matches.size()):
 		var match_i: Dictionary = matches[i]
 		var ligne: String = "  [" + str(match_i.get("debut", 0)) + "] " + str(match_i.get("texte", ""))
-		groupes = match_i.get("groupes", [])
+		var groupes: Array = match_i.get("groupes", [])
 		if not groupes.is_empty():
 			ligne += "  groupes : " + ", ".join(groupes)
 		lignes.append(ligne)
 	return {"ok": true, "matches": matches, "resultat": "\n".join(lignes)}
-
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()

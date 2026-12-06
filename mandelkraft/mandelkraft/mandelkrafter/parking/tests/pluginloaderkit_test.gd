@@ -4,7 +4,7 @@ extends SceneTree
 
 func _initialize() -> void:
 	var echecs: Array = []
-	var kit: PluginLoader = PluginLoader.new()
+	var kit: PluginLoaderKit = PluginLoaderKit.new()
 	var acid: Dictionary = kit.self_test()
 	var cols: Dictionary = acid.get("resultat", {})
 	# verification 1 : self_test globalement ok, jamais toujours-vert par construction

@@ -33,7 +33,7 @@ func _t_policy_add(args: Dictionary) -> Dictionary:
 	## declare une politique : domaine + condition + action.
 	var domaine: String = str(args.get("domaine", "")).strip_edges()
 	var condition: String = str(args.get("condition", "")).strip_edges()
-	var action: String = str(args.get("action", "")).strip_edges()
+	var action: String = str(args.get("reponse", args.get("action", ""))).strip_edges()
 	if domaine == "" or condition == "" or action == "":
 		stats["refus"] = int(stats["refus"]) + 1
 		return {"ok": false, "resultat": "", "error": "domaine, condition et action requis"}
@@ -96,28 +96,6 @@ func _t_policy_remove(args: Dictionary) -> Dictionary:
 
 const ACTIONS: Array = ["policy_add", "policy_list", "policy_check", "policy_remove", "policy_export", "policy_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"policy_add": "_t_policy_add", "policy_list": "_t_policy_list", "policy_check": "_t_policy_check", "policy_remove": "_t_policy_remove", "policy_export": "_t_policy_export", "policy_import": "_t_policy_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
-
-var journal: Array = []
-
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
-	if journal.size() > 64:
-		journal = journal.slice(journal.size() - 64)
-
-func run(args: Dictionary) -> Dictionary:
-	var action: String = str(args.get("action", "")).strip_edges()
-	if not ACTIONS.has(action):
-		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
-		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
-	var r: Dictionary = call(str(METHODS[action]), args)
-	if bool(r.get("ok", false)):
-		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
-	else:
-		_journaliser("refus " + action)
-	return r
-
 
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}

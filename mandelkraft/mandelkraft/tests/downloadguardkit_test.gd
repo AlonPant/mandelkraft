@@ -48,7 +48,7 @@ func test_hote_non_liste() -> bool:
 func test_taille_trop_grande() -> bool:
 	var k: DownloadGuard = _k()
 	k.hotes["registry.ollama.ai"] = true
-	var r: Dictionary = k.run({"action": "downloadguard_check", "url": "https://registry.ollama.ai/x", "taille_mo": TAILLE_DEFAUT_MO + 1})
+	var r: Dictionary = k.run({"action": "downloadguard_check", "url": "https://registry.ollama.ai/x", "taille_mo": DownloadGuard.TAILLE_DEFAUT_MO + 1})
 	if str(r.get("decision", "")) != "refuse":
 		return false
 	return true

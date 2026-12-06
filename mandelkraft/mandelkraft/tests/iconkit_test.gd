@@ -8,7 +8,7 @@ func test_icon_run() -> String:
 	return ""
 func test_icon_bilan() -> String:
 	var k: Icon = Icon.new()
-	var r: Dictionary = k.run({"action": "icon_bilan", "lettres": "A, "taille": 16})
+	var r: Dictionary = k.run({"action": "icon_bilan", "lettres": "A", "taille": 16})
 	if not bool(r.get("ok", false)): return "icon_bilan : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "icon_bilan : resultat vide"

@@ -1,27 +1,29 @@
 extends RefCounted
+var chemin_t: String = "user://zk_image_test.png"
+var type_v: String = "noise"
 func test_image_run() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	if not bool(r.get("ok", false)): return "image_run : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "image_run : resultat vide"
 	return ""
 func test_image_bilan() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "image_bilan", "type": str(type_v), "taille": 32, "chemin": chemin_t})
 	if not bool(r.get("ok", false)): return "image_bilan : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "image_bilan : resultat vide"
 	return ""
 func test_configurer() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "configurer", "cle": "mode", "valeur": "strict"})
 	if not bool(r.get("ok", false)): return "configurer : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("mode = strict"):
 		return "configurer : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_journal() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	var r: Dictionary = k.run({"action": "journal"})
 	if not bool(r.get("ok", false)): return "journal : " + str(r.get("error", ""))
@@ -29,7 +31,7 @@ func test_journal() -> String:
 		return "journal : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_export_etat() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
@@ -37,7 +39,7 @@ func test_export_etat() -> String:
 		return "export_etat sans version : " + str(r.get("resultat", ""))
 	return ""
 func test_export_json() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	var r: Dictionary = k.run({"action": "export_etat"})
 	if not bool(r.get("ok", false)): return "export_etat : " + str(r.get("error", ""))
@@ -45,7 +47,7 @@ func test_export_json() -> String:
 		return "export_etat : JSON inattendu"
 	return ""
 func test_recherche() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	var r: Dictionary = k.run({"action": "recherche", "motif": "image_run"})
 	if not bool(r.get("ok", false)): return "recherche : " + str(r.get("error", ""))
@@ -53,21 +55,21 @@ func test_recherche() -> String:
 		return "recherche : resultat inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_recherche_vide() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "recherche", "motif": "zz_inexistant_zz"})
 	if not bool(r.get("ok", false)): return "recherche vide : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("0 correspondance(s)"):
 		return "recherche vide : comptage inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_version() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "version"})
 	if not bool(r.get("ok", false)): return "version : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("v18b-1224"):
 		return "version inattendue : " + str(r.get("resultat", ""))
 	return ""
 func test_aide() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "aide"})
 	if not bool(r.get("ok", false)): return "aide : " + str(r.get("error", ""))
 	for outil: String in ["image_run", "image_bilan", "configurer", "journal", "statistiques", "paliers", "audit", "calibrage", "export_etat", "recherche", "reset", "version"]:
@@ -75,7 +77,7 @@ func test_aide() -> String:
 			return "aide sans " + outil
 	return ""
 func test_reset() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	k.run({"action": "configurer", "cle": "cle_test", "valeur": "v"})
 	var rep: String = k.reset_etat()
@@ -83,19 +85,19 @@ func test_reset() -> String:
 		return "reset : " + rep
 	return ""
 func test_double_reset() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var rep1: String = k.reset_etat()
 	var rep2: String = k.reset_etat()
 	if rep1 != "etat reinitialise" or rep2 != "etat reinitialise":
 		return "double reset : " + rep1 + " / " + rep2
 	return ""
 func test_action_inconnue() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "action_inexistante"})
 	if bool(r.get("ok", true)): return "action inconnue acceptee"
 	return ""
 func test_rapport() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	var rep: String = k.rapport()
 	if rep.strip_edges() == "":
@@ -105,15 +107,15 @@ func test_rapport() -> String:
 			return "rapport sans " + marqueur
 	return ""
 func test_self_test() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var rep: String = k.self_test()
 	if rep != "":
 		return "self_test : " + rep
 	return ""
 func test_determinisme() -> String:
-	var k1: ImageKit = ImageKit.new()
+	var k1: Imagekit = Imagekit.new()
 	var r1: Dictionary = k1.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
-	var k2: ImageKit = ImageKit.new()
+	var k2: Imagekit = Imagekit.new()
 	var r2: Dictionary = k2.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
@@ -121,7 +123,7 @@ func test_determinisme() -> String:
 		return "determinisme : resultats differents"
 	return ""
 func test_stats() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
@@ -129,7 +131,7 @@ func test_stats() -> String:
 		return "stats : journal vide"
 	return ""
 func test_journal_borne() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var n: int = 70
 	var i: int = 0
 	while i < n:
@@ -139,7 +141,7 @@ func test_journal_borne() -> String:
 		return "journal non borne : " + str(k.journal.size())
 	return ""
 func test_statistiques() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "statistiques"})
 	if not bool(r.get("ok", false)): return "statistiques : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("actions : 0"):
@@ -148,21 +150,21 @@ func test_statistiques() -> String:
 		return "statistiques : taux inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_paliers() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "paliers"})
 	if not bool(r.get("ok", false)): return "paliers : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("plafond : 128"):
 		return "paliers : plafond absent : " + str(r.get("resultat", ""))
 	return ""
 func test_audit() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "audit"})
 	if not bool(r.get("ok", false)): return "audit : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("tout conforme"):
 		return "audit : verifications incompletes : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
 	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
 	if not str(r.get("resultat", "")).contains("items : 3"):
@@ -171,12 +173,12 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var r: Dictionary = k.run({"action": "calibrage", "probe": ""})
 	if bool(r.get("ok", true)): return "calibrage : probe vide accepte"
 	return ""
 func test_actions_complete() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	for a: String in ["image_run", "image_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
 		if bool(r.get("ok", false)):
@@ -196,7 +198,7 @@ func test_actions_complete() -> String:
 			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
-	var k: ImageKit = ImageKit.new()
+	var k: Imagekit = Imagekit.new()
 	var refus_vus: int = 0
 	var i: int = 0
 	while i < 70:
