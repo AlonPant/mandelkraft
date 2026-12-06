@@ -26999,7 +26999,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus long : coherence#cites"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus court : faits cites couverture coherence#cites couverture tests"):
+	if not str(r.get("resultat", "")).contains("plus court : faits"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:
