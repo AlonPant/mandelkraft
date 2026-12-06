@@ -118,12 +118,21 @@ class MetierEasing:
 		return "easing : " + str(COURBES.size()) + " courbe(s) pure(s), t borne a chaque appel"
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierEasing : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_easing_run(args: Dictionary) -> Dictionary:
 	var met: MetierEasing = MetierEasing.new()
 	var a: Dictionary = {}

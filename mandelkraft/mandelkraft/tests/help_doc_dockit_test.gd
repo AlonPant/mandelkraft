@@ -4,8 +4,8 @@ extends RefCounted
 
 const DIR_TEST: String = "user://tmp_helpdoc_test/"
 
-func _tool() -> RefCounted:
-	var t: RefCounted = load("res://addons/mandelkrafter/ai/core/help_doc.gd").new()
+func _tool() -> Node:
+	var t: Node = load("res://addons/mandelkrafter/ai/core/help_doc.gd").new()
 	t.set("help_path", DIR_TEST + "helpdoc.json")
 	return t
 
@@ -17,7 +17,7 @@ func _nettoyer() -> void:
 
 func test_base_integree() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	if str(t.call("voir", "tests")).is_empty():
 		return "base integree : entree tests attendue"
@@ -25,7 +25,7 @@ func test_base_integree() -> String:
 
 func test_ajouter_voir() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	var r: String = t.call("ajouter", "MonConcept", "explication de test")
 	if not r.begins_with("ajoute"):
@@ -36,7 +36,7 @@ func test_ajouter_voir() -> String:
 
 func test_ajouter_vide() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	if not t.call("ajouter", "", "x").begins_with("cle ou texte"):
 		return "cle vide : refus attendu"
@@ -44,10 +44,10 @@ func test_ajouter_vide() -> String:
 
 func test_persistance() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	t.call("ajouter", "persiste", "valeur")
-	var t2: RefCounted = _tool()
+	var t2: Node = _tool()
 	t2.call("charger")
 	if str(t2.call("voir", "persiste")) != "valeur":
 		return "persistance : entree attendue apres rechargement"
@@ -55,7 +55,7 @@ func test_persistance() -> String:
 
 func test_retirer() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	t.call("ajouter", "temporaire", "x")
 	if not t.call("retirer", "temporaire").begins_with("retire"):
@@ -68,7 +68,7 @@ func test_retirer() -> String:
 
 func test_chercher() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	t.call("ajouter", "reseau", "enet hub serveur client port")
 	var r: Array = t.call("chercher", "enet port", 5)
@@ -78,7 +78,7 @@ func test_chercher() -> String:
 
 func test_chercher_vide() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	if not t.call("chercher", "", 5).is_empty():
 		return "chercher vide : liste vide attendue"
@@ -88,7 +88,7 @@ func test_chercher_vide() -> String:
 
 func test_summary() -> String:
 	_nettoyer()
-	var t: RefCounted = _tool()
+	var t: Node = _tool()
 	t.call("charger")
 	var s: String = t.call("summary")
 	if not s.begins_with("aide : "):

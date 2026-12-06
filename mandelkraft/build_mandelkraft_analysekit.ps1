@@ -179,6 +179,10 @@ class MetierAnalyse:
 			texte += str(lignes[i])
 		return texte
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = last_report()
+		return {"ok": true, "resultat": v, "error": ""}
+
 class MetierAnalyse2:
 	## autoloads, validite JSON, references des scenes .tscn. lecture seule :
 	## aucune ecriture, aucune suppression. ascii pur, typage strict.

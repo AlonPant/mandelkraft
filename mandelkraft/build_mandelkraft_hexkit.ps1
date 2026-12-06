@@ -612,7 +612,7 @@ extends RefCounted
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/uuid_tool.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/uuid_tool.gd").replace("class_name UuidTool\n", "")
 	g.reload()
 	return g.new()
 
@@ -686,6 +686,7 @@ func test_report() -> String:
 	if not str(t.call("report", r)).begins_with("uuid : "):
 		return "le report devrait citer les uuids"
 	return ""
+
 '@
 Write-FileUtf8 "tests/uuid_tool_test.gd" $UuidToolTest
 

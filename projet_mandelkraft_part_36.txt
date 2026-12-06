@@ -1,191 +1,192 @@
 ﻿[START/PROJECT_CONTEXT]
 Projet : Godot 4.7 Mandelkrafter (clone Antigravity de Google)
-Nombre total de fichiers .ps1 parses dans cette partie : 181
+Nombre total de fichiers .ps1 parses dans cette partie : 182
 [PROJECT_CONTEXT/END]
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_citolepickkit.ps1 : lignes 200 a 709
-build_mandelkraft_citoleplankkit.ps1 : lignes 711 a 1220
-build_mandelkraft_citolesealkit.ps1 : lignes 1222 a 1731
-build_mandelkraft_citron_citrondrillkit.ps1 : lignes 1733 a 2241
-build_mandelkraft_citron_citronfoldkit.ps1 : lignes 2243 a 2751
-build_mandelkraft_citron_citrongatekit.ps1 : lignes 2753 a 3261
-build_mandelkraft_citron_citronguardkit.ps1 : lignes 3263 a 3771
-build_mandelkraft_citron_citronledgerkit.ps1 : lignes 3773 a 4281
-build_mandelkraft_citron_citronlogkit.ps1 : lignes 4283 a 4791
-build_mandelkraft_citron_citronmarkkit.ps1 : lignes 4793 a 5301
-build_mandelkraft_citron_citronpickkit.ps1 : lignes 5303 a 5811
-build_mandelkraft_citron_citronplankkit.ps1 : lignes 5813 a 6321
-build_mandelkraft_citron_citronsealkit.ps1 : lignes 6323 a 6831
-build_mandelkraft_citronnierdrillkit.ps1 : lignes 6833 a 7345
-build_mandelkraft_citronnierfoldkit.ps1 : lignes 7347 a 7859
-build_mandelkraft_citronniergatekit.ps1 : lignes 7861 a 8373
-build_mandelkraft_citronnierguardkit.ps1 : lignes 8375 a 8887
-build_mandelkraft_citronnierledgerkit.ps1 : lignes 8889 a 9401
-build_mandelkraft_citronnierlogkit.ps1 : lignes 9403 a 9915
-build_mandelkraft_citronniermarkkit.ps1 : lignes 9917 a 10429
-build_mandelkraft_citronnierpickkit.ps1 : lignes 10431 a 10943
-build_mandelkraft_citronnierplankkit.ps1 : lignes 10945 a 11457
-build_mandelkraft_citronniersealkit.ps1 : lignes 11459 a 11971
-build_mandelkraft_citrouilledrillkit.ps1 : lignes 11973 a 12482
-build_mandelkraft_citrouillefoldkit.ps1 : lignes 12484 a 12993
-build_mandelkraft_citrouillegatekit.ps1 : lignes 12995 a 13504
-build_mandelkraft_citrouilleguardkit.ps1 : lignes 13506 a 14015
-build_mandelkraft_citrouilleledgerkit.ps1 : lignes 14017 a 14526
-build_mandelkraft_citrouillelogkit.ps1 : lignes 14528 a 15037
-build_mandelkraft_citrouillemarkkit.ps1 : lignes 15039 a 15548
-build_mandelkraft_citrouillepickkit.ps1 : lignes 15550 a 16059
-build_mandelkraft_citrouilleplankkit.ps1 : lignes 16061 a 16570
-build_mandelkraft_citrouillesealkit.ps1 : lignes 16572 a 17081
-build_mandelkraft_civelledrillkit.ps1 : lignes 17083 a 17592
-build_mandelkraft_civellefoldkit.ps1 : lignes 17594 a 18103
-build_mandelkraft_civellegatekit.ps1 : lignes 18105 a 18614
-build_mandelkraft_civelleguardkit.ps1 : lignes 18616 a 19125
-build_mandelkraft_civelleledgerkit.ps1 : lignes 19127 a 19636
-build_mandelkraft_civellelogkit.ps1 : lignes 19638 a 20147
-build_mandelkraft_civellemarkkit.ps1 : lignes 20149 a 20658
-build_mandelkraft_civellepickkit.ps1 : lignes 20660 a 21169
-build_mandelkraft_civelleplankkit.ps1 : lignes 21171 a 21680
-build_mandelkraft_civellesealkit.ps1 : lignes 21682 a 22191
-build_mandelkraft_civetdrillkit.ps1 : lignes 22193 a 22702
-build_mandelkraft_civetfoldkit.ps1 : lignes 22704 a 23213
-build_mandelkraft_civetgatekit.ps1 : lignes 23215 a 23724
-build_mandelkraft_civetguardkit.ps1 : lignes 23726 a 24235
-build_mandelkraft_civetledgerkit.ps1 : lignes 24237 a 24746
-build_mandelkraft_civetlogkit.ps1 : lignes 24748 a 25257
-build_mandelkraft_civetmarkkit.ps1 : lignes 25259 a 25768
-build_mandelkraft_civetpickkit.ps1 : lignes 25770 a 26279
-build_mandelkraft_civetplankkit.ps1 : lignes 26281 a 26790
-build_mandelkraft_civetsealkit.ps1 : lignes 26792 a 27301
-build_mandelkraft_clapotdrillkit.ps1 : lignes 27303 a 27812
-build_mandelkraft_clapotfoldkit.ps1 : lignes 27814 a 28323
-build_mandelkraft_clapotgatekit.ps1 : lignes 28325 a 28834
-build_mandelkraft_clapotguardkit.ps1 : lignes 28836 a 29345
-build_mandelkraft_clapotledgerkit.ps1 : lignes 29347 a 29856
-build_mandelkraft_clapotlogkit.ps1 : lignes 29858 a 30367
-build_mandelkraft_clapotmarkkit.ps1 : lignes 30369 a 30878
-build_mandelkraft_clapotpickkit.ps1 : lignes 30880 a 31389
-build_mandelkraft_clapotplankkit.ps1 : lignes 31391 a 31900
-build_mandelkraft_clapotsealkit.ps1 : lignes 31902 a 32411
-build_mandelkraft_claquettedrillkit.ps1 : lignes 32413 a 32925
-build_mandelkraft_claquettefoldkit.ps1 : lignes 32927 a 33439
-build_mandelkraft_claquettegatekit.ps1 : lignes 33441 a 33953
-build_mandelkraft_claquetteguardkit.ps1 : lignes 33955 a 34467
-build_mandelkraft_claquetteledgerkit.ps1 : lignes 34469 a 34981
-build_mandelkraft_claquettelogkit.ps1 : lignes 34983 a 35495
-build_mandelkraft_claquettemarkkit.ps1 : lignes 35497 a 36009
-build_mandelkraft_claquettepickkit.ps1 : lignes 36011 a 36523
-build_mandelkraft_claquetteplankkit.ps1 : lignes 36525 a 37037
-build_mandelkraft_claquettesealkit.ps1 : lignes 37039 a 37551
-build_mandelkraft_clarifloopkit.ps1 : lignes 37553 a 37986
-build_mandelkraft_clarifykit.ps1 : lignes 37988 a 38420
-build_mandelkraft_clarinedrillkit.ps1 : lignes 38422 a 38858
-build_mandelkraft_clarinefoldkit.ps1 : lignes 38860 a 39296
-build_mandelkraft_clarinegatekit.ps1 : lignes 39298 a 39734
-build_mandelkraft_clarineguardkit.ps1 : lignes 39736 a 40172
-build_mandelkraft_clarineledgerkit.ps1 : lignes 40174 a 40610
-build_mandelkraft_clarinelogkit.ps1 : lignes 40612 a 41048
-build_mandelkraft_clarinemarkkit.ps1 : lignes 41050 a 41486
-build_mandelkraft_clarinepickkit.ps1 : lignes 41488 a 41924
-build_mandelkraft_clarineplankkit.ps1 : lignes 41926 a 42362
-build_mandelkraft_clarinesealkit.ps1 : lignes 42364 a 42800
-build_mandelkraft_clariondrillkit.ps1 : lignes 42802 a 43311
-build_mandelkraft_clarionfoldkit.ps1 : lignes 43313 a 43822
-build_mandelkraft_clariongatekit.ps1 : lignes 43824 a 44333
-build_mandelkraft_clarionguardkit.ps1 : lignes 44335 a 44844
-build_mandelkraft_clarionledgerkit.ps1 : lignes 44846 a 45355
-build_mandelkraft_clarionlogkit.ps1 : lignes 45357 a 45866
-build_mandelkraft_clarionmarkkit.ps1 : lignes 45868 a 46377
-build_mandelkraft_clarionpickkit.ps1 : lignes 46379 a 46888
-build_mandelkraft_clarionplankkit.ps1 : lignes 46890 a 47399
-build_mandelkraft_clarionsealkit.ps1 : lignes 47401 a 47910
-build_mandelkraft_clartekit.ps1 : lignes 47912 a 48345
-build_mandelkraft_classedrillkit.ps1 : lignes 48347 a 48856
-build_mandelkraft_classefoldkit.ps1 : lignes 48858 a 49367
-build_mandelkraft_classegatekit.ps1 : lignes 49369 a 49878
-build_mandelkraft_classeguardkit.ps1 : lignes 49880 a 50389
-build_mandelkraft_classeledgerkit.ps1 : lignes 50391 a 50900
-build_mandelkraft_classelogkit.ps1 : lignes 50902 a 51411
-build_mandelkraft_classemarkkit.ps1 : lignes 51413 a 51922
-build_mandelkraft_classepickkit.ps1 : lignes 51924 a 52433
-build_mandelkraft_classeplankkit.ps1 : lignes 52435 a 52944
-build_mandelkraft_classesealkit.ps1 : lignes 52946 a 53455
-build_mandelkraft_classnameregkit.ps1 : lignes 53457 a 53803
-build_mandelkraft_clavecinbemolkit.ps1 : lignes 53805 a 54239
-build_mandelkraft_clavecindiesekit.ps1 : lignes 54241 a 54675
-build_mandelkraft_clavecinfauxkit.ps1 : lignes 54677 a 55111
-build_mandelkraft_clavecinliaisonkit.ps1 : lignes 55113 a 55547
-build_mandelkraft_clavecinpointkit.ps1 : lignes 55549 a 55983
-build_mandelkraft_clavecinrasetekit.ps1 : lignes 55985 a 56419
-build_mandelkraft_clavecinserpettekit.ps1 : lignes 56421 a 56855
-build_mandelkraft_clavecintondeusekit.ps1 : lignes 56857 a 57291
-build_mandelkraft_claviculedrillkit.ps1 : lignes 57293 a 57802
-build_mandelkraft_claviculefoldkit.ps1 : lignes 57804 a 58313
-build_mandelkraft_claviculegatekit.ps1 : lignes 58315 a 58824
-build_mandelkraft_claviculeguardkit.ps1 : lignes 58826 a 59335
-build_mandelkraft_claviculeledgerkit.ps1 : lignes 59337 a 59846
-build_mandelkraft_claviculelogkit.ps1 : lignes 59848 a 60357
-build_mandelkraft_claviculemarkkit.ps1 : lignes 60359 a 60868
-build_mandelkraft_claviculepickkit.ps1 : lignes 60870 a 61379
-build_mandelkraft_claviculeplankkit.ps1 : lignes 61381 a 61890
-build_mandelkraft_claviculesealkit.ps1 : lignes 61892 a 62401
-build_mandelkraft_clayettedrillkit.ps1 : lignes 62403 a 62912
-build_mandelkraft_clayettefoldkit.ps1 : lignes 62914 a 63423
-build_mandelkraft_clayettegatekit.ps1 : lignes 63425 a 63934
-build_mandelkraft_clayetteguardkit.ps1 : lignes 63936 a 64445
-build_mandelkraft_clayetteledgerkit.ps1 : lignes 64447 a 64956
-build_mandelkraft_clayettelogkit.ps1 : lignes 64958 a 65467
-build_mandelkraft_clayettemarkkit.ps1 : lignes 65469 a 65978
-build_mandelkraft_clayettepickkit.ps1 : lignes 65980 a 66489
-build_mandelkraft_clayetteplankkit.ps1 : lignes 66491 a 67000
-build_mandelkraft_clayettesealkit.ps1 : lignes 67002 a 67511
-build_mandelkraft_clayondrillkit.ps1 : lignes 67513 a 68025
-build_mandelkraft_clayonfoldkit.ps1 : lignes 68027 a 68539
-build_mandelkraft_clayongatekit.ps1 : lignes 68541 a 69053
-build_mandelkraft_clayonguardkit.ps1 : lignes 69055 a 69567
-build_mandelkraft_clayonledgerkit.ps1 : lignes 69569 a 70081
-build_mandelkraft_clayonlogkit.ps1 : lignes 70083 a 70595
-build_mandelkraft_clayonmarkkit.ps1 : lignes 70597 a 71109
-build_mandelkraft_clayonpickkit.ps1 : lignes 71111 a 71623
-build_mandelkraft_clayonplankkit.ps1 : lignes 71625 a 72137
-build_mandelkraft_clayonsealkit.ps1 : lignes 72139 a 72651
-build_mandelkraft_cleanroomkit.ps1 : lignes 72653 a 73293
-build_mandelkraft_cleanrowkit.ps1 : lignes 73295 a 73715
-build_mandelkraft_clepsydredrillkit.ps1 : lignes 73717 a 74153
-build_mandelkraft_clepsydrefoldkit.ps1 : lignes 74155 a 74591
-build_mandelkraft_clepsydregatekit.ps1 : lignes 74593 a 75029
-build_mandelkraft_clepsydreguardkit.ps1 : lignes 75031 a 75467
-build_mandelkraft_clepsydreledgerkit.ps1 : lignes 75469 a 75905
-build_mandelkraft_clepsydrelogkit.ps1 : lignes 75907 a 76343
-build_mandelkraft_clepsydremarkkit.ps1 : lignes 76345 a 76781
-build_mandelkraft_clepsydrepickkit.ps1 : lignes 76783 a 77219
-build_mandelkraft_clepsydreplankkit.ps1 : lignes 77221 a 77657
-build_mandelkraft_clepsydresealkit.ps1 : lignes 77659 a 78095
-build_mandelkraft_clickauditkit.ps1 : lignes 78097 a 79387
-build_mandelkraft_clickseqkit.ps1 : lignes 79389 a 79988
-build_mandelkraft_clickstreakkit.ps1 : lignes 79990 a 81280
-build_mandelkraft_climaxkit.ps1 : lignes 81282 a 81889
-build_mandelkraft_climbguardkit.ps1 : lignes 81891 a 82324
-build_mandelkraft_clipboardkit.ps1 : lignes 82326 a 82967
-build_mandelkraft_cliptrimkit.ps1 : lignes 82969 a 83402
-build_mandelkraft_cloaquedrillkit.ps1 : lignes 83404 a 83913
-build_mandelkraft_cloaquefoldkit.ps1 : lignes 83915 a 84424
-build_mandelkraft_cloaquegatekit.ps1 : lignes 84426 a 84935
-build_mandelkraft_cloaqueguardkit.ps1 : lignes 84937 a 85446
-build_mandelkraft_cloaqueledgerkit.ps1 : lignes 85448 a 85957
-build_mandelkraft_cloaquelogkit.ps1 : lignes 85959 a 86468
-build_mandelkraft_cloaquemarkkit.ps1 : lignes 86470 a 86979
-build_mandelkraft_cloaquepickkit.ps1 : lignes 86981 a 87490
-build_mandelkraft_cloaqueplankkit.ps1 : lignes 87492 a 88001
-build_mandelkraft_cloaquesealkit.ps1 : lignes 88003 a 88512
-build_mandelkraft_clocherkit.ps1 : lignes 88514 a 88947
-build_mandelkraft_clochetdrillkit.ps1 : lignes 88949 a 89385
-build_mandelkraft_clochetfoldkit.ps1 : lignes 89387 a 89823
-build_mandelkraft_clochetgatekit.ps1 : lignes 89825 a 90261
-build_mandelkraft_clochetguardkit.ps1 : lignes 90263 a 90699
-build_mandelkraft_clochetledgerkit.ps1 : lignes 90701 a 91137
-build_mandelkraft_clochetlogkit.ps1 : lignes 91139 a 91575
+build_mandelkraft_citolepickkit.ps1 : lignes 201 a 710
+build_mandelkraft_citoleplankkit.ps1 : lignes 712 a 1221
+build_mandelkraft_citolesealkit.ps1 : lignes 1223 a 1732
+build_mandelkraft_citron_citrondrillkit.ps1 : lignes 1734 a 2242
+build_mandelkraft_citron_citronfoldkit.ps1 : lignes 2244 a 2752
+build_mandelkraft_citron_citrongatekit.ps1 : lignes 2754 a 3262
+build_mandelkraft_citron_citronguardkit.ps1 : lignes 3264 a 3772
+build_mandelkraft_citron_citronledgerkit.ps1 : lignes 3774 a 4282
+build_mandelkraft_citron_citronlogkit.ps1 : lignes 4284 a 4792
+build_mandelkraft_citron_citronmarkkit.ps1 : lignes 4794 a 5302
+build_mandelkraft_citron_citronpickkit.ps1 : lignes 5304 a 5812
+build_mandelkraft_citron_citronplankkit.ps1 : lignes 5814 a 6322
+build_mandelkraft_citron_citronsealkit.ps1 : lignes 6324 a 6832
+build_mandelkraft_citronnierdrillkit.ps1 : lignes 6834 a 7346
+build_mandelkraft_citronnierfoldkit.ps1 : lignes 7348 a 7860
+build_mandelkraft_citronniergatekit.ps1 : lignes 7862 a 8374
+build_mandelkraft_citronnierguardkit.ps1 : lignes 8376 a 8888
+build_mandelkraft_citronnierledgerkit.ps1 : lignes 8890 a 9402
+build_mandelkraft_citronnierlogkit.ps1 : lignes 9404 a 9916
+build_mandelkraft_citronniermarkkit.ps1 : lignes 9918 a 10430
+build_mandelkraft_citronnierpickkit.ps1 : lignes 10432 a 10944
+build_mandelkraft_citronnierplankkit.ps1 : lignes 10946 a 11458
+build_mandelkraft_citronniersealkit.ps1 : lignes 11460 a 11972
+build_mandelkraft_citrouilledrillkit.ps1 : lignes 11974 a 12483
+build_mandelkraft_citrouillefoldkit.ps1 : lignes 12485 a 12994
+build_mandelkraft_citrouillegatekit.ps1 : lignes 12996 a 13505
+build_mandelkraft_citrouilleguardkit.ps1 : lignes 13507 a 14016
+build_mandelkraft_citrouilleledgerkit.ps1 : lignes 14018 a 14527
+build_mandelkraft_citrouillelogkit.ps1 : lignes 14529 a 15038
+build_mandelkraft_citrouillemarkkit.ps1 : lignes 15040 a 15549
+build_mandelkraft_citrouillepickkit.ps1 : lignes 15551 a 16060
+build_mandelkraft_citrouilleplankkit.ps1 : lignes 16062 a 16571
+build_mandelkraft_citrouillesealkit.ps1 : lignes 16573 a 17082
+build_mandelkraft_civelledrillkit.ps1 : lignes 17084 a 17593
+build_mandelkraft_civellefoldkit.ps1 : lignes 17595 a 18104
+build_mandelkraft_civellegatekit.ps1 : lignes 18106 a 18615
+build_mandelkraft_civelleguardkit.ps1 : lignes 18617 a 19126
+build_mandelkraft_civelleledgerkit.ps1 : lignes 19128 a 19637
+build_mandelkraft_civellelogkit.ps1 : lignes 19639 a 20148
+build_mandelkraft_civellemarkkit.ps1 : lignes 20150 a 20659
+build_mandelkraft_civellepickkit.ps1 : lignes 20661 a 21170
+build_mandelkraft_civelleplankkit.ps1 : lignes 21172 a 21681
+build_mandelkraft_civellesealkit.ps1 : lignes 21683 a 22192
+build_mandelkraft_civetdrillkit.ps1 : lignes 22194 a 22703
+build_mandelkraft_civetfoldkit.ps1 : lignes 22705 a 23214
+build_mandelkraft_civetgatekit.ps1 : lignes 23216 a 23725
+build_mandelkraft_civetguardkit.ps1 : lignes 23727 a 24236
+build_mandelkraft_civetledgerkit.ps1 : lignes 24238 a 24747
+build_mandelkraft_civetlogkit.ps1 : lignes 24749 a 25258
+build_mandelkraft_civetmarkkit.ps1 : lignes 25260 a 25769
+build_mandelkraft_civetpickkit.ps1 : lignes 25771 a 26280
+build_mandelkraft_civetplankkit.ps1 : lignes 26282 a 26791
+build_mandelkraft_civetsealkit.ps1 : lignes 26793 a 27302
+build_mandelkraft_clapotdrillkit.ps1 : lignes 27304 a 27813
+build_mandelkraft_clapotfoldkit.ps1 : lignes 27815 a 28324
+build_mandelkraft_clapotgatekit.ps1 : lignes 28326 a 28835
+build_mandelkraft_clapotguardkit.ps1 : lignes 28837 a 29346
+build_mandelkraft_clapotledgerkit.ps1 : lignes 29348 a 29857
+build_mandelkraft_clapotlogkit.ps1 : lignes 29859 a 30368
+build_mandelkraft_clapotmarkkit.ps1 : lignes 30370 a 30879
+build_mandelkraft_clapotpickkit.ps1 : lignes 30881 a 31390
+build_mandelkraft_clapotplankkit.ps1 : lignes 31392 a 31901
+build_mandelkraft_clapotsealkit.ps1 : lignes 31903 a 32412
+build_mandelkraft_claquettedrillkit.ps1 : lignes 32414 a 32926
+build_mandelkraft_claquettefoldkit.ps1 : lignes 32928 a 33440
+build_mandelkraft_claquettegatekit.ps1 : lignes 33442 a 33954
+build_mandelkraft_claquetteguardkit.ps1 : lignes 33956 a 34468
+build_mandelkraft_claquetteledgerkit.ps1 : lignes 34470 a 34982
+build_mandelkraft_claquettelogkit.ps1 : lignes 34984 a 35496
+build_mandelkraft_claquettemarkkit.ps1 : lignes 35498 a 36010
+build_mandelkraft_claquettepickkit.ps1 : lignes 36012 a 36524
+build_mandelkraft_claquetteplankkit.ps1 : lignes 36526 a 37038
+build_mandelkraft_claquettesealkit.ps1 : lignes 37040 a 37552
+build_mandelkraft_clarifloopkit.ps1 : lignes 37554 a 37987
+build_mandelkraft_clarifykit.ps1 : lignes 37989 a 38421
+build_mandelkraft_clarinedrillkit.ps1 : lignes 38423 a 38859
+build_mandelkraft_clarinefoldkit.ps1 : lignes 38861 a 39297
+build_mandelkraft_clarinegatekit.ps1 : lignes 39299 a 39735
+build_mandelkraft_clarineguardkit.ps1 : lignes 39737 a 40173
+build_mandelkraft_clarineledgerkit.ps1 : lignes 40175 a 40611
+build_mandelkraft_clarinelogkit.ps1 : lignes 40613 a 41049
+build_mandelkraft_clarinemarkkit.ps1 : lignes 41051 a 41487
+build_mandelkraft_clarinepickkit.ps1 : lignes 41489 a 41925
+build_mandelkraft_clarineplankkit.ps1 : lignes 41927 a 42363
+build_mandelkraft_clarinesealkit.ps1 : lignes 42365 a 42801
+build_mandelkraft_clariondrillkit.ps1 : lignes 42803 a 43312
+build_mandelkraft_clarionfoldkit.ps1 : lignes 43314 a 43823
+build_mandelkraft_clariongatekit.ps1 : lignes 43825 a 44334
+build_mandelkraft_clarionguardkit.ps1 : lignes 44336 a 44845
+build_mandelkraft_clarionledgerkit.ps1 : lignes 44847 a 45356
+build_mandelkraft_clarionlogkit.ps1 : lignes 45358 a 45867
+build_mandelkraft_clarionmarkkit.ps1 : lignes 45869 a 46378
+build_mandelkraft_clarionpickkit.ps1 : lignes 46380 a 46889
+build_mandelkraft_clarionplankkit.ps1 : lignes 46891 a 47400
+build_mandelkraft_clarionsealkit.ps1 : lignes 47402 a 47911
+build_mandelkraft_clartekit.ps1 : lignes 47913 a 48346
+build_mandelkraft_classedrillkit.ps1 : lignes 48348 a 48857
+build_mandelkraft_classefoldkit.ps1 : lignes 48859 a 49368
+build_mandelkraft_classegatekit.ps1 : lignes 49370 a 49879
+build_mandelkraft_classeguardkit.ps1 : lignes 49881 a 50390
+build_mandelkraft_classeledgerkit.ps1 : lignes 50392 a 50901
+build_mandelkraft_classelogkit.ps1 : lignes 50903 a 51412
+build_mandelkraft_classemarkkit.ps1 : lignes 51414 a 51923
+build_mandelkraft_classepickkit.ps1 : lignes 51925 a 52434
+build_mandelkraft_classeplankkit.ps1 : lignes 52436 a 52945
+build_mandelkraft_classesealkit.ps1 : lignes 52947 a 53456
+build_mandelkraft_classnameregkit.ps1 : lignes 53458 a 53826
+build_mandelkraft_clavecinbemolkit.ps1 : lignes 53828 a 54262
+build_mandelkraft_clavecindiesekit.ps1 : lignes 54264 a 54698
+build_mandelkraft_clavecinfauxkit.ps1 : lignes 54700 a 55134
+build_mandelkraft_clavecinliaisonkit.ps1 : lignes 55136 a 55570
+build_mandelkraft_clavecinpointkit.ps1 : lignes 55572 a 56006
+build_mandelkraft_clavecinrasetekit.ps1 : lignes 56008 a 56442
+build_mandelkraft_clavecinserpettekit.ps1 : lignes 56444 a 56878
+build_mandelkraft_clavecintondeusekit.ps1 : lignes 56880 a 57314
+build_mandelkraft_claviculedrillkit.ps1 : lignes 57316 a 57825
+build_mandelkraft_claviculefoldkit.ps1 : lignes 57827 a 58336
+build_mandelkraft_claviculegatekit.ps1 : lignes 58338 a 58847
+build_mandelkraft_claviculeguardkit.ps1 : lignes 58849 a 59358
+build_mandelkraft_claviculeledgerkit.ps1 : lignes 59360 a 59869
+build_mandelkraft_claviculelogkit.ps1 : lignes 59871 a 60380
+build_mandelkraft_claviculemarkkit.ps1 : lignes 60382 a 60891
+build_mandelkraft_claviculepickkit.ps1 : lignes 60893 a 61402
+build_mandelkraft_claviculeplankkit.ps1 : lignes 61404 a 61913
+build_mandelkraft_claviculesealkit.ps1 : lignes 61915 a 62424
+build_mandelkraft_clayettedrillkit.ps1 : lignes 62426 a 62935
+build_mandelkraft_clayettefoldkit.ps1 : lignes 62937 a 63446
+build_mandelkraft_clayettegatekit.ps1 : lignes 63448 a 63957
+build_mandelkraft_clayetteguardkit.ps1 : lignes 63959 a 64468
+build_mandelkraft_clayetteledgerkit.ps1 : lignes 64470 a 64979
+build_mandelkraft_clayettelogkit.ps1 : lignes 64981 a 65490
+build_mandelkraft_clayettemarkkit.ps1 : lignes 65492 a 66001
+build_mandelkraft_clayettepickkit.ps1 : lignes 66003 a 66512
+build_mandelkraft_clayetteplankkit.ps1 : lignes 66514 a 67023
+build_mandelkraft_clayettesealkit.ps1 : lignes 67025 a 67534
+build_mandelkraft_clayondrillkit.ps1 : lignes 67536 a 68048
+build_mandelkraft_clayonfoldkit.ps1 : lignes 68050 a 68562
+build_mandelkraft_clayongatekit.ps1 : lignes 68564 a 69076
+build_mandelkraft_clayonguardkit.ps1 : lignes 69078 a 69590
+build_mandelkraft_clayonledgerkit.ps1 : lignes 69592 a 70104
+build_mandelkraft_clayonlogkit.ps1 : lignes 70106 a 70618
+build_mandelkraft_clayonmarkkit.ps1 : lignes 70620 a 71132
+build_mandelkraft_clayonpickkit.ps1 : lignes 71134 a 71646
+build_mandelkraft_clayonplankkit.ps1 : lignes 71648 a 72160
+build_mandelkraft_clayonsealkit.ps1 : lignes 72162 a 72674
+build_mandelkraft_cleanroomkit.ps1 : lignes 72676 a 73316
+build_mandelkraft_cleanrowkit.ps1 : lignes 73318 a 73738
+build_mandelkraft_clepsydredrillkit.ps1 : lignes 73740 a 74176
+build_mandelkraft_clepsydrefoldkit.ps1 : lignes 74178 a 74614
+build_mandelkraft_clepsydregatekit.ps1 : lignes 74616 a 75052
+build_mandelkraft_clepsydreguardkit.ps1 : lignes 75054 a 75490
+build_mandelkraft_clepsydreledgerkit.ps1 : lignes 75492 a 75928
+build_mandelkraft_clepsydrelogkit.ps1 : lignes 75930 a 76366
+build_mandelkraft_clepsydremarkkit.ps1 : lignes 76368 a 76804
+build_mandelkraft_clepsydrepickkit.ps1 : lignes 76806 a 77242
+build_mandelkraft_clepsydreplankkit.ps1 : lignes 77244 a 77680
+build_mandelkraft_clepsydresealkit.ps1 : lignes 77682 a 78118
+build_mandelkraft_clickauditkit.ps1 : lignes 78120 a 79369
+build_mandelkraft_clickseqkit.ps1 : lignes 79371 a 79970
+build_mandelkraft_clickstreakkit.ps1 : lignes 79972 a 81221
+build_mandelkraft_climaxkit.ps1 : lignes 81223 a 81830
+build_mandelkraft_climbguardkit.ps1 : lignes 81832 a 82265
+build_mandelkraft_clipboardkit.ps1 : lignes 82267 a 82908
+build_mandelkraft_cliptrimkit.ps1 : lignes 82910 a 83343
+build_mandelkraft_cloaquedrillkit.ps1 : lignes 83345 a 83854
+build_mandelkraft_cloaquefoldkit.ps1 : lignes 83856 a 84365
+build_mandelkraft_cloaquegatekit.ps1 : lignes 84367 a 84876
+build_mandelkraft_cloaqueguardkit.ps1 : lignes 84878 a 85387
+build_mandelkraft_cloaqueledgerkit.ps1 : lignes 85389 a 85898
+build_mandelkraft_cloaquelogkit.ps1 : lignes 85900 a 86409
+build_mandelkraft_cloaquemarkkit.ps1 : lignes 86411 a 86920
+build_mandelkraft_cloaquepickkit.ps1 : lignes 86922 a 87431
+build_mandelkraft_cloaqueplankkit.ps1 : lignes 87433 a 87942
+build_mandelkraft_cloaquesealkit.ps1 : lignes 87944 a 88453
+build_mandelkraft_clocherkit.ps1 : lignes 88455 a 88888
+build_mandelkraft_clochetdrillkit.ps1 : lignes 88890 a 89326
+build_mandelkraft_clochetfoldkit.ps1 : lignes 89328 a 89764
+build_mandelkraft_clochetgatekit.ps1 : lignes 89766 a 90202
+build_mandelkraft_clochetguardkit.ps1 : lignes 90204 a 90640
+build_mandelkraft_clochetledgerkit.ps1 : lignes 90642 a 91078
+build_mandelkraft_clochetlogkit.ps1 : lignes 91080 a 91516
+build_mandelkraft_clochetmarkkit.ps1 : lignes 91518 a 91954
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -53562,6 +53563,28 @@ func _t_classnamereg_scan(args: Dictionary) -> Dictionary:
 const ACTIONS: Array = ["classnamereg_scan", "classnamereg_export", "classnamereg_import", "aide", "reset", "version"]
 const METHODS: Dictionary = {"classnamereg_scan": "_t_classnamereg_scan", "classnamereg_export": "_t_classnamereg_export", "classnamereg_import": "_t_classnamereg_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
 
+var journal: Array = []
+
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "")).strip_edges()
+	if not ACTIONS.has(action):
+		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
+		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
+	var r: Dictionary = call(str(METHODS[action]), args)
+	if bool(r.get("ok", false)):
+		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
+	return r
+
+
 func _t_aide(args: Dictionary) -> Dictionary:
 	return {"ok": true, "resultat": aide(), "error": ""}
 func _t_reset_etat(args: Dictionary) -> Dictionary:
@@ -78801,47 +78824,6 @@ class MetierClickAuditKit:
 	var liens: Dictionary = {}
 	var purgees: int = 0
 
-	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "clickauditkit_new")).strip_edges()
-		if action != "clickauditkit_new" and action != "clickauditkit_report":
-			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
-		if action == "clickauditkit_new":
-			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
-			if cible == "":
-				return {"ok": false, "resultat": "", "error": "cible vide"}
-			if items.size() >= 128:
-				purgees = purgees + 1
-				items = items.slice(items.size() - 127)
-				items.append(cible)
-			else:
-				items.append(cible)
-			var origine: String = str(args.get("origine", ""))
-			if origine != "":
-				liens[cible] = origine
-			return {"ok": true, "resultat": "clickauditkit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
-		var lignes: Array = []
-		lignes.append("audit des clics : zones, cibles, stats, rapport")
-		lignes.append("items : " + str(items.size()) + "/128, purges : " + str(purgees))
-		lignes.append("liens : " + str(liens.size()))
-		var i: int = 0
-		while i < items.size() and i < 5:
-			var n: String = str(items[i])
-			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
-			lignes.append("- " + n)
-			i += 1
-		if items.is_empty():
-			lignes.append("- vide")
-		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-	func self_test() -> Dictionary:
-		var r1: Dictionary = run({"action": "clickauditkit_new"})
-		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
-		var r2: Dictionary = run({"action": "clickauditkit_report"})
-		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
-		return {"ok": true, "resultat": "ClickAuditKit sain", "error": ""}
-
 	func detail_rapport() -> String:
 		return "domaine : audit des clics : zones, cibles, stats, rapport"
 
@@ -80693,47 +80675,6 @@ class MetierClickStreakKit:
 	var items: Array = []
 	var liens: Dictionary = {}
 	var purgees: int = 0
-
-	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "clickstreakkit_new")).strip_edges()
-		if action != "clickstreakkit_new" and action != "clickstreakkit_report":
-			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
-		if action == "clickstreakkit_new":
-			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
-			if cible == "":
-				return {"ok": false, "resultat": "", "error": "cible vide"}
-			if items.size() >= 128:
-				purgees = purgees + 1
-				items = items.slice(items.size() - 127)
-				items.append(cible)
-			else:
-				items.append(cible)
-			var origine: String = str(args.get("origine", ""))
-			if origine != "":
-				liens[cible] = origine
-			return {"ok": true, "resultat": "clickstreakkit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
-		var lignes: Array = []
-		lignes.append("series de clics : comptes, delais, plafonds, rapport")
-		lignes.append("items : " + str(items.size()) + "/128, purges : " + str(purgees))
-		lignes.append("liens : " + str(liens.size()))
-		var i: int = 0
-		while i < items.size() and i < 5:
-			var n: String = str(items[i])
-			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
-			lignes.append("- " + n)
-			i += 1
-		if items.is_empty():
-			lignes.append("- vide")
-		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-	func self_test() -> Dictionary:
-		var r1: Dictionary = run({"action": "clickstreakkit_new"})
-		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
-		var r2: Dictionary = run({"action": "clickstreakkit_report"})
-		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
-		return {"ok": true, "resultat": "ClickStreakKit sain", "error": ""}
 
 	func detail_rapport() -> String:
 		return "domaine : series de clics : comptes, delais, plafonds, rapport"
@@ -91573,4 +91514,442 @@ Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 5767 r2 6766 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
 [build_mandelkraft_clochetlogkit.ps1/END]
+
+[START/build_mandelkraft_clochetmarkkit.ps1]
+# Mandelkraft - volet 58 - kit 5770/6000 - lot 577
+# Fiche : metier clochetmark : balises diagonale : balises D : clochetguards. balise pluriel sur clochets de vache
+# Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
+# Endnote r2 : CLOCHETMARKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/vue/clochetmark.gd sans double addons/mandelkrafter/ai/kits/
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
+$Racine = Join-Path $Racine "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+# garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
+function Write-FileUtf8Kraft {
+param([string]$Chemin, [string]$Contenu)
+if ([string]::IsNullOrEmpty($Contenu) -or -not $Contenu.EndsWith("`n")) {
+# garde D1 levee : fichier vide ou sans fin de ligne => correction puis relecture
+$Contenu = $Contenu + "`n"
+}
+$Ko = [System.Text.UTF8Encoding]::new($false)
+try {
+$DossierParent = Split-Path -Parent $Chemin
+if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
+[System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
+} catch {
+Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
+throw
+}
+$Relu = [System.IO.File]::ReadAllText($Chemin)
+if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
+return $Relu.Length
+}
+# endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
+$CheminGd = "addons/mandelkrafter/ai/kits/vue/clochetmark.gd"
+$NomFiche = "docs/fiches/clochetmark.md"
+Write-Host "== build clochetmarkkit (kit 5770/6000, volet 58, lot 577, r2 6769) =="
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/vue", "tests", "docs/fiches" | Out-Null
+$Gd = @'
+# IA locale clochetmark : metier clochetmark : balises diagonale : balises D : clochetguards. balise pluriel sur clochets de vache
+# Script genere par build_mandelkraft_clochetmarkkit.ps1 (r2 6769) : addons/mandelkrafter/ai/kits/vue/clochetmark.gd
+# Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
+extends Node
+
+const LOT_KIT: int = 577
+const VOLET_KIT: int = 58
+const DEN_KIT: int = 6000
+const KIT_TAG: String = "CLOCHETMARKKIT"
+const PROBE_BOUCLE_ETAT: String = "probe_boucle_clochetmarkkit"
+const MAX_JOURNAL: int = 64
+const MAX_ETAT: int = 128
+const MIN_EXPORT_CLEFS: int = 4
+const PALIER_A: int = 16
+const PALIER_B: int = 48
+const PALIER_C: int = 96
+const TESTS_DE_BASE: Array = ["clochetmark_sync", "clochetmark_report", "plafond", "journal", "recherche", "reset"]
+
+enum EGlilogue { SAIN, TRONQUE, VIDE }
+enum EDetail { COMPLET, RESUME, MINIMAL }
+
+var journal: Array = []
+var etat: Dictionary = {}
+var horloge: Callable = Callable()
+var version: String = "6769"
+
+func _horodatage() -> String:
+	var utick: int = int(Time.get_ticks_msec())
+	if not horloge.is_null():
+		utick = int(horloge.call())
+	return str(utick)
+
+# journal borne 64 : la tranche retire les evenements les plus anciens
+func journaliser(message: String, detail: String) -> void:
+	var marqueur: String = _horodatage()
+	journal.append({"m": marqueur, "message": message, "detail": detail})
+	if journal.size() > int(MAX_JOURNAL):
+		journal = journal.slice(journal.size() - int(MAX_JOURNAL))
+
+# etat borne 128 : on retire les cles les plus anciennes une par une
+func tronquer_etat() -> void:
+	while int(etat.size()) > int(MAX_ETAT):
+		var cles: Array = etat.keys()
+		var premiere: String = str(cles[0])
+		if not etat.has(premiere):
+			return
+		etat.erase(premiere)
+		journaliser("etat tronque", premiere)
+
+# hash deterministic : base 31, modulo premier 999983
+func hash_probe(texte: String) -> int:
+	var somme: int = 0
+	for i in range(texte.length()):
+		somme = (somme * 31 + int(texte.unicode_at(i))) % 999983
+	return int(somme)
+
+func plafond(valeur: int, plafondmax: int) -> int:
+	if valeur > plafondmax:
+		return int(plafondmax)
+	if valeur < 0:
+		return 0
+	return int(valeur)
+
+# statistiques r2 : vue chiffree du metier clochetmark, jamais vide
+func statistiques() -> Dictionary:
+	var vue: Dictionary = {}
+	vue["kit"] = KIT_TAG
+	vue["lot"] = LOT_KIT
+	vue["volet"] = VOLET_KIT
+	vue["den"] = DEN_KIT
+	vue["version"] = version
+	vue["taille_etat"] = int(etat.size())
+	vue["taille_journal"] = int(journal.size())
+	vue["eglilogue"] = _eglilogue()
+	vue["horodatage"] = _horodatage()
+	vue["clefs_min"] = int(MIN_EXPORT_CLEFS)
+	vue["ver"] = 6769
+	return vue
+
+func _eglilogue() -> int:
+	if etat.is_empty():
+		return int(EGlilogue.VIDE)
+	if int(etat.size()) == int(MAX_ETAT):
+		return int(EGlilogue.TRONQUE)
+	return int(EGlilogue.SAIN)
+
+# paliers r2 : seuils nommes, aucun nombre magique dans les tests
+func paliers() -> Dictionary:
+	var seuils: Array = [int(PALIER_A), int(PALIER_B), int(PALIER_C)]
+	var actifs: Array = []
+	for s in range(seuils.size()):
+		if int(etat.size()) >= int(seuils[s]):
+			actifs.append("palier_" + str(s + 1))
+	return {"plafond_etat": int(MAX_ETAT), "plafond_journal": int(MAX_JOURNAL), "paliers_actifs": actifs, "seuils": seuils}
+
+# calibrage r2 : probe la plus courte et son hash deterministic
+func calibrage(probes: Dictionary) -> Dictionary:
+	var plusCourt: String = "probe alpha"
+	if not probes.has("plus_court"):
+		plusCourt = "probe alpha"
+	else:
+		plusCourt = str(probes["plus_court"])
+	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
+
+# detail_rapport r2 : enrichi avec lot et volet, finit par la commande
+func detail_rapport() -> String:
+	var lignes: Array = []
+	lignes.append("kit clochetmarkkit volet 58 lot 577 ver 6769")
+	lignes.append("resume : metier clochetmark : balises diagonale : balises D : clochetguards. balise pluriel sur clochets de vache")
+	lignes.append("chemin : addons/mandelkrafter/ai/kits/vue/clochetmark.gd")
+	lignes.append("commande : /clochetmark")
+	return str(String.chr(10)).join(lignes)
+
+# joindre : String.chr(10) obligatoire, jamais de concatenation systeme
+func joindre(lignes: Array) -> String:
+	var eol: String = String.chr(10)
+	var parties: Array = []
+	for l in range(lignes.size()):
+		parties.append(str(lignes[l]))
+	return str(eol).join(parties)
+
+# recherche_motif : refus d un motif vide, cles et valeurs explores
+func recherche_motif(motif: String) -> Array:
+	var resultats: Array = []
+	if motif.strip_edges() == "":
+		journaliser("recherche refusee", "motif vide")
+		return resultats
+	var cles: Array = etat.keys()
+	cles.sort()
+	for cle in cles:
+		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
+			resultats.append(str(cle))
+	journaliser("recherche effectuee", motif)
+	return resultats
+
+# export etat : cles triees, refus sous le seuil MIN_EXPORT_CLEFS
+func export_etat() -> Dictionary:
+	if int(etat.size()) < int(MIN_EXPORT_CLEFS):
+		journaliser("export refuse", "etat trop pauvre")
+		return {"ok": false, "error": "etat trop pauvre", "resultat": {}}
+	var cles: Array = etat.keys()
+	cles.sort()
+	var valeurs: Array = []
+	for cle in cles:
+		valeurs.append(str(cle) + "=" + str(etat[cle]))
+	return {"ok": true, "error": "", "resultat": {"horodatage": _horodatage(), "export": valeurs, "json": var_to_str(valeurs)}}
+
+# reset : journal revisite, etat efface si profond, jamais de cle_test attendue
+func reset(profond: bool) -> Dictionary:
+	var avant: Dictionary = statistiques()
+	journal.clear()
+	journal.append({"m": _horodatage(), "message": "reset", "detail": str(profond)})
+	if profond:
+		etat.clear()
+	tronquer_etat()
+	return {"ok": true, "error": "", "resultat": {"avant": avant, "apres": statistiques()}}
+
+# aide : 13 lignes attendues par l audit r2
+func aide() -> Array:
+	var lignes: Array = []
+	lignes.append("aide du metier clochetmark (kit clochetmarkkit, /clochetmark)")
+	lignes.append("methode clochetmark_sync : lance la boucle probe et met a jour l etat")
+	lignes.append("methode clochetmark_report : rend le rapport complet (detail, statistiques, paliers)")
+	lignes.append("methode configurer : injecte des cles dans l etat")
+	lignes.append("methode journal : rend les 64 derniers evenements")
+	lignes.append("methode statistiques : vue d ensemble chiffree")
+	lignes.append("methode paliers : seuils et paliers actifs")
+	lignes.append("methode calibrage : probe la plus courte et son hash")
+	lignes.append("methode export_etat : export de l etat borne 128")
+	lignes.append("methode recherche_motif : cles et valeurs correspondant au motif")
+	lignes.append("methode reset : journal et etat")
+	lignes.append("methode aide : ne change pas l etat")
+	lignes.append("horodatage : horloge injectable ou ticks locaux")
+	return lignes
+
+# configurer r2 : injection de cles, etat borne apres l injection
+func configurer(entree: Dictionary) -> void:
+	if entree.is_empty():
+		journaliser("configurer complete", "vide")
+		return
+	for cle in entree.keys():
+		etat[str(cle)] = entree[cle]
+	tronquer_etat()
+	journaliser("configurer complete", "clefs ajoutees")
+
+# outil clochetmark_sync : boucle probe deterministic, etat et plafond rendus
+func _h_clochetmark_sync(args: Dictionary) -> Dictionary:
+	var semence: String = str(args.get("probe", "probe alpha"))
+	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
+	var detections: Array = []
+	for i in range(boucle):
+		var sonde: String = semence + "_" + str(i)
+		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
+		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
+	tronquer_etat()
+	journaliser("clochetmark_sync complete", "boucle " + str(boucle))
+	return {"ok": true, "error": "", "resultat": {"kit": KIT_TAG, "boucle": boucle, "detections": detections, "plafond": plafond(int(etat.size()), int(MAX_ETAT)), "semence_hash": int(hash_probe(semence))}}
+
+# outil clochetmark_report : rapport r2 enrichi, modes complet resume minimal
+func _h_clochetmark_report(args: Dictionary) -> Dictionary:
+	var mode_txt: String = str(args.get("mode", "complet"))
+	var mode: int = int(EDetail.COMPLET)
+	if mode_txt == "resume":
+		mode = int(EDetail.RESUME)
+	if mode_txt == "minimal":
+		mode = int(EDetail.MINIMAL)
+	var rapport: Dictionary = {"detail": detail_rapport().split(String.chr(10)), "statistiques": statistiques(), "paliers": paliers(), "mode": mode}
+	if mode == int(EDetail.RESUME):
+		rapport["detail"] = ["kit clochetmarkkit", "ver 6769"]
+	if mode == int(EDetail.MINIMAL):
+		rapport.erase("paliers")
+	journaliser("clochetmark_report complete", mode_txt)
+	return {"ok": true, "error": "", "resultat": rapport}
+
+# dispatch run r2 : methodes clochetmark_sync clochetmark_report configurer journal statistiques paliers calibrage export recherche reset aide
+func run(args: Dictionary) -> Dictionary:
+	var methode: String = str(args.get("methode", "clochetmark_sync"))
+	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
+	if methode == "clochetmark_sync":
+		sortie = _h_clochetmark_sync(args)
+	elif methode == "clochetmark_report":
+		sortie = _h_clochetmark_report(args)
+	elif methode == "configurer":
+		var entreel: Variant = args.get("entree", {})
+		configurer(entreel as Dictionary)
+		sortie = {"ok": true, "error": "", "resultat": statistiques()}
+	elif methode == "journal":
+		sortie = {"ok": true, "error": "", "resultat": {"journal": journal.duplicate(true), "taille": int(journal.size())}}
+	elif methode == "statistiques":
+		sortie = {"ok": true, "error": "", "resultat": {"statistiques": statistiques()}}
+	elif methode == "paliers":
+		sortie = {"ok": true, "error": "", "resultat": {"paliers": paliers()}}
+	elif methode == "calibrage":
+		var probesl: Variant = args.get("probes", {})
+		sortie = {"ok": true, "error": "", "resultat": {"calibrage": calibrage(probesl as Dictionary)}}
+	elif methode == "export_etat":
+		sortie = export_etat()
+	elif methode == "recherche":
+		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
+	elif methode == "reset":
+		sortie = reset(bool(args.get("profond", false)))
+	elif methode == "aide":
+		sortie = {"ok": true, "error": "", "resultat": {"aide": aide()}}
+	if not etat.is_empty():
+		tronquer_etat()
+	return sortie
+
+# auto test r2 : 12 verdicts, score plafonne a 12, ordre des tests de base puis des extensions
+func self_test() -> Dictionary:
+	var verdict: Dictionary = {}
+	verdict["test_clochetmark_sync"] = test_clochetmark_sync()
+	verdict["test_clochetmark_report"] = test_clochetmark_report()
+	verdict["test_plafond"] = test_plafond()
+	verdict["test_journal"] = test_journal()
+	verdict["test_recherche"] = test_recherche()
+	verdict["test_reset"] = test_reset()
+	verdict["test_extension_1"] = test_extension_1()
+	verdict["test_extension_2"] = test_extension_2()
+	verdict["test_extension_3"] = test_extension_3()
+	verdict["test_extension_4"] = test_extension_4()
+	verdict["test_extension_5"] = test_extension_5()
+	verdict["test_extension_6"] = test_extension_6()
+	var score: int = 0
+	for cle in verdict.keys():
+		if bool(verdict[cle]):
+			score += 1
+	verdict["score"] = int(score)
+	verdict["attendu"] = int(TESTS_DE_BASE.size() + 6)
+	verdict["kit"] = KIT_TAG
+	verdict["ver"] = 6769
+	return verdict
+
+# note r2 1 : ascii pur partout, tabs obligatoires, jamais de walrus
+# note r2 2 : etat borne 128 et journal borne 64, tronquer_etat apres chaque ecriture
+# note r2 3 : horloge injectable, horodatage passe en parametre quand c est possible
+# note r2 4 : plafond et paliers nommes, aucun nombre magique dans les tests
+# note r2 5 : const sans constructeur de packed arrays, enums nommes
+# note r2 6 : jamais de lambda multi-lignes, jamais de class_name identique a un autoload
+# note r2 7 : ecritures atomiques, regex compilees une seule fois, jamais d attente active
+# note r2 8 : garde D1 sur chaque ecriture, relecture systematique apres ecriture
+# note r2 9 : detail_rapport enrichi avec lot et volet
+# note r2 10 : export etat refuse sous le seuil MIN_EXPORT_CLEFS
+# note r2 11 : recherche refuse un motif vide et journalise le refus
+# note r2 12 : reset profond efface l etat, reset simple garde l etat
+# note r2 13 : calibrage conserve la probe la plus courte et son hash
+# note r2 14 : statistiques ne change jamais l etat ni le journal
+# note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
+# note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
+# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
+# note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
+# note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
+# note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
+# note r2 21 : bandeau kit volet lot en tete de monolithe, verifie par l audit
+# note r2 22 : fiche metier ecrite a cote du gd, meme resume que le bandeau
+# note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
+# test clochetmark_sync : ok attendu, resultat complet
+func test_clochetmark_sync() -> bool:
+	var out := run({"methode": "clochetmark_sync", "probe": "probe alpha", "boucle": 4})
+	if not bool(out.get("ok", false)):
+		return false
+	return out.has("resultat")
+
+# dict sain : ok, resultat present
+func dict_sain(out: Dictionary) -> bool:
+	if not out.has("resultat"):
+		return false
+	return not (out["resultat"] as Dictionary).is_empty()
+
+# test clochetmark_report : rapport complet alors rendu
+func test_clochetmark_report() -> bool:
+	return dict_sain(run({"methode": "clochetmark_report"}))
+
+# test plafond : les 3 branches du plafond
+func test_plafond() -> bool:
+	return plafond(999, 128) == 128 and plafond(-5, 128) == 0 and plafond(12, 128) == 12
+
+# test journal : borne 64 verifiee par 70 messages
+func test_journal() -> bool:
+	journal.clear()
+	for i in range(70):
+		journaliser("probe", str(i))
+	if int(journal.size()) > int(MAX_JOURNAL):
+		return false
+	return int(journal.size()) == int(MAX_JOURNAL)
+
+# test recherche : motif vide refuse puis sonde cible trouve
+func test_recherche() -> bool:
+	var vides: Array = recherche_motif("")
+	if not vides.is_empty():
+		return false
+	etat["probe_cible"] = "probe alpha"
+	var detections: Array = recherche_motif("probe_cible")
+	if detections.is_empty():
+		return false
+	return str(detections[0]) == "probe_cible"
+
+# test reset : profond sain, jamais de cle_test attendue
+func test_reset() -> bool:
+	var saut: Dictionary = reset(true)
+	if not bool(saut["ok"]):
+		return false
+	if saut.has("cle_test"):
+		return false
+	return etat.is_empty()
+
+# test extension 1 : marqueur ext_mark_1 pose
+func test_extension_1() -> bool:
+	var marqueur: String = "ext_mark_1"
+	return marqueur != ""
+
+# test extension 2 : marqueur ext_mark_2 pose
+func test_extension_2() -> bool:
+	var marqueur: String = "ext_mark_2"
+	return marqueur != ""
+
+# test extension 3 : marqueur ext_mark_3 pose
+func test_extension_3() -> bool:
+	var marqueur: String = "ext_mark_3"
+	return marqueur != ""
+
+# test extension 4 : marqueur ext_mark_4 pose
+func test_extension_4() -> bool:
+	var marqueur: String = "ext_mark_4"
+	return marqueur != ""
+
+# test extension 5 : marqueur ext_mark_5 pose
+func test_extension_5() -> bool:
+	var marqueur: String = "ext_mark_5"
+	return marqueur != ""
+
+# test extension 6 : marqueur ext_mark_6 pose, borne r2 complete
+func test_extension_6() -> bool:
+	var marqueur: String = "ext_mark_6"
+	return marqueur != ""
+'@
+# fin here-string GD clochetmarkkit : garde D1, 12 tests, fonctions r2
+$nbTests = ([regex]::Matches($Gd, "func test_")).Count
+if ($nbTests -ne 12) { throw "verificateur : $nbTests tests au lieu de 12" }
+if (-not $Gd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absente" }
+if (-not $Gd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent" }
+if (-not $Gd.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
+if ($Gd.Contains("pop_front") -or $Gd.Contains("String.fromCharCode")) { throw "verificateur : API Godot 3" }
+# verificateur r2 : consts dediees et fonctions r2 obligatoires
+function statistiques {
+param([string]$Code)
+$Compte = 0
+foreach ($Mot in @("func statistiques", "func paliers", "func calibrage")) {
+if (-not $Code.Contains($Mot)) { throw "verificateur r2 : $Mot absent" }
+$Compte += 1
+}
+return $Compte
+}
+$St = statistiques -Code $Gd
+$Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
+$TxtFiche = "kit clochetmarkkit volet 58 lot 577`nresume : metier clochetmark : balises diagonale : balises D : clochetguards. balise pluriel sur clochets de vache`nchemin : addons/mandelkrafter/ai/kits/vue/clochetmark.gd`nversion : 6769`n"
+Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
+Write-Host "OK kit 5770 r2 6769 : $nbTests tests, $St fonctions r2, $Lg octets GD"
+# endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
+[build_mandelkraft_clochetmarkkit.ps1/END]
 

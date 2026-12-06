@@ -4,7 +4,7 @@ extends RefCounted
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/spsc_queue.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/spsc_queue.gd").replace("class_name SpscQueue\n", "")
 	g.reload()
 	return g.new()
 

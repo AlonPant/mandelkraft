@@ -4,7 +4,7 @@ extends RefCounted
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/delta_ser.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/delta_ser.gd").replace("class_name DeltaSer\n", "")
 	g.reload()
 	return g.new()
 

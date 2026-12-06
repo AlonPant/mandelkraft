@@ -115,7 +115,7 @@ func reset_etat() -> String:
 	journal.clear()
 	actif.clear()
 	cible = ""
-	minutes.clear()
+	minutes = 0
 	traces.clear()
 	if has_method("_sauver"):
 		_sauver()

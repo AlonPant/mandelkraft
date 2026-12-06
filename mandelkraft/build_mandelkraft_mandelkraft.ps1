@@ -107,6 +107,10 @@ class MetierUndoRedoMgr:
 		state = clean
 		return {"ok": true, "cles": state.size()}
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = get_state()
+		return {"ok": true, "resultat": v, "error": ""}
+
 class MetierUndoRedoMgr2:
 	## retour arriere (methodes nommees reliees par .bind(), jamais de
 	## lambda multi-lignes). Pur RefCounted : testable headless.

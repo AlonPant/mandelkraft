@@ -101,7 +101,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	bandes.clear()
-	plafond_memoire.clear()
+	plafond_memoire = 0
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"

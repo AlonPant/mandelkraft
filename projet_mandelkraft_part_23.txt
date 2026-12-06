@@ -183,10 +183,10 @@ build_mandelkraft_cache_cachepickkit.ps1 : lignes 88112 a 88620
 build_mandelkraft_cache_cacheplankkit.ps1 : lignes 88622 a 89130
 build_mandelkraft_cache_cachesealkit.ps1 : lignes 89132 a 89640
 build_mandelkraft_cachebudgetkit.ps1 : lignes 89642 a 90296
-build_mandelkraft_cachekit.ps1 : lignes 90298 a 91010
-build_mandelkraft_cachetdrillkit.ps1 : lignes 91012 a 91521
-build_mandelkraft_cachetfoldkit.ps1 : lignes 91523 a 92032
-build_mandelkraft_cachetgatekit.ps1 : lignes 92034 a 92543
+build_mandelkraft_cachekit.ps1 : lignes 90298 a 91020
+build_mandelkraft_cachetdrillkit.ps1 : lignes 91022 a 91531
+build_mandelkraft_cachetfoldkit.ps1 : lignes 91533 a 92042
+build_mandelkraft_cachetgatekit.ps1 : lignes 92044 a 92553
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -90534,12 +90534,22 @@ class MetierCache:
 		return meilleure
 
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = list_cles()
+		return {"ok": true, "resultat": v, "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_cache_run(args: Dictionary) -> Dictionary:
 	var met: MetierCache = MetierCache.new()
 	var a: Dictionary = {}
