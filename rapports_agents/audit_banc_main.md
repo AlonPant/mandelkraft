@@ -134,3 +134,28 @@ pushes main s'accumulent en file (jamais annules).
 4. (agent CI, apres 2-3) bascule `valider_projet.py --strict` ;
 5. (tous) aucun merge ne doit laisser un `cancelled` sur main : en cas de
    doute, verifier `gh run list --branch main` avant/apres chaque merge.
+
+## 9. Ajout (06-12) : etat apres le Lot A et correction de l installateur
+
+Etat apres les PR fusionnees (Lot A, reparation gabarits) :
+- banc : passe de 1476 a environ 470 echecs (TOP restant : self_test, pe..., statistiques compteur, calibrage) ;
+- coherence parts / index / kit : l index global etait perime apres le resync
+  Lot A (13 660 plages inexactes) : REGLE par regeneration complete de
+  `projet_mandelkraft_index_global.txt` (ordre des entrees conserve, format
+  fusion v3.4 identique, BOM + CRLF conserves) ;
+- restent 67 classes globales non compilables (doclint, ageoutkit, ...) :
+  cause racine confirmee dans le gabarit d'enrichissement : les dictionnaires
+  `defauts` de niveau classe reference des variables LOCALES de
+  `self_test()` de la classe interne (ex : `var defauts: Dictionary =
+  {"path": tmp}` alors que `tmp` est declare dans
+  `MetierDoclint.self_test()`). Corriger le gabarit pour ecrire une valeur
+  litterale (ou une constante de la classe interne) ; corriger ensuite les
+  kits concernes + resync parts + projet versionne.
+
+Installateur (`_install_mandelkraft.ps1`, racine + copie kit) :
+- bug multiplateforme corrige : `$env:TEMP` est indéfini sous Linux/pwsh
+  (TMP/TMPDIR), ce qui rendait `$Vide` null et faisait echouer CHAQUE
+  lancement de monolithe (`RedirectStandardInput` null). Le script utilise
+  desormais TEMP, puis TMPDIR, puis `[System.IO.Path]::GetTempPath()`.
+- installation complete relancee en bac a sable avec pwsh 7.4.6 : socle OK,
+  monolithes en chaine OK (0 echec au moment du present ajout).
