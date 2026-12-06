@@ -194,7 +194,9 @@ function Duree([datetime]$De, [datetime]$A) {
 }
 
 # entree standard vide : chaque processus enfant repond seul aux invites
-$Vide = Join-Path $env:TEMP "mandelkraft_install_stdin.txt"
+$TempDir = $env:TEMP
+if ([string]::IsNullOrEmpty($TempDir)) { $TempDir = "/tmp" }
+$Vide = Join-Path $TempDir "mandelkraft_install_stdin.txt"
 Set-Content -LiteralPath $Vide -Value "" -Encoding ASCII
 
 # --- sortie propre : supprime le fichier temporaire puis quitte --------------
