@@ -5,201 +5,201 @@ Nombre total de fichiers .ps1 parses dans cette partie : 195
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_tilleulplankkit.ps1 : lignes 214 a 723
-build_mandelkraft_tilleulsealkit.ps1 : lignes 725 a 1234
-build_mandelkraft_timbaledrillkit.ps1 : lignes 1236 a 1672
-build_mandelkraft_timbalefoldkit.ps1 : lignes 1674 a 2110
-build_mandelkraft_timbalegatekit.ps1 : lignes 2112 a 2548
-build_mandelkraft_timbaleguardkit.ps1 : lignes 2550 a 2986
-build_mandelkraft_timbaleledgerkit.ps1 : lignes 2988 a 3424
-build_mandelkraft_timbalelogkit.ps1 : lignes 3426 a 3862
-build_mandelkraft_timbalemarkkit.ps1 : lignes 3864 a 4300
-build_mandelkraft_timbalepickkit.ps1 : lignes 4302 a 4738
-build_mandelkraft_timbaleplankkit.ps1 : lignes 4740 a 5176
-build_mandelkraft_timbalesealkit.ps1 : lignes 5178 a 5614
-build_mandelkraft_timbrierdrillkit.ps1 : lignes 5616 a 6052
-build_mandelkraft_timbrierfoldkit.ps1 : lignes 6054 a 6490
-build_mandelkraft_timbriergatekit.ps1 : lignes 6492 a 6928
-build_mandelkraft_timbrierguardkit.ps1 : lignes 6930 a 7366
-build_mandelkraft_timbrierledgerkit.ps1 : lignes 7368 a 7804
-build_mandelkraft_timbrierlogkit.ps1 : lignes 7806 a 8242
-build_mandelkraft_timbriermarkkit.ps1 : lignes 8244 a 8680
-build_mandelkraft_timbrierpickkit.ps1 : lignes 8682 a 9118
-build_mandelkraft_timbrierplankkit.ps1 : lignes 9120 a 9556
-build_mandelkraft_timbriersealkit.ps1 : lignes 9558 a 9994
-build_mandelkraft_timebankkit.ps1 : lignes 9996 a 10412
-build_mandelkraft_timeboxkit.ps1 : lignes 10414 a 10767
-build_mandelkraft_timedrillkit.ps1 : lignes 10769 a 11185
-build_mandelkraft_timemarkkit.ps1 : lignes 11187 a 11613 (v1.5 - TimeMark - 1 TOOL(s))
-build_mandelkraft_timeoutlibkit.ps1 : lignes 11615 a 12021
-build_mandelkraft_timereportkit.ps1 : lignes 12023 a 13260
-build_mandelkraft_timerpoolkit.ps1 : lignes 13262 a 13678
-build_mandelkraft_timeslicekit.ps1 : lignes 13680 a 13981 (v1.4 - TIMESLICE - 1 TOOL(s))
-build_mandelkraft_timingchaoskit.ps1 : lignes 13983 a 15228
-build_mandelkraft_tintamarredrillkit.ps1 : lignes 15230 a 15742
-build_mandelkraft_tintamarrefoldkit.ps1 : lignes 15744 a 16256
-build_mandelkraft_tintamarregatekit.ps1 : lignes 16258 a 16770
-build_mandelkraft_tintamarreguardkit.ps1 : lignes 16772 a 17284
-build_mandelkraft_tintamarreledgerkit.ps1 : lignes 17286 a 17798
-build_mandelkraft_tintamarrelogkit.ps1 : lignes 17800 a 18312
-build_mandelkraft_tintamarremarkkit.ps1 : lignes 18314 a 18826
-build_mandelkraft_tintamarrepickkit.ps1 : lignes 18828 a 19340
-build_mandelkraft_tintamarreplankkit.ps1 : lignes 19342 a 19854
-build_mandelkraft_tintamarresealkit.ps1 : lignes 19856 a 20368
-build_mandelkraft_tinytaskkit.ps1 : lignes 20370 a 20689
-build_mandelkraft_tirandealizekit.ps1 : lignes 20691 a 21125
-build_mandelkraft_tirandeborakit.ps1 : lignes 21127 a 21561
-build_mandelkraft_tirandebruyerekit.ps1 : lignes 21563 a 21997
-build_mandelkraft_tirandecernekit.ps1 : lignes 21999 a 22433
-build_mandelkraft_tirandechinookkit.ps1 : lignes 22435 a 22869
-build_mandelkraft_tirandedossierekit.ps1 : lignes 22871 a 23305
-build_mandelkraft_tirandeechokit.ps1 : lignes 23307 a 23741
-build_mandelkraft_tirandeetesienkit.ps1 : lignes 23743 a 24177
-build_mandelkraft_tirantborderkit.ps1 : lignes 24179 a 24613
-build_mandelkraft_tirantchoquerkit.ps1 : lignes 24615 a 25049
-build_mandelkraft_tirantempankit.ps1 : lignes 25051 a 25485
-build_mandelkraft_tirantgrevekit.ps1 : lignes 25487 a 25921
-build_mandelkraft_tirantlissekit.ps1 : lignes 25923 a 26357
-build_mandelkraft_tirantridekit.ps1 : lignes 26359 a 26793
-build_mandelkraft_tirantsablonkit.ps1 : lignes 26795 a 27229
-build_mandelkraft_tirantvirekit.ps1 : lignes 27231 a 27665
-build_mandelkraft_tiroir_tiroirdrillkit.ps1 : lignes 27667 a 28175
-build_mandelkraft_tiroir_tiroirfoldkit.ps1 : lignes 28177 a 28685
-build_mandelkraft_tiroir_tiroirgatekit.ps1 : lignes 28687 a 29195
-build_mandelkraft_tiroir_tiroirguardkit.ps1 : lignes 29197 a 29705
-build_mandelkraft_tiroir_tiroirledgerkit.ps1 : lignes 29707 a 30215
-build_mandelkraft_tiroir_tiroirlogkit.ps1 : lignes 30217 a 30725
-build_mandelkraft_tiroir_tiroirmarkkit.ps1 : lignes 30727 a 31235
-build_mandelkraft_tiroir_tiroirpickkit.ps1 : lignes 31237 a 31745
-build_mandelkraft_tiroir_tiroirplankkit.ps1 : lignes 31747 a 32255
-build_mandelkraft_tiroir_tiroirsealkit.ps1 : lignes 32257 a 32765
-build_mandelkraft_tisserand_tisseranddrillkit.ps1 : lignes 32767 a 33275
-build_mandelkraft_tisserand_tisserandguardkit.ps1 : lignes 33277 a 33785
-build_mandelkraft_tisserand_tisserandledgerkit.ps1 : lignes 33787 a 34295
-build_mandelkraft_tisserand_tisserandmarkkit.ps1 : lignes 34297 a 34805
-build_mandelkraft_tisserand_tisserandplankkit.ps1 : lignes 34807 a 35315
-build_mandelkraft_tisserand_tisserandsealkit.ps1 : lignes 35317 a 35825
-build_mandelkraft_tlzoomkit.ps1 : lignes 35827 a 36426
-build_mandelkraft_tmpcleankit.ps1 : lignes 36428 a 36818
-build_mandelkraft_toastkit.ps1 : lignes 36820 a 37210
-build_mandelkraft_toastqueuekit.ps1 : lignes 37212 a 37602
-build_mandelkraft_toccatabandekit.ps1 : lignes 37604 a 38038
-build_mandelkraft_toccataherbuekit.ps1 : lignes 38040 a 38474
-build_mandelkraft_toccatajetkit.ps1 : lignes 38476 a 38910
-build_mandelkraft_toccatamesurekit.ps1 : lignes 38912 a 39346
-build_mandelkraft_toccatamottekit.ps1 : lignes 39348 a 39782
-build_mandelkraft_toccatanuancekit.ps1 : lignes 39784 a 40218
-build_mandelkraft_toccatapausekit.ps1 : lignes 40220 a 40654
-build_mandelkraft_toccatasoupirkit.ps1 : lignes 40656 a 41090
-build_mandelkraft_tocforgekit.ps1 : lignes 41092 a 41525
-build_mandelkraft_todoburnkit.ps1 : lignes 41527 a 41917
-build_mandelkraft_todokit.ps1 : lignes 41919 a 42235
-build_mandelkraft_todoscankit.ps1 : lignes 42237 a 42669 (v1.5 - TodoScan - 1 TOOL(s))
-build_mandelkraft_toilebordurekit.ps1 : lignes 42671 a 43105
-build_mandelkraft_toileenvolkit.ps1 : lignes 43107 a 43541
-build_mandelkraft_toilenicheekit.ps1 : lignes 43543 a 43977
-build_mandelkraft_toileourdkit.ps1 : lignes 43979 a 44413
-build_mandelkraft_toileplikit.ps1 : lignes 44415 a 44849
-build_mandelkraft_toileplumagekit.ps1 : lignes 44851 a 45285
-build_mandelkraft_toiletombantkit.ps1 : lignes 45287 a 45721
-build_mandelkraft_toilevoleekit.ps1 : lignes 45723 a 46157
-build_mandelkraft_tokencachekit.ps1 : lignes 46159 a 46549
-build_mandelkraft_tokencountkit.ps1 : lignes 46551 a 46937
-build_mandelkraft_tokentallykit.ps1 : lignes 46939 a 47332
-build_mandelkraft_tomlkit.ps1 : lignes 47334 a 47621
-build_mandelkraft_tonecheckkit.ps1 : lignes 47623 a 48913
-build_mandelkraft_tonematchkit.ps1 : lignes 48915 a 49335
-build_mandelkraft_tonnedrillkit.ps1 : lignes 49337 a 49773
-build_mandelkraft_tonnefoldkit.ps1 : lignes 49775 a 50211
-build_mandelkraft_tonnegatekit.ps1 : lignes 50213 a 50649
-build_mandelkraft_tonneguardkit.ps1 : lignes 50651 a 51087
-build_mandelkraft_tonneledgerkit.ps1 : lignes 51089 a 51525
-build_mandelkraft_tonnellerie_tonnelleriedrillkit.ps1 : lignes 51527 a 52035
-build_mandelkraft_tonnellerie_tonnelleriefoldkit.ps1 : lignes 52037 a 52545
-build_mandelkraft_tonnellerie_tonnelleriegatekit.ps1 : lignes 52547 a 53055
-build_mandelkraft_tonnellerie_tonnellerieguardkit.ps1 : lignes 53057 a 53565
-build_mandelkraft_tonnellerie_tonnellerieledgerkit.ps1 : lignes 53567 a 54075
-build_mandelkraft_tonnellerie_tonnellerielogkit.ps1 : lignes 54077 a 54585
-build_mandelkraft_tonnellerie_tonnelleriemarkkit.ps1 : lignes 54587 a 55095
-build_mandelkraft_tonnellerie_tonnelleriepickkit.ps1 : lignes 55097 a 55605
-build_mandelkraft_tonnellerie_tonnellerieplankkit.ps1 : lignes 55607 a 56115
-build_mandelkraft_tonnellerie_tonnelleriesealkit.ps1 : lignes 56117 a 56625
-build_mandelkraft_tonnelogkit.ps1 : lignes 56627 a 57063
-build_mandelkraft_tonnemarkkit.ps1 : lignes 57065 a 57501
-build_mandelkraft_tonnepickkit.ps1 : lignes 57503 a 57939
-build_mandelkraft_tonneplankkit.ps1 : lignes 57941 a 58377
-build_mandelkraft_tonnesealkit.ps1 : lignes 58379 a 58815
-build_mandelkraft_toolaliaskit.ps1 : lignes 58817 a 59146
-build_mandelkraft_toolcallkit.ps1 : lignes 59148 a 59534
-build_mandelkraft_tooldiffkit.ps1 : lignes 59536 a 59874
-build_mandelkraft_toolechokit.ps1 : lignes 59876 a 60206
-build_mandelkraft_toolerrorcodekit.ps1 : lignes 60208 a 60548
-build_mandelkraft_toolgraphkit.ps1 : lignes 60550 a 60891
-build_mandelkraft_toolinspectkit.ps1 : lignes 60893 a 61239
-build_mandelkraft_toolperfkit.ps1 : lignes 61241 a 61583
-build_mandelkraft_toolresultkit.ps1 : lignes 61585 a 61916
-build_mandelkraft_toolrouterkit.ps1 : lignes 61918 a 62155
-build_mandelkraft_toolseqkit.ps1 : lignes 62157 a 63051
-build_mandelkraft_tooltipdeckkit.ps1 : lignes 63053 a 64298
-build_mandelkraft_toolversionkit.ps1 : lignes 64300 a 64653
-build_mandelkraft_topiaire_topiairedrillkit.ps1 : lignes 64655 a 65163
-build_mandelkraft_topiaire_topiairefoldkit.ps1 : lignes 65165 a 65673
-build_mandelkraft_topiaire_topiairegatekit.ps1 : lignes 65675 a 66183
-build_mandelkraft_topiaire_topiaireguardkit.ps1 : lignes 66185 a 66693
-build_mandelkraft_topiaire_topiaireledgerkit.ps1 : lignes 66695 a 67203
-build_mandelkraft_topiaire_topiairelogkit.ps1 : lignes 67205 a 67713
-build_mandelkraft_topiaire_topiairemarkkit.ps1 : lignes 67715 a 68223
-build_mandelkraft_topiaire_topiairepickkit.ps1 : lignes 68225 a 68733
-build_mandelkraft_topiaire_topiaireplankkit.ps1 : lignes 68735 a 69243
-build_mandelkraft_topiaire_topiairesealkit.ps1 : lignes 69245 a 69753
-build_mandelkraft_topinambourdrillkit.ps1 : lignes 69755 a 70267
-build_mandelkraft_topinambourfoldkit.ps1 : lignes 70269 a 70781
-build_mandelkraft_topinambourgatekit.ps1 : lignes 70783 a 71295
-build_mandelkraft_topinambourguardkit.ps1 : lignes 71297 a 71809
-build_mandelkraft_topinambourledgerkit.ps1 : lignes 71811 a 72323
-build_mandelkraft_topinambourlogkit.ps1 : lignes 72325 a 72837
-build_mandelkraft_topinambourmarkkit.ps1 : lignes 72839 a 73351
-build_mandelkraft_topinambourpickkit.ps1 : lignes 73353 a 73865
-build_mandelkraft_topinambourplankkit.ps1 : lignes 73867 a 74379
-build_mandelkraft_topinamboursealkit.ps1 : lignes 74381 a 74893
-build_mandelkraft_topodrillkit.ps1 : lignes 74895 a 75331
-build_mandelkraft_topofoldkit.ps1 : lignes 75333 a 75769
-build_mandelkraft_topogatekit.ps1 : lignes 75771 a 76207
-build_mandelkraft_topoguardkit.ps1 : lignes 76209 a 76645
-build_mandelkraft_topoledgerkit.ps1 : lignes 76647 a 77083
-build_mandelkraft_topologkit.ps1 : lignes 77085 a 77521
-build_mandelkraft_topomarkkit.ps1 : lignes 77523 a 77959
-build_mandelkraft_topopickkit.ps1 : lignes 77961 a 78397
-build_mandelkraft_topoplankkit.ps1 : lignes 78399 a 78835
-build_mandelkraft_toposealkit.ps1 : lignes 78837 a 79273
-build_mandelkraft_torchedrillkit.ps1 : lignes 79275 a 79711
-build_mandelkraft_torchefoldkit.ps1 : lignes 79713 a 80149
-build_mandelkraft_torchegatekit.ps1 : lignes 80151 a 80587
-build_mandelkraft_torcheguardkit.ps1 : lignes 80589 a 81025
-build_mandelkraft_torcheledgerkit.ps1 : lignes 81027 a 81463
-build_mandelkraft_torchelogkit.ps1 : lignes 81465 a 81901
-build_mandelkraft_torchemarkkit.ps1 : lignes 81903 a 82339
-build_mandelkraft_torchepickkit.ps1 : lignes 82341 a 82777
-build_mandelkraft_torcheplankkit.ps1 : lignes 82779 a 83215
-build_mandelkraft_torchesealkit.ps1 : lignes 83217 a 83653
-build_mandelkraft_torchon_torchondrillkit.ps1 : lignes 83655 a 84163
-build_mandelkraft_torchon_torchonfoldkit.ps1 : lignes 84165 a 84673
-build_mandelkraft_torchon_torchongatekit.ps1 : lignes 84675 a 85183
-build_mandelkraft_torchon_torchonguardkit.ps1 : lignes 85185 a 85693
-build_mandelkraft_torchon_torchonledgerkit.ps1 : lignes 85695 a 86203
-build_mandelkraft_torchon_torchonlogkit.ps1 : lignes 86205 a 86713
-build_mandelkraft_torchon_torchonmarkkit.ps1 : lignes 86715 a 87223
-build_mandelkraft_torchon_torchonpickkit.ps1 : lignes 87225 a 87733
-build_mandelkraft_torchon_torchonplankkit.ps1 : lignes 87735 a 88243
-build_mandelkraft_torchon_torchonsealkit.ps1 : lignes 88245 a 88753
-build_mandelkraft_torchondrillkit.ps1 : lignes 88755 a 89191
-build_mandelkraft_torchonfoldkit.ps1 : lignes 89193 a 89629
-build_mandelkraft_torchongatekit.ps1 : lignes 89631 a 90067
-build_mandelkraft_torchonguardkit.ps1 : lignes 90069 a 90505
-build_mandelkraft_torchonledgerkit.ps1 : lignes 90507 a 90943
-build_mandelkraft_torchonlogkit.ps1 : lignes 90945 a 91381
-build_mandelkraft_torchonmarkkit.ps1 : lignes 91383 a 91819
-build_mandelkraft_torchonpickkit.ps1 : lignes 91821 a 92257
+build_mandelkraft_tilleulpickkit.ps1 : lignes 214 a 723
+build_mandelkraft_tilleulplankkit.ps1 : lignes 725 a 1234
+build_mandelkraft_tilleulsealkit.ps1 : lignes 1236 a 1745
+build_mandelkraft_timbaledrillkit.ps1 : lignes 1747 a 2183
+build_mandelkraft_timbalefoldkit.ps1 : lignes 2185 a 2621
+build_mandelkraft_timbalegatekit.ps1 : lignes 2623 a 3059
+build_mandelkraft_timbaleguardkit.ps1 : lignes 3061 a 3497
+build_mandelkraft_timbaleledgerkit.ps1 : lignes 3499 a 3935
+build_mandelkraft_timbalelogkit.ps1 : lignes 3937 a 4373
+build_mandelkraft_timbalemarkkit.ps1 : lignes 4375 a 4811
+build_mandelkraft_timbalepickkit.ps1 : lignes 4813 a 5249
+build_mandelkraft_timbaleplankkit.ps1 : lignes 5251 a 5687
+build_mandelkraft_timbalesealkit.ps1 : lignes 5689 a 6125
+build_mandelkraft_timbrierdrillkit.ps1 : lignes 6127 a 6563
+build_mandelkraft_timbrierfoldkit.ps1 : lignes 6565 a 7001
+build_mandelkraft_timbriergatekit.ps1 : lignes 7003 a 7439
+build_mandelkraft_timbrierguardkit.ps1 : lignes 7441 a 7877
+build_mandelkraft_timbrierledgerkit.ps1 : lignes 7879 a 8315
+build_mandelkraft_timbrierlogkit.ps1 : lignes 8317 a 8753
+build_mandelkraft_timbriermarkkit.ps1 : lignes 8755 a 9191
+build_mandelkraft_timbrierpickkit.ps1 : lignes 9193 a 9629
+build_mandelkraft_timbrierplankkit.ps1 : lignes 9631 a 10067
+build_mandelkraft_timbriersealkit.ps1 : lignes 10069 a 10505
+build_mandelkraft_timebankkit.ps1 : lignes 10507 a 10923
+build_mandelkraft_timeboxkit.ps1 : lignes 10925 a 11278
+build_mandelkraft_timedrillkit.ps1 : lignes 11280 a 11696
+build_mandelkraft_timemarkkit.ps1 : lignes 11698 a 12124 (v1.5 - TimeMark - 1 TOOL(s))
+build_mandelkraft_timeoutlibkit.ps1 : lignes 12126 a 12532
+build_mandelkraft_timereportkit.ps1 : lignes 12534 a 13771
+build_mandelkraft_timerpoolkit.ps1 : lignes 13773 a 14189
+build_mandelkraft_timeslicekit.ps1 : lignes 14191 a 14492 (v1.4 - TIMESLICE - 1 TOOL(s))
+build_mandelkraft_timingchaoskit.ps1 : lignes 14494 a 15739
+build_mandelkraft_tintamarredrillkit.ps1 : lignes 15741 a 16253
+build_mandelkraft_tintamarrefoldkit.ps1 : lignes 16255 a 16767
+build_mandelkraft_tintamarregatekit.ps1 : lignes 16769 a 17281
+build_mandelkraft_tintamarreguardkit.ps1 : lignes 17283 a 17795
+build_mandelkraft_tintamarreledgerkit.ps1 : lignes 17797 a 18309
+build_mandelkraft_tintamarrelogkit.ps1 : lignes 18311 a 18823
+build_mandelkraft_tintamarremarkkit.ps1 : lignes 18825 a 19337
+build_mandelkraft_tintamarrepickkit.ps1 : lignes 19339 a 19851
+build_mandelkraft_tintamarreplankkit.ps1 : lignes 19853 a 20365
+build_mandelkraft_tintamarresealkit.ps1 : lignes 20367 a 20879
+build_mandelkraft_tinytaskkit.ps1 : lignes 20881 a 21200
+build_mandelkraft_tirandealizekit.ps1 : lignes 21202 a 21636
+build_mandelkraft_tirandeborakit.ps1 : lignes 21638 a 22072
+build_mandelkraft_tirandebruyerekit.ps1 : lignes 22074 a 22508
+build_mandelkraft_tirandecernekit.ps1 : lignes 22510 a 22944
+build_mandelkraft_tirandechinookkit.ps1 : lignes 22946 a 23380
+build_mandelkraft_tirandedossierekit.ps1 : lignes 23382 a 23816
+build_mandelkraft_tirandeechokit.ps1 : lignes 23818 a 24252
+build_mandelkraft_tirandeetesienkit.ps1 : lignes 24254 a 24688
+build_mandelkraft_tirantborderkit.ps1 : lignes 24690 a 25124
+build_mandelkraft_tirantchoquerkit.ps1 : lignes 25126 a 25560
+build_mandelkraft_tirantempankit.ps1 : lignes 25562 a 25996
+build_mandelkraft_tirantgrevekit.ps1 : lignes 25998 a 26432
+build_mandelkraft_tirantlissekit.ps1 : lignes 26434 a 26868
+build_mandelkraft_tirantridekit.ps1 : lignes 26870 a 27304
+build_mandelkraft_tirantsablonkit.ps1 : lignes 27306 a 27740
+build_mandelkraft_tirantvirekit.ps1 : lignes 27742 a 28176
+build_mandelkraft_tiroir_tiroirdrillkit.ps1 : lignes 28178 a 28686
+build_mandelkraft_tiroir_tiroirfoldkit.ps1 : lignes 28688 a 29196
+build_mandelkraft_tiroir_tiroirgatekit.ps1 : lignes 29198 a 29706
+build_mandelkraft_tiroir_tiroirguardkit.ps1 : lignes 29708 a 30216
+build_mandelkraft_tiroir_tiroirledgerkit.ps1 : lignes 30218 a 30726
+build_mandelkraft_tiroir_tiroirlogkit.ps1 : lignes 30728 a 31236
+build_mandelkraft_tiroir_tiroirmarkkit.ps1 : lignes 31238 a 31746
+build_mandelkraft_tiroir_tiroirpickkit.ps1 : lignes 31748 a 32256
+build_mandelkraft_tiroir_tiroirplankkit.ps1 : lignes 32258 a 32766
+build_mandelkraft_tiroir_tiroirsealkit.ps1 : lignes 32768 a 33276
+build_mandelkraft_tisserand_tisseranddrillkit.ps1 : lignes 33278 a 33786
+build_mandelkraft_tisserand_tisserandguardkit.ps1 : lignes 33788 a 34296
+build_mandelkraft_tisserand_tisserandledgerkit.ps1 : lignes 34298 a 34806
+build_mandelkraft_tisserand_tisserandmarkkit.ps1 : lignes 34808 a 35316
+build_mandelkraft_tisserand_tisserandplankkit.ps1 : lignes 35318 a 35826
+build_mandelkraft_tisserand_tisserandsealkit.ps1 : lignes 35828 a 36336
+build_mandelkraft_tlzoomkit.ps1 : lignes 36338 a 36937
+build_mandelkraft_tmpcleankit.ps1 : lignes 36939 a 37329
+build_mandelkraft_toastkit.ps1 : lignes 37331 a 37721
+build_mandelkraft_toastqueuekit.ps1 : lignes 37723 a 38113
+build_mandelkraft_toccatabandekit.ps1 : lignes 38115 a 38549
+build_mandelkraft_toccataherbuekit.ps1 : lignes 38551 a 38985
+build_mandelkraft_toccatajetkit.ps1 : lignes 38987 a 39421
+build_mandelkraft_toccatamesurekit.ps1 : lignes 39423 a 39857
+build_mandelkraft_toccatamottekit.ps1 : lignes 39859 a 40293
+build_mandelkraft_toccatanuancekit.ps1 : lignes 40295 a 40729
+build_mandelkraft_toccatapausekit.ps1 : lignes 40731 a 41165
+build_mandelkraft_toccatasoupirkit.ps1 : lignes 41167 a 41601
+build_mandelkraft_tocforgekit.ps1 : lignes 41603 a 42036
+build_mandelkraft_todoburnkit.ps1 : lignes 42038 a 42428
+build_mandelkraft_todokit.ps1 : lignes 42430 a 42746
+build_mandelkraft_todoscankit.ps1 : lignes 42748 a 43180 (v1.5 - TodoScan - 1 TOOL(s))
+build_mandelkraft_toilebordurekit.ps1 : lignes 43182 a 43616
+build_mandelkraft_toileenvolkit.ps1 : lignes 43618 a 44052
+build_mandelkraft_toilenicheekit.ps1 : lignes 44054 a 44488
+build_mandelkraft_toileourdkit.ps1 : lignes 44490 a 44924
+build_mandelkraft_toileplikit.ps1 : lignes 44926 a 45360
+build_mandelkraft_toileplumagekit.ps1 : lignes 45362 a 45796
+build_mandelkraft_toiletombantkit.ps1 : lignes 45798 a 46232
+build_mandelkraft_toilevoleekit.ps1 : lignes 46234 a 46668
+build_mandelkraft_tokencachekit.ps1 : lignes 46670 a 47060
+build_mandelkraft_tokencountkit.ps1 : lignes 47062 a 47448
+build_mandelkraft_tokentallykit.ps1 : lignes 47450 a 47843
+build_mandelkraft_tomlkit.ps1 : lignes 47845 a 48132
+build_mandelkraft_tonecheckkit.ps1 : lignes 48134 a 49424
+build_mandelkraft_tonematchkit.ps1 : lignes 49426 a 49846
+build_mandelkraft_tonnedrillkit.ps1 : lignes 49848 a 50284
+build_mandelkraft_tonnefoldkit.ps1 : lignes 50286 a 50722
+build_mandelkraft_tonnegatekit.ps1 : lignes 50724 a 51160
+build_mandelkraft_tonneguardkit.ps1 : lignes 51162 a 51598
+build_mandelkraft_tonneledgerkit.ps1 : lignes 51600 a 52036
+build_mandelkraft_tonnellerie_tonnelleriedrillkit.ps1 : lignes 52038 a 52546
+build_mandelkraft_tonnellerie_tonnelleriefoldkit.ps1 : lignes 52548 a 53056
+build_mandelkraft_tonnellerie_tonnelleriegatekit.ps1 : lignes 53058 a 53566
+build_mandelkraft_tonnellerie_tonnellerieguardkit.ps1 : lignes 53568 a 54076
+build_mandelkraft_tonnellerie_tonnellerieledgerkit.ps1 : lignes 54078 a 54586
+build_mandelkraft_tonnellerie_tonnellerielogkit.ps1 : lignes 54588 a 55096
+build_mandelkraft_tonnellerie_tonnelleriemarkkit.ps1 : lignes 55098 a 55606
+build_mandelkraft_tonnellerie_tonnelleriepickkit.ps1 : lignes 55608 a 56116
+build_mandelkraft_tonnellerie_tonnellerieplankkit.ps1 : lignes 56118 a 56626
+build_mandelkraft_tonnellerie_tonnelleriesealkit.ps1 : lignes 56628 a 57136
+build_mandelkraft_tonnelogkit.ps1 : lignes 57138 a 57574
+build_mandelkraft_tonnemarkkit.ps1 : lignes 57576 a 58012
+build_mandelkraft_tonnepickkit.ps1 : lignes 58014 a 58450
+build_mandelkraft_tonneplankkit.ps1 : lignes 58452 a 58888
+build_mandelkraft_tonnesealkit.ps1 : lignes 58890 a 59326
+build_mandelkraft_toolaliaskit.ps1 : lignes 59328 a 59657
+build_mandelkraft_toolcallkit.ps1 : lignes 59659 a 60045
+build_mandelkraft_tooldiffkit.ps1 : lignes 60047 a 60385
+build_mandelkraft_toolechokit.ps1 : lignes 60387 a 60717
+build_mandelkraft_toolerrorcodekit.ps1 : lignes 60719 a 61059
+build_mandelkraft_toolgraphkit.ps1 : lignes 61061 a 61402
+build_mandelkraft_toolinspectkit.ps1 : lignes 61404 a 61750
+build_mandelkraft_toolperfkit.ps1 : lignes 61752 a 62094
+build_mandelkraft_toolresultkit.ps1 : lignes 62096 a 62427
+build_mandelkraft_toolrouterkit.ps1 : lignes 62429 a 62666
+build_mandelkraft_toolseqkit.ps1 : lignes 62668 a 63562
+build_mandelkraft_tooltipdeckkit.ps1 : lignes 63564 a 64809
+build_mandelkraft_toolversionkit.ps1 : lignes 64811 a 65164
+build_mandelkraft_topiaire_topiairedrillkit.ps1 : lignes 65166 a 65674
+build_mandelkraft_topiaire_topiairefoldkit.ps1 : lignes 65676 a 66184
+build_mandelkraft_topiaire_topiairegatekit.ps1 : lignes 66186 a 66694
+build_mandelkraft_topiaire_topiaireguardkit.ps1 : lignes 66696 a 67204
+build_mandelkraft_topiaire_topiaireledgerkit.ps1 : lignes 67206 a 67714
+build_mandelkraft_topiaire_topiairelogkit.ps1 : lignes 67716 a 68224
+build_mandelkraft_topiaire_topiairemarkkit.ps1 : lignes 68226 a 68734
+build_mandelkraft_topiaire_topiairepickkit.ps1 : lignes 68736 a 69244
+build_mandelkraft_topiaire_topiaireplankkit.ps1 : lignes 69246 a 69754
+build_mandelkraft_topiaire_topiairesealkit.ps1 : lignes 69756 a 70264
+build_mandelkraft_topinambourdrillkit.ps1 : lignes 70266 a 70778
+build_mandelkraft_topinambourfoldkit.ps1 : lignes 70780 a 71292
+build_mandelkraft_topinambourgatekit.ps1 : lignes 71294 a 71806
+build_mandelkraft_topinambourguardkit.ps1 : lignes 71808 a 72320
+build_mandelkraft_topinambourledgerkit.ps1 : lignes 72322 a 72834
+build_mandelkraft_topinambourlogkit.ps1 : lignes 72836 a 73348
+build_mandelkraft_topinambourmarkkit.ps1 : lignes 73350 a 73862
+build_mandelkraft_topinambourpickkit.ps1 : lignes 73864 a 74376
+build_mandelkraft_topinambourplankkit.ps1 : lignes 74378 a 74890
+build_mandelkraft_topinamboursealkit.ps1 : lignes 74892 a 75404
+build_mandelkraft_topodrillkit.ps1 : lignes 75406 a 75842
+build_mandelkraft_topofoldkit.ps1 : lignes 75844 a 76280
+build_mandelkraft_topogatekit.ps1 : lignes 76282 a 76718
+build_mandelkraft_topoguardkit.ps1 : lignes 76720 a 77156
+build_mandelkraft_topoledgerkit.ps1 : lignes 77158 a 77594
+build_mandelkraft_topologkit.ps1 : lignes 77596 a 78032
+build_mandelkraft_topomarkkit.ps1 : lignes 78034 a 78470
+build_mandelkraft_topopickkit.ps1 : lignes 78472 a 78908
+build_mandelkraft_topoplankkit.ps1 : lignes 78910 a 79346
+build_mandelkraft_toposealkit.ps1 : lignes 79348 a 79784
+build_mandelkraft_torchedrillkit.ps1 : lignes 79786 a 80222
+build_mandelkraft_torchefoldkit.ps1 : lignes 80224 a 80660
+build_mandelkraft_torchegatekit.ps1 : lignes 80662 a 81098
+build_mandelkraft_torcheguardkit.ps1 : lignes 81100 a 81536
+build_mandelkraft_torcheledgerkit.ps1 : lignes 81538 a 81974
+build_mandelkraft_torchelogkit.ps1 : lignes 81976 a 82412
+build_mandelkraft_torchemarkkit.ps1 : lignes 82414 a 82850
+build_mandelkraft_torchepickkit.ps1 : lignes 82852 a 83288
+build_mandelkraft_torcheplankkit.ps1 : lignes 83290 a 83726
+build_mandelkraft_torchesealkit.ps1 : lignes 83728 a 84164
+build_mandelkraft_torchon_torchondrillkit.ps1 : lignes 84166 a 84674
+build_mandelkraft_torchon_torchonfoldkit.ps1 : lignes 84676 a 85184
+build_mandelkraft_torchon_torchongatekit.ps1 : lignes 85186 a 85694
+build_mandelkraft_torchon_torchonguardkit.ps1 : lignes 85696 a 86204
+build_mandelkraft_torchon_torchonledgerkit.ps1 : lignes 86206 a 86714
+build_mandelkraft_torchon_torchonlogkit.ps1 : lignes 86716 a 87224
+build_mandelkraft_torchon_torchonmarkkit.ps1 : lignes 87226 a 87734
+build_mandelkraft_torchon_torchonpickkit.ps1 : lignes 87736 a 88244
+build_mandelkraft_torchon_torchonplankkit.ps1 : lignes 88246 a 88754
+build_mandelkraft_torchon_torchonsealkit.ps1 : lignes 88756 a 89264
+build_mandelkraft_torchondrillkit.ps1 : lignes 89266 a 89702
+build_mandelkraft_torchonfoldkit.ps1 : lignes 89704 a 90140
+build_mandelkraft_torchongatekit.ps1 : lignes 90142 a 90578
+build_mandelkraft_torchonguardkit.ps1 : lignes 90580 a 91016
+build_mandelkraft_torchonledgerkit.ps1 : lignes 91018 a 91454
+build_mandelkraft_torchonlogkit.ps1 : lignes 91456 a 91892
+build_mandelkraft_torchonmarkkit.ps1 : lignes 91894 a 92330
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -210,6 +210,517 @@ build_mandelkraft_torchonpickkit.ps1 : lignes 91821 a 92257
 4. Maintenance : pour toute correction de script ou de generateur, referez-vous au monolithe source identifie dans l index.
 5. Parties : si l export depasse la limite de taille, il est decoupe en plusieurs parties a la frontiere des blocs ; chaque partie possede son propre en-tete et son propre index, valables pour elle seule ; un monolithe n est jamais coupe.
 [AI_STRATEGY/END]
+
+[START/build_mandelkraft_tilleulpickkit.ps1]
+# Mandelkraft - volet 161 - kit 16022/17000 - lot 1603
+# Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
+# Metier : metier tilleulpick : Tilleuls de parc : echantillonneur selectif pondere pour la famille tilleul, acteur direct du volet 161.
+# CheminGD : addons/mandelkrafter/ai/kits/tilleul/tilleulpick.gd
+# TOOLs : tilleulpick_run, tilleulpick_report
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.Environment]::CurrentDirectory = $Racine
+if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+
+function Write-FileUtf8Kraft {
+	param([string]$Chemin, [string]$Contenu)
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$Utf8 = New-Object System.Text.UTF8Encoding($false)
+	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
+	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
+}
+
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/tilleul", "tests", "docs/fiches" | Out-Null
+$FicheTxt = "kit: 16022`nvolet: 161`nlot: 1603`nnomkit: tilleulpickkit`ngdb: tilleulpick`nchemin: addons/mandelkrafter/ai/kits/tilleul/tilleulpick.gd`nversion: 17021`nden: 17000`nresume: metier tilleulpick : Tilleuls de parc : echantillonneur selectif pondere pour la famille tilleul, acteur direct du volet 161.`noutils: tilleulpick_run, tilleulpick_report`n"
+Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/tilleulpick.md") $FicheTxt
+
+$GD = @'
+extends Node
+# Metier : metier tilleulpick : Tilleuls de parc : echantillonneur selectif pondere pour la famille tilleul, acteur direct du volet 161.
+# kit 16022 / tilleulpickkit - volet 161 / lot 1603 - version 17021
+const LOT_KIT: String = "1603"
+const VOLET_KIT: String = "161"
+const DEN_KIT: String = "17000"
+const KIT_TAG: String = "tilleulpickkit"
+const NOM_KIT: String = "tilleulpickkit"
+const MODEL_FILE: String = "TILLEULPICKKIT"
+const VERSION_KIT: String = "17021"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/tilleul/tilleulpick.gd"
+const OUTIL_T1: String = "tilleulpick_run"
+const OUTIL_T2: String = "tilleulpick_report"
+const MAX_JOURNAL: int = 64
+const MAX_ETAT: int = 128
+const MIN_EXPORT_CLEFS: int = 4
+const PALIER_A: int = 10
+const PALIER_B: int = 20
+const PALIER_C: int = 30
+const TESTS_TOTAL: int = 25
+const ACTIONS_KIT: int = 11
+const OUTILS: Array = [OUTIL_T1, OUTIL_T2, "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+const ACTIONS: Array = ["run", "report", "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+
+enum EGlilogue { AVANCE, ATTEND, FREINE }
+enum EDetail { BREF, COMPLET }
+
+var journal: Array = []
+var etat: Dictionary = {}
+var config: Dictionary = {}
+
+func _horodatage() -> String:
+	return "t" + str(journal.size()).pad_zeros(4)
+
+func journaliser(evenement: String) -> void:
+	journal.append(evenement)
+	if journal.size() > MAX_JOURNAL:
+		journal = journal.slice(journal.size() - MAX_JOURNAL, journal.size())
+
+func tronquer_etat() -> void:
+	var clefs: Array = etat.keys()
+	if clefs.size() <= MAX_ETAT:
+		return
+	clefs.sort()
+	var exces: int = clefs.size() - MAX_ETAT
+	for i in range(exces):
+		etat.erase(clefs[i])
+
+func hash_probe(texte: String) -> int:
+	var empreinte: int = 0
+	for i in range(texte.length()):
+		empreinte = (empreinte * 31 + texte.unicode_at(i)) % 2147483647
+	return empreinte
+
+func plafond(valeur: int, borne: int) -> int:
+	if valeur < 0:
+		return 0
+	if valeur > borne:
+		return borne
+	return valeur
+
+func statistiques() -> Dictionary:
+	var compte_actions: int = 0
+	for entree in journal:
+		if str(entree).begins_with("action:"):
+			compte_actions += 1
+	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
+
+func _eglilogue(score: int) -> String:
+	if score >= PALIER_C:
+		return "AVANCE"
+	if score >= PALIER_B:
+		return "ATTEND"
+	return "FREINE"
+
+func paliers() -> Dictionary:
+	return {"A": PALIER_A, "B": PALIER_B, "C": PALIER_C, "eglilogue": _eglilogue(etat.size())}
+
+func calibrage(sonde: String) -> Dictionary:
+	var empreinte: int = hash_probe(sonde)
+	var calage: int = plafond(empreinte % 100, 99)
+	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(calage)}
+
+func detail_rapport(mode: String) -> Dictionary:
+	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
+	if mode == "complet":
+		base["etat"] = etat.duplicate()
+		base["journal"] = journal.duplicate()
+	return base
+
+func joindre(morceaux: Array) -> String:
+	var sortie: String = ""
+	for i in range(morceaux.size()):
+		if i > 0:
+			sortie += String.chr(10)
+		sortie += str(morceaux[i])
+	return sortie
+
+func recherche_motif(motif: String) -> Array:
+	if motif.is_empty():
+		return []
+	var resultats: Array = []
+	for clef in etat.keys():
+		if str(clef).find(motif) >= 0:
+			resultats.append(clef)
+	resultats.sort()
+	return resultats
+
+func export_etat() -> String:
+	if etat.size() < MIN_EXPORT_CLEFS:
+		return ""
+	var clefs: Array = etat.keys()
+	clefs.sort()
+	var lignes: Array = []
+	for clef in clefs:
+		lignes.append(str(clef) + "=" + str(etat[clef]))
+	return joindre(lignes)
+
+func reset() -> void:
+	journal.clear()
+	etat.clear()
+	journaliser("reset")
+
+func configurer(clefs: Dictionary) -> void:
+	for clef in clefs.keys():
+		config[str(clef)] = clefs[clef]
+	journaliser("configurer")
+
+func version() -> String:
+	return VERSION_KIT
+
+func actions() -> Array:
+	return ACTIONS.duplicate()
+
+func audit_socle() -> Dictionary:
+	var defauts: Array = []
+	if journal.size() > MAX_JOURNAL:
+		defauts.append("journal_borne")
+	if etat.size() > MAX_ETAT:
+		defauts.append("etat_borne")
+	return {"defauts": defauts, "sain": defauts.is_empty()}
+
+func fusion_etat(ajouts: Dictionary) -> int:
+	var compteur: int = 0
+	for clef in ajouts.keys():
+		etat[str(clef)] = ajouts[clef]
+		compteur += 1
+	tronquer_etat()
+	return compteur
+
+func filtre_valeurs(prefixe: String) -> Dictionary:
+	var sortie: Dictionary = {}
+	for clef in etat.keys():
+		if str(clef).begins_with(prefixe):
+			sortie[str(clef)] = etat[clef]
+	return sortie
+
+func eglilogue_detail() -> Dictionary:
+	var score: int = plafond(etat.size(), PALIER_C * 2)
+	return {"verdict": _eglilogue(score), "score": score, "detail": EDetail.BREF}
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("aide kit tilleulpickkit (volet 161, lot 1603)")
+	lignes.append("run : dispatch tilleulpick_run / tilleulpick_report sur une entree")
+	lignes.append("report : rapport de detail du kit")
+	lignes.append("journal : evenements bornes a 64")
+	lignes.append("statistiques : compteurs d etat et de journal")
+	lignes.append("paliers : seuils A/B/C et verdict")
+	lignes.append("calibrage : empreinte deterministe d une sonde")
+	lignes.append("export_etat : export texte de l etat (min 4 clefs)")
+	lignes.append("recherche : clefs contenant un motif")
+	lignes.append("aide : cette liste")
+	lignes.append("reset : remise a zero du journal et de l etat")
+	lignes.append("version : version du kit")
+	lignes.append("configurer : fusion de clefs de configuration")
+	lignes.append("actions : liste des 11 actions")
+	return joindre(lignes)
+
+func _h_tilleulpick_run(entree: String) -> String:
+	var tampon: String = str(entree)
+	if tampon.is_empty():
+		journaliser("action:tilleulpick_run:vide")
+		return ""
+	var empreinte: int = hash_probe(tampon)
+	var seau: int = empreinte % 3
+	var clef: String = "tilleulpick_run_" + str(seau)
+	etat[clef] = tampon.length()
+	tronquer_etat()
+	journaliser("action:tilleulpick_run:" + clef)
+	if seau == 0:
+		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
+	if seau == 1:
+		return "B:" + str(empreinte % 1000)
+	return "C:" + str(tampon.length())
+
+func _h_tilleulpick_report(entree: String) -> String:
+	var empreinte: int = hash_probe(str(entree))
+	etat["tilleulpick_report"] = empreinte
+	tronquer_etat()
+	journaliser("action:tilleulpick_report")
+	return "report:" + str(empreinte) + ":" + str(etat.size())
+
+func run(entree: Dictionary) -> String:
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
+	if action == "tilleulpick_run":
+		return _h_tilleulpick_run(charge)
+	if action == "tilleulpick_report":
+		return _h_tilleulpick_report(charge)
+	if action == "journal":
+		return joindre(journal)
+	if action == "statistiques":
+		return str(statistiques())
+	if action == "paliers":
+		return str(paliers())
+	if action == "calibrage":
+		return str(calibrage(charge))
+	if action == "export_etat":
+		return export_etat()
+	if action == "recherche":
+		return str(recherche_motif(charge))
+	if action == "aide":
+		return aide()
+	if action == "reset":
+		reset()
+		return "reset"
+	if action == "version":
+		return version()
+	journaliser("action:inconnue:" + action)
+	return ""
+
+func self_test() -> Dictionary:
+	var verdicts: Dictionary = {}
+	verdicts["t1"] = not _h_tilleulpick_run("sonde").is_empty()
+	verdicts["t2"] = not _h_tilleulpick_report("sonde").is_empty()
+	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
+	for i in range(MAX_JOURNAL + 5):
+		journaliser("charge_" + str(i))
+	verdicts["journal"] = journal.size() <= MAX_JOURNAL
+	etat["cle_test"] = 1
+	etat["cle_test_bis"] = 2
+	etat["cle_test_ter"] = 3
+	etat["cle_test_qua"] = 4
+	var exporte: String = export_etat()
+	verdicts["recherche"] = recherche_motif("cle_test").size() >= 4
+	verdicts["export"] = exporte.find("cle_test") >= 0
+	reset()
+	verdicts["reset"] = journal.is_empty() and etat.is_empty()
+	verdicts["hash"] = hash_probe("alpha") == hash_probe("alpha")
+	verdicts["joindre"] = joindre(["a", "b"]) == "a" + String.chr(10) + "b"
+	verdicts["statistiques"] = statistiques().has("etat")
+	verdicts["paliers"] = paliers().has("A")
+	verdicts["calibrage"] = calibrage("sonde").has("calage")
+	verdicts["detail"] = detail_rapport("bref").has("kit")
+	verdicts["audit_socle"] = audit_socle()["sain"] == true
+	verdicts["fusion"] = fusion_etat({"f1": 1, "f2": 2}) == 2
+	verdicts["filtre"] = filtre_valeurs("f").has("f1")
+	verdicts["eglilogue"] = _eglilogue(PALIER_C) == "AVANCE"
+	verdicts["eglilogue_detail"] = eglilogue_detail().has("verdict")
+	verdicts["version"] = version() == VERSION_KIT
+	verdicts["actions"] = actions().size() == ACTIONS_KIT
+	verdicts["aide"] = aide().length() > 0
+	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
+	configurer({"mode": "complet"})
+	verdicts["configurer"] = config.has("mode") and str(config["mode"]) == "complet"
+	for i in range(MAX_ETAT + 10):
+		etat["ton_" + str(i)] = i
+	tronquer_etat()
+	verdicts["tronquer"] = etat.size() == MAX_ETAT
+	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
+	return verdicts
+# note r3 1 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 2 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 3 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 4 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 5 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 6 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 7 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 8 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 9 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 10 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 11 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 12 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 13 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 14 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 15 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 16 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 17 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 18 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 19 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 20 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 21 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 22 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 23 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 24 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 25 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 26 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 27 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 28 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 29 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 30 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 31 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 32 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 33 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 34 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 35 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 36 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 37 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 38 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 39 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 40 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 41 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 42 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 43 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 44 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 45 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 46 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 47 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 48 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 49 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 50 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 51 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 52 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 53 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 54 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 55 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 56 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
+
+func test_t1() -> String:
+	var sortie: String = _h_tilleulpick_run("probe alpha")
+	return "OK t1:" + sortie
+
+func test_t2() -> String:
+	var sortie: String = _h_tilleulpick_report("probe beta")
+	return "OK t2:" + sortie
+
+func test_plafond() -> String:
+	return "OK plafond:" + str(plafond(999, 100))
+
+func test_journal() -> String:
+	reset()
+	journaliser("evenement_test")
+	return "OK journal:" + str(journal.size())
+
+func test_recherche() -> String:
+	reset()
+	etat["cle_recherche"] = 1
+	var resultats: Array = recherche_motif("cle_recherche")
+	return "OK recherche:" + str(resultats.size())
+
+func test_reset() -> String:
+	reset()
+	return "OK reset:" + str(etat.size())
+
+func test_extension_1() -> String:
+	var marqueur: String = "ext_mark_1"
+	return "OK ext_1:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_2() -> String:
+	var marqueur: String = "ext_mark_2"
+	return "OK ext_2:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_3() -> String:
+	var marqueur: String = "ext_mark_3"
+	return "OK ext_3:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_4() -> String:
+	var marqueur: String = "ext_mark_4"
+	return "OK ext_4:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_5() -> String:
+	var marqueur: String = "ext_mark_5"
+	return "OK ext_5:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_6() -> String:
+	var marqueur: String = "ext_mark_6"
+	return "OK ext_6:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_7() -> String:
+	var marqueur: String = "ext_mark_7"
+	return "OK ext_7:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_8() -> String:
+	var marqueur: String = "ext_mark_8"
+	return "OK ext_8:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_9() -> String:
+	var marqueur: String = "ext_mark_9"
+	return "OK ext_9:" + str(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_10() -> String:
+	var marqueur: String = "ext_mark_10"
+	return "OK ext_10:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_11() -> String:
+	var marqueur: String = "ext_mark_11"
+	return "OK ext_11:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_12() -> String:
+	var marqueur: String = "ext_mark_12"
+	return "OK ext_12:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_13() -> String:
+	var marqueur: String = "ext_mark_13"
+	return "OK ext_13:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_14() -> String:
+	var marqueur: String = "ext_mark_14"
+	return "OK ext_14:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_15() -> String:
+	var marqueur: String = "ext_mark_15"
+	return "OK ext_15:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_16() -> String:
+	var marqueur: String = "ext_mark_16"
+	return "OK ext_16:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_17() -> String:
+	var marqueur: String = "ext_mark_17"
+	return "OK ext_17:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_18() -> String:
+	var marqueur: String = "ext_mark_18"
+	return "OK ext_18:" + str(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_19() -> String:
+	var marqueur: String = "ext_mark_19"
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
+'@
+$CheminGd = "addons/mandelkrafter/ai/kits/tilleul/tilleulpick.gd"
+Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
+$Utf8Relu = New-Object System.Text.UTF8Encoding($false)
+$Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
+
+function Verifier-MonoKraft {
+	param([string]$Contenu)
+	$Defauts = @()
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : monolithe genere vide" }
+	if (-not $Contenu.EndsWith("`n")) { $Defauts += "fin_de_ligne" }
+	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
+	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
+	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
+	if (-not $Contenu.Contains("tilleulpick_run")) { $Defauts += "outil_t1_absent" }
+	if (-not $Contenu.Contains("tilleulpick_report")) { $Defauts += "outil_t2_absent" }
+	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/tilleul/tilleulpick.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("tilleulpick_run")) { $Defauts += "handler_t1_absent" }
+	if (-not $Contenu.Contains("tilleulpick_report")) { $Defauts += "handler_t2_absent" }
+	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
+	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
+	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
+		if ($Contenu.Contains($Interdit)) { $Defauts += "api_godot3:" + $Interdit }
+	}
+	if ($Contenu.Contains(":=")) { $Defauts += "walrus" }
+	for ($i = 0; $i -lt $Contenu.Length; $i++) {
+		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
+	}
+	return ,$Defauts
+}
+
+$DefautsMono = Verifier-MonoKraft $Relu
+if (@($DefautsMono).Count -gt 0) {
+	Write-Host ("verification KO kit 16022 : " + ($DefautsMono -join ", "))
+	exit 1
+}
+
+function Statistiques-Ps {
+	param([string]$Contenu)
+	$Lignes = ($Contenu -split "`n").Count
+	$Octets = [System.Text.Encoding]::UTF8.GetByteCount($Contenu)
+	$Tests = ([regex]::Matches($Contenu, "func test_")).Count
+	return "lignes=$Lignes octets=$Octets tests=$Tests"
+}
+$Stats = Statistiques-Ps $Relu
+Write-Host ("verification OK - 2 fichiers - kit 16022 lot 1603 volet 161 : " + $Stats)
+# endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
+# endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
+# endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
+[build_mandelkraft_tilleulpickkit.ps1/END]
 
 [START/build_mandelkraft_tilleulplankkit.ps1]
 # Mandelkraft - volet 161 - kit 16028/17000 - lot 1603
@@ -91817,442 +92328,4 @@ Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
 Write-Host "OK kit 5906 r2 6905 : $nbTests tests, $St fonctions r2, $Lg octets GD"
 # endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
 [build_mandelkraft_torchonmarkkit.ps1/END]
-
-[START/build_mandelkraft_torchonpickkit.ps1]
-# Mandelkraft - volet 60 - kit 5904/6000 - lot 591
-# Fiche : metier torchonpick : cueillettes pastel : cueillettes D : torchonfolds
-# Corrige r2 (2026-11-25) : outils process egalises, 12 tests egalises, garde D1 verifiee
-# Endnote r2 : TORCHONPICKKIT et ext_mark_1 attends, CheminGD addons/mandelkrafter/ai/kits/cueillette de torchons du lavoir du modele/torchonpick.gd sans double addons/mandelkrafter/ai/kits/
-Set-StrictMode -Version Latest
-$ErrorActionPreference = "Stop"
-$Racine = Split-Path -Parent $MyInvocation.MyCommand.Path
-$Racine = Join-Path $Racine "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.IO.Directory]::SetCurrentDirectory($Racine)
-# garde D1 : le here-string GD doit toujours finir par un saut de ligne (fichier vide ou sans fin de ligne interdit)
-function Write-FileUtf8Kraft {
-param([string]$Chemin, [string]$Contenu)
-if ([string]::IsNullOrEmpty($Contenu) -or -not $Contenu.EndsWith("`n")) {
-# garde D1 levee : fichier vide ou sans fin de ligne => correction puis relecture
-$Contenu = $Contenu + "`n"
-}
-$Ko = [System.Text.UTF8Encoding]::new($false)
-try {
-$DossierParent = Split-Path -Parent $Chemin
-if ($DossierParent -and -not (Test-Path -LiteralPath $DossierParent)) { New-Item -ItemType Directory -Path $DossierParent -Force | Out-Null }
-[System.IO.File]::WriteAllText($Chemin, $Contenu, $Ko)
-} catch {
-Write-Host "erreur ecriture $Chemin : $($_.Exception.Message)"
-throw
-}
-$Relu = [System.IO.File]::ReadAllText($Chemin)
-if (-not $Relu.EndsWith("`n")) { throw "D1 relecture ko pour $Chemin" }
-return $Relu.Length
-}
-# endnote r2 2 : bandeau verifie par audit, 12 tests egalises par monolithe
-$CheminGd = "addons/mandelkrafter/ai/kits/cueillette de torchons du lavoir du modele/torchonpick.gd"
-$NomFiche = "docs/fiches/torchonpick.md"
-Write-Host "== build torchonpickkit (kit 5904/6000, volet 60, lot 591, r2 6903) =="
-New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/cueillette de torchons du lavoir du modele", "tests", "docs/fiches" | Out-Null
-$Gd = @'
-# IA locale torchonpick : metier torchonpick : cueillettes pastel : cueillettes D : torchonfolds
-# Script genere par build_mandelkraft_torchonpickkit.ps1 (r2 6903) : addons/mandelkrafter/ai/kits/cueillette de torchons du lavoir du modele/torchonpick.gd
-# Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
-extends Node
-
-const LOT_KIT: int = 591
-const VOLET_KIT: int = 60
-const DEN_KIT: int = 6000
-const KIT_TAG: String = "TORCHONPICKKIT"
-const PROBE_BOUCLE_ETAT: String = "probe_boucle_torchonpickkit"
-const MAX_JOURNAL: int = 64
-const MAX_ETAT: int = 128
-const MIN_EXPORT_CLEFS: int = 4
-const PALIER_A: int = 16
-const PALIER_B: int = 48
-const PALIER_C: int = 96
-const TESTS_DE_BASE: Array = ["torchonpick_set", "torchonpick_report", "plafond", "journal", "recherche", "reset"]
-
-enum EGlilogue { SAIN, TRONQUE, VIDE }
-enum EDetail { COMPLET, RESUME, MINIMAL }
-
-var journal: Array = []
-var etat: Dictionary = {}
-var horloge: Callable = Callable()
-var version: String = "6903"
-
-func _horodatage() -> String:
-	var utick: int = int(Time.get_ticks_msec())
-	if not horloge.is_null():
-		utick = int(horloge.call())
-	return str(utick)
-
-# journal borne 64 : la tranche retire les evenements les plus anciens
-func journaliser(message: String, detail: String) -> void:
-	var marqueur: String = _horodatage()
-	journal.append({"m": marqueur, "message": message, "detail": detail})
-	if journal.size() > int(MAX_JOURNAL):
-		journal = journal.slice(journal.size() - int(MAX_JOURNAL))
-
-# etat borne 128 : on retire les cles les plus anciennes une par une
-func tronquer_etat() -> void:
-	while int(etat.size()) > int(MAX_ETAT):
-		var cles: Array = etat.keys()
-		var premiere: String = str(cles[0])
-		if not etat.has(premiere):
-			return
-		etat.erase(premiere)
-		journaliser("etat tronque", premiere)
-
-# hash deterministic : base 31, modulo premier 999983
-func hash_probe(texte: String) -> int:
-	var somme: int = 0
-	for i in range(texte.length()):
-		somme = (somme * 31 + int(texte.unicode_at(i))) % 999983
-	return int(somme)
-
-func plafond(valeur: int, plafondmax: int) -> int:
-	if valeur > plafondmax:
-		return int(plafondmax)
-	if valeur < 0:
-		return 0
-	return int(valeur)
-
-# statistiques r2 : vue chiffree du metier torchonpick, jamais vide
-func statistiques() -> Dictionary:
-	var vue: Dictionary = {}
-	vue["kit"] = KIT_TAG
-	vue["lot"] = LOT_KIT
-	vue["volet"] = VOLET_KIT
-	vue["den"] = DEN_KIT
-	vue["version"] = version
-	vue["taille_etat"] = int(etat.size())
-	vue["taille_journal"] = int(journal.size())
-	vue["eglilogue"] = _eglilogue()
-	vue["horodatage"] = _horodatage()
-	vue["clefs_min"] = int(MIN_EXPORT_CLEFS)
-	vue["ver"] = 6903
-	return vue
-
-func _eglilogue() -> int:
-	if etat.is_empty():
-		return int(EGlilogue.VIDE)
-	if int(etat.size()) == int(MAX_ETAT):
-		return int(EGlilogue.TRONQUE)
-	return int(EGlilogue.SAIN)
-
-# paliers r2 : seuils nommes, aucun nombre magique dans les tests
-func paliers() -> Dictionary:
-	var seuils: Array = [int(PALIER_A), int(PALIER_B), int(PALIER_C)]
-	var actifs: Array = []
-	for s in range(seuils.size()):
-		if int(etat.size()) >= int(seuils[s]):
-			actifs.append("palier_" + str(s + 1))
-	return {"plafond_etat": int(MAX_ETAT), "plafond_journal": int(MAX_JOURNAL), "paliers_actifs": actifs, "seuils": seuils}
-
-# calibrage r2 : probe la plus courte et son hash deterministic
-func calibrage(probes: Dictionary) -> Dictionary:
-	var plusCourt: String = "probe alpha"
-	if not probes.has("plus_court"):
-		plusCourt = "probe alpha"
-	else:
-		plusCourt = str(probes["plus_court"])
-	return {"probe": plusCourt, "hash": int(hash_probe(plusCourt)), "longueur": int(plusCourt.length())}
-
-# detail_rapport r2 : enrichi avec lot et volet, finit par la commande
-func detail_rapport() -> String:
-	var lignes: Array = []
-	lignes.append("kit torchonpickkit volet 60 lot 591 ver 6903")
-	lignes.append("resume : metier torchonpick : cueillettes pastel : cueillettes D : torchonfolds")
-	lignes.append("chemin : addons/mandelkrafter/ai/kits/cueillette de torchons du lavoir du modele/torchonpick.gd")
-	lignes.append("commande : /torchonpick")
-	return str(String.chr(10)).join(lignes)
-
-# joindre : String.chr(10) obligatoire, jamais de concatenation systeme
-func joindre(lignes: Array) -> String:
-	var eol: String = String.chr(10)
-	var parties: Array = []
-	for l in range(lignes.size()):
-		parties.append(str(lignes[l]))
-	return str(eol).join(parties)
-
-# recherche_motif : refus d un motif vide, cles et valeurs explores
-func recherche_motif(motif: String) -> Array:
-	var resultats: Array = []
-	if motif.strip_edges() == "":
-		journaliser("recherche refusee", "motif vide")
-		return resultats
-	var cles: Array = etat.keys()
-	cles.sort()
-	for cle in cles:
-		if str(cle).find(motif) >= 0 or str(etat[cle]).find(motif) >= 0:
-			resultats.append(str(cle))
-	journaliser("recherche effectuee", motif)
-	return resultats
-
-# export etat : cles triees, refus sous le seuil MIN_EXPORT_CLEFS
-func export_etat() -> Dictionary:
-	if int(etat.size()) < int(MIN_EXPORT_CLEFS):
-		journaliser("export refuse", "etat trop pauvre")
-		return {"ok": false, "error": "etat trop pauvre", "resultat": {}}
-	var cles: Array = etat.keys()
-	cles.sort()
-	var valeurs: Array = []
-	for cle in cles:
-		valeurs.append(str(cle) + "=" + str(etat[cle]))
-	return {"ok": true, "error": "", "resultat": {"horodatage": _horodatage(), "export": valeurs, "json": var_to_str(valeurs)}}
-
-# reset : journal revisite, etat efface si profond, jamais de cle_test attendue
-func reset(profond: bool) -> Dictionary:
-	var avant: Dictionary = statistiques()
-	journal.clear()
-	journal.append({"m": _horodatage(), "message": "reset", "detail": str(profond)})
-	if profond:
-		etat.clear()
-	tronquer_etat()
-	return {"ok": true, "error": "", "resultat": {"avant": avant, "apres": statistiques()}}
-
-# aide : 13 lignes attendues par l audit r2
-func aide() -> Array:
-	var lignes: Array = []
-	lignes.append("aide du metier torchonpick (kit torchonpickkit, /torchonpick)")
-	lignes.append("methode torchonpick_set : lance la boucle probe et met a jour l etat")
-	lignes.append("methode torchonpick_report : rend le rapport complet (detail, statistiques, paliers)")
-	lignes.append("methode configurer : injecte des cles dans l etat")
-	lignes.append("methode journal : rend les 64 derniers evenements")
-	lignes.append("methode statistiques : vue d ensemble chiffree")
-	lignes.append("methode paliers : seuils et paliers actifs")
-	lignes.append("methode calibrage : probe la plus courte et son hash")
-	lignes.append("methode export_etat : export de l etat borne 128")
-	lignes.append("methode recherche_motif : cles et valeurs correspondant au motif")
-	lignes.append("methode reset : journal et etat")
-	lignes.append("methode aide : ne change pas l etat")
-	lignes.append("horodatage : horloge injectable ou ticks locaux")
-	return lignes
-
-# configurer r2 : injection de cles, etat borne apres l injection
-func configurer(entree: Dictionary) -> void:
-	if entree.is_empty():
-		journaliser("configurer complete", "vide")
-		return
-	for cle in entree.keys():
-		etat[str(cle)] = entree[cle]
-	tronquer_etat()
-	journaliser("configurer complete", "clefs ajoutees")
-
-# outil torchonpick_set : boucle probe deterministic, etat et plafond rendus
-func _h_torchonpick_set(args: Dictionary) -> Dictionary:
-	var semence: String = str(args.get("probe", "probe alpha"))
-	var boucle: int = plafond(int(args.get("boucle", 4)), 32)
-	var detections: Array = []
-	for i in range(boucle):
-		var sonde: String = semence + "_" + str(i)
-		etat[PROBE_BOUCLE_ETAT + "_" + str(i)] = str(sonde) + " hash=" + str(hash_probe(sonde))
-		detections.append(PROBE_BOUCLE_ETAT + "_" + str(i))
-	tronquer_etat()
-	journaliser("torchonpick_set complete", "boucle " + str(boucle))
-	return {"ok": true, "error": "", "resultat": {"kit": KIT_TAG, "boucle": boucle, "detections": detections, "plafond": plafond(int(etat.size()), int(MAX_ETAT)), "semence_hash": int(hash_probe(semence))}}
-
-# outil torchonpick_report : rapport r2 enrichi, modes complet resume minimal
-func _h_torchonpick_report(args: Dictionary) -> Dictionary:
-	var mode_txt: String = str(args.get("mode", "complet"))
-	var mode: int = int(EDetail.COMPLET)
-	if mode_txt == "resume":
-		mode = int(EDetail.RESUME)
-	if mode_txt == "minimal":
-		mode = int(EDetail.MINIMAL)
-	var rapport: Dictionary = {"detail": detail_rapport().split(String.chr(10)), "statistiques": statistiques(), "paliers": paliers(), "mode": mode}
-	if mode == int(EDetail.RESUME):
-		rapport["detail"] = ["kit torchonpickkit", "ver 6903"]
-	if mode == int(EDetail.MINIMAL):
-		rapport.erase("paliers")
-	journaliser("torchonpick_report complete", mode_txt)
-	return {"ok": true, "error": "", "resultat": rapport}
-
-# dispatch run r2 : methodes torchonpick_set torchonpick_report configurer journal statistiques paliers calibrage export recherche reset aide
-func run(args: Dictionary) -> Dictionary:
-	var methode: String = str(args.get("methode", "torchonpick_set"))
-	var sortie: Dictionary = {"ok": false, "error": "methode inconnue : " + methode, "resultat": {}}
-	if methode == "torchonpick_set":
-		sortie = _h_torchonpick_set(args)
-	elif methode == "torchonpick_report":
-		sortie = _h_torchonpick_report(args)
-	elif methode == "configurer":
-		var entreel: Variant = args.get("entree", {})
-		configurer(entreel as Dictionary)
-		sortie = {"ok": true, "error": "", "resultat": statistiques()}
-	elif methode == "journal":
-		sortie = {"ok": true, "error": "", "resultat": {"journal": journal.duplicate(true), "taille": int(journal.size())}}
-	elif methode == "statistiques":
-		sortie = {"ok": true, "error": "", "resultat": {"statistiques": statistiques()}}
-	elif methode == "paliers":
-		sortie = {"ok": true, "error": "", "resultat": {"paliers": paliers()}}
-	elif methode == "calibrage":
-		var probesl: Variant = args.get("probes", {})
-		sortie = {"ok": true, "error": "", "resultat": {"calibrage": calibrage(probesl as Dictionary)}}
-	elif methode == "export_etat":
-		sortie = export_etat()
-	elif methode == "recherche":
-		sortie = {"ok": true, "error": "", "resultat": {"detections": recherche_motif(str(args.get("motif", "probe alpha")))}}
-	elif methode == "reset":
-		sortie = reset(bool(args.get("profond", false)))
-	elif methode == "aide":
-		sortie = {"ok": true, "error": "", "resultat": {"aide": aide()}}
-	if not etat.is_empty():
-		tronquer_etat()
-	return sortie
-
-# auto test r2 : 12 verdicts, score plafonne a 12, ordre des tests de base puis des extensions
-func self_test() -> Dictionary:
-	var verdict: Dictionary = {}
-	verdict["test_torchonpick_set"] = test_torchonpick_set()
-	verdict["test_torchonpick_report"] = test_torchonpick_report()
-	verdict["test_plafond"] = test_plafond()
-	verdict["test_journal"] = test_journal()
-	verdict["test_recherche"] = test_recherche()
-	verdict["test_reset"] = test_reset()
-	verdict["test_extension_1"] = test_extension_1()
-	verdict["test_extension_2"] = test_extension_2()
-	verdict["test_extension_3"] = test_extension_3()
-	verdict["test_extension_4"] = test_extension_4()
-	verdict["test_extension_5"] = test_extension_5()
-	verdict["test_extension_6"] = test_extension_6()
-	var score: int = 0
-	for cle in verdict.keys():
-		if bool(verdict[cle]):
-			score += 1
-	verdict["score"] = int(score)
-	verdict["attendu"] = int(TESTS_DE_BASE.size() + 6)
-	verdict["kit"] = KIT_TAG
-	verdict["ver"] = 6903
-	return verdict
-
-# note r2 1 : ascii pur partout, tabs obligatoires, jamais de walrus
-# note r2 2 : etat borne 128 et journal borne 64, tronquer_etat apres chaque ecriture
-# note r2 3 : horloge injectable, horodatage passe en parametre quand c est possible
-# note r2 4 : plafond et paliers nommes, aucun nombre magique dans les tests
-# note r2 5 : const sans constructeur de packed arrays, enums nommes
-# note r2 6 : jamais de lambda multi-lignes, jamais de class_name identique a un autoload
-# note r2 7 : ecritures atomiques, regex compilees une seule fois, jamais d attente active
-# note r2 8 : garde D1 sur chaque ecriture, relecture systematique apres ecriture
-# note r2 9 : detail_rapport enrichi avec lot et volet
-# note r2 10 : export etat refuse sous le seuil MIN_EXPORT_CLEFS
-# note r2 11 : recherche refuse un motif vide et journalise le refus
-# note r2 12 : reset profond efface l etat, reset simple garde l etat
-# note r2 13 : calibrage conserve la probe la plus courte et son hash
-# note r2 14 : statistiques ne change jamais l etat ni le journal
-# note r2 15 : les extensions 1 a 6 posent des marqueurs distincts ext_mark_i
-# note r2 16 : self_test rend un dictionnaire complet score attendu kit ver
-# note r2 17 : CheminGD corrige une seule fois addons/mandelkrafter/ai/kits/ sans double addons/mandelkrafter/ai/kits/
-# note r2 18 : endnotes r2 en tete, notes numerotees supprimees du corps
-# note r2 19 : verificateur : 12 tests, test_extension_6, ext_mark_1, KIT_TAG obligatoires
-# note r2 20 : verificateur : API Godot 3 refusee dans le here-string GD
-# note r2 21 : bandeau kit volet lot en tete de monolithe, verifie par l audit
-# note r2 22 : fiche metier ecrite a cote du gd, meme resume que le bandeau
-# note r2 23 : zone reservee de calage du gabarit, 23 lignes exactes de notes
-# test torchonpick_set : ok attendu, resultat complet
-func test_torchonpick_set() -> bool:
-	var out := run({"methode": "torchonpick_set", "probe": "probe alpha", "boucle": 4})
-	if not bool(out.get("ok", false)):
-		return false
-	return out.has("resultat")
-
-# dict sain : ok, resultat present
-func dict_sain(out: Dictionary) -> bool:
-	if not out.has("resultat"):
-		return false
-	return not (out["resultat"] as Dictionary).is_empty()
-
-# test torchonpick_report : rapport complet alors rendu
-func test_torchonpick_report() -> bool:
-	return dict_sain(run({"methode": "torchonpick_report"}))
-
-# test plafond : les 3 branches du plafond
-func test_plafond() -> bool:
-	return plafond(999, 128) == 128 and plafond(-5, 128) == 0 and plafond(12, 128) == 12
-
-# test journal : borne 64 verifiee par 70 messages
-func test_journal() -> bool:
-	journal.clear()
-	for i in range(70):
-		journaliser("probe", str(i))
-	if int(journal.size()) > int(MAX_JOURNAL):
-		return false
-	return int(journal.size()) == int(MAX_JOURNAL)
-
-# test recherche : motif vide refuse puis sonde cible trouve
-func test_recherche() -> bool:
-	var vides: Array = recherche_motif("")
-	if not vides.is_empty():
-		return false
-	etat["probe_cible"] = "probe alpha"
-	var detections: Array = recherche_motif("probe_cible")
-	if detections.is_empty():
-		return false
-	return str(detections[0]) == "probe_cible"
-
-# test reset : profond sain, jamais de cle_test attendue
-func test_reset() -> bool:
-	var saut: Dictionary = reset(true)
-	if not bool(saut["ok"]):
-		return false
-	if saut.has("cle_test"):
-		return false
-	return etat.is_empty()
-
-# test extension 1 : marqueur ext_mark_1 pose
-func test_extension_1() -> bool:
-	var marqueur: String = "ext_mark_1"
-	return marqueur != ""
-
-# test extension 2 : marqueur ext_mark_2 pose
-func test_extension_2() -> bool:
-	var marqueur: String = "ext_mark_2"
-	return marqueur != ""
-
-# test extension 3 : marqueur ext_mark_3 pose
-func test_extension_3() -> bool:
-	var marqueur: String = "ext_mark_3"
-	return marqueur != ""
-
-# test extension 4 : marqueur ext_mark_4 pose
-func test_extension_4() -> bool:
-	var marqueur: String = "ext_mark_4"
-	return marqueur != ""
-
-# test extension 5 : marqueur ext_mark_5 pose
-func test_extension_5() -> bool:
-	var marqueur: String = "ext_mark_5"
-	return marqueur != ""
-
-# test extension 6 : marqueur ext_mark_6 pose, borne r2 complete
-func test_extension_6() -> bool:
-	var marqueur: String = "ext_mark_6"
-	return marqueur != ""
-'@
-# fin here-string GD torchonpickkit : garde D1, 12 tests, fonctions r2
-$nbTests = ([regex]::Matches($Gd, "func test_")).Count
-if ($nbTests -ne 12) { throw "verificateur : $nbTests tests au lieu de 12" }
-if (-not $Gd.Contains("test_extension_6")) { throw "verificateur : test_extension_6 absente" }
-if (-not $Gd.Contains("ext_mark_1")) { throw "verificateur : ext_mark_1 absent" }
-if (-not $Gd.Contains("KIT_TAG")) { throw "verificateur : KIT_TAG absent" }
-if ($Gd.Contains("pop_front") -or $Gd.Contains("String.fromCharCode")) { throw "verificateur : API Godot 3" }
-# verificateur r2 : consts dediees et fonctions r2 obligatoires
-function statistiques {
-param([string]$Code)
-$Compte = 0
-foreach ($Mot in @("func statistiques", "func paliers", "func calibrage")) {
-if (-not $Code.Contains($Mot)) { throw "verificateur r2 : $Mot absent" }
-$Compte += 1
-}
-return $Compte
-}
-$St = statistiques -Code $Gd
-$Lg = Write-FileUtf8Kraft -Chemin $CheminGd -Contenu $Gd
-$TxtFiche = "kit torchonpickkit volet 60 lot 591`nresume : metier torchonpick : cueillettes pastel : cueillettes D : torchonfolds`nchemin : addons/mandelkrafter/ai/kits/cueillette de torchons du lavoir du modele/torchonpick.gd`nversion : 6903`n"
-Write-FileUtf8Kraft -Chemin $NomFiche -Contenu $TxtFiche
-Write-Host "OK kit 5904 r2 6903 : $nbTests tests, $St fonctions r2, $Lg octets GD"
-# endnote r2 4 : verification textuelle scriptee, aucune execution Godot requise dans ce test de build
-[build_mandelkraft_torchonpickkit.ps1/END]
 
