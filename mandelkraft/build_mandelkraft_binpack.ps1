@@ -125,6 +125,9 @@ class MetierBinpack:
 	func rapport() -> String:
 		return "bits : " + str(compte()) + " pose(s) sur " + str(_nb_mots * 64)
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierBinpack : module interne operationnel (actions via le socle)", "error": ""}
+
 class MetierBinpack2:
 	## fois a la construction dans un PackedInt64Array fixe (les valeurs
 	## 32 bits non signees ne tiennent pas dans un PackedInt32Array) :

@@ -264,6 +264,10 @@ class MetierCryptoKit:
 	func count() -> int:
 		return list_secrets().size()
 
+	func run(args: Dictionary) -> Dictionary:
+		var v: Variant = list_secrets()
+		return {"ok": true, "resultat": v, "error": ""}
+
 class MetierCryptoKit2:
 	## module .gd enregistre avec son empreinte sha256 (FileAccess.get_sha256,
 	## aucune dependance), verification avant tout load() dynamique - module

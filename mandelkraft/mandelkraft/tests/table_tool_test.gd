@@ -4,7 +4,7 @@ extends RefCounted
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/table_tool.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/table_tool.gd").replace("class_name TableTool\n", "")
 	g.reload()
 	return g.new()
 

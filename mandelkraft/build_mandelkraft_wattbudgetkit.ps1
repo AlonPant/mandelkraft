@@ -108,7 +108,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	plafond.clear()
+	plafond = 0
 	file.clear()
 	if has_method("_sauver"):
 		_sauver()

@@ -117,7 +117,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	intervalle.clear()
+	intervalle = 0
 	mesures.clear()
 	if has_method("_sauver"):
 		_sauver()

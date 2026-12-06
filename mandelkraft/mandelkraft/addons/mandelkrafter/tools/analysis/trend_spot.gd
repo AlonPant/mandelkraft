@@ -6,7 +6,7 @@
 class_name TrendSpot
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "4-7|5-5|9-4|2-6"
+const ITEMS: String = "4-7 5-9 9-4 2-6"
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

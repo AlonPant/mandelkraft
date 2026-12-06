@@ -96,7 +96,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	actif.clear()
-	minutes.clear()
+	minutes = 0
 	pauses.clear()
 	if has_method("_sauver"):
 		_sauver()

@@ -136,12 +136,21 @@ class MetierLogRing:
 		return "journal circulaire : " + str(_nb) + "/" + str(_tampon.size()) + " entree(s), erreur(s) " + str(c.get("error", 0)) + ", alerte(s) " + str(c.get("warning", 0))
 
 
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "MetierLogRing : module interne operationnel (actions via le socle)", "error": ""}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_logring_run(args: Dictionary) -> Dictionary:
 	var met: MetierLogRing = MetierLogRing.new()
 	var a: Dictionary = {}

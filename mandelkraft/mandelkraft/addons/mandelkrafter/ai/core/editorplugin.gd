@@ -12,16 +12,22 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierSafetyGuard"
 
 class MetierSafetyGuard:
-	[plugin]
 
-	name="mandelkraft_ai"
-	description="Mandelkraft : dock IA pour l editeur Godot (etat fournisseurs, inspection de scene, garde anti-crash)"
-	author="mandelkraft"
-	version="6.45"
-	script="mandelkraft_plugin.gd"
+	const NOM_PLUGIN: String = "mandelkraft_ai"
+	const DESCRIPTION: String = "Mandelkraft : dock IA pour l editeur Godot (etat fournisseurs, inspection de scene, garde anti-crash)"
+	const AUTEUR: String = "mandelkraft"
+	const VERSION_PLUGIN: String = "6.45"
+	const SCRIPT_PLUGIN: String = "mandelkraft_plugin.gd"
+
+	func run(args: Dictionary) -> Dictionary:
+		var lignes: Array = []
+		lignes.append("plugin : " + NOM_PLUGIN + " v" + VERSION_PLUGIN)
+		lignes.append("description : " + DESCRIPTION)
+		lignes.append("auteur : " + AUTEUR)
+		lignes.append("script : " + SCRIPT_PLUGIN)
+		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
 
 class MetierSafetyGuard2:
-	@tool
 	extends EditorPlugin
 
 	## Point d entree du plugin editeur Mandelkraft : ajoute le dock
@@ -31,6 +37,9 @@ class MetierSafetyGuard2:
 	const DOCK_SCRIPT: String = "res://addons/mandelkraft_ai/ui/mandelkraft_dock.gd"
 
 	var dock: Control = null
+
+	func run(args: Dictionary) -> Dictionary:
+		return {"ok": true, "resultat": "plugin editeur mandelkraft_ai actif : dock " + DOCK_SCRIPT, "error": ""}
 
 	func _enter_tree() -> void:
 		if ResourceLoader.exists(DOCK_SCENE):
@@ -55,7 +64,6 @@ class MetierSafetyGuard2:
 			dock = null
 
 class MetierSafetyGuard3:
-	@tool
 	extends Control
 
 	## Dock Mandelkraft de l editeur : etat des fournisseurs, inspection de
@@ -166,20 +174,6 @@ class MetierSafetyGuard3:
 		_log("[chat] " + t + " (journalise ; le pont reseau est assure par Mandelkraft_GodotBridge.ps1).")
 		if entree != null:
 			entree.text = ""
-
-class MetierSafetyGuard4:
-	[gd_scene load_steps=2 format=3 uid="uid://cmkaidock000045"]
-
-	[ext_resource type="Script" path="res://addons/mandelkraft_ai/ui/mandelkraft_dock.gd" id="1_mkdock"]
-
-	[node name="MandelkraftDock" type="Control"]
-	layout_mode = 3
-	anchors_preset = 15
-	anchor_right = 1.0
-	anchor_bottom = 1.0
-	grow_horizontal = 2
-	grow_vertical = 2
-	script = ExtResource("1_mkdock")
 
 class MetierSafetyGuard5:
 	## detection d une boucle while true sans sortie. Pur calcul, aucun
