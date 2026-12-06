@@ -183,12 +183,12 @@ build_mandelkraft_toolgraphkit.ps1 : lignes 86062 a 86419
 build_mandelkraft_toolinspectkit.ps1 : lignes 86421 a 86783
 build_mandelkraft_toolperfkit.ps1 : lignes 86785 a 87143
 build_mandelkraft_toolresultkit.ps1 : lignes 87145 a 87492
-build_mandelkraft_toolrouterkit.ps1 : lignes 87494 a 87736
-build_mandelkraft_toolseqkit.ps1 : lignes 87738 a 88632
-build_mandelkraft_tooltipdeckkit.ps1 : lignes 88634 a 90224
-build_mandelkraft_toolversionkit.ps1 : lignes 90226 a 90595
-build_mandelkraft_topiaire_topiairedrillkit.ps1 : lignes 90597 a 91105
-build_mandelkraft_topiaire_topiairefoldkit.ps1 : lignes 91107 a 91615
+build_mandelkraft_toolrouterkit.ps1 : lignes 87494 a 87738
+build_mandelkraft_toolseqkit.ps1 : lignes 87740 a 88634
+build_mandelkraft_tooltipdeckkit.ps1 : lignes 88636 a 90226
+build_mandelkraft_toolversionkit.ps1 : lignes 90228 a 90597
+build_mandelkraft_topiaire_topiairedrillkit.ps1 : lignes 90599 a 91107
+build_mandelkraft_topiaire_topiairefoldkit.ps1 : lignes 91109 a 91617
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -87515,8 +87515,8 @@ var chemin_fichier: String = "user://ia/toolrouterkit.json"
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
-var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
 var table: Dictionary = {"corriger": "quickfix_suggest", "test": "run_tests", "patch": "apply_unified", "memoire": "mem_search", "plan": "plan_set"}
 var apprentissage: Dictionary = {}
 func _t_toolrouter_suggest(args: Dictionary) -> Dictionary:
@@ -87565,6 +87565,10 @@ func reset_etat() -> String:
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
@@ -87592,8 +87596,6 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
 	if journal.size() > 64:
 		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:

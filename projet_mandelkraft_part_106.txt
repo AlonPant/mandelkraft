@@ -78,116 +78,116 @@ build_mandelkraft_turncapkit.ps1 : lignes 33516 a 33949
 build_mandelkraft_turndrillkit.ps1 : lignes 33951 a 34384
 build_mandelkraft_turnflushkit.ps1 : lignes 34386 a 34819
 build_mandelkraft_turnmixkit.ps1 : lignes 34821 a 35254
-build_mandelkraft_turnpackkit.ps1 : lignes 35256 a 35448
-build_mandelkraft_turnpilotkit.ps1 : lignes 35450 a 35883
-build_mandelkraft_turnramkit.ps1 : lignes 35885 a 36484
-build_mandelkraft_turnspankit.ps1 : lignes 36486 a 36919
-build_mandelkraft_turnstaykit.ps1 : lignes 36921 a 37354
-build_mandelkraft_turntagkit.ps1 : lignes 37356 a 37789
-build_mandelkraft_turntapekit.ps1 : lignes 37791 a 38224
-build_mandelkraft_turnweavekit.ps1 : lignes 38226 a 38659
-build_mandelkraft_tutelekit.ps1 : lignes 38661 a 39094
-build_mandelkraft_tutodrillkit.ps1 : lignes 39096 a 39486
-build_mandelkraft_tutoplaykit.ps1 : lignes 39488 a 39878
-build_mandelkraft_tutoreckit.ps1 : lignes 39880 a 40270
-build_mandelkraft_tutostepkit.ps1 : lignes 40272 a 40662
-build_mandelkraft_twinfindkit.ps1 : lignes 40664 a 41087
-build_mandelkraft_typecasekit.ps1 : lignes 41089 a 41522
-build_mandelkraft_typecastkit.ps1 : lignes 41524 a 41957
-build_mandelkraft_typecoinkit.ps1 : lignes 41959 a 42392
-build_mandelkraft_typedrillkit.ps1 : lignes 42394 a 42827
-build_mandelkraft_typegalleykit.ps1 : lignes 42829 a 43262
-build_mandelkraft_typeinkkit.ps1 : lignes 43264 a 43697
-build_mandelkraft_typelintkit.ps1 : lignes 43699 a 44131 (v1.5 - TypeLint - 1 TOOL(s))
-build_mandelkraft_typeplatekit.ps1 : lignes 44133 a 44566
-build_mandelkraft_typerollkit.ps1 : lignes 44568 a 45001
-build_mandelkraft_typetraykit.ps1 : lignes 45003 a 45436
-build_mandelkraft_typewheelkit.ps1 : lignes 45438 a 45871
-build_mandelkraft_typocorrectkit.ps1 : lignes 45873 a 46259
-build_mandelkraft_ui.ps1 : lignes 46261 a 50551
-build_mandelkraft_uibookmarkkit.ps1 : lignes 50553 a 52141
-build_mandelkraft_uicopykit.ps1 : lignes 52143 a 52454
-build_mandelkraft_uidcheckkit.ps1 : lignes 52456 a 52809
-build_mandelkraft_uidiffkit.ps1 : lignes 52811 a 53201
-build_mandelkraft_uidocs.ps1 : lignes 53203 a 53494 (v6.40 - DOCUMENTATION DE L INTERFACE - 0 TOOL(s))
-build_mandelkraft_uidrillkit.ps1 : lignes 53496 a 55080
-build_mandelkraft_uidumpkit.ps1 : lignes 55082 a 55476
-build_mandelkraft_uifeedbackkit.ps1 : lignes 55478 a 55871
-build_mandelkraft_uiflowkit.ps1 : lignes 55873 a 56182
-build_mandelkraft_uilogkit.ps1 : lignes 56184 a 56481
-build_mandelkraft_uimockkit.ps1 : lignes 56483 a 57082
-build_mandelkraft_uiprofilekit.ps1 : lignes 57084 a 57474
-build_mandelkraft_uisnapshotkit.ps1 : lignes 57476 a 57704
-build_mandelkraft_uisoundkit.ps1 : lignes 57706 a 58096
-build_mandelkraft_uitestkit.ps1 : lignes 58098 a 58488
-build_mandelkraft_uitipskit.ps1 : lignes 58490 a 58711
-build_mandelkraft_ukulelebemolkit.ps1 : lignes 58713 a 59147
-build_mandelkraft_ukulelediesekit.ps1 : lignes 59149 a 59583
-build_mandelkraft_ukulelefauxkit.ps1 : lignes 59585 a 60019
-build_mandelkraft_ukuleleliaisonkit.ps1 : lignes 60021 a 60455
-build_mandelkraft_ukulelepointkit.ps1 : lignes 60457 a 60891
-build_mandelkraft_ukulelerasetekit.ps1 : lignes 60893 a 61327
-build_mandelkraft_ukuleleserpettekit.ps1 : lignes 61329 a 61763
-build_mandelkraft_ukuleletondeusekit.ps1 : lignes 61765 a 62199
-build_mandelkraft_ultimekit.ps1 : lignes 62201 a 62634
-build_mandelkraft_umiakaffalerkit.ps1 : lignes 62636 a 63070
-build_mandelkraft_umiakbanchekit.ps1 : lignes 63072 a 63506
-build_mandelkraft_umiakcapelerkit.ps1 : lignes 63508 a 63942
-build_mandelkraft_umiakcontrescarpekit.ps1 : lignes 63944 a 64378
-build_mandelkraft_umiakfilerkit.ps1 : lignes 64380 a 64814
-build_mandelkraft_umiakgorgettekit.ps1 : lignes 64816 a 65250
-build_mandelkraft_umiakmouillerkit.ps1 : lignes 65252 a 65686
-build_mandelkraft_umiaktalutkit.ps1 : lignes 65688 a 66122
-build_mandelkraft_undeletekit.ps1 : lignes 66124 a 67719
-build_mandelkraft_undergrowthdrillkit.ps1 : lignes 67721 a 68233
-build_mandelkraft_undergrowthfoldkit.ps1 : lignes 68235 a 68747
-build_mandelkraft_undergrowthgatekit.ps1 : lignes 68749 a 69261
-build_mandelkraft_undergrowthguardkit.ps1 : lignes 69263 a 69775
-build_mandelkraft_undergrowthledgerkit.ps1 : lignes 69777 a 70289
-build_mandelkraft_undergrowthlogkit.ps1 : lignes 70291 a 70803
-build_mandelkraft_undergrowthmarkkit.ps1 : lignes 70805 a 71317
-build_mandelkraft_undergrowthpickkit.ps1 : lignes 71319 a 71831
-build_mandelkraft_undergrowthplankkit.ps1 : lignes 71833 a 72345
-build_mandelkraft_undergrowthsealkit.ps1 : lignes 72347 a 72859
-build_mandelkraft_undosessionkit.ps1 : lignes 72861 a 73254
-build_mandelkraft_unionkit.ps1 : lignes 73256 a 73500 (v6.51 - UNIONKIT - 2 TOOL(s))
-build_mandelkraft_uniquekeykit.ps1 : lignes 73502 a 73916
-build_mandelkraft_unitcastkit.ps1 : lignes 73918 a 74489
-build_mandelkraft_unitconvkit.ps1 : lignes 74491 a 74779 (v3.0 - CONVERSIONS - 2 TOOL(s))
-build_mandelkraft_unitnormkit.ps1 : lignes 74781 a 75201
-build_mandelkraft_unitscalekit.ps1 : lignes 75203 a 75802
-build_mandelkraft_unloadwatchkit.ps1 : lignes 75804 a 76111
-build_mandelkraft_unpackkit.ps1 : lignes 76113 a 76345 (v1.0 - LECTURE ARCHIVES - 2 TOOL(s))
-build_mandelkraft_unreadmarkkit.ps1 : lignes 76347 a 76737
-build_mandelkraft_untanglekit.ps1 : lignes 76739 a 77172
-build_mandelkraft_updatefeedkit.ps1 : lignes 77174 a 77407
-build_mandelkraft_updatekit.ps1 : lignes 77409 a 77583 (v6.43 - UPDATEKIT - 2 TOOL(s))
-build_mandelkraft_upgradepathkit.ps1 : lignes 77585 a 77845 (v1.4 - UPGRADEPATH - 1 TOOL(s))
-build_mandelkraft_upholsterdrillkit.ps1 : lignes 77847 a 78359
-build_mandelkraft_upholsterfoldkit.ps1 : lignes 78361 a 78873
-build_mandelkraft_upholstergatekit.ps1 : lignes 78875 a 79387
-build_mandelkraft_upholsterguardkit.ps1 : lignes 79389 a 79901
-build_mandelkraft_upholsterledgerkit.ps1 : lignes 79903 a 80415
-build_mandelkraft_upholsterlogkit.ps1 : lignes 80417 a 80929
-build_mandelkraft_upholstermarkkit.ps1 : lignes 80931 a 81443
-build_mandelkraft_upholsterpickkit.ps1 : lignes 81445 a 81957
-build_mandelkraft_upholsterplankkit.ps1 : lignes 81959 a 82471
-build_mandelkraft_upholstersealkit.ps1 : lignes 82473 a 82985
-build_mandelkraft_uptimekit.ps1 : lignes 82987 a 83292
-build_mandelkraft_urlkit.ps1 : lignes 83294 a 83501 (v1.0 - URL - 2 TOOL(s))
-build_mandelkraft_urnedrillkit.ps1 : lignes 83503 a 83939
-build_mandelkraft_urnefoldkit.ps1 : lignes 83941 a 84377
-build_mandelkraft_urnegatekit.ps1 : lignes 84379 a 84815
-build_mandelkraft_urneguardkit.ps1 : lignes 84817 a 85253
-build_mandelkraft_urneledgerkit.ps1 : lignes 85255 a 85691
-build_mandelkraft_urnelogkit.ps1 : lignes 85693 a 86129
-build_mandelkraft_urnemarkkit.ps1 : lignes 86131 a 86567
-build_mandelkraft_urnepickkit.ps1 : lignes 86569 a 87005
-build_mandelkraft_urneplankkit.ps1 : lignes 87007 a 87443
-build_mandelkraft_urnesealkit.ps1 : lignes 87445 a 87881
-build_mandelkraft_usageboardkit.ps1 : lignes 87883 a 88695
-build_mandelkraft_usageexamplekit.ps1 : lignes 88697 a 88954
-build_mandelkraft_usagestatkit.ps1 : lignes 88956 a 89135
+build_mandelkraft_turnpackkit.ps1 : lignes 35256 a 35450
+build_mandelkraft_turnpilotkit.ps1 : lignes 35452 a 35885
+build_mandelkraft_turnramkit.ps1 : lignes 35887 a 36486
+build_mandelkraft_turnspankit.ps1 : lignes 36488 a 36921
+build_mandelkraft_turnstaykit.ps1 : lignes 36923 a 37356
+build_mandelkraft_turntagkit.ps1 : lignes 37358 a 37791
+build_mandelkraft_turntapekit.ps1 : lignes 37793 a 38226
+build_mandelkraft_turnweavekit.ps1 : lignes 38228 a 38661
+build_mandelkraft_tutelekit.ps1 : lignes 38663 a 39096
+build_mandelkraft_tutodrillkit.ps1 : lignes 39098 a 39488
+build_mandelkraft_tutoplaykit.ps1 : lignes 39490 a 39880
+build_mandelkraft_tutoreckit.ps1 : lignes 39882 a 40272
+build_mandelkraft_tutostepkit.ps1 : lignes 40274 a 40664
+build_mandelkraft_twinfindkit.ps1 : lignes 40666 a 41089
+build_mandelkraft_typecasekit.ps1 : lignes 41091 a 41524
+build_mandelkraft_typecastkit.ps1 : lignes 41526 a 41959
+build_mandelkraft_typecoinkit.ps1 : lignes 41961 a 42394
+build_mandelkraft_typedrillkit.ps1 : lignes 42396 a 42829
+build_mandelkraft_typegalleykit.ps1 : lignes 42831 a 43264
+build_mandelkraft_typeinkkit.ps1 : lignes 43266 a 43699
+build_mandelkraft_typelintkit.ps1 : lignes 43701 a 44133 (v1.5 - TypeLint - 1 TOOL(s))
+build_mandelkraft_typeplatekit.ps1 : lignes 44135 a 44568
+build_mandelkraft_typerollkit.ps1 : lignes 44570 a 45003
+build_mandelkraft_typetraykit.ps1 : lignes 45005 a 45438
+build_mandelkraft_typewheelkit.ps1 : lignes 45440 a 45873
+build_mandelkraft_typocorrectkit.ps1 : lignes 45875 a 46261
+build_mandelkraft_ui.ps1 : lignes 46263 a 50553
+build_mandelkraft_uibookmarkkit.ps1 : lignes 50555 a 52143
+build_mandelkraft_uicopykit.ps1 : lignes 52145 a 52456
+build_mandelkraft_uidcheckkit.ps1 : lignes 52458 a 52811
+build_mandelkraft_uidiffkit.ps1 : lignes 52813 a 53203
+build_mandelkraft_uidocs.ps1 : lignes 53205 a 53496 (v6.40 - DOCUMENTATION DE L INTERFACE - 0 TOOL(s))
+build_mandelkraft_uidrillkit.ps1 : lignes 53498 a 55082
+build_mandelkraft_uidumpkit.ps1 : lignes 55084 a 55478
+build_mandelkraft_uifeedbackkit.ps1 : lignes 55480 a 55873
+build_mandelkraft_uiflowkit.ps1 : lignes 55875 a 56184
+build_mandelkraft_uilogkit.ps1 : lignes 56186 a 56483
+build_mandelkraft_uimockkit.ps1 : lignes 56485 a 57084
+build_mandelkraft_uiprofilekit.ps1 : lignes 57086 a 57476
+build_mandelkraft_uisnapshotkit.ps1 : lignes 57478 a 57706
+build_mandelkraft_uisoundkit.ps1 : lignes 57708 a 58098
+build_mandelkraft_uitestkit.ps1 : lignes 58100 a 58490
+build_mandelkraft_uitipskit.ps1 : lignes 58492 a 58713
+build_mandelkraft_ukulelebemolkit.ps1 : lignes 58715 a 59149
+build_mandelkraft_ukulelediesekit.ps1 : lignes 59151 a 59585
+build_mandelkraft_ukulelefauxkit.ps1 : lignes 59587 a 60021
+build_mandelkraft_ukuleleliaisonkit.ps1 : lignes 60023 a 60457
+build_mandelkraft_ukulelepointkit.ps1 : lignes 60459 a 60893
+build_mandelkraft_ukulelerasetekit.ps1 : lignes 60895 a 61329
+build_mandelkraft_ukuleleserpettekit.ps1 : lignes 61331 a 61765
+build_mandelkraft_ukuleletondeusekit.ps1 : lignes 61767 a 62201
+build_mandelkraft_ultimekit.ps1 : lignes 62203 a 62636
+build_mandelkraft_umiakaffalerkit.ps1 : lignes 62638 a 63072
+build_mandelkraft_umiakbanchekit.ps1 : lignes 63074 a 63508
+build_mandelkraft_umiakcapelerkit.ps1 : lignes 63510 a 63944
+build_mandelkraft_umiakcontrescarpekit.ps1 : lignes 63946 a 64380
+build_mandelkraft_umiakfilerkit.ps1 : lignes 64382 a 64816
+build_mandelkraft_umiakgorgettekit.ps1 : lignes 64818 a 65252
+build_mandelkraft_umiakmouillerkit.ps1 : lignes 65254 a 65688
+build_mandelkraft_umiaktalutkit.ps1 : lignes 65690 a 66124
+build_mandelkraft_undeletekit.ps1 : lignes 66126 a 67721
+build_mandelkraft_undergrowthdrillkit.ps1 : lignes 67723 a 68235
+build_mandelkraft_undergrowthfoldkit.ps1 : lignes 68237 a 68749
+build_mandelkraft_undergrowthgatekit.ps1 : lignes 68751 a 69263
+build_mandelkraft_undergrowthguardkit.ps1 : lignes 69265 a 69777
+build_mandelkraft_undergrowthledgerkit.ps1 : lignes 69779 a 70291
+build_mandelkraft_undergrowthlogkit.ps1 : lignes 70293 a 70805
+build_mandelkraft_undergrowthmarkkit.ps1 : lignes 70807 a 71319
+build_mandelkraft_undergrowthpickkit.ps1 : lignes 71321 a 71833
+build_mandelkraft_undergrowthplankkit.ps1 : lignes 71835 a 72347
+build_mandelkraft_undergrowthsealkit.ps1 : lignes 72349 a 72861
+build_mandelkraft_undosessionkit.ps1 : lignes 72863 a 73256
+build_mandelkraft_unionkit.ps1 : lignes 73258 a 73502 (v6.51 - UNIONKIT - 2 TOOL(s))
+build_mandelkraft_uniquekeykit.ps1 : lignes 73504 a 73918
+build_mandelkraft_unitcastkit.ps1 : lignes 73920 a 74491
+build_mandelkraft_unitconvkit.ps1 : lignes 74493 a 74781 (v3.0 - CONVERSIONS - 2 TOOL(s))
+build_mandelkraft_unitnormkit.ps1 : lignes 74783 a 75203
+build_mandelkraft_unitscalekit.ps1 : lignes 75205 a 75804
+build_mandelkraft_unloadwatchkit.ps1 : lignes 75806 a 76113
+build_mandelkraft_unpackkit.ps1 : lignes 76115 a 76347 (v1.0 - LECTURE ARCHIVES - 2 TOOL(s))
+build_mandelkraft_unreadmarkkit.ps1 : lignes 76349 a 76739
+build_mandelkraft_untanglekit.ps1 : lignes 76741 a 77174
+build_mandelkraft_updatefeedkit.ps1 : lignes 77176 a 77409
+build_mandelkraft_updatekit.ps1 : lignes 77411 a 77585 (v6.43 - UPDATEKIT - 2 TOOL(s))
+build_mandelkraft_upgradepathkit.ps1 : lignes 77587 a 77847 (v1.4 - UPGRADEPATH - 1 TOOL(s))
+build_mandelkraft_upholsterdrillkit.ps1 : lignes 77849 a 78361
+build_mandelkraft_upholsterfoldkit.ps1 : lignes 78363 a 78875
+build_mandelkraft_upholstergatekit.ps1 : lignes 78877 a 79389
+build_mandelkraft_upholsterguardkit.ps1 : lignes 79391 a 79903
+build_mandelkraft_upholsterledgerkit.ps1 : lignes 79905 a 80417
+build_mandelkraft_upholsterlogkit.ps1 : lignes 80419 a 80931
+build_mandelkraft_upholstermarkkit.ps1 : lignes 80933 a 81445
+build_mandelkraft_upholsterpickkit.ps1 : lignes 81447 a 81959
+build_mandelkraft_upholsterplankkit.ps1 : lignes 81961 a 82473
+build_mandelkraft_upholstersealkit.ps1 : lignes 82475 a 82987
+build_mandelkraft_uptimekit.ps1 : lignes 82989 a 83294
+build_mandelkraft_urlkit.ps1 : lignes 83296 a 83503 (v1.0 - URL - 2 TOOL(s))
+build_mandelkraft_urnedrillkit.ps1 : lignes 83505 a 83941
+build_mandelkraft_urnefoldkit.ps1 : lignes 83943 a 84379
+build_mandelkraft_urnegatekit.ps1 : lignes 84381 a 84817
+build_mandelkraft_urneguardkit.ps1 : lignes 84819 a 85255
+build_mandelkraft_urneledgerkit.ps1 : lignes 85257 a 85693
+build_mandelkraft_urnelogkit.ps1 : lignes 85695 a 86131
+build_mandelkraft_urnemarkkit.ps1 : lignes 86133 a 86569
+build_mandelkraft_urnepickkit.ps1 : lignes 86571 a 87007
+build_mandelkraft_urneplankkit.ps1 : lignes 87009 a 87445
+build_mandelkraft_urnesealkit.ps1 : lignes 87447 a 87883
+build_mandelkraft_usageboardkit.ps1 : lignes 87885 a 88697
+build_mandelkraft_usageexamplekit.ps1 : lignes 88699 a 88956
+build_mandelkraft_usagestatkit.ps1 : lignes 88958 a 89137
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -35277,8 +35277,8 @@ var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
-var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_turnpack_build(args: Dictionary) -> Dictionary:
 	var systeme: String = str(args.get("systeme", "")).strip_edges()
 	var contexte: String = str(args.get("contexte", "")).strip_edges()
@@ -35322,6 +35322,10 @@ func reset_etat() -> String:
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
@@ -35347,8 +35351,6 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
 	if journal.size() > 64:
 		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:

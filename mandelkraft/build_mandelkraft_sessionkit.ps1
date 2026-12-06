@@ -406,7 +406,7 @@ func _fresh() -> RefCounted:
 		d.dir_remove("mk_recentkit_test")
 	DirAccess.make_dir_recursive_absolute("user://mk_recentkit_test")
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/recent_files.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/recent_files.gd").replace("class_name RecentFiles\n", "")
 	g.reload()
 	var r: RefCounted = g.new()
 	r.set("chemin_fichier", TMP)
@@ -500,7 +500,7 @@ func test_corrompu_vide() -> String:
 	f.store_string("entrees pas du json ]")
 	f.close()
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/recent_files.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/core/recent_files.gd").replace("class_name RecentFiles\n", "")
 	g.reload()
 	var r: RefCounted = g.new()
 	r.set("chemin_fichier", TMP)
@@ -509,6 +509,7 @@ func test_corrompu_vide() -> String:
 		return "un fichier corrompu devrait donner une liste vide"
 	_clean()
 	return ""
+
 '@
 Write-FileUtf8 "tests/recent_files_test.gd" $RecentFilesTest
 

@@ -157,11 +157,11 @@ func test_calibrage() -> String:
 	var k: Histogram = Histogram.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
 	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("items : 1"):
+	if not str(r.get("resultat", "")).contains("items : 8"):
 		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("mots : 1"):
+	if not str(r.get("resultat", "")).contains("mots : 8"):
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus long : 1|5|5|9|12|14|18|25"):
+	if not str(r.get("resultat", "")).contains("plus long : 12"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus court : 1"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))

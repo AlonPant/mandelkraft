@@ -186,17 +186,17 @@ build_mandelkraft_olivinesealkit.ps1 : lignes 84153 a 84662
 build_mandelkraft_ollamactlkit.ps1 : lignes 84664 a 85058
 build_mandelkraft_ollamadiagkit.ps1 : lignes 85060 a 85449
 build_mandelkraft_ollamalifekit.ps1 : lignes 85451 a 85844
-build_mandelkraft_ollamatunekit.ps1 : lignes 85846 a 86078
-build_mandelkraft_omble_ombledrillkit.ps1 : lignes 86080 a 86588
-build_mandelkraft_omble_omblefoldkit.ps1 : lignes 86590 a 87098
-build_mandelkraft_omble_omblegatekit.ps1 : lignes 87100 a 87608
-build_mandelkraft_omble_ombleguardkit.ps1 : lignes 87610 a 88118
-build_mandelkraft_omble_ombleledgerkit.ps1 : lignes 88120 a 88628
-build_mandelkraft_omble_omblelogkit.ps1 : lignes 88630 a 89138
-build_mandelkraft_omble_omblemarkkit.ps1 : lignes 89140 a 89648
-build_mandelkraft_omble_omblepickkit.ps1 : lignes 89650 a 90158
-build_mandelkraft_omble_ombleplankkit.ps1 : lignes 90160 a 90668
-build_mandelkraft_omble_omblesealkit.ps1 : lignes 90670 a 91178
+build_mandelkraft_ollamatunekit.ps1 : lignes 85846 a 86080
+build_mandelkraft_omble_ombledrillkit.ps1 : lignes 86082 a 86590
+build_mandelkraft_omble_omblefoldkit.ps1 : lignes 86592 a 87100
+build_mandelkraft_omble_omblegatekit.ps1 : lignes 87102 a 87610
+build_mandelkraft_omble_ombleguardkit.ps1 : lignes 87612 a 88120
+build_mandelkraft_omble_ombleledgerkit.ps1 : lignes 88122 a 88630
+build_mandelkraft_omble_omblelogkit.ps1 : lignes 88632 a 89140
+build_mandelkraft_omble_omblemarkkit.ps1 : lignes 89142 a 89650
+build_mandelkraft_omble_omblepickkit.ps1 : lignes 89652 a 90160
+build_mandelkraft_omble_ombleplankkit.ps1 : lignes 90162 a 90670
+build_mandelkraft_omble_omblesealkit.ps1 : lignes 90672 a 91180
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -85867,8 +85867,8 @@ var chemin_fichier: String = "user://ia/ollamatunekit.json"
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
-var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_ollamatune_set(args: Dictionary) -> Dictionary:
 	var modele: String = str(args.get("modele", "")).strip_edges()
 	if modele == "":
@@ -85907,6 +85907,10 @@ func reset_etat() -> String:
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
@@ -85934,8 +85938,6 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
 	if journal.size() > 64:
 		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:

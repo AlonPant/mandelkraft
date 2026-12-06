@@ -110,7 +110,7 @@ func _t_footprint_status(args: Dictionary) -> Dictionary:
 		texte += " - alertes : " + ", ".join(alertes)
 	return {"ok": true, "resultat": texte, "error": "", "total_ram": total_ram, "total_vram": total_vram, "alertes": alertes}
 
-func _journaliser(operation: String, cle: String) -> void:
+func _journaliser(operation: String, cle: String = "") -> void:
 	entrees.append({"horodatage": _horodatage(), "operation": operation, "cle": cle})
 	while entrees.size() > PLAFOND_JOURNAL:
 		entrees.pop_front()

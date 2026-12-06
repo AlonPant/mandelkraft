@@ -5,189 +5,189 @@ Nombre total de fichiers .ps1 parses dans cette partie : 183
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_swarmkit.ps1 : lignes 202 a 434
-build_mandelkraft_swarmmapkit.ps1 : lignes 436 a 869
-build_mandelkraft_swarmquellkit.ps1 : lignes 871 a 1304
-build_mandelkraft_swarmrosterkit.ps1 : lignes 1306 a 1739
-build_mandelkraft_swarmseedkit.ps1 : lignes 1741 a 2174
-build_mandelkraft_swarmwakekit.ps1 : lignes 2176 a 2609
-build_mandelkraft_sweepphyskit.ps1 : lignes 2611 a 3174
-build_mandelkraft_syllabkit.ps1 : lignes 3176 a 3372 (v1.0 - SYLLABES FRANCAISES - 2 TOOL(s))
-build_mandelkraft_symboljumpkit.ps1 : lignes 3374 a 3764
-build_mandelkraft_symlinkguardkit.ps1 : lignes 3766 a 4115
-build_mandelkraft_synccheckkit.ps1 : lignes 4117 a 4540
-build_mandelkraft_syncdrillkit.ps1 : lignes 4542 a 4965
-build_mandelkraft_syncflushkit.ps1 : lignes 4967 a 6551
-build_mandelkraft_synchrokit.ps1 : lignes 6553 a 6979 (v1.5 - Synchro - 1 TOOL(s))
-build_mandelkraft_synckit.ps1 : lignes 6981 a 7371
-build_mandelkraft_syncmeterkit.ps1 : lignes 7373 a 7793
-build_mandelkraft_syncpausekit.ps1 : lignes 7795 a 8215
-build_mandelkraft_syncplankit.ps1 : lignes 8217 a 8637
-build_mandelkraft_syncpointkit.ps1 : lignes 8639 a 9451
-build_mandelkraft_synthdrillkit.ps1 : lignes 9453 a 10043
-build_mandelkraft_synthverifykit.ps1 : lignes 10045 a 10625
-build_mandelkraft_systempromptkit.ps1 : lignes 10627 a 11021
-build_mandelkraft_tabatieredrillkit.ps1 : lignes 11023 a 11459
-build_mandelkraft_tabatierefoldkit.ps1 : lignes 11461 a 11897
-build_mandelkraft_tabatieregatekit.ps1 : lignes 11899 a 12335
-build_mandelkraft_tabatiereguardkit.ps1 : lignes 12337 a 12773
-build_mandelkraft_tabatiereledgerkit.ps1 : lignes 12775 a 13211
-build_mandelkraft_tabatierelogkit.ps1 : lignes 13213 a 13649
-build_mandelkraft_tabatieremarkkit.ps1 : lignes 13651 a 14087
-build_mandelkraft_tabatierepickkit.ps1 : lignes 14089 a 14525
-build_mandelkraft_tabatiereplankkit.ps1 : lignes 14527 a 14963
-build_mandelkraft_tabatieresealkit.ps1 : lignes 14965 a 15401
-build_mandelkraft_tabgroupkit.ps1 : lignes 15403 a 15797
-build_mandelkraft_tabkit.ps1 : lignes 15799 a 16189
-build_mandelkraft_tablekit.ps1 : lignes 16191 a 16865 (v6.40 - TABLEAUX TEXTE - 6 TOOL(s))
-build_mandelkraft_tabrestorekit.ps1 : lignes 16867 a 17261
-build_mandelkraft_tabulatekit.ps1 : lignes 17263 a 17649
-build_mandelkraft_tagsweepkit.ps1 : lignes 17651 a 18250
-build_mandelkraft_taille_tailledrillkit.ps1 : lignes 18252 a 18760
-build_mandelkraft_taille_taillefoldkit.ps1 : lignes 18762 a 19270
-build_mandelkraft_taille_taillegatekit.ps1 : lignes 19272 a 19780
-build_mandelkraft_taille_tailleguardkit.ps1 : lignes 19782 a 20290
-build_mandelkraft_taille_tailleledgerkit.ps1 : lignes 20292 a 20800
-build_mandelkraft_taille_taillelogkit.ps1 : lignes 20802 a 21310
-build_mandelkraft_taille_taillemarkkit.ps1 : lignes 21312 a 21820
-build_mandelkraft_taille_taillepickkit.ps1 : lignes 21822 a 22330
-build_mandelkraft_taille_tailleplankkit.ps1 : lignes 22332 a 22840
-build_mandelkraft_taille_taillesealkit.ps1 : lignes 22842 a 23350
-build_mandelkraft_taillis_taillisdrillkit.ps1 : lignes 23352 a 23860
-build_mandelkraft_taillis_taillisfoldkit.ps1 : lignes 23862 a 24370
-build_mandelkraft_taillis_taillisgatekit.ps1 : lignes 24372 a 24880
-build_mandelkraft_taillis_taillisguardkit.ps1 : lignes 24882 a 25390
-build_mandelkraft_taillis_taillisledgerkit.ps1 : lignes 25392 a 25900
-build_mandelkraft_taillis_taillislogkit.ps1 : lignes 25902 a 26410
-build_mandelkraft_taillis_taillismarkkit.ps1 : lignes 26412 a 26920
-build_mandelkraft_taillis_taillispickkit.ps1 : lignes 26922 a 27430
-build_mandelkraft_taillis_taillisplankkit.ps1 : lignes 27432 a 27940
-build_mandelkraft_taillis_taillissealkit.ps1 : lignes 27942 a 28450
-build_mandelkraft_talkbudgetkit.ps1 : lignes 28452 a 30042
-build_mandelkraft_tallydrillkit.ps1 : lignes 30044 a 30480
-build_mandelkraft_tallyfoldkit.ps1 : lignes 30482 a 30918
-build_mandelkraft_tallygatekit.ps1 : lignes 30920 a 31356
-build_mandelkraft_tallyguardkit.ps1 : lignes 31358 a 31794
-build_mandelkraft_tallyledgerkit.ps1 : lignes 31796 a 32232
-build_mandelkraft_tallylogkit.ps1 : lignes 32234 a 32670
-build_mandelkraft_tallymarkkit.ps1 : lignes 32672 a 33108
-build_mandelkraft_tallypickkit.ps1 : lignes 33110 a 33546
-build_mandelkraft_tallyplankkit.ps1 : lignes 33548 a 33984
-build_mandelkraft_tallysealkit.ps1 : lignes 33986 a 34422
-build_mandelkraft_taloche_talochedrillkit.ps1 : lignes 34424 a 34932
-build_mandelkraft_taloche_talochefoldkit.ps1 : lignes 34934 a 35442
-build_mandelkraft_taloche_talochegatekit.ps1 : lignes 35444 a 35952
-build_mandelkraft_taloche_talocheguardkit.ps1 : lignes 35954 a 36462
-build_mandelkraft_taloche_talocheledgerkit.ps1 : lignes 36464 a 36972
-build_mandelkraft_taloche_talochelogkit.ps1 : lignes 36974 a 37482
-build_mandelkraft_taloche_talochemarkkit.ps1 : lignes 37484 a 37992
-build_mandelkraft_taloche_talochepickkit.ps1 : lignes 37994 a 38502
-build_mandelkraft_taloche_talocheplankkit.ps1 : lignes 38504 a 39012
-build_mandelkraft_taloche_talochesealkit.ps1 : lignes 39014 a 39522
-build_mandelkraft_talus_talusdrillkit.ps1 : lignes 39524 a 40032
-build_mandelkraft_talus_talusfoldkit.ps1 : lignes 40034 a 40542
-build_mandelkraft_talus_talusgatekit.ps1 : lignes 40544 a 41052
-build_mandelkraft_talus_talusguardkit.ps1 : lignes 41054 a 41562
-build_mandelkraft_talus_talusledgerkit.ps1 : lignes 41564 a 42072
-build_mandelkraft_talus_taluslogkit.ps1 : lignes 42074 a 42582
-build_mandelkraft_talus_talusmarkkit.ps1 : lignes 42584 a 43092
-build_mandelkraft_talus_taluspickkit.ps1 : lignes 43094 a 43602
-build_mandelkraft_talus_talusplankkit.ps1 : lignes 43604 a 44112
-build_mandelkraft_talus_talussealkit.ps1 : lignes 44114 a 44622
-build_mandelkraft_talwegdrillkit.ps1 : lignes 44624 a 45133
-build_mandelkraft_talwegfoldkit.ps1 : lignes 45135 a 45644
-build_mandelkraft_talweggatekit.ps1 : lignes 45646 a 46155
-build_mandelkraft_talwegguardkit.ps1 : lignes 46157 a 46666
-build_mandelkraft_talwegledgerkit.ps1 : lignes 46668 a 47177
-build_mandelkraft_talweglogkit.ps1 : lignes 47179 a 47688
-build_mandelkraft_talwegmarkkit.ps1 : lignes 47690 a 48199
-build_mandelkraft_talwegpickkit.ps1 : lignes 48201 a 48710
-build_mandelkraft_talwegplankkit.ps1 : lignes 48712 a 49221
-build_mandelkraft_talwegsealkit.ps1 : lignes 49223 a 49732
-build_mandelkraft_tamarisdrillkit.ps1 : lignes 49734 a 50170
-build_mandelkraft_tamarisfoldkit.ps1 : lignes 50172 a 50608
-build_mandelkraft_tamarisgatekit.ps1 : lignes 50610 a 51046
-build_mandelkraft_tamarisguardkit.ps1 : lignes 51048 a 51484
-build_mandelkraft_tamarisledgerkit.ps1 : lignes 51486 a 51922
-build_mandelkraft_tamarislogkit.ps1 : lignes 51924 a 52360
-build_mandelkraft_tamarismarkkit.ps1 : lignes 52362 a 52798
-build_mandelkraft_tamarispickkit.ps1 : lignes 52800 a 53236
-build_mandelkraft_tamarisplankkit.ps1 : lignes 53238 a 53674
-build_mandelkraft_tamarissealkit.ps1 : lignes 53676 a 54112
-build_mandelkraft_tambourindrillkit.ps1 : lignes 54114 a 54550
-build_mandelkraft_tambourinfoldkit.ps1 : lignes 54552 a 54988
-build_mandelkraft_tambouringatekit.ps1 : lignes 54990 a 55426
-build_mandelkraft_tambouringuardkit.ps1 : lignes 55428 a 55864
-build_mandelkraft_tambourinledgerkit.ps1 : lignes 55866 a 56302
-build_mandelkraft_tambourinlogkit.ps1 : lignes 56304 a 56740
-build_mandelkraft_tambourinmarkkit.ps1 : lignes 56742 a 57178
-build_mandelkraft_tambourinpickkit.ps1 : lignes 57180 a 57616
-build_mandelkraft_tambourinplankkit.ps1 : lignes 57618 a 58054
-build_mandelkraft_tambourinsealkit.ps1 : lignes 58056 a 58492
-build_mandelkraft_tambour_tambourdrillkit.ps1 : lignes 58494 a 59002
-build_mandelkraft_tambour_tambourfoldkit.ps1 : lignes 59004 a 59512
-build_mandelkraft_tambour_tambourgatekit.ps1 : lignes 59514 a 60022
-build_mandelkraft_tambour_tambourguardkit.ps1 : lignes 60024 a 60532
-build_mandelkraft_tambour_tambourledgerkit.ps1 : lignes 60534 a 61042
-build_mandelkraft_tambour_tambourlogkit.ps1 : lignes 61044 a 61552
-build_mandelkraft_tambour_tambourmarkkit.ps1 : lignes 61554 a 62062
-build_mandelkraft_tambour_tambourpickkit.ps1 : lignes 62064 a 62572
-build_mandelkraft_tambour_tambourplankkit.ps1 : lignes 62574 a 63082
-build_mandelkraft_tambour_tamboursealkit.ps1 : lignes 63084 a 63592
-build_mandelkraft_tamis_tamisdrillkit.ps1 : lignes 63594 a 64102
-build_mandelkraft_tamis_tamisguardkit.ps1 : lignes 64104 a 64612
-build_mandelkraft_tamis_tamisledgerkit.ps1 : lignes 64614 a 65122
-build_mandelkraft_tamis_tamismarkkit.ps1 : lignes 65124 a 65632
-build_mandelkraft_tamis_tamisplankkit.ps1 : lignes 65634 a 66142
-build_mandelkraft_tamis_tamissealkit.ps1 : lignes 66144 a 66652
-build_mandelkraft_tamperguardkit.ps1 : lignes 66654 a 66964
-build_mandelkraft_tanaisiedrillkit.ps1 : lignes 66966 a 67475
-build_mandelkraft_tanaisiefoldkit.ps1 : lignes 67477 a 67986
-build_mandelkraft_tanaisiegatekit.ps1 : lignes 67988 a 68497
-build_mandelkraft_tanaisieguardkit.ps1 : lignes 68499 a 69008
-build_mandelkraft_tanaisieledgerkit.ps1 : lignes 69010 a 69519
-build_mandelkraft_tanaisielogkit.ps1 : lignes 69521 a 70030
-build_mandelkraft_tanaisiemarkkit.ps1 : lignes 70032 a 70541
-build_mandelkraft_tanaisiepickkit.ps1 : lignes 70543 a 71052
-build_mandelkraft_tanaisieplankkit.ps1 : lignes 71054 a 71563
-build_mandelkraft_tanaisiesealkit.ps1 : lignes 71565 a 72074
-build_mandelkraft_tapirdrillkit.ps1 : lignes 72076 a 72585
-build_mandelkraft_tapirfoldkit.ps1 : lignes 72587 a 73096
-build_mandelkraft_tapirgatekit.ps1 : lignes 73098 a 73607
-build_mandelkraft_tapirguardkit.ps1 : lignes 73609 a 74118
-build_mandelkraft_tapirledgerkit.ps1 : lignes 74120 a 74629
-build_mandelkraft_tapirlogkit.ps1 : lignes 74631 a 75140
-build_mandelkraft_tapirmarkkit.ps1 : lignes 75142 a 75651
-build_mandelkraft_tapirpickkit.ps1 : lignes 75653 a 76162
-build_mandelkraft_tapirplankkit.ps1 : lignes 76164 a 76673
-build_mandelkraft_tapirsealkit.ps1 : lignes 76675 a 77184
-build_mandelkraft_tapisserie_tapisseriedrillkit.ps1 : lignes 77186 a 77694
-build_mandelkraft_tapisserie_tapisseriefoldkit.ps1 : lignes 77696 a 78204
-build_mandelkraft_tapisserie_tapisseriegatekit.ps1 : lignes 78206 a 78714
-build_mandelkraft_tapisserie_tapisserieguardkit.ps1 : lignes 78716 a 79224
-build_mandelkraft_tapisserie_tapisserieledgerkit.ps1 : lignes 79226 a 79734
-build_mandelkraft_tapisserie_tapisserielogkit.ps1 : lignes 79736 a 80244
-build_mandelkraft_tapisserie_tapisseriemarkkit.ps1 : lignes 80246 a 80754
-build_mandelkraft_tapisserie_tapisseriepickkit.ps1 : lignes 80756 a 81264
-build_mandelkraft_tapisserie_tapisserieplankkit.ps1 : lignes 81266 a 81774
-build_mandelkraft_tapisserie_tapisseriesealkit.ps1 : lignes 81776 a 82284
-build_mandelkraft_taquet_taquetdrillkit.ps1 : lignes 82286 a 82794
-build_mandelkraft_taquet_taquetfoldkit.ps1 : lignes 82796 a 83304
-build_mandelkraft_taquet_taquetgatekit.ps1 : lignes 83306 a 83814
-build_mandelkraft_taquet_taquetguardkit.ps1 : lignes 83816 a 84324
-build_mandelkraft_taquet_taquetledgerkit.ps1 : lignes 84326 a 84834
-build_mandelkraft_taquet_taquetlogkit.ps1 : lignes 84836 a 85344
-build_mandelkraft_taquet_taquetmarkkit.ps1 : lignes 85346 a 85854
-build_mandelkraft_taquet_taquetpickkit.ps1 : lignes 85856 a 86364
-build_mandelkraft_taquet_taquetplankkit.ps1 : lignes 86366 a 86874
-build_mandelkraft_taquet_taquetsealkit.ps1 : lignes 86876 a 87384
-build_mandelkraft_tararedrillkit.ps1 : lignes 87386 a 87822
-build_mandelkraft_tararefoldkit.ps1 : lignes 87824 a 88260
-build_mandelkraft_tararegatekit.ps1 : lignes 88262 a 88698
-build_mandelkraft_tarareguardkit.ps1 : lignes 88700 a 89136
-build_mandelkraft_tarareledgerkit.ps1 : lignes 89138 a 89574
-build_mandelkraft_tararelogkit.ps1 : lignes 89576 a 90012
-build_mandelkraft_tararemarkkit.ps1 : lignes 90014 a 90450
+build_mandelkraft_swarmkit.ps1 : lignes 202 a 436
+build_mandelkraft_swarmmapkit.ps1 : lignes 438 a 871
+build_mandelkraft_swarmquellkit.ps1 : lignes 873 a 1306
+build_mandelkraft_swarmrosterkit.ps1 : lignes 1308 a 1741
+build_mandelkraft_swarmseedkit.ps1 : lignes 1743 a 2176
+build_mandelkraft_swarmwakekit.ps1 : lignes 2178 a 2611
+build_mandelkraft_sweepphyskit.ps1 : lignes 2613 a 3176
+build_mandelkraft_syllabkit.ps1 : lignes 3178 a 3374 (v1.0 - SYLLABES FRANCAISES - 2 TOOL(s))
+build_mandelkraft_symboljumpkit.ps1 : lignes 3376 a 3766
+build_mandelkraft_symlinkguardkit.ps1 : lignes 3768 a 4117
+build_mandelkraft_synccheckkit.ps1 : lignes 4119 a 4542
+build_mandelkraft_syncdrillkit.ps1 : lignes 4544 a 4967
+build_mandelkraft_syncflushkit.ps1 : lignes 4969 a 6553
+build_mandelkraft_synchrokit.ps1 : lignes 6555 a 6981 (v1.5 - Synchro - 1 TOOL(s))
+build_mandelkraft_synckit.ps1 : lignes 6983 a 7373
+build_mandelkraft_syncmeterkit.ps1 : lignes 7375 a 7795
+build_mandelkraft_syncpausekit.ps1 : lignes 7797 a 8217
+build_mandelkraft_syncplankit.ps1 : lignes 8219 a 8639
+build_mandelkraft_syncpointkit.ps1 : lignes 8641 a 9453
+build_mandelkraft_synthdrillkit.ps1 : lignes 9455 a 10045
+build_mandelkraft_synthverifykit.ps1 : lignes 10047 a 10627
+build_mandelkraft_systempromptkit.ps1 : lignes 10629 a 11023
+build_mandelkraft_tabatieredrillkit.ps1 : lignes 11025 a 11461
+build_mandelkraft_tabatierefoldkit.ps1 : lignes 11463 a 11899
+build_mandelkraft_tabatieregatekit.ps1 : lignes 11901 a 12337
+build_mandelkraft_tabatiereguardkit.ps1 : lignes 12339 a 12775
+build_mandelkraft_tabatiereledgerkit.ps1 : lignes 12777 a 13213
+build_mandelkraft_tabatierelogkit.ps1 : lignes 13215 a 13651
+build_mandelkraft_tabatieremarkkit.ps1 : lignes 13653 a 14089
+build_mandelkraft_tabatierepickkit.ps1 : lignes 14091 a 14527
+build_mandelkraft_tabatiereplankkit.ps1 : lignes 14529 a 14965
+build_mandelkraft_tabatieresealkit.ps1 : lignes 14967 a 15403
+build_mandelkraft_tabgroupkit.ps1 : lignes 15405 a 15799
+build_mandelkraft_tabkit.ps1 : lignes 15801 a 16191
+build_mandelkraft_tablekit.ps1 : lignes 16193 a 16868 (v6.40 - TABLEAUX TEXTE - 6 TOOL(s))
+build_mandelkraft_tabrestorekit.ps1 : lignes 16870 a 17264
+build_mandelkraft_tabulatekit.ps1 : lignes 17266 a 17652
+build_mandelkraft_tagsweepkit.ps1 : lignes 17654 a 18253
+build_mandelkraft_taille_tailledrillkit.ps1 : lignes 18255 a 18763
+build_mandelkraft_taille_taillefoldkit.ps1 : lignes 18765 a 19273
+build_mandelkraft_taille_taillegatekit.ps1 : lignes 19275 a 19783
+build_mandelkraft_taille_tailleguardkit.ps1 : lignes 19785 a 20293
+build_mandelkraft_taille_tailleledgerkit.ps1 : lignes 20295 a 20803
+build_mandelkraft_taille_taillelogkit.ps1 : lignes 20805 a 21313
+build_mandelkraft_taille_taillemarkkit.ps1 : lignes 21315 a 21823
+build_mandelkraft_taille_taillepickkit.ps1 : lignes 21825 a 22333
+build_mandelkraft_taille_tailleplankkit.ps1 : lignes 22335 a 22843
+build_mandelkraft_taille_taillesealkit.ps1 : lignes 22845 a 23353
+build_mandelkraft_taillis_taillisdrillkit.ps1 : lignes 23355 a 23863
+build_mandelkraft_taillis_taillisfoldkit.ps1 : lignes 23865 a 24373
+build_mandelkraft_taillis_taillisgatekit.ps1 : lignes 24375 a 24883
+build_mandelkraft_taillis_taillisguardkit.ps1 : lignes 24885 a 25393
+build_mandelkraft_taillis_taillisledgerkit.ps1 : lignes 25395 a 25903
+build_mandelkraft_taillis_taillislogkit.ps1 : lignes 25905 a 26413
+build_mandelkraft_taillis_taillismarkkit.ps1 : lignes 26415 a 26923
+build_mandelkraft_taillis_taillispickkit.ps1 : lignes 26925 a 27433
+build_mandelkraft_taillis_taillisplankkit.ps1 : lignes 27435 a 27943
+build_mandelkraft_taillis_taillissealkit.ps1 : lignes 27945 a 28453
+build_mandelkraft_talkbudgetkit.ps1 : lignes 28455 a 30045
+build_mandelkraft_tallydrillkit.ps1 : lignes 30047 a 30483
+build_mandelkraft_tallyfoldkit.ps1 : lignes 30485 a 30921
+build_mandelkraft_tallygatekit.ps1 : lignes 30923 a 31359
+build_mandelkraft_tallyguardkit.ps1 : lignes 31361 a 31797
+build_mandelkraft_tallyledgerkit.ps1 : lignes 31799 a 32235
+build_mandelkraft_tallylogkit.ps1 : lignes 32237 a 32673
+build_mandelkraft_tallymarkkit.ps1 : lignes 32675 a 33111
+build_mandelkraft_tallypickkit.ps1 : lignes 33113 a 33549
+build_mandelkraft_tallyplankkit.ps1 : lignes 33551 a 33987
+build_mandelkraft_tallysealkit.ps1 : lignes 33989 a 34425
+build_mandelkraft_taloche_talochedrillkit.ps1 : lignes 34427 a 34935
+build_mandelkraft_taloche_talochefoldkit.ps1 : lignes 34937 a 35445
+build_mandelkraft_taloche_talochegatekit.ps1 : lignes 35447 a 35955
+build_mandelkraft_taloche_talocheguardkit.ps1 : lignes 35957 a 36465
+build_mandelkraft_taloche_talocheledgerkit.ps1 : lignes 36467 a 36975
+build_mandelkraft_taloche_talochelogkit.ps1 : lignes 36977 a 37485
+build_mandelkraft_taloche_talochemarkkit.ps1 : lignes 37487 a 37995
+build_mandelkraft_taloche_talochepickkit.ps1 : lignes 37997 a 38505
+build_mandelkraft_taloche_talocheplankkit.ps1 : lignes 38507 a 39015
+build_mandelkraft_taloche_talochesealkit.ps1 : lignes 39017 a 39525
+build_mandelkraft_talus_talusdrillkit.ps1 : lignes 39527 a 40035
+build_mandelkraft_talus_talusfoldkit.ps1 : lignes 40037 a 40545
+build_mandelkraft_talus_talusgatekit.ps1 : lignes 40547 a 41055
+build_mandelkraft_talus_talusguardkit.ps1 : lignes 41057 a 41565
+build_mandelkraft_talus_talusledgerkit.ps1 : lignes 41567 a 42075
+build_mandelkraft_talus_taluslogkit.ps1 : lignes 42077 a 42585
+build_mandelkraft_talus_talusmarkkit.ps1 : lignes 42587 a 43095
+build_mandelkraft_talus_taluspickkit.ps1 : lignes 43097 a 43605
+build_mandelkraft_talus_talusplankkit.ps1 : lignes 43607 a 44115
+build_mandelkraft_talus_talussealkit.ps1 : lignes 44117 a 44625
+build_mandelkraft_talwegdrillkit.ps1 : lignes 44627 a 45136
+build_mandelkraft_talwegfoldkit.ps1 : lignes 45138 a 45647
+build_mandelkraft_talweggatekit.ps1 : lignes 45649 a 46158
+build_mandelkraft_talwegguardkit.ps1 : lignes 46160 a 46669
+build_mandelkraft_talwegledgerkit.ps1 : lignes 46671 a 47180
+build_mandelkraft_talweglogkit.ps1 : lignes 47182 a 47691
+build_mandelkraft_talwegmarkkit.ps1 : lignes 47693 a 48202
+build_mandelkraft_talwegpickkit.ps1 : lignes 48204 a 48713
+build_mandelkraft_talwegplankkit.ps1 : lignes 48715 a 49224
+build_mandelkraft_talwegsealkit.ps1 : lignes 49226 a 49735
+build_mandelkraft_tamarisdrillkit.ps1 : lignes 49737 a 50173
+build_mandelkraft_tamarisfoldkit.ps1 : lignes 50175 a 50611
+build_mandelkraft_tamarisgatekit.ps1 : lignes 50613 a 51049
+build_mandelkraft_tamarisguardkit.ps1 : lignes 51051 a 51487
+build_mandelkraft_tamarisledgerkit.ps1 : lignes 51489 a 51925
+build_mandelkraft_tamarislogkit.ps1 : lignes 51927 a 52363
+build_mandelkraft_tamarismarkkit.ps1 : lignes 52365 a 52801
+build_mandelkraft_tamarispickkit.ps1 : lignes 52803 a 53239
+build_mandelkraft_tamarisplankkit.ps1 : lignes 53241 a 53677
+build_mandelkraft_tamarissealkit.ps1 : lignes 53679 a 54115
+build_mandelkraft_tambourindrillkit.ps1 : lignes 54117 a 54553
+build_mandelkraft_tambourinfoldkit.ps1 : lignes 54555 a 54991
+build_mandelkraft_tambouringatekit.ps1 : lignes 54993 a 55429
+build_mandelkraft_tambouringuardkit.ps1 : lignes 55431 a 55867
+build_mandelkraft_tambourinledgerkit.ps1 : lignes 55869 a 56305
+build_mandelkraft_tambourinlogkit.ps1 : lignes 56307 a 56743
+build_mandelkraft_tambourinmarkkit.ps1 : lignes 56745 a 57181
+build_mandelkraft_tambourinpickkit.ps1 : lignes 57183 a 57619
+build_mandelkraft_tambourinplankkit.ps1 : lignes 57621 a 58057
+build_mandelkraft_tambourinsealkit.ps1 : lignes 58059 a 58495
+build_mandelkraft_tambour_tambourdrillkit.ps1 : lignes 58497 a 59005
+build_mandelkraft_tambour_tambourfoldkit.ps1 : lignes 59007 a 59515
+build_mandelkraft_tambour_tambourgatekit.ps1 : lignes 59517 a 60025
+build_mandelkraft_tambour_tambourguardkit.ps1 : lignes 60027 a 60535
+build_mandelkraft_tambour_tambourledgerkit.ps1 : lignes 60537 a 61045
+build_mandelkraft_tambour_tambourlogkit.ps1 : lignes 61047 a 61555
+build_mandelkraft_tambour_tambourmarkkit.ps1 : lignes 61557 a 62065
+build_mandelkraft_tambour_tambourpickkit.ps1 : lignes 62067 a 62575
+build_mandelkraft_tambour_tambourplankkit.ps1 : lignes 62577 a 63085
+build_mandelkraft_tambour_tamboursealkit.ps1 : lignes 63087 a 63595
+build_mandelkraft_tamis_tamisdrillkit.ps1 : lignes 63597 a 64105
+build_mandelkraft_tamis_tamisguardkit.ps1 : lignes 64107 a 64615
+build_mandelkraft_tamis_tamisledgerkit.ps1 : lignes 64617 a 65125
+build_mandelkraft_tamis_tamismarkkit.ps1 : lignes 65127 a 65635
+build_mandelkraft_tamis_tamisplankkit.ps1 : lignes 65637 a 66145
+build_mandelkraft_tamis_tamissealkit.ps1 : lignes 66147 a 66655
+build_mandelkraft_tamperguardkit.ps1 : lignes 66657 a 66967
+build_mandelkraft_tanaisiedrillkit.ps1 : lignes 66969 a 67478
+build_mandelkraft_tanaisiefoldkit.ps1 : lignes 67480 a 67989
+build_mandelkraft_tanaisiegatekit.ps1 : lignes 67991 a 68500
+build_mandelkraft_tanaisieguardkit.ps1 : lignes 68502 a 69011
+build_mandelkraft_tanaisieledgerkit.ps1 : lignes 69013 a 69522
+build_mandelkraft_tanaisielogkit.ps1 : lignes 69524 a 70033
+build_mandelkraft_tanaisiemarkkit.ps1 : lignes 70035 a 70544
+build_mandelkraft_tanaisiepickkit.ps1 : lignes 70546 a 71055
+build_mandelkraft_tanaisieplankkit.ps1 : lignes 71057 a 71566
+build_mandelkraft_tanaisiesealkit.ps1 : lignes 71568 a 72077
+build_mandelkraft_tapirdrillkit.ps1 : lignes 72079 a 72588
+build_mandelkraft_tapirfoldkit.ps1 : lignes 72590 a 73099
+build_mandelkraft_tapirgatekit.ps1 : lignes 73101 a 73610
+build_mandelkraft_tapirguardkit.ps1 : lignes 73612 a 74121
+build_mandelkraft_tapirledgerkit.ps1 : lignes 74123 a 74632
+build_mandelkraft_tapirlogkit.ps1 : lignes 74634 a 75143
+build_mandelkraft_tapirmarkkit.ps1 : lignes 75145 a 75654
+build_mandelkraft_tapirpickkit.ps1 : lignes 75656 a 76165
+build_mandelkraft_tapirplankkit.ps1 : lignes 76167 a 76676
+build_mandelkraft_tapirsealkit.ps1 : lignes 76678 a 77187
+build_mandelkraft_tapisserie_tapisseriedrillkit.ps1 : lignes 77189 a 77697
+build_mandelkraft_tapisserie_tapisseriefoldkit.ps1 : lignes 77699 a 78207
+build_mandelkraft_tapisserie_tapisseriegatekit.ps1 : lignes 78209 a 78717
+build_mandelkraft_tapisserie_tapisserieguardkit.ps1 : lignes 78719 a 79227
+build_mandelkraft_tapisserie_tapisserieledgerkit.ps1 : lignes 79229 a 79737
+build_mandelkraft_tapisserie_tapisserielogkit.ps1 : lignes 79739 a 80247
+build_mandelkraft_tapisserie_tapisseriemarkkit.ps1 : lignes 80249 a 80757
+build_mandelkraft_tapisserie_tapisseriepickkit.ps1 : lignes 80759 a 81267
+build_mandelkraft_tapisserie_tapisserieplankkit.ps1 : lignes 81269 a 81777
+build_mandelkraft_tapisserie_tapisseriesealkit.ps1 : lignes 81779 a 82287
+build_mandelkraft_taquet_taquetdrillkit.ps1 : lignes 82289 a 82797
+build_mandelkraft_taquet_taquetfoldkit.ps1 : lignes 82799 a 83307
+build_mandelkraft_taquet_taquetgatekit.ps1 : lignes 83309 a 83817
+build_mandelkraft_taquet_taquetguardkit.ps1 : lignes 83819 a 84327
+build_mandelkraft_taquet_taquetledgerkit.ps1 : lignes 84329 a 84837
+build_mandelkraft_taquet_taquetlogkit.ps1 : lignes 84839 a 85347
+build_mandelkraft_taquet_taquetmarkkit.ps1 : lignes 85349 a 85857
+build_mandelkraft_taquet_taquetpickkit.ps1 : lignes 85859 a 86367
+build_mandelkraft_taquet_taquetplankkit.ps1 : lignes 86369 a 86877
+build_mandelkraft_taquet_taquetsealkit.ps1 : lignes 86879 a 87387
+build_mandelkraft_tararedrillkit.ps1 : lignes 87389 a 87825
+build_mandelkraft_tararefoldkit.ps1 : lignes 87827 a 88263
+build_mandelkraft_tararegatekit.ps1 : lignes 88265 a 88701
+build_mandelkraft_tarareguardkit.ps1 : lignes 88703 a 89139
+build_mandelkraft_tarareledgerkit.ps1 : lignes 89141 a 89577
+build_mandelkraft_tararelogkit.ps1 : lignes 89579 a 90015
+build_mandelkraft_tararemarkkit.ps1 : lignes 90017 a 90453
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -223,8 +223,8 @@ var chemin_fichier: String = "user://ia/swarmkit.json"
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
-var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
 var taches: Array = []
 var roles: Array = ["planificateur", "executant", "verificateur"]
 func _t_swarm_start(args: Dictionary) -> Dictionary:
@@ -264,6 +264,10 @@ func reset_etat() -> String:
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
@@ -291,8 +295,6 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
 	if journal.size() > 64:
 		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
@@ -16330,7 +16332,7 @@ extends RefCounted
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/table_tool.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/table_tool.gd").replace("class_name TableTool\n", "")
 	g.reload()
 	return g.new()
 
@@ -16415,6 +16417,7 @@ func test_report() -> String:
 	if not str(t.call("report", r)).begins_with("table :"):
 		return "le report devrait contenir le tableau"
 	return ""
+
 '@
 Write-FileUtf8 "tests/table_tool_test.gd" $TableToolTest
 

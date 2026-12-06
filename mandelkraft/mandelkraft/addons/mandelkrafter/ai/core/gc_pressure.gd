@@ -77,7 +77,7 @@ func _t_gcpressure_report(args: Dictionary) -> Dictionary:
 		texte += " - recommandations : " + ", ".join(recommandations)
 	return {"ok": true, "resultat": texte, "error": "", "total": total, "moyenne_ms": snappedf(moyenne, 0.1)}
 
-func _journaliser(operation: String, cle: String) -> void:
+func _journaliser(operation: String, cle: String = "") -> void:
 	entrees.append({"horodatage": _horodatage(), "operation": operation, "cle": cle})
 	while entrees.size() > PLAFOND_JOURNAL:
 		entrees.pop_front()

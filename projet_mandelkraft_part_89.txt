@@ -188,16 +188,16 @@ build_mandelkraft_quointeaupickkit.ps1 : lignes 85543 a 86055
 build_mandelkraft_quointeauplankkit.ps1 : lignes 86057 a 86569
 build_mandelkraft_quointeausealkit.ps1 : lignes 86571 a 87083
 build_mandelkraft_quorafencekit.ps1 : lignes 87085 a 87684
-build_mandelkraft_quorumkit.ps1 : lignes 87686 a 87943
-build_mandelkraft_quotegroundkit.ps1 : lignes 87945 a 88208 (v1.4 - QUOTEGROUND - 1 TOOL(s))
-build_mandelkraft_rabotdrillkit.ps1 : lignes 88210 a 88646
-build_mandelkraft_rabotfoldkit.ps1 : lignes 88648 a 89084
-build_mandelkraft_rabotgatekit.ps1 : lignes 89086 a 89522
-build_mandelkraft_rabotguardkit.ps1 : lignes 89524 a 89960
-build_mandelkraft_rabotledgerkit.ps1 : lignes 89962 a 90398
-build_mandelkraft_rabotlogkit.ps1 : lignes 90400 a 90836
-build_mandelkraft_rabotmarkkit.ps1 : lignes 90838 a 91274
-build_mandelkraft_rabotpickkit.ps1 : lignes 91276 a 91712
+build_mandelkraft_quorumkit.ps1 : lignes 87686 a 87945
+build_mandelkraft_quotegroundkit.ps1 : lignes 87947 a 88210 (v1.4 - QUOTEGROUND - 1 TOOL(s))
+build_mandelkraft_rabotdrillkit.ps1 : lignes 88212 a 88648
+build_mandelkraft_rabotfoldkit.ps1 : lignes 88650 a 89086
+build_mandelkraft_rabotgatekit.ps1 : lignes 89088 a 89524
+build_mandelkraft_rabotguardkit.ps1 : lignes 89526 a 89962
+build_mandelkraft_rabotledgerkit.ps1 : lignes 89964 a 90400
+build_mandelkraft_rabotlogkit.ps1 : lignes 90402 a 90838
+build_mandelkraft_rabotmarkkit.ps1 : lignes 90840 a 91276
+build_mandelkraft_rabotpickkit.ps1 : lignes 91278 a 91714
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -87707,8 +87707,8 @@ var chemin_fichier: String = "user://ia/quorumkit.json"
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
-var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
 func _t_quorum_open(args: Dictionary) -> Dictionary:
 	var sujet: String = str(args.get("sujet", "")).strip_edges()
 	if sujet == "":
@@ -87764,6 +87764,10 @@ func reset_etat() -> String:
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
@@ -87791,8 +87795,6 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
 	if journal.size() > 64:
 		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:

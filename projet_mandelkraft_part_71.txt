@@ -167,32 +167,32 @@ build_mandelkraft_manganitemarkkit.ps1 : lignes 78058 a 78567
 build_mandelkraft_manganitepickkit.ps1 : lignes 78569 a 79078
 build_mandelkraft_manganiteplankkit.ps1 : lignes 79080 a 79589
 build_mandelkraft_manganitesealkit.ps1 : lignes 79591 a 80100
-build_mandelkraft_manifestkit.ps1 : lignes 80102 a 80814
-build_mandelkraft_manilleaffalerkit.ps1 : lignes 80816 a 81250
-build_mandelkraft_manillebanchekit.ps1 : lignes 81252 a 81686
-build_mandelkraft_manillecapelerkit.ps1 : lignes 81688 a 82122
-build_mandelkraft_manillecontrescarpekit.ps1 : lignes 82124 a 82558
-build_mandelkraft_manillefilerkit.ps1 : lignes 82560 a 82994
-build_mandelkraft_manillegorgettekit.ps1 : lignes 82996 a 83430
-build_mandelkraft_manillemouillerkit.ps1 : lignes 83432 a 83866
-build_mandelkraft_manilletalutkit.ps1 : lignes 83868 a 84302
-build_mandelkraft_manualbleedkit.ps1 : lignes 84304 a 84737
-build_mandelkraft_manualcheckkit.ps1 : lignes 84739 a 85172
-build_mandelkraft_manualdrawkit.ps1 : lignes 85174 a 85607
-build_mandelkraft_manualdrillkit.ps1 : lignes 85609 a 86042
-build_mandelkraft_manualfootkit.ps1 : lignes 86044 a 86477
-build_mandelkraft_manualglosskit.ps1 : lignes 86479 a 86912
-build_mandelkraft_manualindexkit.ps1 : lignes 86914 a 87347
-build_mandelkraft_manualmarkkit.ps1 : lignes 87349 a 87782
-build_mandelkraft_manualpagekit.ps1 : lignes 87784 a 88217
-build_mandelkraft_manualreelkit.ps1 : lignes 88219 a 88652
-build_mandelkraft_maquigneaudrillkit.ps1 : lignes 88654 a 89090
-build_mandelkraft_maquigneaufoldkit.ps1 : lignes 89092 a 89528
-build_mandelkraft_maquigneaugatekit.ps1 : lignes 89530 a 89966
-build_mandelkraft_maquigneauguardkit.ps1 : lignes 89968 a 90404
-build_mandelkraft_maquigneauledgerkit.ps1 : lignes 90406 a 90842
-build_mandelkraft_maquigneaulogkit.ps1 : lignes 90844 a 91280
-build_mandelkraft_maquigneaumarkkit.ps1 : lignes 91282 a 91718
+build_mandelkraft_manifestkit.ps1 : lignes 80102 a 80815
+build_mandelkraft_manilleaffalerkit.ps1 : lignes 80817 a 81251
+build_mandelkraft_manillebanchekit.ps1 : lignes 81253 a 81687
+build_mandelkraft_manillecapelerkit.ps1 : lignes 81689 a 82123
+build_mandelkraft_manillecontrescarpekit.ps1 : lignes 82125 a 82559
+build_mandelkraft_manillefilerkit.ps1 : lignes 82561 a 82995
+build_mandelkraft_manillegorgettekit.ps1 : lignes 82997 a 83431
+build_mandelkraft_manillemouillerkit.ps1 : lignes 83433 a 83867
+build_mandelkraft_manilletalutkit.ps1 : lignes 83869 a 84303
+build_mandelkraft_manualbleedkit.ps1 : lignes 84305 a 84738
+build_mandelkraft_manualcheckkit.ps1 : lignes 84740 a 85173
+build_mandelkraft_manualdrawkit.ps1 : lignes 85175 a 85608
+build_mandelkraft_manualdrillkit.ps1 : lignes 85610 a 86043
+build_mandelkraft_manualfootkit.ps1 : lignes 86045 a 86478
+build_mandelkraft_manualglosskit.ps1 : lignes 86480 a 86913
+build_mandelkraft_manualindexkit.ps1 : lignes 86915 a 87348
+build_mandelkraft_manualmarkkit.ps1 : lignes 87350 a 87783
+build_mandelkraft_manualpagekit.ps1 : lignes 87785 a 88218
+build_mandelkraft_manualreelkit.ps1 : lignes 88220 a 88653
+build_mandelkraft_maquigneaudrillkit.ps1 : lignes 88655 a 89091
+build_mandelkraft_maquigneaufoldkit.ps1 : lignes 89093 a 89529
+build_mandelkraft_maquigneaugatekit.ps1 : lignes 89531 a 89967
+build_mandelkraft_maquigneauguardkit.ps1 : lignes 89969 a 90405
+build_mandelkraft_maquigneauledgerkit.ps1 : lignes 90407 a 90843
+build_mandelkraft_maquigneaulogkit.ps1 : lignes 90845 a 91281
+build_mandelkraft_maquigneaumarkkit.ps1 : lignes 91283 a 91719
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -80586,6 +80586,7 @@ func detail_rapport() -> String:
 
 $ManifestTest = @'
 extends RefCounted
+var tmp: String = OS.get_user_data_dir()
 func test_manifest_run() -> String:
 	var k: Manifest = Manifest.new()
 	var r: Dictionary = k.run({"action": "manifest_run", "dir": tmp, "dest": dest})

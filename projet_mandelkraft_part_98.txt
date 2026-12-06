@@ -74890,7 +74890,7 @@ func _t_slab_defrag(args: Dictionary) -> Dictionary:
 	_sauver()
 	return {"ok": true, "resultat": "defragmentation logique declaree no " + str(defrags), "error": ""}
 
-func _journaliser(operation: String, cle: String) -> void:
+func _journaliser(operation: String, cle: String = "") -> void:
 	entrees.append({"horodatage": _horodatage(), "operation": operation, "cle": cle})
 	while entrees.size() > PLAFOND_JOURNAL:
 		entrees.pop_front()

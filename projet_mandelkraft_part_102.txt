@@ -167,33 +167,33 @@ build_mandelkraft_textkit.ps1 : lignes 75759 a 75940 (v1.0 - MISE EN FORME TEXTE
 build_mandelkraft_textmeterkit.ps1 : lignes 75942 a 76375
 build_mandelkraft_textnormkit.ps1 : lignes 76377 a 76763
 build_mandelkraft_textsizerkit.ps1 : lignes 76765 a 77341
-build_mandelkraft_texturememkit.ps1 : lignes 77343 a 77581
-build_mandelkraft_textwrapkit.ps1 : lignes 77583 a 77969
-build_mandelkraft_themekit.ps1 : lignes 77971 a 78951 (v6.22 - THEMES DE L INTERFACE - 7 TOOL(s))
-build_mandelkraft_thememixkit.ps1 : lignes 78953 a 79343
-build_mandelkraft_themeswapkit.ps1 : lignes 79345 a 79735
-build_mandelkraft_thermalbudgetkit.ps1 : lignes 79737 a 80034
-build_mandelkraft_thermalwatchkit.ps1 : lignes 80036 a 80426
-build_mandelkraft_thimbledrillkit.ps1 : lignes 80428 a 80864
-build_mandelkraft_thimblefoldkit.ps1 : lignes 80866 a 81302
-build_mandelkraft_thimblegatekit.ps1 : lignes 81304 a 81740
-build_mandelkraft_thimbleguardkit.ps1 : lignes 81742 a 82178
-build_mandelkraft_thimbleledgerkit.ps1 : lignes 82180 a 82616
-build_mandelkraft_thimblelogkit.ps1 : lignes 82618 a 83054
-build_mandelkraft_thimblemarkkit.ps1 : lignes 83056 a 83492
-build_mandelkraft_thimblepickkit.ps1 : lignes 83494 a 83930
-build_mandelkraft_thimbleplankkit.ps1 : lignes 83932 a 84368
-build_mandelkraft_thimblesealkit.ps1 : lignes 84370 a 84806
-build_mandelkraft_thinkbookkit.ps1 : lignes 84808 a 85407
-build_mandelkraft_thinkmodeskit.ps1 : lignes 85409 a 85799
-build_mandelkraft_threadparkkit.ps1 : lignes 85801 a 86613
-build_mandelkraft_throtbudgetkit.ps1 : lignes 86615 a 87048
-build_mandelkraft_throttlekit.ps1 : lignes 87050 a 87476 (v1.5 - Throttle - 1 TOOL(s))
-build_mandelkraft_thrustmodelkit.ps1 : lignes 87478 a 88290
-build_mandelkraft_thumbgridkit.ps1 : lignes 88292 a 89882
-build_mandelkraft_thuyadrillkit.ps1 : lignes 89884 a 90393
-build_mandelkraft_thuyafoldkit.ps1 : lignes 90395 a 90904
-build_mandelkraft_thuyagatekit.ps1 : lignes 90906 a 91415
+build_mandelkraft_texturememkit.ps1 : lignes 77343 a 77583
+build_mandelkraft_textwrapkit.ps1 : lignes 77585 a 77971
+build_mandelkraft_themekit.ps1 : lignes 77973 a 78953 (v6.22 - THEMES DE L INTERFACE - 7 TOOL(s))
+build_mandelkraft_thememixkit.ps1 : lignes 78955 a 79345
+build_mandelkraft_themeswapkit.ps1 : lignes 79347 a 79737
+build_mandelkraft_thermalbudgetkit.ps1 : lignes 79739 a 80036
+build_mandelkraft_thermalwatchkit.ps1 : lignes 80038 a 80428
+build_mandelkraft_thimbledrillkit.ps1 : lignes 80430 a 80866
+build_mandelkraft_thimblefoldkit.ps1 : lignes 80868 a 81304
+build_mandelkraft_thimblegatekit.ps1 : lignes 81306 a 81742
+build_mandelkraft_thimbleguardkit.ps1 : lignes 81744 a 82180
+build_mandelkraft_thimbleledgerkit.ps1 : lignes 82182 a 82618
+build_mandelkraft_thimblelogkit.ps1 : lignes 82620 a 83056
+build_mandelkraft_thimblemarkkit.ps1 : lignes 83058 a 83494
+build_mandelkraft_thimblepickkit.ps1 : lignes 83496 a 83932
+build_mandelkraft_thimbleplankkit.ps1 : lignes 83934 a 84370
+build_mandelkraft_thimblesealkit.ps1 : lignes 84372 a 84808
+build_mandelkraft_thinkbookkit.ps1 : lignes 84810 a 85409
+build_mandelkraft_thinkmodeskit.ps1 : lignes 85411 a 85801
+build_mandelkraft_threadparkkit.ps1 : lignes 85803 a 86615
+build_mandelkraft_throtbudgetkit.ps1 : lignes 86617 a 87050
+build_mandelkraft_throttlekit.ps1 : lignes 87052 a 87478 (v1.5 - Throttle - 1 TOOL(s))
+build_mandelkraft_thrustmodelkit.ps1 : lignes 87480 a 88292
+build_mandelkraft_thumbgridkit.ps1 : lignes 88294 a 89884
+build_mandelkraft_thuyadrillkit.ps1 : lignes 89886 a 90395
+build_mandelkraft_thuyafoldkit.ps1 : lignes 90397 a 90906
+build_mandelkraft_thuyagatekit.ps1 : lignes 90908 a 91417
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -77365,8 +77365,8 @@ var chemin_fichier: String = "user://ia/texturememkit.json"
 var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
-var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var stats: Dictionary = {"actions": 0, "refus": 0}
 var textures: Dictionary = {}
 func declarer_texture(nom: String, mo: float, age_s: float) -> void:
 	textures[nom] = {"mo": mo, "age_s": age_s}
@@ -77411,6 +77411,10 @@ func reset_etat() -> String:
 	if has_method("_sauver"):
 		_sauver()
 	return "etat reinitialise"
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
@@ -77438,8 +77442,6 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
-func _journaliser(action: String) -> void:
-	journal.append(_horodatage() + " " + action)
 	if journal.size() > 64:
 		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:

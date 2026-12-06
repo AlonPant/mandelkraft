@@ -20,7 +20,7 @@ $LossCount = @'
 class_name LossCount
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "5-7|8-8|9-4|3-6"
+const ITEMS: String = "5-7 8-12 9-4 3-6"
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
@@ -305,6 +305,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $LossCountTest = @'
@@ -465,11 +466,11 @@ func test_calibrage() -> String:
 	var k: LossCount = LossCount.new()
 	var r: Dictionary = k.run({"action": "calibrage"})
 	if not bool(r.get("ok", false)): return "calibrage : " + str(r.get("error", ""))
-	if not str(r.get("resultat", "")).contains("items : 1"):
+	if not str(r.get("resultat", "")).contains("items : 4"):
 		return "calibrage : items inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("mots : 1"):
+	if not str(r.get("resultat", "")).contains("mots : 4"):
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus long : 5-7|8-8|9-4|3-6"):
+	if not str(r.get("resultat", "")).contains("plus long : 8-12"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus court : 5-7"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
