@@ -68,6 +68,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("ramledger_declare", {"module": "test", "octets": "100", "zone": "buffers"})
 	k2._sauver()
 	var k3: RamLedger = RamLedger.new()
 	if not (k2.config.has("modules") and k2.config["modules"].has("test")):

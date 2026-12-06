@@ -62,6 +62,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("strat_pick", {"probleme": "gros_refactor"})
 	k2._sauver()
 	var k3: StratKit = StratKit.new()
 	if not (k2.config.has("scores")):

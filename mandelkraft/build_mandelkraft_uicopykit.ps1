@@ -263,6 +263,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("uicopy_add", {"libelle": "Ajouter"})
 	k2._sauver()
 	var k3: UiCopy = UiCopy.new()
 	if not (k2.config.has("registre")):

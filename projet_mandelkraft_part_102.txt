@@ -185,15 +185,15 @@ build_mandelkraft_testbudgetkit.ps1 : lignes 87700 a 88090
 build_mandelkraft_testcleanupkit.ps1 : lignes 88092 a 88347
 build_mandelkraft_testdrillkit.ps1 : lignes 88349 a 88739
 build_mandelkraft_testfirstkit.ps1 : lignes 88741 a 89053
-build_mandelkraft_testfreezekit.ps1 : lignes 89055 a 89354
-build_mandelkraft_testfuzzkit.ps1 : lignes 89356 a 89742
-build_mandelkraft_testgenkit.ps1 : lignes 89744 a 90114
-build_mandelkraft_testkit.ps1 : lignes 90116 a 90541
-build_mandelkraft_testmapkit.ps1 : lignes 90543 a 90933
-build_mandelkraft_testmatrixkit.ps1 : lignes 90935 a 91349
-build_mandelkraft_testoraclekit.ps1 : lignes 91351 a 91741
-build_mandelkraft_testorderkit.ps1 : lignes 91743 a 92011
-build_mandelkraft_testprioritykit.ps1 : lignes 92013 a 92403
+build_mandelkraft_testfreezekit.ps1 : lignes 89055 a 89355
+build_mandelkraft_testfuzzkit.ps1 : lignes 89357 a 89743
+build_mandelkraft_testgenkit.ps1 : lignes 89745 a 90115
+build_mandelkraft_testkit.ps1 : lignes 90117 a 90542
+build_mandelkraft_testmapkit.ps1 : lignes 90544 a 90934
+build_mandelkraft_testmatrixkit.ps1 : lignes 90936 a 91350
+build_mandelkraft_testoraclekit.ps1 : lignes 91352 a 91742
+build_mandelkraft_testorderkit.ps1 : lignes 91744 a 92012
+build_mandelkraft_testprioritykit.ps1 : lignes 92014 a 92404
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -89306,6 +89306,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("testfreeze_add", {"test": "flatkit_test", "motif": "flaky", "jours": "7"})
 	k2._sauver()
 	var k3: TestFreeze = TestFreeze.new()
 	if not (k2.entrees.size() > 0):

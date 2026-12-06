@@ -249,6 +249,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("quickaction_add", {"libelle": "Tests", "commande": "/tests"})
 	k2._sauver()
 	var k3: QuickAction = QuickAction.new()
 	if not (k2.entrees.size() > 0):

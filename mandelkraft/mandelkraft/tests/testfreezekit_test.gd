@@ -68,6 +68,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("testfreeze_add", {"test": "flatkit_test", "motif": "flaky", "jours": "7"})
 	k2._sauver()
 	var k3: TestFreeze = TestFreeze.new()
 	if not (k2.entrees.size() > 0):

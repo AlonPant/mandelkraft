@@ -248,6 +248,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("selflimit_check", {"action": "supprimer_savoir"})
 	k2._sauver()
 	var k3: SelfLimit = SelfLimit.new()
 	if not (k2.entrees.size() > 0):
