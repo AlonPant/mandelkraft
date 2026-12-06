@@ -7,4 +7,4 @@ volet=81
 lot=810
 den=9000
 ver=9096
-resume=metier wavellitmark : Vannerons de vanne : marqueur et recherche rapide par empreinte pour la famille wavellit, acteur direct du volet 81
+resume=metier wavellitmark : Wavellites de gisement : marqueur et recherche rapide par empreinte pour la famille wavellit, acteur direct du volet 81

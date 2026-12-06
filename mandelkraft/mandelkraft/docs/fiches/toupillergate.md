@@ -7,4 +7,4 @@ volet=81
 lot=807
 den=9000
 ver=9065
-resume=metier toupillergate : Sorbeeurs de passeur : porte d acces avec erreurs explicites et reprise a la barre pour la famille toupiller, acteur direct du volet 81
+resume=metier toupillergate : Toupilleurs de ligne : porte d acces avec erreurs explicites et reprise a la barre pour la famille toupiller, acteur direct du volet 81

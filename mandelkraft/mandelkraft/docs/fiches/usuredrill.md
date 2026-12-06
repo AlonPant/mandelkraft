@@ -7,4 +7,4 @@ volet=81
 lot=808
 den=9000
 ver=9071
-resume=metier usuredrill : Toupilleurs de ligne : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81
+resume=metier usuredrill : Usures de mesure : exercice complet de bout en bout avec rapport pour la famille usure, acteur direct du volet 81

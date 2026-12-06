@@ -7,4 +7,4 @@ volet=81
 lot=802
 den=9000
 ver=9010
-resume=metier outardegate : Nacares de coquillage : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81
+resume=metier outardegate : Outardes de steppe : porte d acces avec erreurs explicites et reprise a la barre pour la famille outarde, acteur direct du volet 81

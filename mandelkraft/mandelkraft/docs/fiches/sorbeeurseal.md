@@ -7,4 +7,4 @@ volet=81
 lot=806
 den=9000
 ver=9055
-resume=metier sorbeeurseal : Ravelins d avant-pot : registre canonique signe pour la famille sorbeeur, acteur direct du volet 81
+resume=metier sorbeeurseal : Sorbeeurs de passeur : registre canonique signe pour la famille sorbeeur, acteur direct du volet 81

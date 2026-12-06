@@ -7,4 +7,4 @@ volet=81
 lot=802
 den=9000
 ver=9012
-resume=metier outardepick : Nacares de coquillage : echantillonneur selectif pondere pour la famille outarde, acteur direct du volet 81
+resume=metier outardepick : Outardes de steppe : echantillonneur selectif pondere pour la famille outarde, acteur direct du volet 81

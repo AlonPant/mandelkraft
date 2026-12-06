@@ -7,4 +7,4 @@ volet=81
 lot=802
 den=9000
 ver=9014
-resume=metier outardemark : Nacares de coquillage : marqueur et recherche rapide par empreinte pour la famille outarde, acteur direct du volet 81
+resume=metier outardemark : Outardes de steppe : marqueur et recherche rapide par empreinte pour la famille outarde, acteur direct du volet 81

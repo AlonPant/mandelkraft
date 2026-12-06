@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/plan pluriel sur xebeques de barbaresque en tache de fond/xebequeplank.gd" id="1_cible"]
+
+[node name="xebequeplank" type="Node"]
+script = ExtResource("1_cible")

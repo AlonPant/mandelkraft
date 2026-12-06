@@ -7,4 +7,4 @@ volet=81
 lot=806
 den=9000
 ver=9052
-resume=metier sorbeeurledger : Ravelins d avant-pot : etat des evenements horodate pour la famille sorbeeur, acteur direct du volet 81
+resume=metier sorbeeurledger : Sorbeeurs de passeur : etat des evenements horodate pour la famille sorbeeur, acteur direct du volet 81

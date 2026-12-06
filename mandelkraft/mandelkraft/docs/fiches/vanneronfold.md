@@ -7,4 +7,4 @@ volet=81
 lot=809
 den=9000
 ver=9086
-resume=metier vanneronfold : Usures de mesure : pliage de cas identiques avec consommation pour la famille vanneron, acteur direct du volet 81
+resume=metier vanneronfold : Vannerons de vanne : pliage de cas identiques avec consommation pour la famille vanneron, acteur direct du volet 81

@@ -1,0 +1,2 @@
+# pause_tree (pausetreekit) - kit 1534/1600, volet 16 lot 154, socle v7.0. Resume : arbre de pauses
+- ttl, eviction comptee, cles, FNV-1a, export/import ; self_test 6 points, banc 6 test_*

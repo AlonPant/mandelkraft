@@ -7,4 +7,4 @@ volet=81
 lot=804
 den=9000
 ver=9030
-resume=metier quointeaupick : Piments de garde : echantillonneur selectif pondere pour la famille quointeau, acteur direct du volet 81
+resume=metier quointeaupick : Quointeaux de coin : echantillonneur selectif pondere pour la famille quointeau, acteur direct du volet 81

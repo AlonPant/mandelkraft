@@ -1,4 +1,4 @@
-# IA locale moulageplank : metier moulageplank : Lunetiers de traverse : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80
+# IA locale moulageplank : metier moulageplank : Moulages d atelier : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulageplankkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulageplank.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulageplankkit volet 80 lot 800 ver 8990")
-	lignes.append("resume : metier moulageplank : Lunetiers de traverse : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulageplank : Moulages d atelier : cadre de resultats planifies et revus pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulageplank.gd")
 	lignes.append("commande : /moulageplank")
 	return str(String.chr(10)).join(lignes)

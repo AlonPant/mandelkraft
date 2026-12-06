@@ -1,4 +1,4 @@
-# IA locale kermessepick : metier kermessepick : Jaseurs de bosquet : echantillonneur selectif pondere pour la famille kermesse, acteur direct du volet 80
+# IA locale kermessepick : metier kermessepick : Kermesses de porte : echantillonneur selectif pondere pour la famille kermesse, acteur direct du volet 80
 # Script genere par build_mandelkraft_kermessepickkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/kermesse/kermessepick.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit kermessepickkit volet 80 lot 798 ver 8976")
-	lignes.append("resume : metier kermessepick : Jaseurs de bosquet : echantillonneur selectif pondere pour la famille kermesse, acteur direct du volet 80")
+	lignes.append("resume : metier kermessepick : Kermesses de porte : echantillonneur selectif pondere pour la famille kermesse, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/kermesse/kermessepick.gd")
 	lignes.append("commande : /kermessepick")
 	return str(String.chr(10)).join(lignes)

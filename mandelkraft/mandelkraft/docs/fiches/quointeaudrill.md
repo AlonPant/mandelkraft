@@ -7,4 +7,4 @@ volet=81
 lot=804
 den=9000
 ver=9035
-resume=metier quointeaudrill : Piments de garde : exercice complet de bout en bout avec rapport pour la famille quointeau, acteur direct du volet 81
+resume=metier quointeaudrill : Quointeaux de coin : exercice complet de bout en bout avec rapport pour la famille quointeau, acteur direct du volet 81

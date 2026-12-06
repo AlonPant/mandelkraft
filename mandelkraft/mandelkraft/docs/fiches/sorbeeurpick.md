@@ -7,4 +7,4 @@ volet=81
 lot=806
 den=9000
 ver=9058
-resume=metier sorbeeurpick : Ravelins d avant-pot : echantillonneur selectif pondere pour la famille sorbeeur, acteur direct du volet 81
+resume=metier sorbeeurpick : Sorbeeurs de passeur : echantillonneur selectif pondere pour la famille sorbeeur, acteur direct du volet 81

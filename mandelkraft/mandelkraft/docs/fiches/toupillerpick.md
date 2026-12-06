@@ -7,4 +7,4 @@ volet=81
 lot=807
 den=9000
 ver=9067
-resume=metier toupillerpick : Sorbeeurs de passeur : echantillonneur selectif pondere pour la famille toupiller, acteur direct du volet 81
+resume=metier toupillerpick : Toupilleurs de ligne : echantillonneur selectif pondere pour la famille toupiller, acteur direct du volet 81

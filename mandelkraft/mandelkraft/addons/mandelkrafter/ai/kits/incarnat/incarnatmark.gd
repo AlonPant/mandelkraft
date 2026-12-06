@@ -1,4 +1,4 @@
-# IA locale incarnatmark : metier incarnatmark : Hochetons de congelay : marqueur et recherche rapide par empreinte pour la famille incarnat, acteur direct du volet 80
+# IA locale incarnatmark : metier incarnatmark : Incarnats de teinte : marqueur et recherche rapide par empreinte pour la famille incarnat, acteur direct du volet 80
 # Script genere par build_mandelkraft_incarnatmarkkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/incarnat/incarnatmark.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit incarnatmarkkit volet 80 lot 796 ver 8950")
-	lignes.append("resume : metier incarnatmark : Hochetons de congelay : marqueur et recherche rapide par empreinte pour la famille incarnat, acteur direct du volet 80")
+	lignes.append("resume : metier incarnatmark : Incarnats de teinte : marqueur et recherche rapide par empreinte pour la famille incarnat, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/incarnat/incarnatmark.gd")
 	lignes.append("commande : /incarnatmark")
 	return str(String.chr(10)).join(lignes)

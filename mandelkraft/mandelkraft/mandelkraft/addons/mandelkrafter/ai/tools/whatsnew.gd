@@ -1,0 +1,107 @@
+extends RefCounted
+## whatsnew : journal de versions des monolithes (module whatsnewkit).
+## v1.0 : extraction des lignes de changelog " vX.Y : ..." dans les
+## en-tetes des build_*.ps1 ; actions fichier (un monolithe) et dossier
+## (agregation, plafond 200 fichiers, 2000 entrees). ascii pur, typage strict.
+
+const PLAFOND_FICHIERS: int = 200
+const PLAFOND_ENTREES: int = 2000
+
+func _extraire_fichier(chemin: String) -> Array:
+	var entrees: Array = []
+	var brut: String = FileAccess.get_file_as_string(chemin)
+	if brut == "" and not FileAccess.file_exists(chemin):
+		return entrees
+	var nom: String = chemin.get_file()
+	var lignes: PackedStringArray = brut.split("\n")
+	var regex: RegEx = RegEx.new()
+	regex.compile("^#\\s+v(\\d+[._]\\d+)\\s*:\\s*(.+)$")
+	for l_v in lignes:
+		var m: RegExMatch = regex.search(str(l_v))
+		if m != null:
+			entrees.append({"version": str(m.get_string(1)).replace("_", "."), "texte": str(m.get_string(2)).strip_edges(), "fichier": nom})
+			if entrees.size() >= PLAFOND_ENTREES:
+				break
+	return entrees
+
+func run(args: Dictionary) -> Dictionary:
+	var action: String = str(args.get("action", "dossier"))
+	match action:
+		"fichier":
+			var chemin: String = str(args.get("path", args.get("chemin", "")))
+			if chemin == "":
+				return {"ok": false, "error": "argument path manquant"}
+			var entrees: Array = _extraire_fichier(chemin)
+			if entrees.is_empty():
+				return {"ok": false, "error": "aucune entree de changelog dans : " + chemin}
+			var lignes: PackedStringArray = PackedStringArray()
+			for e_v in entrees:
+				var ed: Dictionary = e_v
+				lignes.append("v" + str(ed["version"]) + " : " + str(ed["texte"]))
+			return {"ok": true, "entrees": entrees, "resultat": "\n".join(lignes)}
+		"dossier":
+			var dossier: String = str(args.get("dossier", "res://"))
+			var dir: DirAccess = DirAccess.open(dossier)
+			if dir == null:
+				return {"ok": false, "error": "dossier inaccessible : " + dossier}
+			var tous: Array = []
+			dir.list_dir_begin()
+			var nom: String = dir.get_next()
+			var nb_fichiers: int = 0
+			while nom != "" and nb_fichiers < PLAFOND_FICHIERS:
+				if not dir.current_is_dir() and nom.begins_with("build_") and nom.ends_with(".ps1"):
+					tous.append_array(_extraire_fichier(dossier.path_join(nom)))
+					nb_fichiers += 1
+				nom = dir.get_next()
+			dir.list_dir_end()
+			if tous.is_empty():
+				return {"ok": false, "error": "aucun changelog trouve dans : " + dossier}
+			var par_version: Dictionary = {}
+			for e_v in tous:
+				ed = e_v
+				var v: String = str(ed["version"])
+				if not par_version.has(v):
+					par_version[v] = []
+				(par_version[v] as Array).append(ed)
+			var versions: Array = par_version.keys()
+			versions.sort()
+			versions.reverse()
+			var lignes_v: PackedStringArray = PackedStringArray()
+			for v in versions.slice(0, 30):
+				lignes_v.append("== v" + str(v) + " (" + str((par_version[str(v)] as Array).size()) + " entree(s)) ==")
+				for e_v in par_version[str(v)] as Array:
+					var ed: Dictionary = e_v
+					lignes_v.append("  [" + str(ed["fichier"]) + "] " + str(ed["texte"]))
+			return {"ok": true, "versions": versions, "entrees": tous, "resultat": "\n".join(lignes_v)}
+		_:
+			return {"ok": false, "error": "action inconnue : " + action + " (fichier, dossier)"}
+
+func self_test() -> Dictionary:
+	var echecs: int = 0
+	var notes: PackedStringArray = PackedStringArray()
+	var rep: String = "user://zk_whatsnew"
+	DirAccess.make_dir_recursive_absolute(rep)
+	var contenu: String = "#  build_mandelkraft_test.ps1 - MONOLITHE TEST v1.0\n#  v1.1 : ajout de la fonctionnalite A.\n#  v1.2 : correction de B.\nfunc rien() -> void:\n\treturn\n"
+	var f: FileAccess = FileAccess.open(rep + "/build_mandelkraft_test.ps1", FileAccess.WRITE)
+	f.store_string(contenu)
+	f.close()
+	var r1: Dictionary = run({"action": "fichier", "path": rep + "/build_mandelkraft_test.ps1"})
+	if not bool(r1.get("ok", false)) or (r1.get("entrees", []) as Array).size() != 2:
+		echecs += 1
+		notes.append("fichier : 2 entrees attendues")
+	var r2: Dictionary = run({"action": "dossier", "dossier": rep})
+	if not bool(r2.get("ok", false)) or (r2.get("versions", []) as Array).size() != 2:
+		echecs += 1
+		notes.append("dossier : 2 versions attendues")
+	else:
+		var vs: Array = r2["versions"]
+		if str(vs[0]) != "1.2":
+			echecs += 1
+			notes.append("versions : tri decroissant attendu (1.2 d'abord)")
+	DirAccess.remove_absolute(rep + "/build_mandelkraft_test.ps1")
+	DirAccess.remove_absolute(rep)
+	var e1: Dictionary = run({"action": "fichier", "path": "user://zk_inexistant.ps1"})
+	if bool(e1.get("ok", true)):
+		echecs += 1
+		notes.append("fichier inexistant accepte")
+	return {"ok": echecs == 0, "tests": 3, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(3 - echecs) + "/3 tests reussis"}

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/pliant pluriel sur sapinettes du lac en tache de fond/sapinettefold.gd" id="1_cible"]
+
+[node name="sapinettefold" type="Node"]
+script = ExtResource("1_cible")

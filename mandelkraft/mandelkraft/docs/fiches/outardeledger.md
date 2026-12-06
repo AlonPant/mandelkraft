@@ -7,4 +7,4 @@ volet=81
 lot=802
 den=9000
 ver=9016
-resume=metier outardeledger : Nacares de coquillage : etat des evenements horodate pour la famille outarde, acteur direct du volet 81
+resume=metier outardeledger : Outardes de steppe : etat des evenements horodate pour la famille outarde, acteur direct du volet 81

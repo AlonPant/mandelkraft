@@ -1,4 +1,4 @@
-# IA locale incarnatlog : metier incarnatlog : Hochetons de congelay : journal avec rotation et lecture rejouable pour la famille incarnat, acteur direct du volet 80
+# IA locale incarnatlog : metier incarnatlog : Incarnats de teinte : journal avec rotation et lecture rejouable pour la famille incarnat, acteur direct du volet 80
 # Script genere par build_mandelkraft_incarnatlogkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/incarnat/incarnatlog.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit incarnatlogkit volet 80 lot 796 ver 8957")
-	lignes.append("resume : metier incarnatlog : Hochetons de congelay : journal avec rotation et lecture rejouable pour la famille incarnat, acteur direct du volet 80")
+	lignes.append("resume : metier incarnatlog : Incarnats de teinte : journal avec rotation et lecture rejouable pour la famille incarnat, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/incarnat/incarnatlog.gd")
 	lignes.append("commande : /incarnatlog")
 	return str(String.chr(10)).join(lignes)

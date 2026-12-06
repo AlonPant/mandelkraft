@@ -380,4 +380,3 @@ func self_test() -> Dictionary:
 # Notes de correction v4 : extensions 1 a 6, marqueurs purs sans effet de bord (5)
 # Notes de correction v4 : empreinte deterministe, sans RNG, sans horloge (6)
 # Notes de correction v4 : plafonds const nommes, pas de magic number nu (7)
-

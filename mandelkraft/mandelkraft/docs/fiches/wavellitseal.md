@@ -7,4 +7,4 @@ volet=81
 lot=810
 den=9000
 ver=9091
-resume=metier wavellitseal : Vannerons de vanne : registre canonique signe pour la famille wavellit, acteur direct du volet 81
+resume=metier wavellitseal : Wavellites de gisement : registre canonique signe pour la famille wavellit, acteur direct du volet 81

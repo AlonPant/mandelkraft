@@ -7,4 +7,4 @@ volet=81
 lot=810
 den=9000
 ver=9090
-resume=metier wavellitplank : Vannerons de vanne : cadre de resultats planifies et revus pour la famille wavellit, acteur direct du volet 81
+resume=metier wavellitplank : Wavellites de gisement : cadre de resultats planifies et revus pour la famille wavellit, acteur direct du volet 81

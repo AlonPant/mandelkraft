@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/percage de charnieres de vanne du modele/hingedrill.gd" id="1_cible"]
+
+[node name="hingedrill" type="Node"]
+script = ExtResource("1_cible")

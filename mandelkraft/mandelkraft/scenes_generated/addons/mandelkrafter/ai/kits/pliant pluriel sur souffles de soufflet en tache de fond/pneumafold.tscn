@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/pliant pluriel sur souffles de soufflet en tache de fond/pneumafold.gd" id="1_cible"]
+
+[node name="pneumafold" type="Node"]
+script = ExtResource("1_cible")

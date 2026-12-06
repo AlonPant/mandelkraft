@@ -7,4 +7,4 @@ volet=81
 lot=801
 den=9000
 ver=9000
-resume=metier nacareseal : Moulages d atelier : registre canonique signe pour la famille nacare, acteur direct du volet 81
+resume=metier nacareseal : Nacares de coquillage : registre canonique signe pour la famille nacare, acteur direct du volet 81

@@ -7,4 +7,4 @@ volet=81
 lot=805
 den=9000
 ver=9049
-resume=metier ravelinpick : Quointeaux de coin : echantillonneur selectif pondere pour la famille ravelin, acteur direct du volet 81
+resume=metier ravelinpick : Ravelins d avant-pot : echantillonneur selectif pondere pour la famille ravelin, acteur direct du volet 81

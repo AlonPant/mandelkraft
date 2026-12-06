@@ -7,4 +7,4 @@ volet=81
 lot=802
 den=9000
 ver=9015
-resume=metier outardeguard : Nacares de coquillage : sentinelle a seuils avec reprise mesuree pour la famille outarde, acteur direct du volet 81
+resume=metier outardeguard : Outardes de steppe : sentinelle a seuils avec reprise mesuree pour la famille outarde, acteur direct du volet 81

@@ -1,4 +1,4 @@
-# IA locale kermesselog : metier kermesselog : Jaseurs de bosquet : journal avec rotation et lecture rejouable pour la famille kermesse, acteur direct du volet 80
+# IA locale kermesselog : metier kermesselog : Kermesses de porte : journal avec rotation et lecture rejouable pour la famille kermesse, acteur direct du volet 80
 # Script genere par build_mandelkraft_kermesselogkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/kermesse/kermesselog.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit kermesselogkit volet 80 lot 798 ver 8975")
-	lignes.append("resume : metier kermesselog : Jaseurs de bosquet : journal avec rotation et lecture rejouable pour la famille kermesse, acteur direct du volet 80")
+	lignes.append("resume : metier kermesselog : Kermesses de porte : journal avec rotation et lecture rejouable pour la famille kermesse, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/kermesse/kermesselog.gd")
 	lignes.append("commande : /kermesselog")
 	return str(String.chr(10)).join(lignes)

@@ -7,4 +7,4 @@ volet=81
 lot=809
 den=9000
 ver=9085
-resume=metier vanneronpick : Usures de mesure : echantillonneur selectif pondere pour la famille vanneron, acteur direct du volet 81
+resume=metier vanneronpick : Vannerons de vanne : echantillonneur selectif pondere pour la famille vanneron, acteur direct du volet 81

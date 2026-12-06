@@ -1,4 +1,4 @@
-# IA locale moulageseal : metier moulageseal : Lunetiers de traverse : registre canonique signe pour la famille moulage, acteur direct du volet 80
+# IA locale moulageseal : metier moulageseal : Moulages d atelier : registre canonique signe pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulagesealkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulageseal.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulagesealkit volet 80 lot 800 ver 8991")
-	lignes.append("resume : metier moulageseal : Lunetiers de traverse : registre canonique signe pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulageseal : Moulages d atelier : registre canonique signe pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulageseal.gd")
 	lignes.append("commande : /moulageseal")
 	return str(String.chr(10)).join(lignes)

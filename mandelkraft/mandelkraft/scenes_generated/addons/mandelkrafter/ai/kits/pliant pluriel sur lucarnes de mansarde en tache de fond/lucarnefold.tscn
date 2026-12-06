@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/pliant pluriel sur lucarnes de mansarde en tache de fond/lucarnefold.gd" id="1_cible"]
+
+[node name="lucarnefold" type="Node"]
+script = ExtResource("1_cible")

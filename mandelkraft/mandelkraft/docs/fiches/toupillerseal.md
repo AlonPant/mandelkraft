@@ -7,4 +7,4 @@ volet=81
 lot=807
 den=9000
 ver=9064
-resume=metier toupillerseal : Sorbeeurs de passeur : registre canonique signe pour la famille toupiller, acteur direct du volet 81
+resume=metier toupillerseal : Toupilleurs de ligne : registre canonique signe pour la famille toupiller, acteur direct du volet 81

@@ -7,4 +7,4 @@ volet=81
 lot=803
 den=9000
 ver=9023
-resume=metier pimentmark : Outardes de steppe : marqueur et recherche rapide par empreinte pour la famille piment, acteur direct du volet 81
+resume=metier pimentmark : Piments de garde : marqueur et recherche rapide par empreinte pour la famille piment, acteur direct du volet 81

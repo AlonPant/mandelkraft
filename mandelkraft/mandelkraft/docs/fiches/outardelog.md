@@ -7,4 +7,4 @@ volet=81
 lot=802
 den=9000
 ver=9011
-resume=metier outardelog : Nacares de coquillage : journal avec rotation et lecture rejouable pour la famille outarde, acteur direct du volet 81
+resume=metier outardelog : Outardes de steppe : journal avec rotation et lecture rejouable pour la famille outarde, acteur direct du volet 81

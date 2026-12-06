@@ -7,4 +7,4 @@ volet=81
 lot=806
 den=9000
 ver=9050
-resume=metier sorbeeurmark : Ravelins d avant-pot : marqueur et recherche rapide par empreinte pour la famille sorbeeur, acteur direct du volet 81
+resume=metier sorbeeurmark : Sorbeeurs de passeur : marqueur et recherche rapide par empreinte pour la famille sorbeeur, acteur direct du volet 81

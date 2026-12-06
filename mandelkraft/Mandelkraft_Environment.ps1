@@ -1,9 +1,3 @@
-param(
-    [string]$GodotPath = "",
-    [string]$GodotDownloadUrl = "",
-    [switch]$DownloadGodot,
-    [string]$ProjectDir = ""
-)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $ProjetKit = $PSScriptRoot; if ([string]::IsNullOrEmpty($ProjetKit)) { $ProjetKit = (Get-Location).Path }
@@ -41,14 +35,7 @@ if (-not $GodotTrouve -and $DownloadGodot -and $GodotDownloadUrl -ne "") {
     Write-Host "telechargement de godot depuis l URL explicite..." -ForegroundColor Cyan
     Invoke-WebRequest -Uri $GodotDownloadUrl -OutFile $Zip
     Expand-Archive -Path $Zip -DestinationPath $Dest -Force
-    $Exe = @(Get-ChildItem -LiteralPath $Dest -Recurse -Filter "godot*.exe" -ErrorAction SilentlyContinue | Select-Object -First 1)
-    if ($Exe.Count -gt 0) {
-        $GodotTrouve = $true
-        $GodotPath = $Exe[0].FullName
-        $Rapport += "godot : telecharge et extrait dans $Dest ($($Exe[0].Name))"
-    } else {
-        $Rapport += "godot : telecharge dans $Dest (executable introuvable dans l archive)"
-    }
+    $Rapport += "godot : telecharge dans $Dest"
 }
 if (-not $GodotTrouve) {
     $Rapport += "godot : ABSENT (passez -GodotPath ou -DownloadGodot -GodotDownloadUrl)"

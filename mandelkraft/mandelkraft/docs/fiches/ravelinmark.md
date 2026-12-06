@@ -7,4 +7,4 @@ volet=81
 lot=805
 den=9000
 ver=9041
-resume=metier ravelinmark : Quointeaux de coin : marqueur et recherche rapide par empreinte pour la famille ravelin, acteur direct du volet 81
+resume=metier ravelinmark : Ravelins d avant-pot : marqueur et recherche rapide par empreinte pour la famille ravelin, acteur direct du volet 81

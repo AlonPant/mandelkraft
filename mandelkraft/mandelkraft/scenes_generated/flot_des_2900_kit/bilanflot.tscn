@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://flot_des_2900_kit/bilanflot.gd" id="1_cible"]
+[ext_resource type="Script" path="res://addons/mandelkrafter/scnegen/host_refcounted.gd" id="2_hote"]
+
+[node name="BilanFlot" type="Node"]
+script = ExtResource("2_hote")
+meta/cible = "res://flot_des_2900_kit/bilanflot.gd"

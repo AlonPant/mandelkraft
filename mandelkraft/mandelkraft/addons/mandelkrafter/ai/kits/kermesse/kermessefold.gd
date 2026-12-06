@@ -1,4 +1,4 @@
-# IA locale kermessefold : metier kermessefold : Jaseurs de bosquet : pliage de cas identiques avec consommation pour la famille kermesse, acteur direct du volet 80
+# IA locale kermessefold : metier kermessefold : Kermesses de porte : pliage de cas identiques avec consommation pour la famille kermesse, acteur direct du volet 80
 # Script genere par build_mandelkraft_kermessefoldkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/kermesse/kermessefold.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit kermessefoldkit volet 80 lot 798 ver 8977")
-	lignes.append("resume : metier kermessefold : Jaseurs de bosquet : pliage de cas identiques avec consommation pour la famille kermesse, acteur direct du volet 80")
+	lignes.append("resume : metier kermessefold : Kermesses de porte : pliage de cas identiques avec consommation pour la famille kermesse, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/kermesse/kermessefold.gd")
 	lignes.append("commande : /kermessefold")
 	return str(String.chr(10)).join(lignes)

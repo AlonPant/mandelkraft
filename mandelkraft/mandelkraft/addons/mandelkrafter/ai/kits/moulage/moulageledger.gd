@@ -1,4 +1,4 @@
-# IA locale moulageledger : metier moulageledger : Lunetiers de traverse : etat des evenements horodate pour la famille moulage, acteur direct du volet 80
+# IA locale moulageledger : metier moulageledger : Moulages d atelier : etat des evenements horodate pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulageledgerkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulageledger.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulageledgerkit volet 80 lot 800 ver 8998")
-	lignes.append("resume : metier moulageledger : Lunetiers de traverse : etat des evenements horodate pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulageledger : Moulages d atelier : etat des evenements horodate pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulageledger.gd")
 	lignes.append("commande : /moulageledger")
 	return str(String.chr(10)).join(lignes)

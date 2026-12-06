@@ -1,4 +1,4 @@
-# IA locale incarnatseal : metier incarnatseal : Hochetons de congelay : registre canonique signe pour la famille incarnat, acteur direct du volet 80
+# IA locale incarnatseal : metier incarnatseal : Incarnats de teinte : registre canonique signe pour la famille incarnat, acteur direct du volet 80
 # Script genere par build_mandelkraft_incarnatsealkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/incarnat/incarnatseal.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit incarnatsealkit volet 80 lot 796 ver 8955")
-	lignes.append("resume : metier incarnatseal : Hochetons de congelay : registre canonique signe pour la famille incarnat, acteur direct du volet 80")
+	lignes.append("resume : metier incarnatseal : Incarnats de teinte : registre canonique signe pour la famille incarnat, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/incarnat/incarnatseal.gd")
 	lignes.append("commande : /incarnatseal")
 	return str(String.chr(10)).join(lignes)

@@ -1,0 +1,2 @@
+# DebtBurn (debtburnkit) - kit 1598/1600, volet 16 lot 160, socle v7.0. Resume : reduction de la dette technique : plans, quot
+- ttl, eviction comptee, cles, FNV-1a, export/import ; self_test 6 points, banc 6 test_*

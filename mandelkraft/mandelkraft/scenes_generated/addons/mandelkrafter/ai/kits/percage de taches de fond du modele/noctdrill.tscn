@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/percage de taches de fond du modele/noctdrill.gd" id="1_cible"]
+
+[node name="noctdrill" type="Node"]
+script = ExtResource("1_cible")

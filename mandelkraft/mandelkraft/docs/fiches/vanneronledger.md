@@ -7,4 +7,4 @@ volet=81
 lot=809
 den=9000
 ver=9089
-resume=metier vanneronledger : Usures de mesure : etat des evenements horodate pour la famille vanneron, acteur direct du volet 81
+resume=metier vanneronledger : Vannerons de vanne : etat des evenements horodate pour la famille vanneron, acteur direct du volet 81

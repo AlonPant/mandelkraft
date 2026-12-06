@@ -7,4 +7,4 @@ volet=81
 lot=802
 den=9000
 ver=9017
-resume=metier outardedrill : Nacares de coquillage : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81
+resume=metier outardedrill : Outardes de steppe : exercice complet de bout en bout avec rapport pour la famille outarde, acteur direct du volet 81

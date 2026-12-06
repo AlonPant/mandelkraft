@@ -1,4 +1,4 @@
-# IA locale jaseurplank : metier jaseurplank : Incarnats de teinte : cadre de resultats planifies et revus pour la famille jaseur, acteur direct du volet 80
+# IA locale jaseurplank : metier jaseurplank : Jaseurs de bosquet : cadre de resultats planifies et revus pour la famille jaseur, acteur direct du volet 80
 # Script genere par build_mandelkraft_jaseurplankkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/jaseur/jaseurplank.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit jaseurplankkit volet 80 lot 797 ver 8963")
-	lignes.append("resume : metier jaseurplank : Incarnats de teinte : cadre de resultats planifies et revus pour la famille jaseur, acteur direct du volet 80")
+	lignes.append("resume : metier jaseurplank : Jaseurs de bosquet : cadre de resultats planifies et revus pour la famille jaseur, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/jaseur/jaseurplank.gd")
 	lignes.append("commande : /jaseurplank")
 	return str(String.chr(10)).join(lignes)

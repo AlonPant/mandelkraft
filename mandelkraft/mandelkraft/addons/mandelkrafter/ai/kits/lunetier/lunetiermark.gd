@@ -1,4 +1,4 @@
-# IA locale lunetiermark : metier lunetiermark : Kermesses de porte : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80
+# IA locale lunetiermark : metier lunetiermark : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80
 # Script genere par build_mandelkraft_lunetiermarkkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/lunetier/lunetiermark.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit lunetiermarkkit volet 80 lot 799 ver 8987")
-	lignes.append("resume : metier lunetiermark : Kermesses de porte : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80")
+	lignes.append("resume : metier lunetiermark : Lunetiers de traverse : marqueur et recherche rapide par empreinte pour la famille lunetier, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/lunetier/lunetiermark.gd")
 	lignes.append("commande : /lunetiermark")
 	return str(String.chr(10)).join(lignes)

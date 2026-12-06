@@ -1,4 +1,4 @@
-# IA locale moulagefold : metier moulagefold : Lunetiers de traverse : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80
+# IA locale moulagefold : metier moulagefold : Moulages d atelier : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulagefoldkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulagefold.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulagefoldkit volet 80 lot 800 ver 8995")
-	lignes.append("resume : metier moulagefold : Lunetiers de traverse : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulagefold : Moulages d atelier : pliage de cas identiques avec consommation pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulagefold.gd")
 	lignes.append("commande : /moulagefold")
 	return str(String.chr(10)).join(lignes)

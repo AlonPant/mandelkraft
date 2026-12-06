@@ -1,4 +1,4 @@
-# IA locale lunetierplank : metier lunetierplank : Kermesses de porte : cadre de resultats planifies et revus pour la famille lunetier, acteur direct du volet 80
+# IA locale lunetierplank : metier lunetierplank : Lunetiers de traverse : cadre de resultats planifies et revus pour la famille lunetier, acteur direct du volet 80
 # Script genere par build_mandelkraft_lunetierplankkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/lunetier/lunetierplank.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit lunetierplankkit volet 80 lot 799 ver 8981")
-	lignes.append("resume : metier lunetierplank : Kermesses de porte : cadre de resultats planifies et revus pour la famille lunetier, acteur direct du volet 80")
+	lignes.append("resume : metier lunetierplank : Lunetiers de traverse : cadre de resultats planifies et revus pour la famille lunetier, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/lunetier/lunetierplank.gd")
 	lignes.append("commande : /lunetierplank")
 	return str(String.chr(10)).join(lignes)

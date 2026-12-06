@@ -7,4 +7,4 @@ volet=81
 lot=801
 den=9000
 ver=9007
-resume=metier nacareledger : Moulages d atelier : etat des evenements horodate pour la famille nacare, acteur direct du volet 81
+resume=metier nacareledger : Nacares de coquillage : etat des evenements horodate pour la famille nacare, acteur direct du volet 81

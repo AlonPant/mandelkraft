@@ -7,4 +7,4 @@ volet=81
 lot=807
 den=9000
 ver=9061
-resume=metier toupillerledger : Sorbeeurs de passeur : etat des evenements horodate pour la famille toupiller, acteur direct du volet 81
+resume=metier toupillerledger : Toupilleurs de ligne : etat des evenements horodate pour la famille toupiller, acteur direct du volet 81

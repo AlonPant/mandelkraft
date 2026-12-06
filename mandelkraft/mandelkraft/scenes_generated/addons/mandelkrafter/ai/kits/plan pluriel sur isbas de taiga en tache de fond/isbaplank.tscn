@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/plan pluriel sur isbas de taiga en tache de fond/isbaplank.gd" id="1_cible"]
+
+[node name="isbaplank" type="Node"]
+script = ExtResource("1_cible")

@@ -7,4 +7,4 @@ volet=81
 lot=803
 den=9000
 ver=9021
-resume=metier pimentpick : Outardes de steppe : echantillonneur selectif pondere pour la famille piment, acteur direct du volet 81
+resume=metier pimentpick : Piments de garde : echantillonneur selectif pondere pour la famille piment, acteur direct du volet 81

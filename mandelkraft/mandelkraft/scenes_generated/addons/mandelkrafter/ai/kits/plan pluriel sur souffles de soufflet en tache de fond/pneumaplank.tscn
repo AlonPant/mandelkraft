@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/plan pluriel sur souffles de soufflet en tache de fond/pneumaplank.gd" id="1_cible"]
+
+[node name="pneumaplank" type="Node"]
+script = ExtResource("1_cible")

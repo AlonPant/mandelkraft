@@ -1,4 +1,4 @@
-# IA locale jaseurlog : metier jaseurlog : Incarnats de teinte : journal avec rotation et lecture rejouable pour la famille jaseur, acteur direct du volet 80
+# IA locale jaseurlog : metier jaseurlog : Jaseurs de bosquet : journal avec rotation et lecture rejouable pour la famille jaseur, acteur direct du volet 80
 # Script genere par build_mandelkraft_jaseurlogkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/jaseur/jaseurlog.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit jaseurlogkit volet 80 lot 797 ver 8966")
-	lignes.append("resume : metier jaseurlog : Incarnats de teinte : journal avec rotation et lecture rejouable pour la famille jaseur, acteur direct du volet 80")
+	lignes.append("resume : metier jaseurlog : Jaseurs de bosquet : journal avec rotation et lecture rejouable pour la famille jaseur, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/jaseur/jaseurlog.gd")
 	lignes.append("commande : /jaseurlog")
 	return str(String.chr(10)).join(lignes)

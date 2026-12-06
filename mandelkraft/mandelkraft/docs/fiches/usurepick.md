@@ -7,4 +7,4 @@ volet=81
 lot=808
 den=9000
 ver=9076
-resume=metier usurepick : Toupilleurs de ligne : echantillonneur selectif pondere pour la famille usure, acteur direct du volet 81
+resume=metier usurepick : Usures de mesure : echantillonneur selectif pondere pour la famille usure, acteur direct du volet 81

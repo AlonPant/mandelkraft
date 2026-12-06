@@ -7,4 +7,4 @@ volet=81
 lot=804
 den=9000
 ver=9032
-resume=metier quointeaumark : Piments de garde : marqueur et recherche rapide par empreinte pour la famille quointeau, acteur direct du volet 81
+resume=metier quointeaumark : Quointeaux de coin : marqueur et recherche rapide par empreinte pour la famille quointeau, acteur direct du volet 81

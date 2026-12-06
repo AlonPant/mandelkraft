@@ -7,4 +7,4 @@ volet=81
 lot=804
 den=9000
 ver=9033
-resume=metier quointeauguard : Piments de garde : sentinelle a seuils avec reprise mesuree pour la famille quointeau, acteur direct du volet 81
+resume=metier quointeauguard : Quointeaux de coin : sentinelle a seuils avec reprise mesuree pour la famille quointeau, acteur direct du volet 81

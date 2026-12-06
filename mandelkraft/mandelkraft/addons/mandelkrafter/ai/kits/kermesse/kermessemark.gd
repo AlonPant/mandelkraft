@@ -1,4 +1,4 @@
-# IA locale kermessemark : metier kermessemark : Jaseurs de bosquet : marqueur et recherche rapide par empreinte pour la famille kermesse, acteur direct du volet 80
+# IA locale kermessemark : metier kermessemark : Kermesses de porte : marqueur et recherche rapide par empreinte pour la famille kermesse, acteur direct du volet 80
 # Script genere par build_mandelkraft_kermessemarkkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/kermesse/kermessemark.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit kermessemarkkit volet 80 lot 798 ver 8978")
-	lignes.append("resume : metier kermessemark : Jaseurs de bosquet : marqueur et recherche rapide par empreinte pour la famille kermesse, acteur direct du volet 80")
+	lignes.append("resume : metier kermessemark : Kermesses de porte : marqueur et recherche rapide par empreinte pour la famille kermesse, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/kermesse/kermessemark.gd")
 	lignes.append("commande : /kermessemark")
 	return str(String.chr(10)).join(lignes)

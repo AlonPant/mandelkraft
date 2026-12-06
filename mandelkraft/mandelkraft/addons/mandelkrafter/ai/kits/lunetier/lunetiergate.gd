@@ -1,4 +1,4 @@
-# IA locale lunetiergate : metier lunetiergate : Kermesses de porte : porte d acces avec erreurs explicites et reprise a la barre pour la famille lunetier, acteur direct du volet 80
+# IA locale lunetiergate : metier lunetiergate : Lunetiers de traverse : porte d acces avec erreurs explicites et reprise a la barre pour la famille lunetier, acteur direct du volet 80
 # Script genere par build_mandelkraft_lunetiergatekit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/lunetier/lunetiergate.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit lunetiergatekit volet 80 lot 799 ver 8983")
-	lignes.append("resume : metier lunetiergate : Kermesses de porte : porte d acces avec erreurs explicites et reprise a la barre pour la famille lunetier, acteur direct du volet 80")
+	lignes.append("resume : metier lunetiergate : Lunetiers de traverse : porte d acces avec erreurs explicites et reprise a la barre pour la famille lunetier, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/lunetier/lunetiergate.gd")
 	lignes.append("commande : /lunetiergate")
 	return str(String.chr(10)).join(lignes)

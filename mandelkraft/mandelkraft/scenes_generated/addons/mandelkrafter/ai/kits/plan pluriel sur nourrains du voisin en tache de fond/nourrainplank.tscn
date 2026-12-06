@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/plan pluriel sur nourrains du voisin en tache de fond/nourrainplank.gd" id="1_cible"]
+
+[node name="nourrainplank" type="Node"]
+script = ExtResource("1_cible")

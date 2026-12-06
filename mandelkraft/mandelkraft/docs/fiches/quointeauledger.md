@@ -7,4 +7,4 @@ volet=81
 lot=804
 den=9000
 ver=9034
-resume=metier quointeauledger : Piments de garde : etat des evenements horodate pour la famille quointeau, acteur direct du volet 81
+resume=metier quointeauledger : Quointeaux de coin : etat des evenements horodate pour la famille quointeau, acteur direct du volet 81

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/chaloupe/chaloupefold.gd" id="1_cible"]
+
+[node name="chaloupefold" type="Node"]
+script = ExtResource("1_cible")

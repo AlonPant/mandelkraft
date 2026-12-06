@@ -7,4 +7,4 @@ volet=81
 lot=801
 den=9000
 ver=9008
-resume=metier nacaredrill : Moulages d atelier : exercice complet de bout en bout avec rapport pour la famille nacare, acteur direct du volet 81
+resume=metier nacaredrill : Nacares de coquillage : exercice complet de bout en bout avec rapport pour la famille nacare, acteur direct du volet 81

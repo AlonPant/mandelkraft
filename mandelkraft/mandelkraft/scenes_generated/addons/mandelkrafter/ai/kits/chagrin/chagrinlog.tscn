@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/chagrin/chagrinlog.gd" id="1_cible"]
+
+[node name="chagrinlog" type="Node"]
+script = ExtResource("1_cible")

@@ -7,4 +7,4 @@ volet=81
 lot=810
 den=9000
 ver=9095
-resume=metier wavellitfold : Vannerons de vanne : pliage de cas identiques avec consommation pour la famille wavellit, acteur direct du volet 81
+resume=metier wavellitfold : Wavellites de gisement : pliage de cas identiques avec consommation pour la famille wavellit, acteur direct du volet 81

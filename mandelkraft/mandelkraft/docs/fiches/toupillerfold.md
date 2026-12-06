@@ -7,4 +7,4 @@ volet=81
 lot=807
 den=9000
 ver=9068
-resume=metier toupillerfold : Sorbeeurs de passeur : pliage de cas identiques avec consommation pour la famille toupiller, acteur direct du volet 81
+resume=metier toupillerfold : Toupilleurs de ligne : pliage de cas identiques avec consommation pour la famille toupiller, acteur direct du volet 81

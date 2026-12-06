@@ -1,4 +1,4 @@
-# IA locale lunetierdrill : metier lunetierdrill : Kermesses de porte : exercice complet de bout en bout avec rapport pour la famille lunetier, acteur direct du volet 80
+# IA locale lunetierdrill : metier lunetierdrill : Lunetiers de traverse : exercice complet de bout en bout avec rapport pour la famille lunetier, acteur direct du volet 80
 # Script genere par build_mandelkraft_lunetierdrillkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/lunetier/lunetierdrill.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit lunetierdrillkit volet 80 lot 799 ver 8980")
-	lignes.append("resume : metier lunetierdrill : Kermesses de porte : exercice complet de bout en bout avec rapport pour la famille lunetier, acteur direct du volet 80")
+	lignes.append("resume : metier lunetierdrill : Lunetiers de traverse : exercice complet de bout en bout avec rapport pour la famille lunetier, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/lunetier/lunetierdrill.gd")
 	lignes.append("commande : /lunetierdrill")
 	return str(String.chr(10)).join(lignes)

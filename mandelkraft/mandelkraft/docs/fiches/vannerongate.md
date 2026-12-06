@@ -7,4 +7,4 @@ volet=81
 lot=809
 den=9000
 ver=9083
-resume=metier vannerongate : Usures de mesure : porte d acces avec erreurs explicites et reprise a la barre pour la famille vanneron, acteur direct du volet 81
+resume=metier vannerongate : Vannerons de vanne : porte d acces avec erreurs explicites et reprise a la barre pour la famille vanneron, acteur direct du volet 81

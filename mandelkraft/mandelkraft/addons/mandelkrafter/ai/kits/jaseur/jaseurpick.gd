@@ -1,4 +1,4 @@
-# IA locale jaseurpick : metier jaseurpick : Incarnats de teinte : echantillonneur selectif pondere pour la famille jaseur, acteur direct du volet 80
+# IA locale jaseurpick : metier jaseurpick : Jaseurs de bosquet : echantillonneur selectif pondere pour la famille jaseur, acteur direct du volet 80
 # Script genere par build_mandelkraft_jaseurpickkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/jaseur/jaseurpick.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit jaseurpickkit volet 80 lot 797 ver 8967")
-	lignes.append("resume : metier jaseurpick : Incarnats de teinte : echantillonneur selectif pondere pour la famille jaseur, acteur direct du volet 80")
+	lignes.append("resume : metier jaseurpick : Jaseurs de bosquet : echantillonneur selectif pondere pour la famille jaseur, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/jaseur/jaseurpick.gd")
 	lignes.append("commande : /jaseurpick")
 	return str(String.chr(10)).join(lignes)

@@ -115,16 +115,9 @@ if ($EnableOllama) {
 }
 
 # 4. lancement detache de godot
-$GodotLance = $false
-$GodotCmd = Get-Command $GodotPath -CommandType Application -ErrorAction SilentlyContinue
-if ($GodotCmd -ne $null) {
-    $GodotLance = Invoke-SafeGodotOperation -Operation {
-        Start-Process -FilePath $GodotCmd.Source -ArgumentList "--path", $ProjectDir
-        return $true
-    }
-} else {
-    Write-Host "[ORCH] godot introuvable ($GodotPath) : lancement ignore." -ForegroundColor Red
-    Write-OrchLog "godot introuvable ($GodotPath) : lancement ignore"
+$GodotLance = Invoke-SafeGodotOperation -Operation {
+    Start-Process -FilePath $GodotPath -ArgumentList "--path", $ProjectDir
+    return $true
 }
 if ($GodotLance) {
     Write-Host "[ORCH] godot lance (detache) sur $ProjectDir" -ForegroundColor Cyan
@@ -154,9 +147,6 @@ while ((Get-Date) -lt $Fin) {
         $Manques++
         Write-Host "[ORCH] pont muet ($Manques/3)..." -ForegroundColor Yellow
         if ($Manques -ge 3 -and (Test-Path -LiteralPath $BridgePath)) {
-            if ($BridgeProc -ne $null -and -not $BridgeProc.HasExited) {
-                try { $BridgeProc.Kill() } catch { }
-            }
             Write-Host "[ORCH] relance du pont." -ForegroundColor Yellow
             $BridgeArgs2 = @("-NoProfile", "-ExecutionPolicy", "Bypass", "-File", $BridgePath, "-Port", $BridgePort)
             $BridgeProc = Start-Process -FilePath "powershell" -ArgumentList $BridgeArgs2 -PassThru -WindowStyle Hidden

@@ -1,4 +1,4 @@
-# IA locale jaseurgate : metier jaseurgate : Incarnats de teinte : porte d acces avec erreurs explicites et reprise a la barre pour la famille jaseur, acteur direct du volet 80
+# IA locale jaseurgate : metier jaseurgate : Jaseurs de bosquet : porte d acces avec erreurs explicites et reprise a la barre pour la famille jaseur, acteur direct du volet 80
 # Script genere par build_mandelkraft_jaseurgatekit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/jaseur/jaseurgate.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit jaseurgatekit volet 80 lot 797 ver 8965")
-	lignes.append("resume : metier jaseurgate : Incarnats de teinte : porte d acces avec erreurs explicites et reprise a la barre pour la famille jaseur, acteur direct du volet 80")
+	lignes.append("resume : metier jaseurgate : Jaseurs de bosquet : porte d acces avec erreurs explicites et reprise a la barre pour la famille jaseur, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/jaseur/jaseurgate.gd")
 	lignes.append("commande : /jaseurgate")
 	return str(String.chr(10)).join(lignes)

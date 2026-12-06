@@ -7,4 +7,4 @@ volet=81
 lot=810
 den=9000
 ver=9098
-resume=metier wavellitledger : Vannerons de vanne : etat des evenements horodate pour la famille wavellit, acteur direct du volet 81
+resume=metier wavellitledger : Wavellites de gisement : etat des evenements horodate pour la famille wavellit, acteur direct du volet 81

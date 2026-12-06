@@ -1,4 +1,4 @@
-# IA locale moulagepick : metier moulagepick : Lunetiers de traverse : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80
+# IA locale moulagepick : metier moulagepick : Moulages d atelier : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulagepickkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulagepick.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulagepickkit volet 80 lot 800 ver 8994")
-	lignes.append("resume : metier moulagepick : Lunetiers de traverse : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulagepick : Moulages d atelier : echantillonneur selectif pondere pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulagepick.gd")
 	lignes.append("commande : /moulagepick")
 	return str(String.chr(10)).join(lignes)

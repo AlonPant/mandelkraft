@@ -1,4 +1,4 @@
-# IA locale incarnatdrill : metier incarnatdrill : Hochetons de congelay : exercice complet de bout en bout avec rapport pour la famille incarnat, acteur direct du volet 80
+# IA locale incarnatdrill : metier incarnatdrill : Incarnats de teinte : exercice complet de bout en bout avec rapport pour la famille incarnat, acteur direct du volet 80
 # Script genere par build_mandelkraft_incarnatdrillkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/incarnat/incarnatdrill.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit incarnatdrillkit volet 80 lot 796 ver 8953")
-	lignes.append("resume : metier incarnatdrill : Hochetons de congelay : exercice complet de bout en bout avec rapport pour la famille incarnat, acteur direct du volet 80")
+	lignes.append("resume : metier incarnatdrill : Incarnats de teinte : exercice complet de bout en bout avec rapport pour la famille incarnat, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/incarnat/incarnatdrill.gd")
 	lignes.append("commande : /incarnatdrill")
 	return str(String.chr(10)).join(lignes)

@@ -1,4 +1,4 @@
-# IA locale moulagegate : metier moulagegate : Lunetiers de traverse : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80
+# IA locale moulagegate : metier moulagegate : Moulages d atelier : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulagegatekit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulagegate.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulagegatekit volet 80 lot 800 ver 8992")
-	lignes.append("resume : metier moulagegate : Lunetiers de traverse : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulagegate : Moulages d atelier : porte d acces avec erreurs explicites et reprise a la barre pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulagegate.gd")
 	lignes.append("commande : /moulagegate")
 	return str(String.chr(10)).join(lignes)

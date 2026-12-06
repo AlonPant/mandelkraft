@@ -1,4 +1,4 @@
-# IA locale jaseurguard : metier jaseurguard : Incarnats de teinte : sentinelle a seuils avec reprise mesuree pour la famille jaseur, acteur direct du volet 80
+# IA locale jaseurguard : metier jaseurguard : Jaseurs de bosquet : sentinelle a seuils avec reprise mesuree pour la famille jaseur, acteur direct du volet 80
 # Script genere par build_mandelkraft_jaseurguardkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/jaseur/jaseurguard.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit jaseurguardkit volet 80 lot 797 ver 8960")
-	lignes.append("resume : metier jaseurguard : Incarnats de teinte : sentinelle a seuils avec reprise mesuree pour la famille jaseur, acteur direct du volet 80")
+	lignes.append("resume : metier jaseurguard : Jaseurs de bosquet : sentinelle a seuils avec reprise mesuree pour la famille jaseur, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/jaseur/jaseurguard.gd")
 	lignes.append("commande : /jaseurguard")
 	return str(String.chr(10)).join(lignes)

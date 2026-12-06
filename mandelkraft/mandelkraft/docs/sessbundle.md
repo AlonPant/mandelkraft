@@ -1,0 +1,2 @@
+# SessBundle (sessbundlekit) - kit 2668/2700, volet 27 lot 267, socle v7.0. Resume : fagots de sessions : brins, liens, bottes
+- ttl, eviction comptee, cles, FNV-1a, export/import ; self_test 6 points, banc 6 test_*

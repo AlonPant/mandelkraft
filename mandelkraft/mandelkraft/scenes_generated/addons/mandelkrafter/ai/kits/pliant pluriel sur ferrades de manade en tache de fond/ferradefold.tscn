@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/mandelkrafter/ai/kits/pliant pluriel sur ferrades de manade en tache de fond/ferradefold.gd" id="1_cible"]
+
+[node name="ferradefold" type="Node"]
+script = ExtResource("1_cible")

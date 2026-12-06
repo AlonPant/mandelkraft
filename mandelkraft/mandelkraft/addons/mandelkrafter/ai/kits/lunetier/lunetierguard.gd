@@ -1,4 +1,4 @@
-# IA locale lunetierguard : metier lunetierguard : Kermesses de porte : sentinelle a seuils avec reprise mesuree pour la famille lunetier, acteur direct du volet 80
+# IA locale lunetierguard : metier lunetierguard : Lunetiers de traverse : sentinelle a seuils avec reprise mesuree pour la famille lunetier, acteur direct du volet 80
 # Script genere par build_mandelkraft_lunetierguardkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/lunetier/lunetierguard.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit lunetierguardkit volet 80 lot 799 ver 8988")
-	lignes.append("resume : metier lunetierguard : Kermesses de porte : sentinelle a seuils avec reprise mesuree pour la famille lunetier, acteur direct du volet 80")
+	lignes.append("resume : metier lunetierguard : Lunetiers de traverse : sentinelle a seuils avec reprise mesuree pour la famille lunetier, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/lunetier/lunetierguard.gd")
 	lignes.append("commande : /lunetierguard")
 	return str(String.chr(10)).join(lignes)

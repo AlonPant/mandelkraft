@@ -7,4 +7,4 @@ volet=81
 lot=808
 den=9000
 ver=9072
-resume=metier usureplank : Toupilleurs de ligne : cadre de resultats planifies et revus pour la famille usure, acteur direct du volet 81
+resume=metier usureplank : Usures de mesure : cadre de resultats planifies et revus pour la famille usure, acteur direct du volet 81

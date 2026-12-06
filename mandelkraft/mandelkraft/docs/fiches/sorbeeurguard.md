@@ -7,4 +7,4 @@ volet=81
 lot=806
 den=9000
 ver=9051
-resume=metier sorbeeurguard : Ravelins d avant-pot : sentinelle a seuils avec reprise mesuree pour la famille sorbeeur, acteur direct du volet 81
+resume=metier sorbeeurguard : Sorbeeurs de passeur : sentinelle a seuils avec reprise mesuree pour la famille sorbeeur, acteur direct du volet 81

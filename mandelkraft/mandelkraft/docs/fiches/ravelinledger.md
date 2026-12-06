@@ -7,4 +7,4 @@ volet=81
 lot=805
 den=9000
 ver=9043
-resume=metier ravelinledger : Quointeaux de coin : etat des evenements horodate pour la famille ravelin, acteur direct du volet 81
+resume=metier ravelinledger : Ravelins d avant-pot : etat des evenements horodate pour la famille ravelin, acteur direct du volet 81

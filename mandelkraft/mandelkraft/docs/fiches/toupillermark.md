@@ -7,4 +7,4 @@ volet=81
 lot=807
 den=9000
 ver=9069
-resume=metier toupillermark : Sorbeeurs de passeur : marqueur et recherche rapide par empreinte pour la famille toupiller, acteur direct du volet 81
+resume=metier toupillermark : Toupilleurs de ligne : marqueur et recherche rapide par empreinte pour la famille toupiller, acteur direct du volet 81

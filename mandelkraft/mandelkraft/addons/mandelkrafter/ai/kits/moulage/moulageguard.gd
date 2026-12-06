@@ -1,4 +1,4 @@
-# IA locale moulageguard : metier moulageguard : Lunetiers de traverse : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80
+# IA locale moulageguard : metier moulageguard : Moulages d atelier : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80
 # Script genere par build_mandelkraft_moulageguardkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/moulage/moulageguard.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit moulageguardkit volet 80 lot 800 ver 8997")
-	lignes.append("resume : metier moulageguard : Lunetiers de traverse : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80")
+	lignes.append("resume : metier moulageguard : Moulages d atelier : sentinelle a seuils avec reprise mesuree pour la famille moulage, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/moulage/moulageguard.gd")
 	lignes.append("commande : /moulageguard")
 	return str(String.chr(10)).join(lignes)

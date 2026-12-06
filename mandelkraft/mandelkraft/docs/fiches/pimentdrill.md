@@ -7,4 +7,4 @@ volet=81
 lot=803
 den=9000
 ver=9026
-resume=metier pimentdrill : Outardes de steppe : exercice complet de bout en bout avec rapport pour la famille piment, acteur direct du volet 81
+resume=metier pimentdrill : Piments de garde : exercice complet de bout en bout avec rapport pour la famille piment, acteur direct du volet 81

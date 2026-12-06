@@ -7,4 +7,4 @@ volet=81
 lot=808
 den=9000
 ver=9074
-resume=metier usuregate : Toupilleurs de ligne : porte d acces avec erreurs explicites et reprise a la barre pour la famille usure, acteur direct du volet 81
+resume=metier usuregate : Usures de mesure : porte d acces avec erreurs explicites et reprise a la barre pour la famille usure, acteur direct du volet 81

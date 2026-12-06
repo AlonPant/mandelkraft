@@ -1,4 +1,4 @@
-# IA locale jaseurdrill : metier jaseurdrill : Incarnats de teinte : exercice complet de bout en bout avec rapport pour la famille jaseur, acteur direct du volet 80
+# IA locale jaseurdrill : metier jaseurdrill : Jaseurs de bosquet : exercice complet de bout en bout avec rapport pour la famille jaseur, acteur direct du volet 80
 # Script genere par build_mandelkraft_jaseurdrillkit.ps1 (r2 8000) : addons/mandelkrafter/ai/kits/jaseur/jaseurdrill.gd
 # Conventions : run(args) -> Dictionary, ascii pur, tabs, typage strict, etat et journal bornes
 extends Node
@@ -106,7 +106,7 @@ func calibrage(probes: Dictionary) -> Dictionary:
 func detail_rapport() -> String:
 	var lignes: Array = []
 	lignes.append("kit jaseurdrillkit volet 80 lot 797 ver 8962")
-	lignes.append("resume : metier jaseurdrill : Incarnats de teinte : exercice complet de bout en bout avec rapport pour la famille jaseur, acteur direct du volet 80")
+	lignes.append("resume : metier jaseurdrill : Jaseurs de bosquet : exercice complet de bout en bout avec rapport pour la famille jaseur, acteur direct du volet 80")
 	lignes.append("chemin : addons/mandelkrafter/ai/kits/jaseur/jaseurdrill.gd")
 	lignes.append("commande : /jaseurdrill")
 	return str(String.chr(10)).join(lignes)
