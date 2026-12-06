@@ -100,7 +100,7 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 |----------|------------------|-------------|------|
 | reseau (ac2ac3) | M3 - validation client/serveur reel | #70 (fusionnee) | netkit v6.55 livre, M3 a demarrer |
 | volets (70a9f1) | M2 - volet 305 | #74 (fusionnee) | 20 502 kits livres |
-| correcteur (2c08aa) | M1 - banc au vert | #75 (fusionnee) | a demarrer sur l'audit PR 69 |
+| correcteur (2c08aa) | M1 - banc au vert | #85 (en revue) | index global remis au vert (13660 plages), lot 1 gabarit v18b (92 kits : refus non journalise) en cours |
 | socle (76a187)  | M4 - 0 erreur import | #61 (fusionnee) | a reprendre apres M1 partiel |
 | CI (cffac0)     | M5 - integrite | #69 (fusionnee) | banc v2.2 en place |
 | packaging (a ouvrir) | M6 - export + doc | - | libre |
