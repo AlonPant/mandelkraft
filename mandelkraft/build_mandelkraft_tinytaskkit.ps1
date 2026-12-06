@@ -271,6 +271,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("tinytask_run", {"texte": "ce fichier est bon", "tache": "verdict"})
 	k2._sauver()
 	var k3: TinyTask = TinyTask.new()
 	if not (k2.entrees.size() > 0):

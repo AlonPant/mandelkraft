@@ -261,6 +261,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("sessionseal_seal", {"fichiers": "a.gd,b.gd"})
 	k2._sauver()
 	var k3: SessionSeal = SessionSeal.new()
 	if not (k2.config.has("sceau")):

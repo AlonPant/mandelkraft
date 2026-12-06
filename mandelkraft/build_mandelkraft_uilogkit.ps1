@@ -249,6 +249,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("uilog_read", {})
 	k2._sauver()
 	var k3: UiLog = UiLog.new()
 	if not (k2.entrees.size() > 0):

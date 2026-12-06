@@ -68,6 +68,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("placeholder_set", {"panneau": "resultats", "message": "aucun resultat"})
 	k2._sauver()
 	var k3: Placeholder = Placeholder.new()
 	if not (k2.config.has("placeholders")):

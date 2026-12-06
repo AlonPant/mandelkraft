@@ -258,6 +258,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("procwall_set", {"executable": "ollama.exe"})
 	k2._sauver()
 	var k3: ProcWall = ProcWall.new()
 	if not (k2.config.has("executables")):

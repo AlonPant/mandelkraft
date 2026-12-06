@@ -191,13 +191,13 @@ build_mandelkraft_rametteplankkit.ps1 : lignes 87379 a 87888
 build_mandelkraft_ramettesealkit.ps1 : lignes 87890 a 88399
 build_mandelkraft_ramforecastkit.ps1 : lignes 88401 a 88791
 build_mandelkraft_ramguardkit.ps1 : lignes 88793 a 89183
-build_mandelkraft_ramledgerkit.ps1 : lignes 89185 a 89489
-build_mandelkraft_ramoneurdrillkit.ps1 : lignes 89491 a 90003
-build_mandelkraft_ramoneurfoldkit.ps1 : lignes 90005 a 90517
-build_mandelkraft_ramoneurgatekit.ps1 : lignes 90519 a 91031
-build_mandelkraft_ramoneurguardkit.ps1 : lignes 91033 a 91545
-build_mandelkraft_ramoneurledgerkit.ps1 : lignes 91547 a 92059
-build_mandelkraft_ramoneurlogkit.ps1 : lignes 92061 a 92573
+build_mandelkraft_ramledgerkit.ps1 : lignes 89185 a 89490
+build_mandelkraft_ramoneurdrillkit.ps1 : lignes 89492 a 90004
+build_mandelkraft_ramoneurfoldkit.ps1 : lignes 90006 a 90518
+build_mandelkraft_ramoneurgatekit.ps1 : lignes 90520 a 91032
+build_mandelkraft_ramoneurguardkit.ps1 : lignes 91034 a 91546
+build_mandelkraft_ramoneurledgerkit.ps1 : lignes 91548 a 92060
+build_mandelkraft_ramoneurlogkit.ps1 : lignes 92062 a 92574
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -89441,6 +89441,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("ramledger_declare", {"module": "test", "octets": "100", "zone": "buffers"})
 	k2._sauver()
 	var k3: RamLedger = RamLedger.new()
 	if not (k2.config.has("modules") and k2.config["modules"].has("test")):

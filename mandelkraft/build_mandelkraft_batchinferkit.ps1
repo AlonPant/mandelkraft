@@ -264,6 +264,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("batchinfer_enqueue", {"requete": "synthese notes"})
 	k2._sauver()
 	var k3: BatchInfer = BatchInfer.new()
 	if not (k2.entrees.size() > 0):

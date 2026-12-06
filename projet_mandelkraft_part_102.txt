@@ -185,15 +185,15 @@ build_mandelkraft_testbudgetkit.ps1 : lignes 87709 a 88099
 build_mandelkraft_testcleanupkit.ps1 : lignes 88101 a 88356
 build_mandelkraft_testdrillkit.ps1 : lignes 88358 a 88748
 build_mandelkraft_testfirstkit.ps1 : lignes 88750 a 89069
-build_mandelkraft_testfreezekit.ps1 : lignes 89071 a 89370
-build_mandelkraft_testfuzzkit.ps1 : lignes 89372 a 89758
-build_mandelkraft_testgenkit.ps1 : lignes 89760 a 90130
-build_mandelkraft_testkit.ps1 : lignes 90132 a 90557
-build_mandelkraft_testmapkit.ps1 : lignes 90559 a 90949
-build_mandelkraft_testmatrixkit.ps1 : lignes 90951 a 91365
-build_mandelkraft_testoraclekit.ps1 : lignes 91367 a 91757
-build_mandelkraft_testorderkit.ps1 : lignes 91759 a 92027
-build_mandelkraft_testprioritykit.ps1 : lignes 92029 a 92419
+build_mandelkraft_testfreezekit.ps1 : lignes 89071 a 89371
+build_mandelkraft_testfuzzkit.ps1 : lignes 89373 a 89759
+build_mandelkraft_testgenkit.ps1 : lignes 89761 a 90131
+build_mandelkraft_testkit.ps1 : lignes 90133 a 90558
+build_mandelkraft_testmapkit.ps1 : lignes 90560 a 90950
+build_mandelkraft_testmatrixkit.ps1 : lignes 90952 a 91366
+build_mandelkraft_testoraclekit.ps1 : lignes 91368 a 91758
+build_mandelkraft_testorderkit.ps1 : lignes 91760 a 92028
+build_mandelkraft_testprioritykit.ps1 : lignes 92030 a 92420
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -89322,6 +89322,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("testfreeze_add", {"test": "flatkit_test", "motif": "flaky", "jours": "7"})
 	k2._sauver()
 	var k3: TestFreeze = TestFreeze.new()
 	if not (k2.entrees.size() > 0):
@@ -92417,4 +92418,3 @@ Write-Log ('[TESTPRIORITYKIT] termine : verification OK v11.00 (' + $Taille + ' 
 Write-Host ('[TESTPRIORITYKIT] termine : verification OK v11.00 (' + $Taille + ' octets)') -ForegroundColor Cyan
 exit 0
 [build_mandelkraft_testprioritykit.ps1/END]
-

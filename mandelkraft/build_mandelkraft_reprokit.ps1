@@ -254,6 +254,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("repro_make", {"bug": "crash export", "etapes": "ouvrir,exporter"})
 	k2._sauver()
 	var k3: ReproKit = ReproKit.new()
 	if not (k2.config.has("paquet")):

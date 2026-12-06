@@ -118,79 +118,79 @@ build_mandelkraft_repomapkit.ps1 : lignes 53763 a 54196
 build_mandelkraft_reportseedkit.ps1 : lignes 54198 a 54797
 build_mandelkraft_reposcankit.ps1 : lignes 54799 a 55232
 build_mandelkraft_reposeedkit.ps1 : lignes 55234 a 55667
-build_mandelkraft_reprokit.ps1 : lignes 55669 a 55971
-build_mandelkraft_repsbordurekit.ps1 : lignes 55973 a 56407
-build_mandelkraft_repsenvolkit.ps1 : lignes 56409 a 56843
-build_mandelkraft_repsnicheekit.ps1 : lignes 56845 a 57279
-build_mandelkraft_repsourdkit.ps1 : lignes 57281 a 57715
-build_mandelkraft_repsplikit.ps1 : lignes 57717 a 58151
-build_mandelkraft_repsplumagekit.ps1 : lignes 58153 a 58587
-build_mandelkraft_repstombantkit.ps1 : lignes 58589 a 59023
-build_mandelkraft_repsvoleekit.ps1 : lignes 59025 a 59459
-build_mandelkraft_reqbuildkit.ps1 : lignes 59461 a 59791
-build_mandelkraft_reqqueuekit.ps1 : lignes 59793 a 60148
-build_mandelkraft_rerankkit.ps1 : lignes 60150 a 60540
-build_mandelkraft_rescyclekit.ps1 : lignes 60542 a 60935
-build_mandelkraft_resdepkit.ps1 : lignes 60937 a 61369
-build_mandelkraft_resedadrillkit.ps1 : lignes 61371 a 61880
-build_mandelkraft_resedafoldkit.ps1 : lignes 61882 a 62391
-build_mandelkraft_resedagatekit.ps1 : lignes 62393 a 62902
-build_mandelkraft_resedaguardkit.ps1 : lignes 62904 a 63413
-build_mandelkraft_resedaledgerkit.ps1 : lignes 63415 a 63924
-build_mandelkraft_resedalogkit.ps1 : lignes 63926 a 64435
-build_mandelkraft_resedamarkkit.ps1 : lignes 64437 a 64946
-build_mandelkraft_resedapickkit.ps1 : lignes 64948 a 65457
-build_mandelkraft_resedaplankkit.ps1 : lignes 65459 a 65968
-build_mandelkraft_resedasealkit.ps1 : lignes 65970 a 66479
-build_mandelkraft_resendplankit.ps1 : lignes 66481 a 67685
-build_mandelkraft_resinedrillkit.ps1 : lignes 67687 a 68196
-build_mandelkraft_resinefoldkit.ps1 : lignes 68198 a 68707
-build_mandelkraft_resinegatekit.ps1 : lignes 68709 a 69218
-build_mandelkraft_resineguardkit.ps1 : lignes 69220 a 69729
-build_mandelkraft_resineledgerkit.ps1 : lignes 69731 a 70240
-build_mandelkraft_resinelogkit.ps1 : lignes 70242 a 70751
-build_mandelkraft_resinemarkkit.ps1 : lignes 70753 a 71262
-build_mandelkraft_resinepickkit.ps1 : lignes 71264 a 71773
-build_mandelkraft_resineplankkit.ps1 : lignes 71775 a 72284
-build_mandelkraft_resinesealkit.ps1 : lignes 72286 a 72795
-build_mandelkraft_resizecolkit.ps1 : lignes 72797 a 73384
-build_mandelkraft_resizpanelkit.ps1 : lignes 73386 a 73779
-build_mandelkraft_respathcheckkit.ps1 : lignes 73781 a 74132
-build_mandelkraft_responsivekit.ps1 : lignes 74134 a 74435
-build_mandelkraft_respreloadkit.ps1 : lignes 74437 a 74745
-build_mandelkraft_restartkit.ps1 : lignes 74747 a 75046
-build_mandelkraft_resteyekit.ps1 : lignes 75048 a 75350
-build_mandelkraft_restoreorderkit.ps1 : lignes 75352 a 75742
-build_mandelkraft_restoretestkit.ps1 : lignes 75744 a 75993
-build_mandelkraft_resumepointkit.ps1 : lignes 75995 a 76247
-build_mandelkraft_resumetaskkit.ps1 : lignes 76249 a 76639
-build_mandelkraft_retentionkit.ps1 : lignes 76641 a 77031
-build_mandelkraft_retrievalkit.ps1 : lignes 77033 a 77423
-build_mandelkraft_retrokit.ps1 : lignes 77425 a 77815
-build_mandelkraft_retroskit.ps1 : lignes 77817 a 78126
-build_mandelkraft_retrycapkit.ps1 : lignes 78128 a 78518
-build_mandelkraft_retrydiverskit.ps1 : lignes 78520 a 78787
-build_mandelkraft_retryplankit.ps1 : lignes 78789 a 79039
-build_mandelkraft_retrystratkit.ps1 : lignes 79041 a 79233
-build_mandelkraft_reverbkit.ps1 : lignes 79235 a 79668
-build_mandelkraft_reviewcadencekit.ps1 : lignes 79670 a 80096
-build_mandelkraft_reviewkit.ps1 : lignes 80098 a 80488
-build_mandelkraft_rhapontiquedrillkit.ps1 : lignes 80490 a 80999
-build_mandelkraft_rhapontiquefoldkit.ps1 : lignes 81001 a 81510
-build_mandelkraft_rhapontiquegatekit.ps1 : lignes 81512 a 82021
-build_mandelkraft_rhapontiqueguardkit.ps1 : lignes 82023 a 82532
-build_mandelkraft_rhapontiqueledgerkit.ps1 : lignes 82534 a 83043
-build_mandelkraft_rhapontiquelogkit.ps1 : lignes 83045 a 83554
-build_mandelkraft_rhapontiquemarkkit.ps1 : lignes 83556 a 84065
-build_mandelkraft_rhapontiquepickkit.ps1 : lignes 84067 a 84576
-build_mandelkraft_rhapontiqueplankkit.ps1 : lignes 84578 a 85087
-build_mandelkraft_rhapontiquesealkit.ps1 : lignes 85089 a 85598
-build_mandelkraft_rhubarbdrillkit.ps1 : lignes 85600 a 86112
-build_mandelkraft_rhubarbfoldkit.ps1 : lignes 86114 a 86626
-build_mandelkraft_rhubarbgatekit.ps1 : lignes 86628 a 87140
-build_mandelkraft_rhubarbguardkit.ps1 : lignes 87142 a 87654
-build_mandelkraft_rhubarbledgerkit.ps1 : lignes 87656 a 88168
-build_mandelkraft_rhubarblogkit.ps1 : lignes 88170 a 88682
+build_mandelkraft_reprokit.ps1 : lignes 55669 a 55972
+build_mandelkraft_repsbordurekit.ps1 : lignes 55974 a 56408
+build_mandelkraft_repsenvolkit.ps1 : lignes 56410 a 56844
+build_mandelkraft_repsnicheekit.ps1 : lignes 56846 a 57280
+build_mandelkraft_repsourdkit.ps1 : lignes 57282 a 57716
+build_mandelkraft_repsplikit.ps1 : lignes 57718 a 58152
+build_mandelkraft_repsplumagekit.ps1 : lignes 58154 a 58588
+build_mandelkraft_repstombantkit.ps1 : lignes 58590 a 59024
+build_mandelkraft_repsvoleekit.ps1 : lignes 59026 a 59460
+build_mandelkraft_reqbuildkit.ps1 : lignes 59462 a 59792
+build_mandelkraft_reqqueuekit.ps1 : lignes 59794 a 60149
+build_mandelkraft_rerankkit.ps1 : lignes 60151 a 60541
+build_mandelkraft_rescyclekit.ps1 : lignes 60543 a 60936
+build_mandelkraft_resdepkit.ps1 : lignes 60938 a 61370
+build_mandelkraft_resedadrillkit.ps1 : lignes 61372 a 61881
+build_mandelkraft_resedafoldkit.ps1 : lignes 61883 a 62392
+build_mandelkraft_resedagatekit.ps1 : lignes 62394 a 62903
+build_mandelkraft_resedaguardkit.ps1 : lignes 62905 a 63414
+build_mandelkraft_resedaledgerkit.ps1 : lignes 63416 a 63925
+build_mandelkraft_resedalogkit.ps1 : lignes 63927 a 64436
+build_mandelkraft_resedamarkkit.ps1 : lignes 64438 a 64947
+build_mandelkraft_resedapickkit.ps1 : lignes 64949 a 65458
+build_mandelkraft_resedaplankkit.ps1 : lignes 65460 a 65969
+build_mandelkraft_resedasealkit.ps1 : lignes 65971 a 66480
+build_mandelkraft_resendplankit.ps1 : lignes 66482 a 67686
+build_mandelkraft_resinedrillkit.ps1 : lignes 67688 a 68197
+build_mandelkraft_resinefoldkit.ps1 : lignes 68199 a 68708
+build_mandelkraft_resinegatekit.ps1 : lignes 68710 a 69219
+build_mandelkraft_resineguardkit.ps1 : lignes 69221 a 69730
+build_mandelkraft_resineledgerkit.ps1 : lignes 69732 a 70241
+build_mandelkraft_resinelogkit.ps1 : lignes 70243 a 70752
+build_mandelkraft_resinemarkkit.ps1 : lignes 70754 a 71263
+build_mandelkraft_resinepickkit.ps1 : lignes 71265 a 71774
+build_mandelkraft_resineplankkit.ps1 : lignes 71776 a 72285
+build_mandelkraft_resinesealkit.ps1 : lignes 72287 a 72796
+build_mandelkraft_resizecolkit.ps1 : lignes 72798 a 73385
+build_mandelkraft_resizpanelkit.ps1 : lignes 73387 a 73780
+build_mandelkraft_respathcheckkit.ps1 : lignes 73782 a 74133
+build_mandelkraft_responsivekit.ps1 : lignes 74135 a 74436
+build_mandelkraft_respreloadkit.ps1 : lignes 74438 a 74746
+build_mandelkraft_restartkit.ps1 : lignes 74748 a 75047
+build_mandelkraft_resteyekit.ps1 : lignes 75049 a 75351
+build_mandelkraft_restoreorderkit.ps1 : lignes 75353 a 75743
+build_mandelkraft_restoretestkit.ps1 : lignes 75745 a 75994
+build_mandelkraft_resumepointkit.ps1 : lignes 75996 a 76248
+build_mandelkraft_resumetaskkit.ps1 : lignes 76250 a 76640
+build_mandelkraft_retentionkit.ps1 : lignes 76642 a 77032
+build_mandelkraft_retrievalkit.ps1 : lignes 77034 a 77424
+build_mandelkraft_retrokit.ps1 : lignes 77426 a 77816
+build_mandelkraft_retroskit.ps1 : lignes 77818 a 78127
+build_mandelkraft_retrycapkit.ps1 : lignes 78129 a 78519
+build_mandelkraft_retrydiverskit.ps1 : lignes 78521 a 78788
+build_mandelkraft_retryplankit.ps1 : lignes 78790 a 79040
+build_mandelkraft_retrystratkit.ps1 : lignes 79042 a 79234
+build_mandelkraft_reverbkit.ps1 : lignes 79236 a 79669
+build_mandelkraft_reviewcadencekit.ps1 : lignes 79671 a 80097
+build_mandelkraft_reviewkit.ps1 : lignes 80099 a 80489
+build_mandelkraft_rhapontiquedrillkit.ps1 : lignes 80491 a 81000
+build_mandelkraft_rhapontiquefoldkit.ps1 : lignes 81002 a 81511
+build_mandelkraft_rhapontiquegatekit.ps1 : lignes 81513 a 82022
+build_mandelkraft_rhapontiqueguardkit.ps1 : lignes 82024 a 82533
+build_mandelkraft_rhapontiqueledgerkit.ps1 : lignes 82535 a 83044
+build_mandelkraft_rhapontiquelogkit.ps1 : lignes 83046 a 83555
+build_mandelkraft_rhapontiquemarkkit.ps1 : lignes 83557 a 84066
+build_mandelkraft_rhapontiquepickkit.ps1 : lignes 84068 a 84577
+build_mandelkraft_rhapontiqueplankkit.ps1 : lignes 84579 a 85088
+build_mandelkraft_rhapontiquesealkit.ps1 : lignes 85090 a 85599
+build_mandelkraft_rhubarbdrillkit.ps1 : lignes 85601 a 86113
+build_mandelkraft_rhubarbfoldkit.ps1 : lignes 86115 a 86627
+build_mandelkraft_rhubarbgatekit.ps1 : lignes 86629 a 87141
+build_mandelkraft_rhubarbguardkit.ps1 : lignes 87143 a 87655
+build_mandelkraft_rhubarbledgerkit.ps1 : lignes 87657 a 88169
+build_mandelkraft_rhubarblogkit.ps1 : lignes 88171 a 88683
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -55923,6 +55923,7 @@ func test_stats() -> String:
 	return ""
 
 func test_persistence() -> String:
+	k2.run("repro_make", {"bug": "crash export", "etapes": "ouvrir,exporter"})
 	k2._sauver()
 	var k3: ReproKit = ReproKit.new()
 	if not (k2.config.has("paquet")):
@@ -88680,4 +88681,3 @@ Write-Host "monolithe rhubarblogkit termine : rhubarblogkit r3 5520 (kit 4521, l
 # endnote r3 2 : empreinte canvas : run/lot_w46.md5
 # endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles
 [build_mandelkraft_rhubarblogkit.ps1/END]
-
