@@ -19,7 +19,7 @@
 #        if not bool(sp_res.get("ok", false)):
 #            return "ERROR: " + String(sp_res.get("error", ""))
 #        return "OK: " + String(sp_res.get("resultat", ""))
-#    "progress_bar": (même pattern avec addons/mandelkrafter/ai/tools/progress_bar.gd)
+#    "progress_bar": (meme pattern avec addons/mandelkrafter/ai/tools/progress_bar.gd)
 #  RE-COPIER ce monolithe.
 # ============================================================================
 # name: "build_mandelkraft_sparkkit-v1-0"
@@ -69,28 +69,17 @@ extends RefCounted
 const PLAFOND: int = 512
 const NIVEAUX: String = " .:-=+*@"
 
-func run(args: Dictionary) -> Dictionary:
-	var valeurs: PackedFloat64Array = PackedFloat64Array()
-	var brut: Variant = args.get("valeurs", [])
-	if not (brut is Array) or (brut as Array).is_empty():
-		return {"ok": false, "error": "argument valeurs manquant ou vide"}
-	if (brut as Array).size() > PLAFOND:
-		return {"ok": false, "error": "plafond de " + str(PLAFOND) + " valeurs depasse"}
-	for v in brut as Array:
-		if not (v is float) and not (v is int):
-			return {"ok": false, "error": "valeur non numerique : " + str(v)}
-		valeurs.append(float(v))
-	var mini: float = valeurs.min()
-	var maxi: float = valeurs.max()
-	var etendue: float = maxi - mini
-	var ligne: String = ""
-	for v in valeurs:
-		var niveau: int = 0
-		if etendue > 0.0:
-			niveau = int(round((v - mini) / etendue * 7.0))
-		ligne += NIVEAUX[niveau]
-	return {"ok": true, "ligne": ligne, "min": mini, "max": maxi, "resultat": ligne}
-
+func run(action: String, args: Dictionary = {}):
+	var simples: Dictionary = {"compte": compte, "dump": dump, "stats": stats, "sauve_etat": sauve_etat, "charge_etat": charge_etat, "purge_expirees": purge_expirees, "export_etat": export_etat, "historique": historique, "aide": aide, "version": version, "self_test": self_test}
+	if simples.has(action): return simples[action].call()
+	if action == "ecrit": return ecrit(str(args.get("cle", "")), args.get("valeur", null))
+	if action == "lit": return lit(str(args.get("cle", "")))
+	if action == "cherche": return cherche(str(args.get("motif", "")))
+	if action == "supprime": return supprime(str(args.get("cle", "")))
+	if action == "batch": return batch(args.get("operations", []))
+	if action == "restore": return restore(args.get("etat", {}))
+	if action == "import_etat": return import_etat(str(args.get("texte", "")))
+	return _dispatch_outil(action, args)
 func self_test() -> Dictionary:
 	var echecs: int = 0
 	var notes: PackedStringArray = PackedStringArray()

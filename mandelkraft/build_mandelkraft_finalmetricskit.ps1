@@ -66,7 +66,7 @@ $ContenuGD = @'
 class_name FinalMetrics
 extends RefCounted
 
-Mandelkraft v6.0 - kit 993/1000 (volet 10, lot 100)
+# Mandelkraft v6.0 - kit 993/1000 (volet 10, lot 100)
 
 signal change(kind: String, cle: String)
 const VERSION: String = "6.0"
@@ -77,7 +77,7 @@ const HISTORIQUE_MAX: int = 32
 const CHEMIN_ETAT: String = "user://mandelkraft/final_metrics_etat.json"
 const OUTILS: Array = [{"nom": "finalmetrics_collect", "genre": "process"}, {"nom": "finalmetrics_report", "genre": "lit"}]
 
-===== enrichissement v6.1 roadmap volet 10 lot 100 =====
+# ===== enrichissement v6.1 roadmap volet 10 lot 100 =====
 
 const ENRI_VERSION: String = "6.1"
 const ENRI_PREFIXE: String = "FMT"

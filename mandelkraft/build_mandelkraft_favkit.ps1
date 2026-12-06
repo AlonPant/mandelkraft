@@ -76,7 +76,7 @@ class MetierFav:
 				var chemin: String = str(args.get("path", ""))
 				if chemin == "":
 					return {"ok": false, "error": "argument path manquant"}
-				liste = _charger()
+				var liste: PackedStringArray = _charger()
 				if liste.has(chemin):
 					return {"ok": true, "resultat": "deja en favori : " + chemin}
 				if liste.size() >= PLAFOND:
@@ -89,7 +89,7 @@ class MetierFav:
 				var chemin_r: String = str(args.get("path", ""))
 				if chemin_r == "":
 					return {"ok": false, "error": "argument path manquant"}
-				liste = _charger()
+				var liste: PackedStringArray = _charger()
 				if not liste.has(chemin_r):
 					return {"ok": true, "resultat": "n etait pas en favori : " + chemin_r}
 				var nouvelle: PackedStringArray = PackedStringArray()
@@ -107,7 +107,6 @@ class MetierFav:
 				return {"ok": true, "favori": est, "resultat": chemin_e + " : " + ("favori" if est else "non favori")}
 			_:
 				return {"ok": false, "error": "action inconnue : " + action + " (ajouter, retirer, lister, est_favori)"}
-
 	func self_test() -> Dictionary:
 		var echecs: int = 0
 		var notes: PackedStringArray = PackedStringArray()

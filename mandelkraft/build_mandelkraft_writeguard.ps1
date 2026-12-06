@@ -20,7 +20,7 @@
 #        if not bool(wg_res.get("ok", false)):
 #            return "ERROR: " + str(wg_res.get("error", ""))
 #        return "OK: " + str(wg_res.get("resultat", ""))
-#    "guard_audit": (même pattern avec addons/mandelkrafter/ai/tools/guard_audit.gd)
+#    "guard_audit": (meme pattern avec addons/mandelkrafter/ai/tools/guard_audit.gd)
 #  ET, dans les branches "write_file" et "apply_patch", AVANT le traitement :
 #    var wgv: RefCounted = load("res://addons/mandelkrafter/ai/tools/write_guard.gd").new() if ResourceLoader.exists("res://addons/mandelkrafter/ai/tools/write_guard.gd") else null
 #    if wgv != null:
@@ -119,7 +119,7 @@ func run(args: Dictionary) -> Dictionary:
 			var chemin: String = str(args.get("path", ""))
 			if chemin == "":
 				return {"ok": false, "error": "argument path manquant"}
-			liste = _charger()
+			var liste: PackedStringArray = _charger()
 			if liste.has(chemin):
 				return {"ok": true, "resultat": "deja protege : " + chemin}
 			if liste.size() >= PLAFOND:
@@ -132,7 +132,7 @@ func run(args: Dictionary) -> Dictionary:
 			var chemin_l: String = str(args.get("path", ""))
 			if chemin_l == "":
 				return {"ok": false, "error": "argument path manquant"}
-			liste = _charger()
+			var liste: PackedStringArray = _charger()
 			if not liste.has(chemin_l):
 				return {"ok": true, "resultat": "n etait pas protege : " + chemin_l}
 			var nouvelle: PackedStringArray = PackedStringArray()

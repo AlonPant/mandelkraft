@@ -248,6 +248,7 @@ var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
+var rep: String = "res://addons/mandelkrafter"
 func _t_assetreport_run(args: Dictionary) -> Dictionary:
 	var met: MetierAssetreport = MetierAssetreport.new()
 	var a: Dictionary = {}

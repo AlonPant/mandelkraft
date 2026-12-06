@@ -66,7 +66,7 @@ $ContenuGD = @'
 class_name NextGen
 extends RefCounted
 
-Mandelkraft v6.0 - kit 998/1000 (volet 10, lot 100)
+# Mandelkraft v6.0 - kit 998/1000 (volet 10, lot 100)
 
 signal change(kind: String, cle: String)
 const VERSION: String = "6.0"
@@ -77,7 +77,7 @@ const HISTORIQUE_MAX: int = 32
 const CHEMIN_ETAT: String = "user://mandelkraft/next_gen_etat.json"
 const OUTILS: Array = [{"nom": "nextgen_declare", "genre": "process"}, {"nom": "nextgen_rank", "genre": "process"}]
 
-===== enrichissement v6.1 roadmap volet 10 lot 100 =====
+# ===== enrichissement v6.1 roadmap volet 10 lot 100 =====
 
 const ENRI_VERSION: String = "6.1"
 const ENRI_PREFIXE: String = "NGN"

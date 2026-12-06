@@ -121,7 +121,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	croissance.clear()
+	croissance = 0
 	candidates.clear()
 	if has_method("_sauver"):
 		_sauver()

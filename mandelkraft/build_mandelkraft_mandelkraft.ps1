@@ -40,6 +40,7 @@ class MetierUndoRedoMgr:
 	var state: Dictionary = {}
 	var state_path: String = STATE_PATH
 
+	var layout_path: String = "user://ia/docks.json"
 	func _ready() -> void:
 		load_state()
 
@@ -228,12 +229,11 @@ class MetierUndoRedoMgr3:
 			elif int(now[path]) != int(snap[path]):
 				out.append("modifie : " + path)
 		for p in snap.keys():
-			path = str(p)
+			var path: String = str(p)
 			if not now.has(path):
 				out.append("supprime : " + path)
 		out.sort()
 		return out
-
 	func debounce_ok(last_ms: int, now_ms: int, delay_ms: int = DEBOUNCE_MS) -> bool:
 		## fonction pure du temporisateur : vrai si le delai est ecoule.
 		if last_ms < 0:
@@ -246,6 +246,7 @@ class MetierUndoRedoMgr4:
 	var origins: Dictionary = {}
 
 	const MAX_SAVED: int = 32
+	var layout_path: String = "user://ia/docks.json"
 	func detach(control: Control, title: String, size: Vector2i) -> Window:
 		## detache le panneau dans une fenetre native ; l origine (parent +
 		## index) est memorisee pour un retour propre.
@@ -323,7 +324,6 @@ class MetierUndoRedoMgr4:
 	func load_layout() -> Dictionary:
 		## v6.23 : relit la disposition persistee ; fichier absent ou corrompu
 		## = disposition vide (aucun blocage).
-		var layouts: Dictionary = {}
 		var out: Dictionary = {"ok": true, "error": "", "layouts": {}}
 		if not FileAccess.file_exists(layout_path):
 			return out
@@ -339,6 +339,7 @@ class MetierUndoRedoMgr4:
 			out["ok"] = false
 			out["error"] = "structure de disposition invalide"
 			return out
+		var layouts: Dictionary = {}
 		for e in (data as Array):
 			var d: Dictionary = e if typeof(e) == TYPE_DICTIONARY else {}
 			var titre: String = str(d.get("titre", ""))
@@ -347,7 +348,6 @@ class MetierUndoRedoMgr4:
 			layouts[titre] = {"position_x": int(d.get("position_x", 0)), "position_y": int(d.get("position_y", 0)), "taille_x": int(d.get("taille_x", 400)), "taille_y": int(d.get("taille_y", 300))}
 		out["layouts"] = layouts
 		return out
-
 	func apply_layout(w: Window) -> bool:
 		## v6.23 : applique au detach la position / taille sauvegardee pour ce
 		## titre, si presente ; faux sinon (comportement historique conserve).

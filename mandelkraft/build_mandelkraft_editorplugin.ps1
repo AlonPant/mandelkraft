@@ -27,11 +27,11 @@ const DOMAINE: String = "OUTILS"
 const METIER: String = "MetierSafetyGuard"
 
 class MetierSafetyGuard:
-	[plugin]
+	# [plugin]
 
-	name="mandelkraft_ai"
-	description="Mandelkraft : dock IA pour l editeur Godot (etat fournisseurs, inspection de scene, garde anti-crash)"
-	author="mandelkraft"
+	# name="mandelkraft_ai"
+	# description="Mandelkraft : dock IA pour l editeur Godot (etat fournisseurs, inspection de scene, garde anti-crash)"
+	# author="mandelkraft"
 	version="6.45"
 	script="mandelkraft_plugin.gd"
 
