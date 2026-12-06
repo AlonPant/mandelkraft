@@ -21,170 +21,170 @@ build_mandelkraft_convdrillkit.ps1 : lignes 5606 a 6039
 build_mandelkraft_convertdrillkit.ps1 : lignes 6041 a 6431
 build_mandelkraft_convfixkit.ps1 : lignes 6433 a 6866
 build_mandelkraft_convlintkit.ps1 : lignes 6868 a 7463
-build_mandelkraft_convothreadkit.ps1 : lignes 7465 a 8704
-build_mandelkraft_convquillkit.ps1 : lignes 8706 a 9139
-build_mandelkraft_convrulekit.ps1 : lignes 9141 a 9574
-build_mandelkraft_convseedkit.ps1 : lignes 9576 a 10009
-build_mandelkraft_convstatskit.ps1 : lignes 10011 a 11301
-build_mandelkraft_convtonekit.ps1 : lignes 11303 a 11736
-build_mandelkraft_convwarnkit.ps1 : lignes 11738 a 12171
-build_mandelkraft_cooldownkit.ps1 : lignes 12173 a 12830
-build_mandelkraft_cooloffkit.ps1 : lignes 12832 a 13135
-build_mandelkraft_copaldrillkit.ps1 : lignes 13137 a 13649
-build_mandelkraft_copalfoldkit.ps1 : lignes 13651 a 14163
-build_mandelkraft_copalgatekit.ps1 : lignes 14165 a 14677
-build_mandelkraft_copalguardkit.ps1 : lignes 14679 a 15191
-build_mandelkraft_copalledgerkit.ps1 : lignes 15193 a 15705
-build_mandelkraft_copallogkit.ps1 : lignes 15707 a 16219
-build_mandelkraft_copalmarkkit.ps1 : lignes 16221 a 16733
-build_mandelkraft_copalpickkit.ps1 : lignes 16735 a 17247
-build_mandelkraft_copalplankkit.ps1 : lignes 17249 a 17761
-build_mandelkraft_copalsealkit.ps1 : lignes 17763 a 18275
-build_mandelkraft_copeaudrillkit.ps1 : lignes 18277 a 18789
-build_mandelkraft_copeaufoldkit.ps1 : lignes 18791 a 19303
-build_mandelkraft_copeaugatekit.ps1 : lignes 19305 a 19817
-build_mandelkraft_copeauguardkit.ps1 : lignes 19819 a 20331
-build_mandelkraft_copeauledgerkit.ps1 : lignes 20333 a 20845
-build_mandelkraft_copeaulogkit.ps1 : lignes 20847 a 21359
-build_mandelkraft_copeaumarkkit.ps1 : lignes 21361 a 21873
-build_mandelkraft_copeaupickkit.ps1 : lignes 21875 a 22387
-build_mandelkraft_copeauplankkit.ps1 : lignes 22389 a 22901
-build_mandelkraft_copeausealkit.ps1 : lignes 22903 a 23415
-build_mandelkraft_coprahdrillkit.ps1 : lignes 23417 a 23929
-build_mandelkraft_coprahfoldkit.ps1 : lignes 23931 a 24443
-build_mandelkraft_coprahgatekit.ps1 : lignes 24445 a 24957
-build_mandelkraft_coprahguardkit.ps1 : lignes 24959 a 25471
-build_mandelkraft_coprahledgerkit.ps1 : lignes 25473 a 25985
-build_mandelkraft_coprahlogkit.ps1 : lignes 25987 a 26499
-build_mandelkraft_coprahmarkkit.ps1 : lignes 26501 a 27013
-build_mandelkraft_coprahpickkit.ps1 : lignes 27015 a 27527
-build_mandelkraft_coprahplankkit.ps1 : lignes 27529 a 28041
-build_mandelkraft_coprahsealkit.ps1 : lignes 28043 a 28555
-build_mandelkraft_coprindrillkit.ps1 : lignes 28557 a 29069
-build_mandelkraft_coprinfoldkit.ps1 : lignes 29071 a 29583
-build_mandelkraft_copringatekit.ps1 : lignes 29585 a 30097
-build_mandelkraft_copringuardkit.ps1 : lignes 30099 a 30611
-build_mandelkraft_coprinledgerkit.ps1 : lignes 30613 a 31125
-build_mandelkraft_coprinlogkit.ps1 : lignes 31127 a 31639
-build_mandelkraft_coprinmarkkit.ps1 : lignes 31641 a 32153
-build_mandelkraft_coprinpickkit.ps1 : lignes 32155 a 32667
-build_mandelkraft_coprinplankkit.ps1 : lignes 32669 a 33181
-build_mandelkraft_coprinsealkit.ps1 : lignes 33183 a 33695
-build_mandelkraft_copyauditkit.ps1 : lignes 33697 a 34120
-build_mandelkraft_coqueborderkit.ps1 : lignes 34122 a 34556
-build_mandelkraft_coquechoquerkit.ps1 : lignes 34558 a 34992
-build_mandelkraft_coqueempankit.ps1 : lignes 34994 a 35428
-build_mandelkraft_coquegrevekit.ps1 : lignes 35430 a 35864
-build_mandelkraft_coquelissekit.ps1 : lignes 35866 a 36300
-build_mandelkraft_coquereaudrillkit.ps1 : lignes 36302 a 36814
-build_mandelkraft_coquereaufoldkit.ps1 : lignes 36816 a 37328
-build_mandelkraft_coquereaugatekit.ps1 : lignes 37330 a 37842
-build_mandelkraft_coquereauguardkit.ps1 : lignes 37844 a 38356
-build_mandelkraft_coquereauledgerkit.ps1 : lignes 38358 a 38870
-build_mandelkraft_coquereaulogkit.ps1 : lignes 38872 a 39384
-build_mandelkraft_coquereaumarkkit.ps1 : lignes 39386 a 39898
-build_mandelkraft_coquereaupickkit.ps1 : lignes 39900 a 40412
-build_mandelkraft_coquereauplankkit.ps1 : lignes 40414 a 40926
-build_mandelkraft_coquereausealkit.ps1 : lignes 40928 a 41440
-build_mandelkraft_coqueretdrillkit.ps1 : lignes 41442 a 41951
-build_mandelkraft_coqueretfoldkit.ps1 : lignes 41953 a 42462
-build_mandelkraft_coqueretgatekit.ps1 : lignes 42464 a 42973
-build_mandelkraft_coqueretguardkit.ps1 : lignes 42975 a 43484
-build_mandelkraft_coqueretledgerkit.ps1 : lignes 43486 a 43995
-build_mandelkraft_coqueretlogkit.ps1 : lignes 43997 a 44506
-build_mandelkraft_coqueretmarkkit.ps1 : lignes 44508 a 45017
-build_mandelkraft_coqueretpickkit.ps1 : lignes 45019 a 45528
-build_mandelkraft_coqueretplankkit.ps1 : lignes 45530 a 46039
-build_mandelkraft_coqueretsealkit.ps1 : lignes 46041 a 46550
-build_mandelkraft_coqueridekit.ps1 : lignes 46552 a 46986
-build_mandelkraft_coquesablonkit.ps1 : lignes 46988 a 47422
-build_mandelkraft_coquevirekit.ps1 : lignes 47424 a 47858
-build_mandelkraft_coquilledrillkit.ps1 : lignes 47860 a 48296
-build_mandelkraft_coquillefoldkit.ps1 : lignes 48298 a 48734
-build_mandelkraft_coquillegatekit.ps1 : lignes 48736 a 49172
-build_mandelkraft_coquilleguardkit.ps1 : lignes 49174 a 49610
-build_mandelkraft_coquilleledgerkit.ps1 : lignes 49612 a 50048
-build_mandelkraft_coquillelogkit.ps1 : lignes 50050 a 50486
-build_mandelkraft_coquillemarkkit.ps1 : lignes 50488 a 50924
-build_mandelkraft_coquillepickkit.ps1 : lignes 50926 a 51362
-build_mandelkraft_coquilleplankkit.ps1 : lignes 51364 a 51800
-build_mandelkraft_coquillesealkit.ps1 : lignes 51802 a 52238
-build_mandelkraft_coraildrillkit.ps1 : lignes 52240 a 52752
-build_mandelkraft_corailfoldkit.ps1 : lignes 52754 a 53266
-build_mandelkraft_corailgatekit.ps1 : lignes 53268 a 53780
-build_mandelkraft_corailguardkit.ps1 : lignes 53782 a 54294
-build_mandelkraft_corailledgerkit.ps1 : lignes 54296 a 54808
-build_mandelkraft_coraillogkit.ps1 : lignes 54810 a 55322
-build_mandelkraft_corailmarkkit.ps1 : lignes 55324 a 55836
-build_mandelkraft_corailpickkit.ps1 : lignes 55838 a 56350
-build_mandelkraft_corailplankkit.ps1 : lignes 56352 a 56864
-build_mandelkraft_corailsealkit.ps1 : lignes 56866 a 57378
-build_mandelkraft_corbeaudrillkit.ps1 : lignes 57380 a 57889
-build_mandelkraft_corbeaufoldkit.ps1 : lignes 57891 a 58400
-build_mandelkraft_corbeaugatekit.ps1 : lignes 58402 a 58911
-build_mandelkraft_corbeauguardkit.ps1 : lignes 58913 a 59422
-build_mandelkraft_corbeauledgerkit.ps1 : lignes 59424 a 59933
-build_mandelkraft_corbeaulogkit.ps1 : lignes 59935 a 60444
-build_mandelkraft_corbeaumarkkit.ps1 : lignes 60446 a 60955
-build_mandelkraft_corbeaupickkit.ps1 : lignes 60957 a 61466
-build_mandelkraft_corbeauplankkit.ps1 : lignes 61468 a 61977
-build_mandelkraft_corbeausealkit.ps1 : lignes 61979 a 62488
-build_mandelkraft_cordedrillkit.ps1 : lignes 62490 a 62999
-build_mandelkraft_cordefoldkit.ps1 : lignes 63001 a 63510
-build_mandelkraft_cordegatekit.ps1 : lignes 63512 a 64021
-build_mandelkraft_cordeguardkit.ps1 : lignes 64023 a 64532
-build_mandelkraft_cordeledgerkit.ps1 : lignes 64534 a 65043
-build_mandelkraft_cordelogkit.ps1 : lignes 65045 a 65554
-build_mandelkraft_cordemarkkit.ps1 : lignes 65556 a 66065
-build_mandelkraft_cordepickkit.ps1 : lignes 66067 a 66576
-build_mandelkraft_cordeplankkit.ps1 : lignes 66578 a 67087
-build_mandelkraft_cordesealkit.ps1 : lignes 67089 a 67598
-build_mandelkraft_coriandredrillkit.ps1 : lignes 67600 a 68109
-build_mandelkraft_coriandrefoldkit.ps1 : lignes 68111 a 68620
-build_mandelkraft_coriandregatekit.ps1 : lignes 68622 a 69131
-build_mandelkraft_coriandreguardkit.ps1 : lignes 69133 a 69642
-build_mandelkraft_coriandreledgerkit.ps1 : lignes 69644 a 70153
-build_mandelkraft_coriandrelogkit.ps1 : lignes 70155 a 70664
-build_mandelkraft_coriandremarkkit.ps1 : lignes 70666 a 71175
-build_mandelkraft_coriandrepickkit.ps1 : lignes 71177 a 71686
-build_mandelkraft_coriandreplankkit.ps1 : lignes 71688 a 72197
-build_mandelkraft_coriandresealkit.ps1 : lignes 72199 a 72708
-build_mandelkraft_cormierdrillkit.ps1 : lignes 72710 a 73222
-build_mandelkraft_cormierfoldkit.ps1 : lignes 73224 a 73736
-build_mandelkraft_cormiergatekit.ps1 : lignes 73738 a 74250
-build_mandelkraft_cormierguardkit.ps1 : lignes 74252 a 74764
-build_mandelkraft_cormierledgerkit.ps1 : lignes 74766 a 75278
-build_mandelkraft_cormierlogkit.ps1 : lignes 75280 a 75792
-build_mandelkraft_cormiermarkkit.ps1 : lignes 75794 a 76306
-build_mandelkraft_cormierpickkit.ps1 : lignes 76308 a 76820
-build_mandelkraft_cormierplankkit.ps1 : lignes 76822 a 77334
-build_mandelkraft_cormiersealkit.ps1 : lignes 77336 a 77848
-build_mandelkraft_corneilledrillkit.ps1 : lignes 77850 a 78359
-build_mandelkraft_corneillefoldkit.ps1 : lignes 78361 a 78870
-build_mandelkraft_corneillegatekit.ps1 : lignes 78872 a 79381
-build_mandelkraft_corneilleguardkit.ps1 : lignes 79383 a 79892
-build_mandelkraft_corneilleledgerkit.ps1 : lignes 79894 a 80403
-build_mandelkraft_corneillelogkit.ps1 : lignes 80405 a 80914
-build_mandelkraft_corneillemarkkit.ps1 : lignes 80916 a 81425
-build_mandelkraft_corneillepickkit.ps1 : lignes 81427 a 81936
-build_mandelkraft_corneilleplankkit.ps1 : lignes 81938 a 82447
-build_mandelkraft_corneillesealkit.ps1 : lignes 82449 a 82958
-build_mandelkraft_cornettedrillkit.ps1 : lignes 82960 a 83469
-build_mandelkraft_cornettefoldkit.ps1 : lignes 83471 a 83980
-build_mandelkraft_cornettegatekit.ps1 : lignes 83982 a 84491
-build_mandelkraft_cornetteguardkit.ps1 : lignes 84493 a 85002
-build_mandelkraft_cornetteledgerkit.ps1 : lignes 85004 a 85513
-build_mandelkraft_cornettelogkit.ps1 : lignes 85515 a 86024
-build_mandelkraft_cornettemarkkit.ps1 : lignes 86026 a 86535
-build_mandelkraft_cornettepickkit.ps1 : lignes 86537 a 87046
-build_mandelkraft_cornetteplankkit.ps1 : lignes 87048 a 87557
-build_mandelkraft_cornettesealkit.ps1 : lignes 87559 a 88068
-build_mandelkraft_cornouilledrillkit.ps1 : lignes 88070 a 88579
-build_mandelkraft_cornouillefoldkit.ps1 : lignes 88581 a 89090
-build_mandelkraft_cornouillegatekit.ps1 : lignes 89092 a 89601
-build_mandelkraft_cornouilleguardkit.ps1 : lignes 89603 a 90112
-build_mandelkraft_cornouilleledgerkit.ps1 : lignes 90114 a 90623
-build_mandelkraft_cornouillelogkit.ps1 : lignes 90625 a 91134
+build_mandelkraft_convothreadkit.ps1 : lignes 7465 a 8663
+build_mandelkraft_convquillkit.ps1 : lignes 8665 a 9098
+build_mandelkraft_convrulekit.ps1 : lignes 9100 a 9533
+build_mandelkraft_convseedkit.ps1 : lignes 9535 a 9968
+build_mandelkraft_convstatskit.ps1 : lignes 9970 a 11219
+build_mandelkraft_convtonekit.ps1 : lignes 11221 a 11654
+build_mandelkraft_convwarnkit.ps1 : lignes 11656 a 12089
+build_mandelkraft_cooldownkit.ps1 : lignes 12091 a 12748
+build_mandelkraft_cooloffkit.ps1 : lignes 12750 a 13053
+build_mandelkraft_copaldrillkit.ps1 : lignes 13055 a 13567
+build_mandelkraft_copalfoldkit.ps1 : lignes 13569 a 14081
+build_mandelkraft_copalgatekit.ps1 : lignes 14083 a 14595
+build_mandelkraft_copalguardkit.ps1 : lignes 14597 a 15109
+build_mandelkraft_copalledgerkit.ps1 : lignes 15111 a 15623
+build_mandelkraft_copallogkit.ps1 : lignes 15625 a 16137
+build_mandelkraft_copalmarkkit.ps1 : lignes 16139 a 16651
+build_mandelkraft_copalpickkit.ps1 : lignes 16653 a 17165
+build_mandelkraft_copalplankkit.ps1 : lignes 17167 a 17679
+build_mandelkraft_copalsealkit.ps1 : lignes 17681 a 18193
+build_mandelkraft_copeaudrillkit.ps1 : lignes 18195 a 18707
+build_mandelkraft_copeaufoldkit.ps1 : lignes 18709 a 19221
+build_mandelkraft_copeaugatekit.ps1 : lignes 19223 a 19735
+build_mandelkraft_copeauguardkit.ps1 : lignes 19737 a 20249
+build_mandelkraft_copeauledgerkit.ps1 : lignes 20251 a 20763
+build_mandelkraft_copeaulogkit.ps1 : lignes 20765 a 21277
+build_mandelkraft_copeaumarkkit.ps1 : lignes 21279 a 21791
+build_mandelkraft_copeaupickkit.ps1 : lignes 21793 a 22305
+build_mandelkraft_copeauplankkit.ps1 : lignes 22307 a 22819
+build_mandelkraft_copeausealkit.ps1 : lignes 22821 a 23333
+build_mandelkraft_coprahdrillkit.ps1 : lignes 23335 a 23847
+build_mandelkraft_coprahfoldkit.ps1 : lignes 23849 a 24361
+build_mandelkraft_coprahgatekit.ps1 : lignes 24363 a 24875
+build_mandelkraft_coprahguardkit.ps1 : lignes 24877 a 25389
+build_mandelkraft_coprahledgerkit.ps1 : lignes 25391 a 25903
+build_mandelkraft_coprahlogkit.ps1 : lignes 25905 a 26417
+build_mandelkraft_coprahmarkkit.ps1 : lignes 26419 a 26931
+build_mandelkraft_coprahpickkit.ps1 : lignes 26933 a 27445
+build_mandelkraft_coprahplankkit.ps1 : lignes 27447 a 27959
+build_mandelkraft_coprahsealkit.ps1 : lignes 27961 a 28473
+build_mandelkraft_coprindrillkit.ps1 : lignes 28475 a 28987
+build_mandelkraft_coprinfoldkit.ps1 : lignes 28989 a 29501
+build_mandelkraft_copringatekit.ps1 : lignes 29503 a 30015
+build_mandelkraft_copringuardkit.ps1 : lignes 30017 a 30529
+build_mandelkraft_coprinledgerkit.ps1 : lignes 30531 a 31043
+build_mandelkraft_coprinlogkit.ps1 : lignes 31045 a 31557
+build_mandelkraft_coprinmarkkit.ps1 : lignes 31559 a 32071
+build_mandelkraft_coprinpickkit.ps1 : lignes 32073 a 32585
+build_mandelkraft_coprinplankkit.ps1 : lignes 32587 a 33099
+build_mandelkraft_coprinsealkit.ps1 : lignes 33101 a 33613
+build_mandelkraft_copyauditkit.ps1 : lignes 33615 a 34038
+build_mandelkraft_coqueborderkit.ps1 : lignes 34040 a 34474
+build_mandelkraft_coquechoquerkit.ps1 : lignes 34476 a 34910
+build_mandelkraft_coqueempankit.ps1 : lignes 34912 a 35346
+build_mandelkraft_coquegrevekit.ps1 : lignes 35348 a 35782
+build_mandelkraft_coquelissekit.ps1 : lignes 35784 a 36218
+build_mandelkraft_coquereaudrillkit.ps1 : lignes 36220 a 36732
+build_mandelkraft_coquereaufoldkit.ps1 : lignes 36734 a 37246
+build_mandelkraft_coquereaugatekit.ps1 : lignes 37248 a 37760
+build_mandelkraft_coquereauguardkit.ps1 : lignes 37762 a 38274
+build_mandelkraft_coquereauledgerkit.ps1 : lignes 38276 a 38788
+build_mandelkraft_coquereaulogkit.ps1 : lignes 38790 a 39302
+build_mandelkraft_coquereaumarkkit.ps1 : lignes 39304 a 39816
+build_mandelkraft_coquereaupickkit.ps1 : lignes 39818 a 40330
+build_mandelkraft_coquereauplankkit.ps1 : lignes 40332 a 40844
+build_mandelkraft_coquereausealkit.ps1 : lignes 40846 a 41358
+build_mandelkraft_coqueretdrillkit.ps1 : lignes 41360 a 41869
+build_mandelkraft_coqueretfoldkit.ps1 : lignes 41871 a 42380
+build_mandelkraft_coqueretgatekit.ps1 : lignes 42382 a 42891
+build_mandelkraft_coqueretguardkit.ps1 : lignes 42893 a 43402
+build_mandelkraft_coqueretledgerkit.ps1 : lignes 43404 a 43913
+build_mandelkraft_coqueretlogkit.ps1 : lignes 43915 a 44424
+build_mandelkraft_coqueretmarkkit.ps1 : lignes 44426 a 44935
+build_mandelkraft_coqueretpickkit.ps1 : lignes 44937 a 45446
+build_mandelkraft_coqueretplankkit.ps1 : lignes 45448 a 45957
+build_mandelkraft_coqueretsealkit.ps1 : lignes 45959 a 46468
+build_mandelkraft_coqueridekit.ps1 : lignes 46470 a 46904
+build_mandelkraft_coquesablonkit.ps1 : lignes 46906 a 47340
+build_mandelkraft_coquevirekit.ps1 : lignes 47342 a 47776
+build_mandelkraft_coquilledrillkit.ps1 : lignes 47778 a 48214
+build_mandelkraft_coquillefoldkit.ps1 : lignes 48216 a 48652
+build_mandelkraft_coquillegatekit.ps1 : lignes 48654 a 49090
+build_mandelkraft_coquilleguardkit.ps1 : lignes 49092 a 49528
+build_mandelkraft_coquilleledgerkit.ps1 : lignes 49530 a 49966
+build_mandelkraft_coquillelogkit.ps1 : lignes 49968 a 50404
+build_mandelkraft_coquillemarkkit.ps1 : lignes 50406 a 50842
+build_mandelkraft_coquillepickkit.ps1 : lignes 50844 a 51280
+build_mandelkraft_coquilleplankkit.ps1 : lignes 51282 a 51718
+build_mandelkraft_coquillesealkit.ps1 : lignes 51720 a 52156
+build_mandelkraft_coraildrillkit.ps1 : lignes 52158 a 52670
+build_mandelkraft_corailfoldkit.ps1 : lignes 52672 a 53184
+build_mandelkraft_corailgatekit.ps1 : lignes 53186 a 53698
+build_mandelkraft_corailguardkit.ps1 : lignes 53700 a 54212
+build_mandelkraft_corailledgerkit.ps1 : lignes 54214 a 54726
+build_mandelkraft_coraillogkit.ps1 : lignes 54728 a 55240
+build_mandelkraft_corailmarkkit.ps1 : lignes 55242 a 55754
+build_mandelkraft_corailpickkit.ps1 : lignes 55756 a 56268
+build_mandelkraft_corailplankkit.ps1 : lignes 56270 a 56782
+build_mandelkraft_corailsealkit.ps1 : lignes 56784 a 57296
+build_mandelkraft_corbeaudrillkit.ps1 : lignes 57298 a 57807
+build_mandelkraft_corbeaufoldkit.ps1 : lignes 57809 a 58318
+build_mandelkraft_corbeaugatekit.ps1 : lignes 58320 a 58829
+build_mandelkraft_corbeauguardkit.ps1 : lignes 58831 a 59340
+build_mandelkraft_corbeauledgerkit.ps1 : lignes 59342 a 59851
+build_mandelkraft_corbeaulogkit.ps1 : lignes 59853 a 60362
+build_mandelkraft_corbeaumarkkit.ps1 : lignes 60364 a 60873
+build_mandelkraft_corbeaupickkit.ps1 : lignes 60875 a 61384
+build_mandelkraft_corbeauplankkit.ps1 : lignes 61386 a 61895
+build_mandelkraft_corbeausealkit.ps1 : lignes 61897 a 62406
+build_mandelkraft_cordedrillkit.ps1 : lignes 62408 a 62917
+build_mandelkraft_cordefoldkit.ps1 : lignes 62919 a 63428
+build_mandelkraft_cordegatekit.ps1 : lignes 63430 a 63939
+build_mandelkraft_cordeguardkit.ps1 : lignes 63941 a 64450
+build_mandelkraft_cordeledgerkit.ps1 : lignes 64452 a 64961
+build_mandelkraft_cordelogkit.ps1 : lignes 64963 a 65472
+build_mandelkraft_cordemarkkit.ps1 : lignes 65474 a 65983
+build_mandelkraft_cordepickkit.ps1 : lignes 65985 a 66494
+build_mandelkraft_cordeplankkit.ps1 : lignes 66496 a 67005
+build_mandelkraft_cordesealkit.ps1 : lignes 67007 a 67516
+build_mandelkraft_coriandredrillkit.ps1 : lignes 67518 a 68027
+build_mandelkraft_coriandrefoldkit.ps1 : lignes 68029 a 68538
+build_mandelkraft_coriandregatekit.ps1 : lignes 68540 a 69049
+build_mandelkraft_coriandreguardkit.ps1 : lignes 69051 a 69560
+build_mandelkraft_coriandreledgerkit.ps1 : lignes 69562 a 70071
+build_mandelkraft_coriandrelogkit.ps1 : lignes 70073 a 70582
+build_mandelkraft_coriandremarkkit.ps1 : lignes 70584 a 71093
+build_mandelkraft_coriandrepickkit.ps1 : lignes 71095 a 71604
+build_mandelkraft_coriandreplankkit.ps1 : lignes 71606 a 72115
+build_mandelkraft_coriandresealkit.ps1 : lignes 72117 a 72626
+build_mandelkraft_cormierdrillkit.ps1 : lignes 72628 a 73140
+build_mandelkraft_cormierfoldkit.ps1 : lignes 73142 a 73654
+build_mandelkraft_cormiergatekit.ps1 : lignes 73656 a 74168
+build_mandelkraft_cormierguardkit.ps1 : lignes 74170 a 74682
+build_mandelkraft_cormierledgerkit.ps1 : lignes 74684 a 75196
+build_mandelkraft_cormierlogkit.ps1 : lignes 75198 a 75710
+build_mandelkraft_cormiermarkkit.ps1 : lignes 75712 a 76224
+build_mandelkraft_cormierpickkit.ps1 : lignes 76226 a 76738
+build_mandelkraft_cormierplankkit.ps1 : lignes 76740 a 77252
+build_mandelkraft_cormiersealkit.ps1 : lignes 77254 a 77766
+build_mandelkraft_corneilledrillkit.ps1 : lignes 77768 a 78277
+build_mandelkraft_corneillefoldkit.ps1 : lignes 78279 a 78788
+build_mandelkraft_corneillegatekit.ps1 : lignes 78790 a 79299
+build_mandelkraft_corneilleguardkit.ps1 : lignes 79301 a 79810
+build_mandelkraft_corneilleledgerkit.ps1 : lignes 79812 a 80321
+build_mandelkraft_corneillelogkit.ps1 : lignes 80323 a 80832
+build_mandelkraft_corneillemarkkit.ps1 : lignes 80834 a 81343
+build_mandelkraft_corneillepickkit.ps1 : lignes 81345 a 81854
+build_mandelkraft_corneilleplankkit.ps1 : lignes 81856 a 82365
+build_mandelkraft_corneillesealkit.ps1 : lignes 82367 a 82876
+build_mandelkraft_cornettedrillkit.ps1 : lignes 82878 a 83387
+build_mandelkraft_cornettefoldkit.ps1 : lignes 83389 a 83898
+build_mandelkraft_cornettegatekit.ps1 : lignes 83900 a 84409
+build_mandelkraft_cornetteguardkit.ps1 : lignes 84411 a 84920
+build_mandelkraft_cornetteledgerkit.ps1 : lignes 84922 a 85431
+build_mandelkraft_cornettelogkit.ps1 : lignes 85433 a 85942
+build_mandelkraft_cornettemarkkit.ps1 : lignes 85944 a 86453
+build_mandelkraft_cornettepickkit.ps1 : lignes 86455 a 86964
+build_mandelkraft_cornetteplankkit.ps1 : lignes 86966 a 87475
+build_mandelkraft_cornettesealkit.ps1 : lignes 87477 a 87986
+build_mandelkraft_cornouilledrillkit.ps1 : lignes 87988 a 88497
+build_mandelkraft_cornouillefoldkit.ps1 : lignes 88499 a 89008
+build_mandelkraft_cornouillegatekit.ps1 : lignes 89010 a 89519
+build_mandelkraft_cornouilleguardkit.ps1 : lignes 89521 a 90030
+build_mandelkraft_cornouilleledgerkit.ps1 : lignes 90032 a 90541
+build_mandelkraft_cornouillelogkit.ps1 : lignes 90543 a 91052
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -8118,47 +8118,6 @@ class MetierConvoThreadKit:
 	var liens: Dictionary = {}
 	var purgees: int = 0
 
-	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "convothreadkit_new")).strip_edges()
-		if action != "convothreadkit_new" and action != "convothreadkit_report":
-			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
-		if action == "convothreadkit_new":
-			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
-			if cible == "":
-				return {"ok": false, "resultat": "", "error": "cible vide"}
-			if items.size() >= 128:
-				purgees = purgees + 1
-				items = items.slice(items.size() - 127)
-				items.append(cible)
-			else:
-				items.append(cible)
-			var origine: String = str(args.get("origine", ""))
-			if origine != "":
-				liens[cible] = origine
-			return {"ok": true, "resultat": "convothreadkit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
-		var lignes: Array = []
-		lignes.append("fils de conversation : regroupements, sujets, clotures, rapport")
-		lignes.append("items : " + str(items.size()) + "/128, purges : " + str(purgees))
-		lignes.append("liens : " + str(liens.size()))
-		var i: int = 0
-		while i < items.size() and i < 5:
-			var n: String = str(items[i])
-			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
-			lignes.append("- " + n)
-			i += 1
-		if items.is_empty():
-			lignes.append("- vide")
-		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-	func self_test() -> Dictionary:
-		var r1: Dictionary = run({"action": "convothreadkit_new"})
-		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
-		var r2: Dictionary = run({"action": "convothreadkit_report"})
-		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
-		return {"ok": true, "resultat": "ConvoThreadKit sain", "error": ""}
-
 	func detail_rapport() -> String:
 		return "domaine : fils de conversation : regroupements, sujets, clotures, rapport"
 
@@ -10714,47 +10673,6 @@ class MetierConvStatsKit:
 	var items: Array = []
 	var liens: Dictionary = {}
 	var purgees: int = 0
-
-	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "convstatskit_new")).strip_edges()
-		if action != "convstatskit_new" and action != "convstatskit_report":
-			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
-		if action == "convstatskit_new":
-			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
-			if cible == "":
-				return {"ok": false, "resultat": "", "error": "cible vide"}
-			if items.size() >= 128:
-				purgees = purgees + 1
-				items = items.slice(items.size() - 127)
-				items.append(cible)
-			else:
-				items.append(cible)
-			var origine: String = str(args.get("origine", ""))
-			if origine != "":
-				liens[cible] = origine
-			return {"ok": true, "resultat": "convstatskit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
-		var lignes: Array = []
-		lignes.append("statistiques de conversation : tours, longueurs, temps de reponse, rapport")
-		lignes.append("items : " + str(items.size()) + "/128, purges : " + str(purgees))
-		lignes.append("liens : " + str(liens.size()))
-		var i: int = 0
-		while i < items.size() and i < 5:
-			var n: String = str(items[i])
-			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
-			lignes.append("- " + n)
-			i += 1
-		if items.is_empty():
-			lignes.append("- vide")
-		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-	func self_test() -> Dictionary:
-		var r1: Dictionary = run({"action": "convstatskit_new"})
-		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
-		var r2: Dictionary = run({"action": "convstatskit_report"})
-		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
-		return {"ok": true, "resultat": "ConvStatsKit sain", "error": ""}
 
 	func detail_rapport() -> String:
 		return "domaine : statistiques de conversation : tours, longueurs, temps de reponse, rapport"

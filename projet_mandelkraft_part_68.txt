@@ -190,7 +190,7 @@ build_mandelkraft_lazarethsealkit.ps1 : lignes 89128 a 89564
 build_mandelkraft_lazyinitkit.ps1 : lignes 89566 a 90223
 build_mandelkraft_lazypackkit.ps1 : lignes 90225 a 90639
 build_mandelkraft_leaderkeykit.ps1 : lignes 90641 a 91035
-build_mandelkraft_leakchasekit.ps1 : lignes 91037 a 91350
+build_mandelkraft_leakchasekit.ps1 : lignes 91037 a 91351
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -91158,7 +91158,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	journal.clear()
-	croissance.clear()
+	croissance = 0
 	candidates.clear()
 	if has_method("_sauver"):
 		_sauver()
@@ -91221,6 +91221,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $LeakChaseTest = @'

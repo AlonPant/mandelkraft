@@ -170,22 +170,22 @@ build_mandelkraft_crapaudinepickkit.ps1 : lignes 80236 a 80745
 build_mandelkraft_crapaudineplankkit.ps1 : lignes 80747 a 81256
 build_mandelkraft_crapaudinesealkit.ps1 : lignes 81258 a 81767
 build_mandelkraft_crashdumpkit.ps1 : lignes 81769 a 82426
-build_mandelkraft_crashseedkit.ps1 : lignes 82428 a 83689
-build_mandelkraft_crassierdrillkit.ps1 : lignes 83691 a 84203
-build_mandelkraft_crassierfoldkit.ps1 : lignes 84205 a 84717
-build_mandelkraft_crassiergatekit.ps1 : lignes 84719 a 85231
-build_mandelkraft_crassierguardkit.ps1 : lignes 85233 a 85745
-build_mandelkraft_crassierledgerkit.ps1 : lignes 85747 a 86259
-build_mandelkraft_crassierlogkit.ps1 : lignes 86261 a 86773
-build_mandelkraft_crassiermarkkit.ps1 : lignes 86775 a 87287
-build_mandelkraft_crassierpickkit.ps1 : lignes 87289 a 87801
-build_mandelkraft_crassierplankkit.ps1 : lignes 87803 a 88315
-build_mandelkraft_crassiersealkit.ps1 : lignes 88317 a 88829
-build_mandelkraft_crecelledrillkit.ps1 : lignes 88831 a 89267
-build_mandelkraft_crecellefoldkit.ps1 : lignes 89269 a 89705
-build_mandelkraft_crecellegatekit.ps1 : lignes 89707 a 90143
-build_mandelkraft_crecelleguardkit.ps1 : lignes 90145 a 90581
-build_mandelkraft_crecelleledgerkit.ps1 : lignes 90583 a 91019
+build_mandelkraft_crashseedkit.ps1 : lignes 82428 a 83648
+build_mandelkraft_crassierdrillkit.ps1 : lignes 83650 a 84162
+build_mandelkraft_crassierfoldkit.ps1 : lignes 84164 a 84676
+build_mandelkraft_crassiergatekit.ps1 : lignes 84678 a 85190
+build_mandelkraft_crassierguardkit.ps1 : lignes 85192 a 85704
+build_mandelkraft_crassierledgerkit.ps1 : lignes 85706 a 86218
+build_mandelkraft_crassierlogkit.ps1 : lignes 86220 a 86732
+build_mandelkraft_crassiermarkkit.ps1 : lignes 86734 a 87246
+build_mandelkraft_crassierpickkit.ps1 : lignes 87248 a 87760
+build_mandelkraft_crassierplankkit.ps1 : lignes 87762 a 88274
+build_mandelkraft_crassiersealkit.ps1 : lignes 88276 a 88788
+build_mandelkraft_crecelledrillkit.ps1 : lignes 88790 a 89226
+build_mandelkraft_crecellefoldkit.ps1 : lignes 89228 a 89664
+build_mandelkraft_crecellegatekit.ps1 : lignes 89666 a 90102
+build_mandelkraft_crecelleguardkit.ps1 : lignes 90104 a 90540
+build_mandelkraft_crecelleledgerkit.ps1 : lignes 90542 a 90978
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -83095,47 +83095,6 @@ class MetierCrashSeedKit:
 	var items: Array = []
 	var liens: Dictionary = {}
 	var purgees: int = 0
-
-	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "crashseedkit_new")).strip_edges()
-		if action != "crashseedkit_new" and action != "crashseedkit_report":
-			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
-		if action == "crashseedkit_new":
-			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
-			if cible == "":
-				return {"ok": false, "resultat": "", "error": "cible vide"}
-			if items.size() >= 128:
-				purgees = purgees + 1
-				items = items.slice(items.size() - 127)
-				items.append(cible)
-			else:
-				items.append(cible)
-			var origine: String = str(args.get("origine", ""))
-			if origine != "":
-				liens[cible] = origine
-			return {"ok": true, "resultat": "crashseedkit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
-		var lignes: Array = []
-		lignes.append("amorces de crash : causes simples, profils, plafonds, rapport")
-		lignes.append("items : " + str(items.size()) + "/128, purges : " + str(purgees))
-		lignes.append("liens : " + str(liens.size()))
-		var i: int = 0
-		while i < items.size() and i < 5:
-			var n: String = str(items[i])
-			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
-			lignes.append("- " + n)
-			i += 1
-		if items.is_empty():
-			lignes.append("- vide")
-		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-	func self_test() -> Dictionary:
-		var r1: Dictionary = run({"action": "crashseedkit_new"})
-		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
-		var r2: Dictionary = run({"action": "crashseedkit_report"})
-		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
-		return {"ok": true, "resultat": "CrashSeedKit sain", "error": ""}
 
 	func detail_rapport() -> String:
 		return "domaine : amorces de crash : causes simples, profils, plafonds, rapport"

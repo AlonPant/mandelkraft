@@ -151,33 +151,33 @@ build_mandelkraft_pointe_pointemarkkit.ps1 : lignes 73821 a 74329
 build_mandelkraft_pointe_pointepickkit.ps1 : lignes 74331 a 74839
 build_mandelkraft_pointe_pointeplankkit.ps1 : lignes 74841 a 75349
 build_mandelkraft_pointe_pointesealkit.ps1 : lignes 75351 a 75859
-build_mandelkraft_pointerdrillkit.ps1 : lignes 75861 a 77151
-build_mandelkraft_pointerradialkit.ps1 : lignes 77153 a 78449
-build_mandelkraft_pointertunekit.ps1 : lignes 78451 a 79696
-build_mandelkraft_poirierdrillkit.ps1 : lignes 79698 a 80210
-build_mandelkraft_poirierfoldkit.ps1 : lignes 80212 a 80724
-build_mandelkraft_poiriergatekit.ps1 : lignes 80726 a 81238
-build_mandelkraft_poirierguardkit.ps1 : lignes 81240 a 81752
-build_mandelkraft_poirierledgerkit.ps1 : lignes 81754 a 82266
-build_mandelkraft_poirierlogkit.ps1 : lignes 82268 a 82780
-build_mandelkraft_poiriermarkkit.ps1 : lignes 82782 a 83294
-build_mandelkraft_poirierpickkit.ps1 : lignes 83296 a 83808
-build_mandelkraft_poirierplankkit.ps1 : lignes 83810 a 84322
-build_mandelkraft_poiriersealkit.ps1 : lignes 84324 a 84836
-build_mandelkraft_poisson_poissondrillkit.ps1 : lignes 84838 a 85346
-build_mandelkraft_poisson_poissonfoldkit.ps1 : lignes 85348 a 85856
-build_mandelkraft_poisson_poissongatekit.ps1 : lignes 85858 a 86366
-build_mandelkraft_poisson_poissonguardkit.ps1 : lignes 86368 a 86876
-build_mandelkraft_poisson_poissonledgerkit.ps1 : lignes 86878 a 87386
-build_mandelkraft_poisson_poissonlogkit.ps1 : lignes 87388 a 87896
-build_mandelkraft_poisson_poissonmarkkit.ps1 : lignes 87898 a 88406
-build_mandelkraft_poisson_poissonpickkit.ps1 : lignes 88408 a 88916
-build_mandelkraft_poisson_poissonplankkit.ps1 : lignes 88918 a 89426
-build_mandelkraft_poisson_poissonsealkit.ps1 : lignes 89428 a 89936
-build_mandelkraft_poissonkit.ps1 : lignes 89938 a 90168
-build_mandelkraft_poitrinedrillkit.ps1 : lignes 90170 a 90606
-build_mandelkraft_poitrinefoldkit.ps1 : lignes 90608 a 91044
-build_mandelkraft_poitrinegatekit.ps1 : lignes 91046 a 91482
+build_mandelkraft_pointerdrillkit.ps1 : lignes 75861 a 77110
+build_mandelkraft_pointerradialkit.ps1 : lignes 77112 a 78367
+build_mandelkraft_pointertunekit.ps1 : lignes 78369 a 79573
+build_mandelkraft_poirierdrillkit.ps1 : lignes 79575 a 80087
+build_mandelkraft_poirierfoldkit.ps1 : lignes 80089 a 80601
+build_mandelkraft_poiriergatekit.ps1 : lignes 80603 a 81115
+build_mandelkraft_poirierguardkit.ps1 : lignes 81117 a 81629
+build_mandelkraft_poirierledgerkit.ps1 : lignes 81631 a 82143
+build_mandelkraft_poirierlogkit.ps1 : lignes 82145 a 82657
+build_mandelkraft_poiriermarkkit.ps1 : lignes 82659 a 83171
+build_mandelkraft_poirierpickkit.ps1 : lignes 83173 a 83685
+build_mandelkraft_poirierplankkit.ps1 : lignes 83687 a 84199
+build_mandelkraft_poiriersealkit.ps1 : lignes 84201 a 84713
+build_mandelkraft_poisson_poissondrillkit.ps1 : lignes 84715 a 85223
+build_mandelkraft_poisson_poissonfoldkit.ps1 : lignes 85225 a 85733
+build_mandelkraft_poisson_poissongatekit.ps1 : lignes 85735 a 86243
+build_mandelkraft_poisson_poissonguardkit.ps1 : lignes 86245 a 86753
+build_mandelkraft_poisson_poissonledgerkit.ps1 : lignes 86755 a 87263
+build_mandelkraft_poisson_poissonlogkit.ps1 : lignes 87265 a 87773
+build_mandelkraft_poisson_poissonmarkkit.ps1 : lignes 87775 a 88283
+build_mandelkraft_poisson_poissonpickkit.ps1 : lignes 88285 a 88793
+build_mandelkraft_poisson_poissonplankkit.ps1 : lignes 88795 a 89303
+build_mandelkraft_poisson_poissonsealkit.ps1 : lignes 89305 a 89813
+build_mandelkraft_poissonkit.ps1 : lignes 89815 a 90045
+build_mandelkraft_poitrinedrillkit.ps1 : lignes 90047 a 90483
+build_mandelkraft_poitrinefoldkit.ps1 : lignes 90485 a 90921
+build_mandelkraft_poitrinegatekit.ps1 : lignes 90923 a 91359
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -76565,47 +76565,6 @@ class MetierPointerDrillKit:
 	var liens: Dictionary = {}
 	var purgees: int = 0
 
-	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "pointerdrillkit_new")).strip_edges()
-		if action != "pointerdrillkit_new" and action != "pointerdrillkit_report":
-			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
-		if action == "pointerdrillkit_new":
-			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
-			if cible == "":
-				return {"ok": false, "resultat": "", "error": "cible vide"}
-			if items.size() >= 128:
-				purgees = purgees + 1
-				items = items.slice(items.size() - 127)
-				items.append(cible)
-			else:
-				items.append(cible)
-			var origine: String = str(args.get("origine", ""))
-			if origine != "":
-				liens[cible] = origine
-			return {"ok": true, "resultat": "pointerdrillkit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
-		var lignes: Array = []
-		lignes.append("drill du pointeur : cas limites, cadences, trajectoires, rapport")
-		lignes.append("items : " + str(items.size()) + "/128, purges : " + str(purgees))
-		lignes.append("liens : " + str(liens.size()))
-		var i: int = 0
-		while i < items.size() and i < 5:
-			var n: String = str(items[i])
-			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
-			lignes.append("- " + n)
-			i += 1
-		if items.is_empty():
-			lignes.append("- vide")
-		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-	func self_test() -> Dictionary:
-		var r1: Dictionary = run({"action": "pointerdrillkit_new"})
-		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
-		var r2: Dictionary = run({"action": "pointerdrillkit_report"})
-		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
-		return {"ok": true, "resultat": "PointerDrillKit sain", "error": ""}
-
 	func detail_rapport() -> String:
 		return "domaine : drill du pointeur : cas limites, cadences, trajectoires, rapport"
 
@@ -77849,47 +77808,6 @@ class MetierPointerRadialKit:
 	var liens: Dictionary = {}
 	var purgees: int = 0
 
-	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "pointerradialkit_new")).strip_edges()
-		if action != "pointerradialkit_new" and action != "pointerradialkit_report":
-			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
-		if action == "pointerradialkit_new":
-			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
-			if cible == "":
-				return {"ok": false, "resultat": "", "error": "cible vide"}
-			if items.size() >= 128:
-				purgees = purgees + 1
-				items = items.slice(items.size() - 127)
-				items.append(cible)
-			else:
-				items.append(cible)
-			var origine: String = str(args.get("origine", ""))
-			if origine != "":
-				liens[cible] = origine
-			return {"ok": true, "resultat": "pointerradialkit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
-		var lignes: Array = []
-		lignes.append("menus radiaux au pointeur : secteurs, raccourcis, plafonds, rapport")
-		lignes.append("items : " + str(items.size()) + "/128, purges : " + str(purgees))
-		lignes.append("liens : " + str(liens.size()))
-		var i: int = 0
-		while i < items.size() and i < 5:
-			var n: String = str(items[i])
-			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
-			lignes.append("- " + n)
-			i += 1
-		if items.is_empty():
-			lignes.append("- vide")
-		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-	func self_test() -> Dictionary:
-		var r1: Dictionary = run({"action": "pointerradialkit_new"})
-		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
-		var r2: Dictionary = run({"action": "pointerradialkit_report"})
-		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
-		return {"ok": true, "resultat": "PointerRadialKit sain", "error": ""}
-
 	func detail_rapport() -> String:
 		return "domaine : menus radiaux au pointeur : secteurs, raccourcis, plafonds, rapport"
 
@@ -79102,47 +79020,6 @@ class MetierPointerTuneKit:
 	var items: Array = []
 	var liens: Dictionary = {}
 	var purgees: int = 0
-
-	func run(args: Dictionary) -> Dictionary:
-		var action: String = str(args.get("action", "pointertunekit_new")).strip_edges()
-		if action != "pointertunekit_new" and action != "pointertunekit_report":
-			return {"ok": false, "resultat": "", "error": "action inconnue : " + action}
-		if action == "pointertunekit_new":
-			var cible: String = str(args.get("cible", "item_" + str(items.size() + 1))).strip_edges()
-			if cible == "":
-				return {"ok": false, "resultat": "", "error": "cible vide"}
-			if items.size() >= 128:
-				purgees = purgees + 1
-				items = items.slice(items.size() - 127)
-				items.append(cible)
-			else:
-				items.append(cible)
-			var origine: String = str(args.get("origine", ""))
-			if origine != "":
-				liens[cible] = origine
-			return {"ok": true, "resultat": "pointertunekit_new : " + str(items.size()) + " item(s), dernier : " + cible, "error": ""}
-		var lignes: Array = []
-		lignes.append("reglages du pointeur : vitesses, accelerations, courbes, rapport")
-		lignes.append("items : " + str(items.size()) + "/128, purges : " + str(purgees))
-		lignes.append("liens : " + str(liens.size()))
-		var i: int = 0
-		while i < items.size() and i < 5:
-			var n: String = str(items[i])
-			if liens.has(n): n = n + " (" + str(liens[n]) + ")"
-			lignes.append("- " + n)
-			i += 1
-		if items.is_empty():
-			lignes.append("- vide")
-		return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-	func self_test() -> Dictionary:
-		var r1: Dictionary = run({"action": "pointertunekit_new"})
-		if not bool(r1.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r1.get("error", ""))}
-		var r2: Dictionary = run({"action": "pointertunekit_report"})
-		if not bool(r2.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": str(r2.get("error", ""))}
-		return {"ok": true, "resultat": "PointerTuneKit sain", "error": ""}
 
 	func detail_rapport() -> String:
 		return "domaine : reglages du pointeur : vitesses, accelerations, courbes, rapport"
