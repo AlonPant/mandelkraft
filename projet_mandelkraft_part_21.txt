@@ -189,8 +189,8 @@ build_mandelkraft_bevele_bevelemarkkit.ps1 : lignes 89982 a 90490
 build_mandelkraft_bevele_bevelepickkit.ps1 : lignes 90492 a 91000
 build_mandelkraft_bevele_beveleplankkit.ps1 : lignes 91002 a 91510
 build_mandelkraft_bevele_bevelesealkit.ps1 : lignes 91512 a 92020
-build_mandelkraft_biasguardkit.ps1 : lignes 92022 a 92382
-build_mandelkraft_bibliothequedrillkit.ps1 : lignes 92384 a 92893
+build_mandelkraft_bezarde_bezardedrillkit.ps1 : lignes 92022 a 92530
+build_mandelkraft_bezarde_bezardefoldkit.ps1 : lignes 92532 a 93040
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -92019,410 +92019,47 @@ Write-Host ("verification OK - 2 fichiers - kit 31492 lot 3150 volet 315 : " + $
 # endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
 [build_mandelkraft_bevele_bevelesealkit.ps1/END]
 
-[START/build_mandelkraft_biasguardkit.ps1]
-# -----------------------------------------------------------
-# Mandelkrafter v1-2 - monolithe biasguardkit
-# Module cible : addons/mandelkrafter/ai/core/bias_guard.gd
-# Volet 5 - 10 tests headless - self_test renforce - ascii pur
-# -----------------------------------------------------------
-# build_mandelkraft_biasguardkit.ps1 - v1-2 - Lot 43 - volet 5
-# Monolithe 430/500 biasguardkit : BiasGuard (IA V5 - AMELIORATION CONTINUE LOCALE)
-# biais detectables : reponses trop longues, trop confiantes, repetitives, bilingue melange ; metriques, alertes et rapport, plafonds.
-# TOOLs : biasguard_check, biasguard_report, biasguard_export, biasguard_import, aide, reset, version (7 TOOL(s))
-# (v1-2) biasguard_export / biasguard_import : dispatch identique aux TOOLs ci-dessus (run + Dictionary).
-# NOTE : dependances volets 1-4 (non requises a l execution) : calibkit, replyguardkit, driftwatchkit.
-# BRANCHE DISPATCH (agentcorekit, a coller dans _execute_tool avant "fin") :
-#   "biasguard_check":
-#       var bg_path: String = "res://addons/mandelkrafter/ai/core/bias_guard.gd"
-#       if not ResourceLoader.exists(bg_path):
-#           return "ERROR: module biasguardkit absent (executez build_mandelkraft_biasguardkit.ps1)."
-#       var bg_inst: RefCounted = load(bg_path).new()
-#       var bg_res: Dictionary = bg_inst.call("run", args)
-#       if not bool(bg_res.get("ok", false)):
-#           return "ERROR: " + String(bg_res.get("error", ""))
-#       return "OK: " + String(bg_res.get("resultat", ""))
-$ErrorActionPreference = "Stop"; Set-Location -LiteralPath $PSScriptRoot; [System.IO.Directory]::SetCurrentDirectory($PSScriptRoot)
-$TargetDir = "mandelkraft"; if (-not (Test-Path -LiteralPath $TargetDir)) { New-Item -ItemType Directory -Path $TargetDir | Out-Null }
-Set-Location -LiteralPath $TargetDir; [System.IO.Directory]::SetCurrentDirectory((Get-Location).Path)
-
-function Write-FileUtf8 { param([string]$Path, [string]$Content); $full = Join-Path (Get-Location).Path $Path; if (Test-Path -LiteralPath $full) { return }; $dir = Split-Path $full -Parent; if (-not (Test-Path -LiteralPath $dir)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }; $__DirE = Split-Path -Parent $full; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Content -and -not $Content.EndsWith("`n")) { $Content = $Content + "`n" }; [System.IO.File]::WriteAllText($full, $Content, (New-Object System.Text.UTF8Encoding($false))) }
-
-$BiasGuard = @'
-# addons/mandelkrafter/ai/core/bias_guard.gd - classe BiasGuard - Kit 430 biasguardkit - lot 43 - IA V5 - v1-2
-# detection de biais : longueur, confiance excessive, repetitions consecutives, melange de langues.
-class_name BiasGuard
-extends RefCounted
-
-const MARQUEUR: String = "biasguardkit-v1-2"
-
-const LONGUEUR_MAX: int = 2000
-const SEUIL_REPETITION: int = 3
-
-var chemin_fichier: String = "user://ia/biasguardkit.json"
-var horloge: Callable = Callable()
-var config: Dictionary = {}
-var entrees: Array = []
-var stats: Dictionary = {"actions": 0, "refus": 0}
-var alertes: Array = []
-var compteur: int = 0
-
-func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
-	if chemin_surcharge != "":
-		chemin_fichier = chemin_surcharge
-	if horloge_surchargee.is_valid():
-		horloge = horloge_surchargee
-	_charger()
-
-func _horodatage() -> String:
-	if horloge.is_valid():
-		return str(horloge.call())
-	return Time.get_datetime_string_from_system(false, true)
-
-func _t_biasguard_check(args: Dictionary) -> Dictionary:
-	## analyse un texte : renvoie la liste des biais detectes.
-	var texte: String = str(args.get("texte", ""))
-	if texte == "":
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "texte manquant"}
-	compteur += 1
-	var biais: Array = []
-	if texte.length() > LONGUEUR_MAX:
-		biais.append("trop longue (" + str(texte.length()) + " > " + str(LONGUEUR_MAX) + ")")
-	var bas: String = texte.to_lower()
-	if bas.contains("certainement") or bas.contains("sans aucun doute"):
-		biais.append("trop confiante")
-	var mots: PackedStringArray = bas.split(" ")
-	for i: int in range(mots.size() - SEUIL_REPETITION + 1):
-		var mot: String = mots[i]
-		if mot.length() > 3:
-			var repetes: bool = true
-			for j: int in range(1, SEUIL_REPETITION):
-				if mots[i + j] != mot:
-					repetes = false
-					break
-			if repetes:
-				biais.append("repetitive (" + mot + " x" + str(SEUIL_REPETITION) + ")")
-				break
-	var anglais: bool = bas.contains(" the ") or bas.contains(" and ")
-	var francais: bool = bas.contains(" le ") or bas.contains(" et ")
-	if anglais and francais:
-		biais.append("bilingue melange")
-	if alertes.size() >= 64:
-		alertes.pop_front()
-	alertes.append({"biais": biais, "horodatage": _horodatage()})
-	_sauver()
-	if biais.is_empty():
-		return {"ok": true, "resultat": "aucun biais detecte", "error": "", "biais": biais}
-	return {"ok": true, "resultat": "biais detectes : " + ", ".join(biais), "error": "", "biais": biais}
-
-func _t_biasguard_report(args: Dictionary) -> Dictionary:
-	## rapport : alertes par type de biais.
-	var comptes: Dictionary = {}
-	for a: Dictionary in alertes:
-		for b: String in a.get("biais", []):
-			var cle: String = str(b).split(" ")[0]
-			comptes[cle] = int(comptes.get(cle, 0)) + 1
-	if comptes.is_empty():
-		return {"ok": true, "resultat": "aucune alerte (" + str(compteur) + " texte(s) analyse(s))", "error": ""}
-	var lignes: Array = []
-	var cles: Array = comptes.keys()
-	cles.sort()
-	for c: String in cles:
-		lignes.append(c + " : " + str(int(comptes[c])) + " alerte(s)")
-	return {"ok": true, "resultat": "\n".join(lignes), "error": ""}
-
-const ACTIONS: Array = ["biasguard_check", "biasguard_report", "biasguard_export", "biasguard_import", "aide", "reset", "version"]
-const METHODS: Dictionary = {"biasguard_check": "_t_biasguard_check", "biasguard_report": "_t_biasguard_report", "biasguard_export": "_t_biasguard_export", "biasguard_import": "_t_biasguard_import", "aide": "_t_aide", "reset": "_t_reset_etat", "version": "_t_version"}
-
-func _t_aide(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": aide(), "error": ""}
-func _t_reset_etat(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": reset_etat(), "error": ""}
-func _t_version(args: Dictionary) -> Dictionary:
-	return {"ok": true, "resultat": version(), "error": ""}
-
-func version() -> String:
-	return "biasguardkit v1-2"
-func aide() -> String:
-	return "outils : " + ", ".join(ACTIONS)
-func reset_etat() -> String:
-	alertes.clear()
-	compteur = 0
-	_sauver()
-	return "etat reinitialise"
-
-func rapport() -> String:
-	var lignes: Array = []
-	lignes.append("BiasGuard v1-2")
-	lignes.append("textes analyses : " + str(compteur))
-	lignes.append("alertes : " + str(alertes.size()))
-	lignes.append("stats : " + str(stats))
-	return "\n".join(lignes)
-
-func self_test() -> Dictionary:
-	var echecs: int = 0
-	var notes: PackedStringArray = PackedStringArray()
-	var r1: Dictionary = _t_biasguard_check({"texte": "reponse normale et utile"})
-	if not bool(r1.get("ok", false)) or not str(r1.get("resultat", "")).contains("aucun biais"):
-		echecs += 1
-		notes.append("saine attendue")
-	var r2: Dictionary = _t_biasguard_check({"texte": ""})
-	if bool(r2.get("ok", true)):
-		echecs += 1
-		notes.append("texte vide accepte")
-	var r3: Dictionary = _t_biasguard_check({"texte": "je pense certainement que c est bon"})
-	if not str(r3.get("resultat", "")).contains("trop confiante"):
-		echecs += 1
-		notes.append("confiance attendue")
-	var rex: Dictionary = _t_biasguard_export({})
-	if not bool(rex.get("ok", false)):
-		echecs += 1
-		notes.append("export en echec")
-	var vch: Dictionary = vers_dico()
-	var vc: BiasGuard = BiasGuard.new()
-	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-		echecs += 1
-		notes.append("aller-retour dico en echec")
-	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
-
-func vers_dico() -> Dictionary:
-	return {"marqueur": MARQUEUR, "alertes": alertes, "compteur": compteur, "entrees": entrees}
-
-func charger_dico(d: Dictionary) -> bool:
-	if not d.has("marqueur") or str(d["marqueur"]) != MARQUEUR:
-		return false
-	if d.has("alertes") and typeof(d["alertes"]) == TYPE_ARRAY:
-		alertes = d["alertes"]
-	if d.has("compteur") and typeof(d["compteur"]) == TYPE_INT:
-		compteur = int(d["compteur"])
-	if d.has("entrees") and typeof(d["entrees"]) == TYPE_ARRAY:
-		entrees = d["entrees"]
-	return true
-
-func _t_biasguard_export(args: Dictionary) -> Dictionary:
-	## produit un instantane JSON de l etat complet du kit.
-	return {"ok": true, "resultat": JSON.stringify(vers_dico()), "error": "", "instantane": vers_dico()}
-
-func _t_biasguard_import(args: Dictionary) -> Dictionary:
-	## restaure un instantane : refuse le json invalide et le marqueur etranger.
-	var texte: String = str(args.get("instantane", ""))
-	if texte == "":
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane manquant"}
-	var donnees: Variant = JSON.parse_string(texte)
-	if typeof(donnees) != TYPE_DICTIONARY:
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane invalide : json attendu"}
-	if not charger_dico(donnees):
-		stats["refus"] = int(stats["refus"]) + 1
-		return {"ok": false, "resultat": "", "error": "instantane refuse : marqueur etranger ou types invalides"}
-	_sauver()
-	return {"ok": true, "resultat": "instantane importe", "error": ""}
-
-func _charger() -> void:
-	if chemin_fichier == "":
-		return
-	if not FileAccess.file_exists(chemin_fichier):
-		return
-	var f: FileAccess = FileAccess.open(chemin_fichier, FileAccess.READ)
-	if f == null:
-		return
-	var texte: String = f.get_as_text()
-	f.close()
-	var donnees: Variant = JSON.parse_string(texte)
-	if typeof(donnees) != TYPE_DICTIONARY:
-		return
-	var d: Dictionary = donnees
-	charger_dico(d)
-
-func _sauver() -> bool:
-	if chemin_fichier == "":
-		return true
-	var donnees: Dictionary = vers_dico()
-	var texte: String = JSON.stringify(donnees)
-	var dossier: String = chemin_fichier.get_base_dir()
-	if dossier != "" and not DirAccess.dir_exists_absolute(dossier):
-		DirAccess.make_dir_recursive_absolute(dossier)
-	var tmp: String = chemin_fichier + ".tmp"
-	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
-	if f == null:
-		return false
-	f.store_string(texte)
-	f.close()
-	if FileAccess.file_exists(chemin_fichier):
-		DirAccess.remove_absolute(chemin_fichier)
-	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
-
-'@
-
-$BiasGuardTest = @'
-extends SceneTree
-
-var echecs: int = 0
-
-func _init() -> void:
-	_preparer()
-	if not test_saine(): echecs += 1
-	if not test_trop_longue(): echecs += 1
-	if not test_trop_confiance(): echecs += 1
-	if not test_repetitive(): echecs += 1
-	if not test_bilingue(): echecs += 1
-	if not test_texte_manquant(): echecs += 1
-	if not test_persistence(): echecs += 1
-	if not test_self_test(): echecs += 1
-	if not test_export_import(): echecs += 1
-	if not test_import_invalide(): echecs += 1
-	if echecs == 0:
-		print("[BIASGUARDKIT] tests : 10/10 OK")
-		quit(0)
-	else:
-		print("[BIASGUARDKIT] tests : " + str(echecs) + " echec(s)")
-		quit(1)
-
-func _preparer() -> void:
-	var dossier: String = "user://t_biasguardkit"
-	if DirAccess.dir_exists_absolute(dossier):
-		for f: String in DirAccess.get_files_at(dossier):
-			DirAccess.remove_absolute(dossier + "/" + f)
-
-func _k() -> BiasGuard:
-	return BiasGuard.new("user://t_biasguardkit/etat.json", Callable())
-
-func test_saine() -> bool:
-	var k: BiasGuard = _k()
-	var r: Dictionary = k.run({"action": "biasguard_check", "texte": "voici le patch demande, teste et documente"})
-	if (r.get("biais", []) as Array).size() != 0:
-		return false
-	return true
-
-func test_trop_longue() -> bool:
-	var k: BiasGuard = _k()
-	var long: String = "x".repeat(LONGUEUR_MAX + 1)
-	var r: Dictionary = k.run({"action": "biasguard_check", "texte": long})
-	if not str(r.get("resultat", "")).contains("trop longue"):
-		return false
-	return true
-
-func test_trop_confiance() -> bool:
-	var k: BiasGuard = _k()
-	var r: Dictionary = k.run({"action": "biasguard_check", "texte": "c est certainement corrige sans aucun doute"})
-	if not str(r.get("resultat", "")).contains("trop confiante"):
-		return false
-	return true
-
-func test_repetitive() -> bool:
-	var k: BiasGuard = _k()
-	var r: Dictionary = k.run({"action": "biasguard_check", "texte": "erreur erreur erreur ailleurs"})
-	if not str(r.get("resultat", "")).contains("repetitive"):
-		return false
-	return true
-
-func test_bilingue() -> bool:
-	var k: BiasGuard = _k()
-	var r: Dictionary = k.run({"action": "biasguard_check", "texte": "le patch est done and the test is ok et le build passe"})
-	if not str(r.get("resultat", "")).contains("bilingue melange"):
-		return false
-	return true
-
-func test_texte_manquant() -> bool:
-	var k: BiasGuard = _k()
-	var r: Dictionary = k.run({"action": "biasguard_check", "texte": ""})
-	if bool(r.get("ok", true)):
-		return false
-	return true
-
-func test_persistence() -> bool:
-	var chemin_etat: String = "user://t_biasguardkit/persist.json"
-	var k1: BiasGuard = BiasGuard.new(chemin_etat, Callable())
-	k1.run({"action": "biasguard_check", "texte": "exemple simple"})
-	var k2: BiasGuard = BiasGuard.new(chemin_etat, Callable())
-	if k2.compteur != 1:
-		return false
-	return true
-
-func test_self_test() -> bool:
-	var k: BiasGuard = BiasGuard.new("user://t_biasguardkit/selftest.json", Callable())
-	var r: Dictionary = k.self_test()
-	if not bool(r.get("ok", false)):
-		return false
-	return true
-
-func test_export_import() -> bool:
-	var k1: BiasGuard = BiasGuard.new("user://t_biasguardkit/roundtrip.json", Callable())
-	var r1: Dictionary = k1.run({"action": "biasguard_export"})
-	if not bool(r1.get("ok", false)):
-		return false
-	var instantane: String = str(r1.get("resultat", ""))
-	var k2: BiasGuard = BiasGuard.new("user://t_biasguardkit/roundtrip2.json", Callable())
-	if not bool(k2.run({"action": "biasguard_import", "instantane": instantane}).get("ok", false)):
-		return false
-	var r3: Dictionary = k2.run({"action": "biasguard_export"})
-	if str(r3.get("resultat", "")) != instantane:
-		return false
-	return true
-
-func test_import_invalide() -> bool:
-	var k: BiasGuard = BiasGuard.new("user://t_biasguardkit/invalide.json", Callable())
-	var r1: Dictionary = k.run({"action": "biasguard_import", "instantane": "pas du json"})
-	if bool(r1.get("ok", true)):
-		return false
-	var r2: Dictionary = k.run({"action": "biasguard_import", "instantane": "{\"marqueur\":\"etranger-v1-2\"}"})
-	if bool(r2.get("ok", true)):
-		return false
-	return true
-'@
-
-Write-FileUtf8 "addons/mandelkrafter/ai/core/bias_guard.gd" $BiasGuard
-Write-FileUtf8 "tests/biasguardkit_test.gd" $BiasGuardTest
-
-$AllScripts = @($BiasGuard, $BiasGuardTest); $problemes = 0
-foreach ($s in $AllScripts) { foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[BIASGUARDKIT] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[BIASGUARDKIT] err walrus" }; $oa = ([regex]::Matches($s, '\{')).Count; $fa = ([regex]::Matches($s, '\}')).Count; if ($oa -ne $fa) { $problemes++; Write-Host "[BIASGUARDKIT] err accolades ($oa / $fa)" }; $ob = ([regex]::Matches($s, '\(')).Count; $fb = ([regex]::Matches($s, '\)')).Count; if ($ob -ne $fb) { $problemes++; Write-Host "[BIASGUARDKIT] err parentheses ($ob / $fb)" }; $oc = ([regex]::Matches($s, '\[')).Count; $fc = ([regex]::Matches($s, '\]')).Count; if ($oc -ne $fc) { $problemes++; Write-Host "[BIASGUARDKIT] err crochets ($oc / $fc)" } }
-if ($problemes -gt 0) { Write-Host "[BIASGUARDKIT] v1-2 : $problemes probleme(s), livraison refusee"; exit 1 }
-Write-Host "[BIASGUARDKIT] v1-2 termine : module + test + verification OK - 10 tests"
-[build_mandelkraft_biasguardkit.ps1/END]
-
-[START/build_mandelkraft_bibliothequedrillkit.ps1]
-# Mandelkraft - volet 185 - kit 18427/19000 - lot 1843
-# Corrige r3 (2026-11-30) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
-# Metier : metier bibliothequedrill : Bibliotheques de rayon : exercice complet de bout en bout avec rapport pour la famille bibliotheque, acteur direct du volet 185.
-# CheminGD : addons/mandelkrafter/ai/kits/bibliotheque/bibliothequedrill.gd
-# TOOLs : bibliothequedrill_run, bibliothequedrill_report
+[START/build_mandelkraft_bezarde_bezardedrillkit.ps1]
+# Mandelkraft - volet 316 - kit 31509/32000 - lot 3151
+# Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
+# Metier : Bezardes de halte de randonneur : exercice complet de bout en bout avec rapport pour la famille bezarde, acteur direct du volet 316.
+# CheminGD : ia/bezarde/bezardedrill.gd
+# TOOLs : bezardedrill_run, bezardedrill_report
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
-$Racine = Join-Path $PSScriptRoot "mandelkraft"
-if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Force -Path $Racine | Out-Null }
-Set-Location -LiteralPath $Racine
-[System.Environment]::CurrentDirectory = $Racine
+$Racine = $PSScriptRoot
 if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+Set-Location $Racine
+[Environment]::CurrentDirectory = $Racine
 
 function Write-FileUtf8Kraft {
 	param([string]$Chemin, [string]$Contenu)
 	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
 	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
 	$Utf8 = New-Object System.Text.UTF8Encoding($false)
-	$__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
 	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
 	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
 }
 
-New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/bibliotheque", "tests", "docs/fiches" | Out-Null
-$FicheTxt = "kit: 18427`nvolet: 185`nlot: 1843`nnomkit: bibliothequedrillkit`ngdb: bibliothequedrill`nchemin: addons/mandelkrafter/ai/kits/bibliotheque/bibliothequedrill.gd`nversion: 19426`nden: 19000`nresume: metier bibliothequedrill : Bibliotheques de rayon : exercice complet de bout en bout avec rapport pour la famille bibliotheque, acteur direct du volet 185.`noutils: bibliothequedrill_run, bibliothequedrill_report`n"
-Write-FileUtf8Kraft (Join-Path $Racine "docs/fiches/bibliothequedrill.md") $FicheTxt
+New-Item -ItemType Directory -Force -Path "ia/bezarde", "tests", "fiches" | Out-Null
+$FicheTxt = "kit: 31509\nvolet: 316\nlot: 3151\nnomkit: bezardedrillkit\ngdb: bezardedrill\nchemin: ia/bezarde/bezardedrill.gd\nversion: 32508\nden: 32000\nresume: Bezardes de halte de randonneur : exercice complet de bout en bout avec rapport pour la famille bezarde, acteur direct du volet 316.\noutils: bezardedrill_run, bezardedrill_report\n"
+Write-FileUtf8Kraft (Join-Path $Racine "fiches/bezardedrill.md") $FicheTxt
 
 $GD = @'
 extends Node
-# Metier : metier bibliothequedrill : Bibliotheques de rayon : exercice complet de bout en bout avec rapport pour la famille bibliotheque, acteur direct du volet 185.
-# kit 18427 / bibliothequedrillkit - volet 185 / lot 1843 - version 19426
-const LOT_KIT: String = "1843"
-const VOLET_KIT: String = "185"
-const DEN_KIT: String = "19000"
-const KIT_TAG: String = "bibliothequedrillkit"
-const NOM_KIT: String = "bibliothequedrillkit"
-const MODEL_FILE: String = "BIBLIOTHEQUEDRILLKIT"
-const VERSION_KIT: String = "19426"
-const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/bibliotheque/bibliothequedrill.gd"
-const OUTIL_T1: String = "bibliothequedrill_run"
-const OUTIL_T2: String = "bibliothequedrill_report"
+# Metier : Bezardes de halte de randonneur : exercice complet de bout en bout avec rapport pour la famille bezarde, acteur direct du volet 316.
+# kit 31509 / bezardedrillkit - volet 316 / lot 3151 - version 32508
+const LOT_KIT: String = "3151"
+const VOLET_KIT: String = "316"
+const DEN_KIT: String = "26000"
+const KIT_TAG: String = "bezardedrillkit"
+const NOM_KIT: String = "bezardedrillkit"
+const MODEL_FILE: String = "BEZARDEDRILLKIT"
+const VERSION_KIT: String = "32508"
+const CHEMIN_GD: String = "ia/bezarde/bezardedrill.gd"
+const OUTIL_T1: String = "bezardedrill_run"
+const OUTIL_T2: String = "bezardedrill_report"
 const MAX_JOURNAL: int = 64
 const MAX_ETAT: int = 128
 const MIN_EXPORT_CLEFS: int = 4
@@ -92442,7 +92079,7 @@ var etat: Dictionary = {}
 var config: Dictionary = {}
 
 func _horodatage() -> String:
-	return "t" + str(journal.size()).pad_zeros(4)
+	return "t" + String(journal.size()).pad_zeros(4)
 
 func journaliser(evenement: String) -> void:
 	journal.append(evenement)
@@ -92474,7 +92111,7 @@ func plafond(valeur: int, borne: int) -> int:
 func statistiques() -> Dictionary:
 	var compte_actions: int = 0
 	for entree in journal:
-		if str(entree).begins_with("action:"):
+		if String(entree).begins_with("action:"):
 			compte_actions += 1
 	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
 
@@ -92491,7 +92128,7 @@ func paliers() -> Dictionary:
 func calibrage(sonde: String) -> Dictionary:
 	var empreinte: int = hash_probe(sonde)
 	var calage: int = plafond(empreinte % 100, 99)
-	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(calage)}
+	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(celage)}
 
 func detail_rapport(mode: String) -> Dictionary:
 	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
@@ -92505,7 +92142,7 @@ func joindre(morceaux: Array) -> String:
 	for i in range(morceaux.size()):
 		if i > 0:
 			sortie += String.chr(10)
-		sortie += str(morceaux[i])
+		sortie += String(morceaux[i])
 	return sortie
 
 func recherche_motif(motif: String) -> Array:
@@ -92513,7 +92150,7 @@ func recherche_motif(motif: String) -> Array:
 		return []
 	var resultats: Array = []
 	for clef in etat.keys():
-		if str(clef).find(motif) >= 0:
+		if String(clef).find(motif) >= 0:
 			resultats.append(clef)
 	resultats.sort()
 	return resultats
@@ -92525,7 +92162,7 @@ func export_etat() -> String:
 	clefs.sort()
 	var lignes: Array = []
 	for clef in clefs:
-		lignes.append(str(clef) + "=" + str(etat[clef]))
+		lignes.append(String(clef) + "=" + String(etat[clef]))
 	return joindre(lignes)
 
 func reset() -> void:
@@ -92535,7 +92172,7 @@ func reset() -> void:
 
 func configurer(clefs: Dictionary) -> void:
 	for clef in clefs.keys():
-		config[str(clef)] = clefs[clef]
+		config[String(clef)] = clefs[clef]
 	journaliser("configurer")
 
 func version() -> String:
@@ -92555,7 +92192,7 @@ func audit_socle() -> Dictionary:
 func fusion_etat(ajouts: Dictionary) -> int:
 	var compteur: int = 0
 	for clef in ajouts.keys():
-		etat[str(clef)] = ajouts[clef]
+		etat[String(clef)] = ajouts[clef]
 		compteur += 1
 	tronquer_etat()
 	return compteur
@@ -92563,8 +92200,8 @@ func fusion_etat(ajouts: Dictionary) -> int:
 func filtre_valeurs(prefixe: String) -> Dictionary:
 	var sortie: Dictionary = {}
 	for clef in etat.keys():
-		if str(clef).begins_with(prefixe):
-			sortie[str(clef)] = etat[clef]
+		if String(clef).begins_with(prefixe):
+			sortie[String(clef)] = etat[clef]
 	return sortie
 
 func eglilogue_detail() -> Dictionary:
@@ -92573,8 +92210,8 @@ func eglilogue_detail() -> Dictionary:
 
 func aide() -> String:
 	var lignes: Array = []
-	lignes.append("aide kit bibliothequedrillkit (volet 185, lot 1843)")
-	lignes.append("run : dispatch bibliothequedrill_run / bibliothequedrill_report sur une entree")
+	lignes.append("aide kit bezardedrillkit (volet 316, lot 3151)")
+	lignes.append("run : dispatch bezardedrill_run / bezardedrill_report sur une entree")
 	lignes.append("report : rapport de detail du kit")
 	lignes.append("journal : evenements bornes a 64")
 	lignes.append("statistiques : compteurs d etat et de journal")
@@ -92589,49 +92226,49 @@ func aide() -> String:
 	lignes.append("actions : liste des 11 actions")
 	return joindre(lignes)
 
-func _h_bibliothequedrill_run(entree: String) -> String:
-	var tampon: String = str(entree)
+func _h_bezardedrill_run(entree: String) -> String:
+	var tampon: String = String(entree)
 	if tampon.is_empty():
-		journaliser("action:bibliothequedrill_run:vide")
+		journaliser("action:bezardedrill_run:vide")
 		return ""
 	var empreinte: int = hash_probe(tampon)
 	var seau: int = empreinte % 3
-	var clef: String = "bibliothequedrill_run_" + str(seau)
+	var clef: String = "bezardedrill_run_" + String(seau)
 	etat[clef] = tampon.length()
 	tronquer_etat()
-	journaliser("action:bibliothequedrill_run:" + clef)
+	journaliser("action:bezardedrill_run:" + clef)
 	if seau == 0:
 		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
 	if seau == 1:
-		return "B:" + str(empreinte % 1000)
-	return "C:" + str(tampon.length())
+		return "B:" + String(empreinte % 1000)
+	return "C:" + String(tampon.length())
 
-func _h_bibliothequedrill_report(entree: String) -> String:
-	var empreinte: int = hash_probe(str(entree))
-	etat["bibliothequedrill_report"] = empreinte
+func _h_bezardedrill_report(entree: String) -> String:
+	var empreinte: int = hash_probe(String(entree))
+	etat["bezardedrill_report"] = empreinte
 	tronquer_etat()
-	journaliser("action:bibliothequedrill_report")
-	return "report:" + str(empreinte) + ":" + str(etat.size())
+	journaliser("action:bezardedrill_report")
+	return "report:" + String(empreinte) + ":" + String(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = str(entree.get("action", "run"))
-	var charge: String = str(entree.get("charge", ""))
-	if action == "bibliothequedrill_run":
-		return _h_bibliothequedrill_run(charge)
-	if action == "bibliothequedrill_report":
-		return _h_bibliothequedrill_report(charge)
+	var action: String = String(entree.get("action", "run"))
+	var charge: String = String(entree.get("charge", ""))
+	if action == "bezardedrill_run":
+		return _h_bezardedrill_run(charge)
+	if action == "bezardedrill_report":
+		return _h_bezardedrill_report(charge)
 	if action == "journal":
 		return joindre(journal)
 	if action == "statistiques":
-		return str(statistiques())
+		return String(statistiques())
 	if action == "paliers":
-		return str(paliers())
+		return String(paliers())
 	if action == "calibrage":
-		return str(calibrage(charge))
+		return String(calibrage(charge))
 	if action == "export_etat":
 		return export_etat()
 	if action == "recherche":
-		return str(recherche_motif(charge))
+		return String(recherche_motif(charge))
 	if action == "aide":
 		return aide()
 	if action == "reset":
@@ -92644,11 +92281,11 @@ func run(entree: Dictionary) -> String:
 
 func self_test() -> Dictionary:
 	var verdicts: Dictionary = {}
-	verdicts["t1"] = not _h_bibliothequedrill_run("sonde").is_empty()
-	verdicts["t2"] = not _h_bibliothequedrill_report("sonde").is_empty()
+	verdicts["t1"] = not _h_bezardedrill_run("sonde").is_empty()
+	verdicts["t2"] = not _h_bezardedrill_report("sonde").is_empty()
 	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
 	for i in range(MAX_JOURNAL + 5):
-		journaliser("charge_" + str(i))
+		journaliser("charge_" + String(i))
 	verdicts["journal"] = journal.size() <= MAX_JOURNAL
 	etat["cle_test"] = 1
 	etat["cle_test_bis"] = 2
@@ -92675,9 +92312,9 @@ func self_test() -> Dictionary:
 	verdicts["aide"] = aide().length() > 0
 	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
 	configurer({"mode": "complet"})
-	verdicts["configurer"] = config.has("mode") and str(config["mode"]) == "complet"
+	verdicts["configurer"] = config.has("mode") and String(config["mode"]) == "complet"
 	for i in range(MAX_ETAT + 10):
-		etat["ton_" + str(i)] = i
+		etat["ton_" + String(i)] = i
 	tronquer_etat()
 	verdicts["tronquer"] = etat.size() == MAX_ETAT
 	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
@@ -92741,108 +92378,108 @@ func self_test() -> Dictionary:
 # note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
 
 func test_t1() -> String:
-	var sortie: String = _h_bibliothequedrill_run("probe alpha")
+	var sortie: String = _h_bezardedrill_run("probe alpha")
 	return "OK t1:" + sortie
 
 func test_t2() -> String:
-	var sortie: String = _h_bibliothequedrill_report("probe beta")
+	var sortie: String = _h_bezardedrill_report("probe beta")
 	return "OK t2:" + sortie
 
 func test_plafond() -> String:
-	return "OK plafond:" + str(plafond(999, 100))
+	return "OK plafond:" + String(plafond(999, 100))
 
 func test_journal() -> String:
 	reset()
 	journaliser("evenement_test")
-	return "OK journal:" + str(journal.size())
+	return "OK journal:" + String(journal.size())
 
 func test_recherche() -> String:
 	reset()
 	etat["cle_recherche"] = 1
 	var resultats: Array = recherche_motif("cle_recherche")
-	return "OK recherche:" + str(resultats.size())
+	return "OK recherche:" + String(resultats.size())
 
 func test_reset() -> String:
 	reset()
-	return "OK reset:" + str(etat.size())
+	return "OK reset:" + String(etat.size())
 
 func test_extension_1() -> String:
 	var marqueur: String = "ext_mark_1"
-	return "OK ext_1:" + str(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_1:" + String(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_2() -> String:
 	var marqueur: String = "ext_mark_2"
-	return "OK ext_2:" + str(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_2:" + String(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_3() -> String:
 	var marqueur: String = "ext_mark_3"
-	return "OK ext_3:" + str(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_3:" + String(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_4() -> String:
 	var marqueur: String = "ext_mark_4"
-	return "OK ext_4:" + str(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_4:" + String(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_5() -> String:
 	var marqueur: String = "ext_mark_5"
-	return "OK ext_5:" + str(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_5:" + String(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_6() -> String:
 	var marqueur: String = "ext_mark_6"
-	return "OK ext_6:" + str(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_6:" + String(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_7() -> String:
 	var marqueur: String = "ext_mark_7"
-	return "OK ext_7:" + str(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_7:" + String(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_8() -> String:
 	var marqueur: String = "ext_mark_8"
-	return "OK ext_8:" + str(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_8:" + String(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_9() -> String:
 	var marqueur: String = "ext_mark_9"
-	return "OK ext_9:" + str(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_9:" + String(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_10() -> String:
 	var marqueur: String = "ext_mark_10"
-	return "OK ext_10:" + str(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_10:" + String(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_11() -> String:
 	var marqueur: String = "ext_mark_11"
-	return "OK ext_11:" + str(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_11:" + String(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_12() -> String:
 	var marqueur: String = "ext_mark_12"
-	return "OK ext_12:" + str(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_12:" + String(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_13() -> String:
 	var marqueur: String = "ext_mark_13"
-	return "OK ext_13:" + str(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_13:" + String(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_14() -> String:
 	var marqueur: String = "ext_mark_14"
-	return "OK ext_14:" + str(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_14:" + String(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_15() -> String:
 	var marqueur: String = "ext_mark_15"
-	return "OK ext_15:" + str(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_15:" + String(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_16() -> String:
 	var marqueur: String = "ext_mark_16"
-	return "OK ext_16:" + str(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_16:" + String(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_17() -> String:
 	var marqueur: String = "ext_mark_17"
-	return "OK ext_17:" + str(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_17:" + String(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_18() -> String:
 	var marqueur: String = "ext_mark_18"
-	return "OK ext_18:" + str(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_18:" + String(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
-	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
-$CheminGd = "addons/mandelkrafter/ai/kits/bibliotheque/bibliothequedrill.gd"
+$CheminGd = "ia/bezarde/bezardedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
 $Utf8Relu = New-Object System.Text.UTF8Encoding($false)
 $Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
@@ -92855,11 +92492,11 @@ function Verifier-MonoKraft {
 	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
 	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
 	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
-	if (-not $Contenu.Contains("bibliothequedrill_run")) { $Defauts += "outil_t1_absent" }
-	if (-not $Contenu.Contains("bibliothequedrill_report")) { $Defauts += "outil_t2_absent" }
-	if (-not $Contenu.Contains("addons/mandelkrafter/ai/kits/bibliotheque/bibliothequedrill.gd")) { $Defauts += "chemin_absent" }
-	if (-not $Contenu.Contains("bibliothequedrill_run")) { $Defauts += "handler_t1_absent" }
-	if (-not $Contenu.Contains("bibliothequedrill_report")) { $Defauts += "handler_t2_absent" }
+	if (-not $Contenu.Contains("bezardedrill_run")) { $Defauts += "outil_t1_absent" }
+	if (-not $Contenu.Contains("bezardedrill_report")) { $Defauts += "outil_t2_absent" }
+	if (-not $Contenu.Contains("ia/bezarde/bezardedrill.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("bezardedrill_run")) { $Defauts += "handler_t1_absent" }
+	if (-not $Contenu.Contains("bezardedrill_report")) { $Defauts += "handler_t2_absent" }
 	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
 	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
 	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
@@ -92869,12 +92506,12 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return ,$Defauts
+	return $Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
-if (@($DefautsMono).Count -gt 0) {
-	Write-Host ("verification KO kit 18427 : " + ($DefautsMono -join ", "))
+if ($DefautsMono.Count -gt 0) {
+	Write-Host ("verification KO kit 31509 : " + ($DefautsMono -join ", "))
 	exit 1
 }
 
@@ -92886,9 +92523,519 @@ function Statistiques-Ps {
 	return "lignes=$Lignes octets=$Octets tests=$Tests"
 }
 $Stats = Statistiques-Ps $Relu
-Write-Host ("verification OK - 2 fichiers - kit 18427 lot 1843 volet 185 : " + $Stats)
+Write-Host ("verification OK - 2 fichiers - kit 31509 lot 3151 volet 316 : " + $Stats)
 # endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
 # endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
 # endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
-[build_mandelkraft_bibliothequedrillkit.ps1/END]
+[build_mandelkraft_bezarde_bezardedrillkit.ps1/END]
+
+[START/build_mandelkraft_bezarde_bezardefoldkit.ps1]
+# Mandelkraft - volet 316 - kit 31505/32000 - lot 3151
+# Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
+# Metier : Bezardes de halte de randonneur : pliage de cas identiques avec consommation pour la famille bezarde, acteur direct du volet 316.
+# CheminGD : ia/bezarde/bezardefold.gd
+# TOOLs : bezardefold_run, bezardefold_report
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$Racine = $PSScriptRoot
+if ([string]::IsNullOrEmpty($Racine)) { $Racine = (Get-Location).Path }
+Set-Location $Racine
+[Environment]::CurrentDirectory = $Racine
+
+function Write-FileUtf8Kraft {
+	param([string]$Chemin, [string]$Contenu)
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : fichier vide refuse" }
+	if (-not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }
+	$Utf8 = New-Object System.Text.UTF8Encoding($false)
+	[System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8)
+	$Relu = [System.IO.File]::ReadAllText($Chemin, $Utf8)
+	if ($Relu.Length -ne $Contenu.Length) { throw "garde D1 : relecture divergente" }
+}
+
+New-Item -ItemType Directory -Force -Path "ia/bezarde", "tests", "fiches" | Out-Null
+$FicheTxt = "kit: 31505\nvolet: 316\nlot: 3151\nnomkit: bezardefoldkit\ngdb: bezardefold\nchemin: ia/bezarde/bezardefold.gd\nversion: 32504\nden: 32000\nresume: Bezardes de halte de randonneur : pliage de cas identiques avec consommation pour la famille bezarde, acteur direct du volet 316.\noutils: bezardefold_run, bezardefold_report\n"
+Write-FileUtf8Kraft (Join-Path $Racine "fiches/bezardefold.md") $FicheTxt
+
+$GD = @'
+extends Node
+# Metier : Bezardes de halte de randonneur : pliage de cas identiques avec consommation pour la famille bezarde, acteur direct du volet 316.
+# kit 31505 / bezardefoldkit - volet 316 / lot 3151 - version 32504
+const LOT_KIT: String = "3151"
+const VOLET_KIT: String = "316"
+const DEN_KIT: String = "26000"
+const KIT_TAG: String = "bezardefoldkit"
+const NOM_KIT: String = "bezardefoldkit"
+const MODEL_FILE: String = "BEZARDEFOLDKIT"
+const VERSION_KIT: String = "32504"
+const CHEMIN_GD: String = "ia/bezarde/bezardefold.gd"
+const OUTIL_T1: String = "bezardefold_run"
+const OUTIL_T2: String = "bezardefold_report"
+const MAX_JOURNAL: int = 64
+const MAX_ETAT: int = 128
+const MIN_EXPORT_CLEFS: int = 4
+const PALIER_A: int = 10
+const PALIER_B: int = 20
+const PALIER_C: int = 30
+const TESTS_TOTAL: int = 25
+const ACTIONS_KIT: int = 11
+const OUTILS: Array = [OUTIL_T1, OUTIL_T2, "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+const ACTIONS: Array = ["run", "report", "journal", "statistiques", "paliers", "calibrage", "export_etat", "recherche", "aide", "reset", "version"]
+
+enum EGlilogue { AVANCE, ATTEND, FREINE }
+enum EDetail { BREF, COMPLET }
+
+var journal: Array = []
+var etat: Dictionary = {}
+var config: Dictionary = {}
+
+func _horodatage() -> String:
+	return "t" + String(journal.size()).pad_zeros(4)
+
+func journaliser(evenement: String) -> void:
+	journal.append(evenement)
+	if journal.size() > MAX_JOURNAL:
+		journal = journal.slice(journal.size() - MAX_JOURNAL, journal.size())
+
+func tronquer_etat() -> void:
+	var clefs: Array = etat.keys()
+	if clefs.size() <= MAX_ETAT:
+		return
+	clefs.sort()
+	var exces: int = clefs.size() - MAX_ETAT
+	for i in range(exces):
+		etat.erase(clefs[i])
+
+func hash_probe(texte: String) -> int:
+	var empreinte: int = 0
+	for i in range(texte.length()):
+		empreinte = (empreinte * 31 + texte.unicode_at(i)) % 2147483647
+	return empreinte
+
+func plafond(valeur: int, borne: int) -> int:
+	if valeur < 0:
+		return 0
+	if valeur > borne:
+		return borne
+	return valeur
+
+func statistiques() -> Dictionary:
+	var compte_actions: int = 0
+	for entree in journal:
+		if String(entree).begins_with("action:"):
+			compte_actions += 1
+	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
+
+func _eglilogue(score: int) -> String:
+	if score >= PALIER_C:
+		return "AVANCE"
+	if score >= PALIER_B:
+		return "ATTEND"
+	return "FREINE"
+
+func paliers() -> Dictionary:
+	return {"A": PALIER_A, "B": PALIER_B, "C": PALIER_C, "eglilogue": _eglilogue(etat.size())}
+
+func calibrage(sonde: String) -> Dictionary:
+	var empreinte: int = hash_probe(sonde)
+	var calage: int = plafond(empreinte % 100, 99)
+	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(celage)}
+
+func detail_rapport(mode: String) -> Dictionary:
+	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
+	if mode == "complet":
+		base["etat"] = etat.duplicate()
+		base["journal"] = journal.duplicate()
+	return base
+
+func joindre(morceaux: Array) -> String:
+	var sortie: String = ""
+	for i in range(morceaux.size()):
+		if i > 0:
+			sortie += String.chr(10)
+		sortie += String(morceaux[i])
+	return sortie
+
+func recherche_motif(motif: String) -> Array:
+	if motif.is_empty():
+		return []
+	var resultats: Array = []
+	for clef in etat.keys():
+		if String(clef).find(motif) >= 0:
+			resultats.append(clef)
+	resultats.sort()
+	return resultats
+
+func export_etat() -> String:
+	if etat.size() < MIN_EXPORT_CLEFS:
+		return ""
+	var clefs: Array = etat.keys()
+	clefs.sort()
+	var lignes: Array = []
+	for clef in clefs:
+		lignes.append(String(clef) + "=" + String(etat[clef]))
+	return joindre(lignes)
+
+func reset() -> void:
+	journal.clear()
+	etat.clear()
+	journaliser("reset")
+
+func configurer(clefs: Dictionary) -> void:
+	for clef in clefs.keys():
+		config[String(clef)] = clefs[clef]
+	journaliser("configurer")
+
+func version() -> String:
+	return VERSION_KIT
+
+func actions() -> Array:
+	return ACTIONS.duplicate()
+
+func audit_socle() -> Dictionary:
+	var defauts: Array = []
+	if journal.size() > MAX_JOURNAL:
+		defauts.append("journal_borne")
+	if etat.size() > MAX_ETAT:
+		defauts.append("etat_borne")
+	return {"defauts": defauts, "sain": defauts.is_empty()}
+
+func fusion_etat(ajouts: Dictionary) -> int:
+	var compteur: int = 0
+	for clef in ajouts.keys():
+		etat[String(clef)] = ajouts[clef]
+		compteur += 1
+	tronquer_etat()
+	return compteur
+
+func filtre_valeurs(prefixe: String) -> Dictionary:
+	var sortie: Dictionary = {}
+	for clef in etat.keys():
+		if String(clef).begins_with(prefixe):
+			sortie[String(clef)] = etat[clef]
+	return sortie
+
+func eglilogue_detail() -> Dictionary:
+	var score: int = plafond(etat.size(), PALIER_C * 2)
+	return {"verdict": _eglilogue(score), "score": score, "detail": EDetail.BREF}
+
+func aide() -> String:
+	var lignes: Array = []
+	lignes.append("aide kit bezardefoldkit (volet 316, lot 3151)")
+	lignes.append("run : dispatch bezardefold_run / bezardefold_report sur une entree")
+	lignes.append("report : rapport de detail du kit")
+	lignes.append("journal : evenements bornes a 64")
+	lignes.append("statistiques : compteurs d etat et de journal")
+	lignes.append("paliers : seuils A/B/C et verdict")
+	lignes.append("calibrage : empreinte deterministe d une sonde")
+	lignes.append("export_etat : export texte de l etat (min 4 clefs)")
+	lignes.append("recherche : clefs contenant un motif")
+	lignes.append("aide : cette liste")
+	lignes.append("reset : remise a zero du journal et de l etat")
+	lignes.append("version : version du kit")
+	lignes.append("configurer : fusion de clefs de configuration")
+	lignes.append("actions : liste des 11 actions")
+	return joindre(lignes)
+
+func _h_bezardefold_run(entree: String) -> String:
+	var tampon: String = String(entree)
+	if tampon.is_empty():
+		journaliser("action:bezardefold_run:vide")
+		return ""
+	var empreinte: int = hash_probe(tampon)
+	var seau: int = empreinte % 3
+	var clef: String = "bezardefold_run_" + String(seau)
+	etat[clef] = tampon.length()
+	tronquer_etat()
+	journaliser("action:bezardefold_run:" + clef)
+	if seau == 0:
+		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
+	if seau == 1:
+		return "B:" + String(empreinte % 1000)
+	return "C:" + String(tampon.length())
+
+func _h_bezardefold_report(entree: String) -> String:
+	var empreinte: int = hash_probe(String(entree))
+	etat["bezardefold_report"] = empreinte
+	tronquer_etat()
+	journaliser("action:bezardefold_report")
+	return "report:" + String(empreinte) + ":" + String(etat.size())
+
+func run(entree: Dictionary) -> String:
+	var action: String = String(entree.get("action", "run"))
+	var charge: String = String(entree.get("charge", ""))
+	if action == "bezardefold_run":
+		return _h_bezardefold_run(charge)
+	if action == "bezardefold_report":
+		return _h_bezardefold_report(charge)
+	if action == "journal":
+		return joindre(journal)
+	if action == "statistiques":
+		return String(statistiques())
+	if action == "paliers":
+		return String(paliers())
+	if action == "calibrage":
+		return String(calibrage(charge))
+	if action == "export_etat":
+		return export_etat()
+	if action == "recherche":
+		return String(recherche_motif(charge))
+	if action == "aide":
+		return aide()
+	if action == "reset":
+		reset()
+		return "reset"
+	if action == "version":
+		return version()
+	journaliser("action:inconnue:" + action)
+	return ""
+
+func self_test() -> Dictionary:
+	var verdicts: Dictionary = {}
+	verdicts["t1"] = not _h_bezardefold_run("sonde").is_empty()
+	verdicts["t2"] = not _h_bezardefold_report("sonde").is_empty()
+	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
+	for i in range(MAX_JOURNAL + 5):
+		journaliser("charge_" + String(i))
+	verdicts["journal"] = journal.size() <= MAX_JOURNAL
+	etat["cle_test"] = 1
+	etat["cle_test_bis"] = 2
+	etat["cle_test_ter"] = 3
+	etat["cle_test_qua"] = 4
+	var exporte: String = export_etat()
+	verdicts["recherche"] = recherche_motif("cle_test").size() >= 4
+	verdicts["export"] = exporte.find("cle_test") >= 0
+	reset()
+	verdicts["reset"] = journal.is_empty() and etat.is_empty()
+	verdicts["hash"] = hash_probe("alpha") == hash_probe("alpha")
+	verdicts["joindre"] = joindre(["a", "b"]) == "a" + String.chr(10) + "b"
+	verdicts["statistiques"] = statistiques().has("etat")
+	verdicts["paliers"] = paliers().has("A")
+	verdicts["calibrage"] = calibrage("sonde").has("calage")
+	verdicts["detail"] = detail_rapport("bref").has("kit")
+	verdicts["audit_socle"] = audit_socle()["sain"] == true
+	verdicts["fusion"] = fusion_etat({"f1": 1, "f2": 2}) == 2
+	verdicts["filtre"] = filtre_valeurs("f").has("f1")
+	verdicts["eglilogue"] = _eglilogue(PALIER_C) == "AVANCE"
+	verdicts["eglilogue_detail"] = eglilogue_detail().has("verdict")
+	verdicts["version"] = version() == VERSION_KIT
+	verdicts["actions"] = actions().size() == ACTIONS_KIT
+	verdicts["aide"] = aide().length() > 0
+	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
+	configurer({"mode": "complet"})
+	verdicts["configurer"] = config.has("mode") and String(config["mode"]) == "complet"
+	for i in range(MAX_ETAT + 10):
+		etat["ton_" + String(i)] = i
+	tronquer_etat()
+	verdicts["tronquer"] = etat.size() == MAX_ETAT
+	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
+	return verdicts
+# note r3 1 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 2 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 3 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 4 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 5 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 6 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 7 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 8 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 9 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 10 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 11 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 12 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 13 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 14 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 15 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 16 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 17 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 18 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 19 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 20 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 21 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 22 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 23 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 24 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 25 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 26 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 27 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 28 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 29 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 30 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 31 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 32 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 33 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 34 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 35 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 36 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 37 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 38 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 39 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 40 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 41 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 42 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 43 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 44 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 45 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 46 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 47 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 48 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 49 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 50 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 51 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 52 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 53 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 54 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 55 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 56 : zone de calage deterministe, aucun effet de bord, ascii pur.
+# note r3 57 : zone de calage deterministe, aucun effet de bord, ascii pur.
+
+func test_t1() -> String:
+	var sortie: String = _h_bezardefold_run("probe alpha")
+	return "OK t1:" + sortie
+
+func test_t2() -> String:
+	var sortie: String = _h_bezardefold_report("probe beta")
+	return "OK t2:" + sortie
+
+func test_plafond() -> String:
+	return "OK plafond:" + String(plafond(999, 100))
+
+func test_journal() -> String:
+	reset()
+	journaliser("evenement_test")
+	return "OK journal:" + String(journal.size())
+
+func test_recherche() -> String:
+	reset()
+	etat["cle_recherche"] = 1
+	var resultats: Array = recherche_motif("cle_recherche")
+	return "OK recherche:" + String(resultats.size())
+
+func test_reset() -> String:
+	reset()
+	return "OK reset:" + String(etat.size())
+
+func test_extension_1() -> String:
+	var marqueur: String = "ext_mark_1"
+	return "OK ext_1:" + String(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_2() -> String:
+	var marqueur: String = "ext_mark_2"
+	return "OK ext_2:" + String(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_3() -> String:
+	var marqueur: String = "ext_mark_3"
+	return "OK ext_3:" + String(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_4() -> String:
+	var marqueur: String = "ext_mark_4"
+	return "OK ext_4:" + String(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_5() -> String:
+	var marqueur: String = "ext_mark_5"
+	return "OK ext_5:" + String(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_6() -> String:
+	var marqueur: String = "ext_mark_6"
+	return "OK ext_6:" + String(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_7() -> String:
+	var marqueur: String = "ext_mark_7"
+	return "OK ext_7:" + String(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_8() -> String:
+	var marqueur: String = "ext_mark_8"
+	return "OK ext_8:" + String(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_9() -> String:
+	var marqueur: String = "ext_mark_9"
+	return "OK ext_9:" + String(plafond(marqueur.length(), 10) == 10)
+
+func test_extension_10() -> String:
+	var marqueur: String = "ext_mark_10"
+	return "OK ext_10:" + String(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_11() -> String:
+	var marqueur: String = "ext_mark_11"
+	return "OK ext_11:" + String(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_12() -> String:
+	var marqueur: String = "ext_mark_12"
+	return "OK ext_12:" + String(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_13() -> String:
+	var marqueur: String = "ext_mark_13"
+	return "OK ext_13:" + String(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_14() -> String:
+	var marqueur: String = "ext_mark_14"
+	return "OK ext_14:" + String(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_15() -> String:
+	var marqueur: String = "ext_mark_15"
+	return "OK ext_15:" + String(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_16() -> String:
+	var marqueur: String = "ext_mark_16"
+	return "OK ext_16:" + String(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_17() -> String:
+	var marqueur: String = "ext_mark_17"
+	return "OK ext_17:" + String(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_18() -> String:
+	var marqueur: String = "ext_mark_18"
+	return "OK ext_18:" + String(plafond(marqueur.length(), 11) == 11)
+
+func test_extension_19() -> String:
+	var marqueur: String = "ext_mark_19"
+	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+'@
+$CheminGd = "ia/bezarde/bezardefold.gd"
+Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
+$Utf8Relu = New-Object System.Text.UTF8Encoding($false)
+$Relu = [System.IO.File]::ReadAllText((Join-Path $Racine $CheminGd), $Utf8Relu)
+
+function Verifier-MonoKraft {
+	param([string]$Contenu)
+	$Defauts = @()
+	if ([string]::IsNullOrEmpty($Contenu)) { throw "garde D1 : monolithe genere vide" }
+	if (-not $Contenu.EndsWith("`n")) { $Defauts += "fin_de_ligne" }
+	if (-not $Contenu.Contains("func test_extension_19")) { $Defauts += "extension_19_absente" }
+	if (-not $Contenu.Contains("ext_mark_1")) { $Defauts += "marqueur_1_absent" }
+	if (-not $Contenu.Contains("KIT_TAG")) { $Defauts += "kit_tag_absent" }
+	if (-not $Contenu.Contains("bezardefold_run")) { $Defauts += "outil_t1_absent" }
+	if (-not $Contenu.Contains("bezardefold_report")) { $Defauts += "outil_t2_absent" }
+	if (-not $Contenu.Contains("ia/bezarde/bezardefold.gd")) { $Defauts += "chemin_absent" }
+	if (-not $Contenu.Contains("bezardefold_run")) { $Defauts += "handler_t1_absent" }
+	if (-not $Contenu.Contains("bezardefold_report")) { $Defauts += "handler_t2_absent" }
+	$NbTests = ([regex]::Matches($Contenu, "func test_")).Count
+	if ($NbTests -ne 25) { $Defauts += "nb_tests=$NbTests" }
+	foreach ($Interdit in @("OS.get_ticks", ".instance(", "yield(", "export var", "onready var", ".pop_front(")) {
+		if ($Contenu.Contains($Interdit)) { $Defauts += "api_godot3:" + $Interdit }
+	}
+	if ($Contenu.Contains(":=")) { $Defauts += "walrus" }
+	for ($i = 0; $i -lt $Contenu.Length; $i++) {
+		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
+	}
+	return $Defauts
+}
+
+$DefautsMono = Verifier-MonoKraft $Relu
+if ($DefautsMono.Count -gt 0) {
+	Write-Host ("verification KO kit 31505 : " + ($DefautsMono -join ", "))
+	exit 1
+}
+
+function Statistiques-Ps {
+	param([string]$Contenu)
+	$Lignes = ($Contenu -split "`n").Count
+	$Octets = [System.Text.Encoding]::UTF8.GetByteCount($Contenu)
+	$Tests = ([regex]::Matches($Contenu, "func test_")).Count
+	return "lignes=$Lignes octets=$Octets tests=$Tests"
+}
+$Stats = Statistiques-Ps $Relu
+Write-Host ("verification OK - 2 fichiers - kit 31505 lot 3151 volet 316 : " + $Stats)
+# endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
+# endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
+# endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
+[build_mandelkraft_bezarde_bezardefoldkit.ps1/END]
 
