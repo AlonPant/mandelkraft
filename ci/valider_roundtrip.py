@@ -16,6 +16,8 @@
 #          fantome).
 #
 #  Sortie : 0 = round-trip coherent ; 1 = au moins un defaut (lignes [ERREUR]).
+#  Les lignes [AVERTISSEMENT] signalent un bloc non resolu (ni chemin de kit
+#  ni monolithe) sans changer le code de sortie (correctif C3).
 #  Usage : python3 ci/valider_roundtrip.py [--racine <dossier du depot>]
 #  (ascii pur, compatible Python 3.8+, sans dependance externe)
 # ============================================================================
@@ -34,10 +36,15 @@ RE_PARTIE = re.compile(r"^projet_mandelkraft_part_(\d+)\.txt$")
 class Etat:
     def __init__(self):
         self.erreurs = 0
+        self.avertissements = 0
 
     def err(self, message):
         self.erreurs += 1
         print("[ERREUR] %s" % message)
+
+    def avert(self, message):
+        self.avertissements += 1
+        print("[AVERTISSEMENT] %s" % message)
 
 
 def lire_texte(chemin, etat):
@@ -112,11 +119,16 @@ def main():
                 continue
             chemin = chemin_kit(nom, racine)
             if chemin is None:
+                etat.avert("partie %d : bloc %s non resolu (ni chemin de kit ni monolithe)"
+                           % (numero, nom))
                 continue
             if not os.path.isfile(chemin):
                 etat.err("partie %d : bloc %s sans fichier kit (%s)" % (numero, nom, chemin))
                 continue
-            contenu_kit = normaliser(lire_texte(chemin, etat) or "")
+            texte_kit = lire_texte(chemin, etat)
+            if texte_kit is None:
+                continue
+            contenu_kit = normaliser(texte_kit)
             compares += 1
             if nom in vus:
                 if vus[nom][1] != contenu_part:
@@ -134,8 +146,8 @@ def main():
                         break
                 etat.err("partie %d : contenu divergent pour %s (%s)" % (numero, nom, detail))
 
-    print("[OK] parties : %d ; blocs compares au kit : %d ; blocs socle ignores : %d"
-          % (len(parties), compares, ignores_socle))
+    print("[OK] parties : %d ; blocs compares au kit : %d ; blocs socle ignores : %d ; blocs non resolus : %d"
+          % (len(parties), compares, ignores_socle, etat.avertissements))
     if etat.erreurs:
         print("ECHEC : round-trip incoherent (%d erreur(s))" % etat.erreurs)
         sys.exit(1)
