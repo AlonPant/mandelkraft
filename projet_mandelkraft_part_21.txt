@@ -2295,7 +2295,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -26371,7 +26371,7 @@ func _h_briseletdrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_briseletdrill_sync(entree)
+		return _h_briseletdrill_run(entree)
 	if m == "report":
 		return _h_briseletdrill_report(entree)
 	if m == "stats":
@@ -26433,7 +26433,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_briseletdrill_sync("sonde")
+	var sortie: String = _h_briseletdrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -26885,7 +26885,7 @@ func _h_briseletfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_briseletfold_sync(entree)
+		return _h_briseletfold_run(entree)
 	if m == "report":
 		return _h_briseletfold_report(entree)
 	if m == "stats":
@@ -26947,7 +26947,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_briseletfold_sync("sonde")
+	var sortie: String = _h_briseletfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -27399,7 +27399,7 @@ func _h_briseletgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_briseletgate_plan(entree)
+		return _h_briseletgate_run(entree)
 	if m == "report":
 		return _h_briseletgate_report(entree)
 	if m == "stats":
@@ -27461,7 +27461,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_briseletgate_plan("sonde")
+	var sortie: String = _h_briseletgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -27913,7 +27913,7 @@ func _h_briseletguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_briseletguard_set(entree)
+		return _h_briseletguard_run(entree)
 	if m == "report":
 		return _h_briseletguard_report(entree)
 	if m == "stats":
@@ -27975,7 +27975,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_briseletguard_set("sonde")
+	var sortie: String = _h_briseletguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -28941,7 +28941,7 @@ func _h_briseletlog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_briseletlog_set(entree)
+		return _h_briseletlog_run(entree)
 	if m == "report":
 		return _h_briseletlog_report(entree)
 	if m == "stats":
@@ -29003,7 +29003,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_briseletlog_set("sonde")
+	var sortie: String = _h_briseletlog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -29455,7 +29455,7 @@ func _h_briseletmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_briseletmark_plan(entree)
+		return _h_briseletmark_run(entree)
 	if m == "report":
 		return _h_briseletmark_report(entree)
 	if m == "stats":
@@ -29517,7 +29517,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_briseletmark_plan("sonde")
+	var sortie: String = _h_briseletmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -30997,7 +30997,7 @@ func _h_briseletseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_briseletseal_sync(entree)
+		return _h_briseletseal_run(entree)
 	if m == "report":
 		return _h_briseletseal_report(entree)
 	if m == "stats":
@@ -31059,7 +31059,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_briseletseal_sync("sonde")
+	var sortie: String = _h_briseletseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:

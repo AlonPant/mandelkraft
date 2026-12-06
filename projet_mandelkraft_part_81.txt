@@ -426,7 +426,7 @@ func _h_pagodalog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pagodalog_plan(entree)
+		return _h_pagodalog_run(entree)
 	if m == "report":
 		return _h_pagodalog_report(entree)
 	if m == "stats":
@@ -488,7 +488,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pagodalog_plan("sonde")
+	var sortie: String = _h_pagodalog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -940,7 +940,7 @@ func _h_pagodamark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pagodamark_sync(entree)
+		return _h_pagodamark_run(entree)
 	if m == "report":
 		return _h_pagodamark_report(entree)
 	if m == "stats":
@@ -1002,7 +1002,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pagodamark_sync("sonde")
+	var sortie: String = _h_pagodamark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -1454,7 +1454,7 @@ func _h_pagodapick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pagodapick_set(entree)
+		return _h_pagodapick_run(entree)
 	if m == "report":
 		return _h_pagodapick_report(entree)
 	if m == "stats":
@@ -1516,7 +1516,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pagodapick_set("sonde")
+	var sortie: String = _h_pagodapick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -1968,7 +1968,7 @@ func _h_pagodaplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pagodaplank_sync(entree)
+		return _h_pagodaplank_run(entree)
 	if m == "report":
 		return _h_pagodaplank_report(entree)
 	if m == "stats":
@@ -2030,7 +2030,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pagodaplank_sync("sonde")
+	var sortie: String = _h_pagodaplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -14993,7 +14993,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -59766,7 +59766,7 @@ func reset_etat() -> String:
 	inventaire.clear()
 	dettes = 0
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -76295,7 +76295,7 @@ class MetierParcHealthKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -76319,14 +76319,14 @@ class MetierParcHealthKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 128,
 			"pile_retours": 8,
@@ -76340,7 +76340,7 @@ class MetierParcHealthKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 128}
 		return res
 
@@ -76623,7 +76623,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -77226,7 +77226,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -82461,7 +82461,7 @@ class MetierParticlePoolKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -82485,14 +82485,14 @@ class MetierParticlePoolKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 256,
 			"pile_retours": 8,
@@ -82506,7 +82506,7 @@ class MetierParticlePoolKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 256}
 		return res
 
@@ -82796,7 +82796,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -83719,7 +83719,7 @@ class MetierPartiDrillKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -83743,14 +83743,14 @@ class MetierPartiDrillKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 128,
 			"pile_retours": 8,
@@ -83764,7 +83764,7 @@ class MetierPartiDrillKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 128}
 		return res
 
@@ -84047,7 +84047,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()

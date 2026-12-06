@@ -148,7 +148,7 @@ func reset_etat() -> String:
 	groupes.clear()
 	historique.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()

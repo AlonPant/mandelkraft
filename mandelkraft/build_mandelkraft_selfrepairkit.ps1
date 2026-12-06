@@ -75,7 +75,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func _journaliser(action: String) -> void:
 	journal.append(_horodatage() + " " + action)

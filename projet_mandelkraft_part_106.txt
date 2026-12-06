@@ -17882,7 +17882,7 @@ func run(args: Dictionary) -> Dictionary:
 	var ok: bool = rep.get("ok", false)
 	if ok == false:
 		return rep
-	var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+	var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
 	rep["resultat"]["effet"] = echo
 	return rep
 
@@ -17897,14 +17897,14 @@ func aide() -> Dictionary:
 	lignes.append("export : export CSV des entrees")
 	lignes.append("import : import CSV avec garde kit non vide")
 	lignes.append("aide, meta, changelog : introspection")
-	var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+	var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 	return res
 
 # --- meta (args) : metadonnees ---
 func meta() -> Dictionary:
 	var m: Dictionary = {
 		"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-		"kit": nom,
+		"kit": NOM,
 		"version": "1.7",
 		"plafond_items": 256,
 		"pile_retours": 8,
@@ -17918,7 +17918,7 @@ func changelog() -> Dictionary:
 	var hist: Array = []
 	hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id, dispatch et auto-test limites aux methodes reelles du kit")
 	hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 	var res: Dictionary = {"versions": hist, "plafond": 256}
 	return res
 
@@ -18404,7 +18404,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -40394,7 +40394,7 @@ func _h_tulipgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_tulipgate_set(entree)
+		return _h_tulipgate_run(entree)
 	if m == "report":
 		return _h_tulipgate_report(entree)
 	if m == "stats":
@@ -40456,7 +40456,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_tulipgate_set("sonde")
+	var sortie: String = _h_tulipgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -40908,7 +40908,7 @@ func _h_tulipguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_tulipguard_plan(entree)
+		return _h_tulipguard_run(entree)
 	if m == "report":
 		return _h_tulipguard_report(entree)
 	if m == "stats":
@@ -40970,7 +40970,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_tulipguard_plan("sonde")
+	var sortie: String = _h_tulipguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -41422,7 +41422,7 @@ func _h_tulipledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_tulipledger_set(entree)
+		return _h_tulipledger_run(entree)
 	if m == "report":
 		return _h_tulipledger_report(entree)
 	if m == "stats":
@@ -41484,7 +41484,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_tulipledger_set("sonde")
+	var sortie: String = _h_tulipledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -42450,7 +42450,7 @@ func _h_tulipmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_tulipmark_sync(entree)
+		return _h_tulipmark_run(entree)
 	if m == "report":
 		return _h_tulipmark_report(entree)
 	if m == "stats":
@@ -42512,7 +42512,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_tulipmark_sync("sonde")
+	var sortie: String = _h_tulipmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -42964,7 +42964,7 @@ func _h_tulippick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_tulippick_sync(entree)
+		return _h_tulippick_run(entree)
 	if m == "report":
 		return _h_tulippick_report(entree)
 	if m == "stats":
@@ -43026,7 +43026,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_tulippick_sync("sonde")
+	var sortie: String = _h_tulippick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -43478,7 +43478,7 @@ func _h_tulipplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_tulipplank_sync(entree)
+		return _h_tulipplank_run(entree)
 	if m == "report":
 		return _h_tulipplank_report(entree)
 	if m == "stats":
@@ -43540,7 +43540,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_tulipplank_sync("sonde")
+	var sortie: String = _h_tulipplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -43992,7 +43992,7 @@ func _h_tulipseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_tulipseal_plan(entree)
+		return _h_tulipseal_run(entree)
 	if m == "report":
 		return _h_tulipseal_report(entree)
 	if m == "stats":
@@ -44054,7 +44054,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_tulipseal_plan("sonde")
+	var sortie: String = _h_tulipseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -54258,7 +54258,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func _journaliser(action: String) -> void:
 	journal.append(_horodatage() + " " + action)
@@ -55086,7 +55086,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -70058,7 +70058,7 @@ class MetierUiBookmarkKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -70082,14 +70082,14 @@ class MetierUiBookmarkKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 256,
 			"pile_retours": 8,
@@ -70103,7 +70103,7 @@ class MetierUiBookmarkKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 256}
 		return res
 
@@ -70393,7 +70393,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -70832,7 +70832,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -72675,7 +72675,7 @@ class MetierUiDrillKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -72699,14 +72699,14 @@ class MetierUiDrillKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 128,
 			"pile_retours": 8,
@@ -72720,7 +72720,7 @@ class MetierUiDrillKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 128}
 		return res
 
@@ -73003,7 +73003,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -74225,7 +74225,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -74530,7 +74530,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -75005,7 +75005,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -75793,7 +75793,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -76794,7 +76794,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -84933,7 +84933,7 @@ class MetierUndeleteKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 192}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 192}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -84957,14 +84957,14 @@ class MetierUndeleteKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 192,
 			"pile_retours": 8,
@@ -84978,7 +84978,7 @@ class MetierUndeleteKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 192}
 		return res
 
@@ -85275,7 +85275,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -85838,7 +85838,7 @@ func _h_undergrowthdrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_undergrowthdrill_sync(entree)
+		return _h_undergrowthdrill_run(entree)
 	if m == "report":
 		return _h_undergrowthdrill_report(entree)
 	if m == "stats":
@@ -85900,7 +85900,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_undergrowthdrill_sync("sonde")
+	var sortie: String = _h_undergrowthdrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -86352,7 +86352,7 @@ func _h_undergrowthfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_undergrowthfold_sync(entree)
+		return _h_undergrowthfold_run(entree)
 	if m == "report":
 		return _h_undergrowthfold_report(entree)
 	if m == "stats":
@@ -86414,7 +86414,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_undergrowthfold_sync("sonde")
+	var sortie: String = _h_undergrowthfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -86866,7 +86866,7 @@ func _h_undergrowthgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_undergrowthgate_plan(entree)
+		return _h_undergrowthgate_run(entree)
 	if m == "report":
 		return _h_undergrowthgate_report(entree)
 	if m == "stats":
@@ -86928,7 +86928,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_undergrowthgate_plan("sonde")
+	var sortie: String = _h_undergrowthgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -87380,7 +87380,7 @@ func _h_undergrowthguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_undergrowthguard_set(entree)
+		return _h_undergrowthguard_run(entree)
 	if m == "report":
 		return _h_undergrowthguard_report(entree)
 	if m == "stats":
@@ -87442,7 +87442,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_undergrowthguard_set("sonde")
+	var sortie: String = _h_undergrowthguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -88408,7 +88408,7 @@ func _h_undergrowthlog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_undergrowthlog_set(entree)
+		return _h_undergrowthlog_run(entree)
 	if m == "report":
 		return _h_undergrowthlog_report(entree)
 	if m == "stats":
@@ -88470,7 +88470,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_undergrowthlog_set("sonde")
+	var sortie: String = _h_undergrowthlog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:

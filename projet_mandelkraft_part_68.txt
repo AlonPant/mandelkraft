@@ -19614,7 +19614,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -20308,7 +20308,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -21208,7 +21208,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -42929,7 +42929,7 @@ func _h_lapwinggate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lapwinggate_sync(entree)
+		return _h_lapwinggate_run(entree)
 	if m == "report":
 		return _h_lapwinggate_report(entree)
 	if m == "stats":
@@ -42991,7 +42991,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lapwinggate_sync("sonde")
+	var sortie: String = _h_lapwinggate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -43443,7 +43443,7 @@ func _h_lapwingguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lapwingguard_plan(entree)
+		return _h_lapwingguard_run(entree)
 	if m == "report":
 		return _h_lapwingguard_report(entree)
 	if m == "stats":
@@ -43505,7 +43505,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lapwingguard_plan("sonde")
+	var sortie: String = _h_lapwingguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -43957,7 +43957,7 @@ func _h_lapwingledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lapwingledger_set(entree)
+		return _h_lapwingledger_run(entree)
 	if m == "report":
 		return _h_lapwingledger_report(entree)
 	if m == "stats":
@@ -44019,7 +44019,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lapwingledger_set("sonde")
+	var sortie: String = _h_lapwingledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -44471,7 +44471,7 @@ func _h_lapwinglog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lapwinglog_plan(entree)
+		return _h_lapwinglog_run(entree)
 	if m == "report":
 		return _h_lapwinglog_report(entree)
 	if m == "stats":
@@ -44533,7 +44533,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lapwinglog_plan("sonde")
+	var sortie: String = _h_lapwinglog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -44985,7 +44985,7 @@ func _h_lapwingmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lapwingmark_sync(entree)
+		return _h_lapwingmark_run(entree)
 	if m == "report":
 		return _h_lapwingmark_report(entree)
 	if m == "stats":
@@ -45047,7 +45047,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lapwingmark_sync("sonde")
+	var sortie: String = _h_lapwingmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -45499,7 +45499,7 @@ func _h_lapwingpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lapwingpick_set(entree)
+		return _h_lapwingpick_run(entree)
 	if m == "report":
 		return _h_lapwingpick_report(entree)
 	if m == "stats":
@@ -45561,7 +45561,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lapwingpick_set("sonde")
+	var sortie: String = _h_lapwingpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -46013,7 +46013,7 @@ func _h_lapwingplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lapwingplank_sync(entree)
+		return _h_lapwingplank_run(entree)
 	if m == "report":
 		return _h_lapwingplank_report(entree)
 	if m == "stats":
@@ -46075,7 +46075,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lapwingplank_sync("sonde")
+	var sortie: String = _h_lapwingplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -48812,7 +48812,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -57077,7 +57077,7 @@ func _h_lateendrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lateendrill_plan(entree)
+		return _h_lateendrill_run(entree)
 	if m == "report":
 		return _h_lateendrill_report(entree)
 	if m == "stats":
@@ -57139,7 +57139,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lateendrill_plan("sonde")
+	var sortie: String = _h_lateendrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -58105,7 +58105,7 @@ func _h_lateengate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lateengate_sync(entree)
+		return _h_lateengate_run(entree)
 	if m == "report":
 		return _h_lateengate_report(entree)
 	if m == "stats":
@@ -58167,7 +58167,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lateengate_sync("sonde")
+	var sortie: String = _h_lateengate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -59133,7 +59133,7 @@ func _h_lateenledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lateenledger_sync(entree)
+		return _h_lateenledger_run(entree)
 	if m == "report":
 		return _h_lateenledger_report(entree)
 	if m == "stats":
@@ -59195,7 +59195,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lateenledger_sync("sonde")
+	var sortie: String = _h_lateenledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -59647,7 +59647,7 @@ func _h_lateenlog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lateenlog_plan(entree)
+		return _h_lateenlog_run(entree)
 	if m == "report":
 		return _h_lateenlog_report(entree)
 	if m == "stats":
@@ -59709,7 +59709,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lateenlog_plan("sonde")
+	var sortie: String = _h_lateenlog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -60161,7 +60161,7 @@ func _h_lateenmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lateenmark_sync(entree)
+		return _h_lateenmark_run(entree)
 	if m == "report":
 		return _h_lateenmark_report(entree)
 	if m == "stats":
@@ -60223,7 +60223,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lateenmark_sync("sonde")
+	var sortie: String = _h_lateenmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -60675,7 +60675,7 @@ func _h_lateenpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lateenpick_set(entree)
+		return _h_lateenpick_run(entree)
 	if m == "report":
 		return _h_lateenpick_report(entree)
 	if m == "stats":
@@ -60737,7 +60737,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lateenpick_set("sonde")
+	var sortie: String = _h_lateenpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -61189,7 +61189,7 @@ func _h_lateenplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_lateenplank_set(entree)
+		return _h_lateenplank_run(entree)
 	if m == "report":
 		return _h_lateenplank_report(entree)
 	if m == "stats":
@@ -61251,7 +61251,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_lateenplank_set("sonde")
+	var sortie: String = _h_lateenplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -62133,7 +62133,7 @@ func reset_etat() -> String:
 	journal.clear()
 	series.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -89948,7 +89948,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -91187,7 +91187,7 @@ func reset_etat() -> String:
 	croissance = 0
 	candidates.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()

@@ -225,7 +225,7 @@ func _h_herbalgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_herbalgate_sync(entree)
+		return _h_herbalgate_run(entree)
 	if m == "report":
 		return _h_herbalgate_report(entree)
 	if m == "stats":
@@ -287,7 +287,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_herbalgate_sync("sonde")
+	var sortie: String = _h_herbalgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:

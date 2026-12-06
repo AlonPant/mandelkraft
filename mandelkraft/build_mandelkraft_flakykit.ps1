@@ -79,7 +79,7 @@ class MetierFlakyKit:
 		config.clear()
 		entrees.clear()
 		if has_method("_sauver"):
-			_sauver()
+			call("_sauver")
 		return "etat reinitialise"
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "")).strip_edges()
@@ -342,7 +342,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()

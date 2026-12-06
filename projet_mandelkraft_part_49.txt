@@ -3005,7 +3005,7 @@ func _h_estaminetdrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_estaminetdrill_sync(entree)
+		return _h_estaminetdrill_run(entree)
 	if m == "report":
 		return _h_estaminetdrill_report(entree)
 	if m == "stats":
@@ -3067,7 +3067,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_estaminetdrill_sync("sonde")
+	var sortie: String = _h_estaminetdrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -3519,7 +3519,7 @@ func _h_estaminetfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_estaminetfold_sync(entree)
+		return _h_estaminetfold_run(entree)
 	if m == "report":
 		return _h_estaminetfold_report(entree)
 	if m == "stats":
@@ -3581,7 +3581,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_estaminetfold_sync("sonde")
+	var sortie: String = _h_estaminetfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -4033,7 +4033,7 @@ func _h_estaminetgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_estaminetgate_plan(entree)
+		return _h_estaminetgate_run(entree)
 	if m == "report":
 		return _h_estaminetgate_report(entree)
 	if m == "stats":
@@ -4095,7 +4095,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_estaminetgate_plan("sonde")
+	var sortie: String = _h_estaminetgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -4547,7 +4547,7 @@ func _h_estaminetguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_estaminetguard_set(entree)
+		return _h_estaminetguard_run(entree)
 	if m == "report":
 		return _h_estaminetguard_report(entree)
 	if m == "stats":
@@ -4609,7 +4609,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_estaminetguard_set("sonde")
+	var sortie: String = _h_estaminetguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -5575,7 +5575,7 @@ func _h_estaminetlog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_estaminetlog_set(entree)
+		return _h_estaminetlog_run(entree)
 	if m == "report":
 		return _h_estaminetlog_report(entree)
 	if m == "stats":
@@ -5637,7 +5637,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_estaminetlog_set("sonde")
+	var sortie: String = _h_estaminetlog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -6089,7 +6089,7 @@ func _h_estaminetmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_estaminetmark_plan(entree)
+		return _h_estaminetmark_run(entree)
 	if m == "report":
 		return _h_estaminetmark_report(entree)
 	if m == "stats":
@@ -6151,7 +6151,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_estaminetmark_plan("sonde")
+	var sortie: String = _h_estaminetmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -7631,7 +7631,7 @@ func _h_estaminetseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_estaminetseal_sync(entree)
+		return _h_estaminetseal_run(entree)
 	if m == "report":
 		return _h_estaminetseal_report(entree)
 	if m == "stats":
@@ -7693,7 +7693,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_estaminetseal_sync("sonde")
+	var sortie: String = _h_estaminetseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -13386,7 +13386,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -84023,7 +84023,7 @@ func reset_etat() -> String:
 	cas.clear()
 	pack_version = ""
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -84356,7 +84356,7 @@ func reset_etat() -> String:
 	differences.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -85034,7 +85034,7 @@ class MetierEvalSuite:
 		config.clear()
 		entrees.clear()
 		if has_method("_sauver"):
-			_sauver()
+			call("_sauver")
 		return "etat reinitialise"
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "")).strip_edges()
@@ -85266,7 +85266,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -86175,7 +86175,7 @@ func run(args: Dictionary) -> Dictionary:
 	var ok: bool = rep.get("ok", false)
 	if ok == false:
 		return rep
-	var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
+	var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
 	rep["resultat"]["effet"] = echo
 	return rep
 
@@ -86190,14 +86190,14 @@ func aide() -> Dictionary:
 	lignes.append("export : export CSV des entrees")
 	lignes.append("import : import CSV avec garde kit non vide")
 	lignes.append("aide, meta, changelog : introspection")
-	var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+	var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 	return res
 
 # --- meta (args) : metadonnees ---
 func meta() -> Dictionary:
 	var m: Dictionary = {
 		"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-		"kit": nom,
+		"kit": NOM,
 		"version": "1.7",
 		"plafond_items": 128,
 		"pile_retours": 8,
@@ -86211,7 +86211,7 @@ func changelog() -> Dictionary:
 	var hist: Array = []
 	hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id, dispatch et auto-test limites aux methodes reelles du kit")
 	hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 	var res: Dictionary = {"versions": hist, "plafond": 128}
 	return res
 
@@ -87133,7 +87133,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -87734,7 +87734,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -88558,7 +88558,7 @@ func reset_etat() -> String:
 	journal.clear()
 	pieces.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -88870,7 +88870,7 @@ func reset_etat() -> String:
 	journal.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -90533,7 +90533,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()

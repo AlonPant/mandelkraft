@@ -435,7 +435,7 @@ func _h_rhubarbmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_rhubarbmark_set(entree)
+		return _h_rhubarbmark_run(entree)
 	if m == "report":
 		return _h_rhubarbmark_report(entree)
 	if m == "stats":
@@ -497,7 +497,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_rhubarbmark_set("sonde")
+	var sortie: String = _h_rhubarbmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -949,7 +949,7 @@ func _h_rhubarbpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_rhubarbpick_sync(entree)
+		return _h_rhubarbpick_run(entree)
 	if m == "report":
 		return _h_rhubarbpick_report(entree)
 	if m == "stats":
@@ -1011,7 +1011,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_rhubarbpick_sync("sonde")
+	var sortie: String = _h_rhubarbpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -1463,7 +1463,7 @@ func _h_rhubarbplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_rhubarbplank_set(entree)
+		return _h_rhubarbplank_run(entree)
 	if m == "report":
 		return _h_rhubarbplank_report(entree)
 	if m == "stats":
@@ -1525,7 +1525,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_rhubarbplank_set("sonde")
+	var sortie: String = _h_rhubarbplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -2475,7 +2475,7 @@ func _h_cloaquelog_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rhumbdrill_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbdrillkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rhumbdrill_run:vide")
@@ -2485,7 +2485,7 @@ func _h_rhumbdrill_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cloaque/cloaquelog.gd
 	var clef: String = "cloaquelog_run_" + str(seau)
 ========
-	var clef: String = "rhumbdrill_run_" + String(seau)
+	var clef: String = "rhumbdrill_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbdrillkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -2513,15 +2513,15 @@ func run(entree: Dictionary) -> String:
 		return _h_cloaquelog_report(charge)
 ========
 func _h_rhumbdrill_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rhumbdrill_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rhumbdrill_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rhumbdrill_run":
 		return _h_rhumbdrill_run(charge)
 	if action == "rhumbdrill_report":
@@ -2750,7 +2750,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cloaque/cloaquelog.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rhumb/rhumbdrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -3015,7 +3015,7 @@ func _h_bayadereguard_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rhumbfold_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbfoldkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rhumbfold_run:vide")
@@ -3025,7 +3025,7 @@ func _h_rhumbfold_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/bayadere/bayadereguard.gd
 	var clef: String = "bayadereguard_run_" + str(seau)
 ========
-	var clef: String = "rhumbfold_run_" + String(seau)
+	var clef: String = "rhumbfold_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbfoldkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -3053,15 +3053,15 @@ func run(entree: Dictionary) -> String:
 		return _h_bayadereguard_report(charge)
 ========
 func _h_rhumbfold_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rhumbfold_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rhumbfold_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rhumbfold_run":
 		return _h_rhumbfold_run(charge)
 	if action == "rhumbfold_report":
@@ -3290,7 +3290,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/bayadere/bayadereguard.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rhumb/rhumbfold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -3555,7 +3555,7 @@ func _h_arrosoirdrill_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rhumbgate_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbgatekit.ps1
 	if tampon.is_empty():
 		journaliser("action:rhumbgate_run:vide")
@@ -3565,7 +3565,7 @@ func _h_rhumbgate_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/arrosoir/arrosoirdrill.gd
 	var clef: String = "arrosoirdrill_run_" + str(seau)
 ========
-	var clef: String = "rhumbgate_run_" + String(seau)
+	var clef: String = "rhumbgate_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbgatekit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -3593,15 +3593,15 @@ func run(entree: Dictionary) -> String:
 		return _h_arrosoirdrill_report(charge)
 ========
 func _h_rhumbgate_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rhumbgate_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rhumbgate_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rhumbgate_run":
 		return _h_rhumbgate_run(charge)
 	if action == "rhumbgate_report":
@@ -3830,7 +3830,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/arrosoir/arrosoirdrill.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rhumb/rhumbgate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -4095,7 +4095,7 @@ func _h_balconpick_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rhumbguard_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbguardkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rhumbguard_run:vide")
@@ -4105,7 +4105,7 @@ func _h_rhumbguard_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alcon/balconpick.gd
 	var clef: String = "balconpick_run_" + str(seau)
 ========
-	var clef: String = "rhumbguard_run_" + String(seau)
+	var clef: String = "rhumbguard_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbguardkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -4133,15 +4133,15 @@ func run(entree: Dictionary) -> String:
 		return _h_balconpick_report(charge)
 ========
 func _h_rhumbguard_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rhumbguard_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rhumbguard_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rhumbguard_run":
 		return _h_rhumbguard_run(charge)
 	if action == "rhumbguard_report":
@@ -4370,7 +4370,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alcon/balconpick.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rhumb/rhumbguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -4635,7 +4635,7 @@ func _h_camionplank_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rhumbledger_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbledgerkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rhumbledger_run:vide")
@@ -4645,7 +4645,7 @@ func _h_rhumbledger_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/camion/camionplank.gd
 	var clef: String = "camionplank_run_" + str(seau)
 ========
-	var clef: String = "rhumbledger_run_" + String(seau)
+	var clef: String = "rhumbledger_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbledgerkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -4673,15 +4673,15 @@ func run(entree: Dictionary) -> String:
 		return _h_camionplank_report(charge)
 ========
 func _h_rhumbledger_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rhumbledger_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rhumbledger_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rhumbledger_run":
 		return _h_rhumbledger_run(charge)
 	if action == "rhumbledger_report":
@@ -4910,7 +4910,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/camion/camionplank.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rhumb/rhumbledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -5175,7 +5175,7 @@ func _h_boulonledger_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rhumblog_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumblogkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rhumblog_run:vide")
@@ -5185,7 +5185,7 @@ func _h_rhumblog_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/boulon/boulonledger.gd
 	var clef: String = "boulonledger_run_" + str(seau)
 ========
-	var clef: String = "rhumblog_run_" + String(seau)
+	var clef: String = "rhumblog_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumblogkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -5213,15 +5213,15 @@ func run(entree: Dictionary) -> String:
 		return _h_boulonledger_report(charge)
 ========
 func _h_rhumblog_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rhumblog_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rhumblog_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rhumblog_run":
 		return _h_rhumblog_run(charge)
 	if action == "rhumblog_report":
@@ -5450,7 +5450,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/boulon/boulonledger.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rhumb/rhumblog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -5715,7 +5715,7 @@ func _h_polkafold_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rhumbmark_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbmarkkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rhumbmark_run:vide")
@@ -5725,7 +5725,7 @@ func _h_rhumbmark_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/polka/polkafold.gd
 	var clef: String = "polkafold_run_" + str(seau)
 ========
-	var clef: String = "rhumbmark_run_" + String(seau)
+	var clef: String = "rhumbmark_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbmarkkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -5753,15 +5753,15 @@ func run(entree: Dictionary) -> String:
 		return _h_polkafold_report(charge)
 ========
 func _h_rhumbmark_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rhumbmark_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rhumbmark_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rhumbmark_run":
 		return _h_rhumbmark_run(charge)
 	if action == "rhumbmark_report":
@@ -5990,7 +5990,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/polka/polkafold.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rhumb/rhumbmark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -6255,7 +6255,7 @@ func _h_bazarseal_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rhumbpick_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbpickkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rhumbpick_run:vide")
@@ -6265,7 +6265,7 @@ func _h_rhumbpick_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/bazar/bazarseal.gd
 	var clef: String = "bazarseal_run_" + str(seau)
 ========
-	var clef: String = "rhumbpick_run_" + String(seau)
+	var clef: String = "rhumbpick_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbpickkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -6293,15 +6293,15 @@ func run(entree: Dictionary) -> String:
 		return _h_bazarseal_report(charge)
 ========
 func _h_rhumbpick_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rhumbpick_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rhumbpick_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rhumbpick_run":
 		return _h_rhumbpick_run(charge)
 	if action == "rhumbpick_report":
@@ -6530,7 +6530,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/bazar/bazarseal.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rhumb/rhumbpick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -6795,7 +6795,7 @@ func _h_couteaulog_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rhumbplank_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbplankkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rhumbplank_run:vide")
@@ -6805,7 +6805,7 @@ func _h_rhumbplank_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/couteau/couteaulog.gd
 	var clef: String = "couteaulog_run_" + str(seau)
 ========
-	var clef: String = "rhumbplank_run_" + String(seau)
+	var clef: String = "rhumbplank_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbplankkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -6833,15 +6833,15 @@ func run(entree: Dictionary) -> String:
 		return _h_couteaulog_report(charge)
 ========
 func _h_rhumbplank_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rhumbplank_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rhumbplank_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rhumbplank_run":
 		return _h_rhumbplank_run(charge)
 	if action == "rhumbplank_report":
@@ -7070,7 +7070,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/couteau/couteaulog.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rhumb/rhumbplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -7335,7 +7335,7 @@ func _h_clayettedrill_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rhumbseal_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbsealkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rhumbseal_run:vide")
@@ -7345,7 +7345,7 @@ func _h_rhumbseal_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/clayette/clayettedrill.gd
 	var clef: String = "clayettedrill_run_" + str(seau)
 ========
-	var clef: String = "rhumbseal_run_" + String(seau)
+	var clef: String = "rhumbseal_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rhumb_rhumbsealkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -7373,15 +7373,15 @@ func run(entree: Dictionary) -> String:
 		return _h_clayettedrill_report(charge)
 ========
 func _h_rhumbseal_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rhumbseal_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rhumbseal_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rhumbseal_run":
 		return _h_rhumbseal_run(charge)
 	if action == "rhumbseal_report":
@@ -7610,7 +7610,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/clayette/clayettedrill.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rhumb/rhumbseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -11798,7 +11798,7 @@ func _h_cimentplank_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rideaudrill_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaudrillkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rideaudrill_run:vide")
@@ -11808,7 +11808,7 @@ func _h_rideaudrill_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/ciment/cimentplank.gd
 	var clef: String = "cimentplank_run_" + str(seau)
 ========
-	var clef: String = "rideaudrill_run_" + String(seau)
+	var clef: String = "rideaudrill_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaudrillkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -11836,15 +11836,15 @@ func run(entree: Dictionary) -> String:
 		return _h_cimentplank_report(charge)
 ========
 func _h_rideaudrill_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rideaudrill_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rideaudrill_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rideaudrill_run":
 		return _h_rideaudrill_run(charge)
 	if action == "rideaudrill_report":
@@ -12073,7 +12073,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/ciment/cimentplank.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rideau/rideaudrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -12338,7 +12338,7 @@ func _h_corolleseal_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rideaufold_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaufoldkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rideaufold_run:vide")
@@ -12348,7 +12348,7 @@ func _h_rideaufold_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/corolle/corolleseal.gd
 	var clef: String = "corolleseal_run_" + str(seau)
 ========
-	var clef: String = "rideaufold_run_" + String(seau)
+	var clef: String = "rideaufold_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaufoldkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -12376,15 +12376,15 @@ func run(entree: Dictionary) -> String:
 		return _h_corolleseal_report(charge)
 ========
 func _h_rideaufold_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rideaufold_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rideaufold_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rideaufold_run":
 		return _h_rideaufold_run(charge)
 	if action == "rideaufold_report":
@@ -12613,7 +12613,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/corolle/corolleseal.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rideau/rideaufold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -12878,7 +12878,7 @@ func _h_canotdrill_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rideaugate_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaugatekit.ps1
 	if tampon.is_empty():
 		journaliser("action:rideaugate_run:vide")
@@ -12888,7 +12888,7 @@ func _h_rideaugate_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/canot/canotdrill.gd
 	var clef: String = "canotdrill_run_" + str(seau)
 ========
-	var clef: String = "rideaugate_run_" + String(seau)
+	var clef: String = "rideaugate_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaugatekit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -12916,15 +12916,15 @@ func run(entree: Dictionary) -> String:
 		return _h_canotdrill_report(charge)
 ========
 func _h_rideaugate_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rideaugate_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rideaugate_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rideaugate_run":
 		return _h_rideaugate_run(charge)
 	if action == "rideaugate_report":
@@ -13153,7 +13153,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/canot/canotdrill.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rideau/rideaugate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -13418,7 +13418,7 @@ func _h_flamantgate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rideauguard_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideauguardkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rideauguard_run:vide")
@@ -13428,7 +13428,7 @@ func _h_rideauguard_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/flamant/flamantgate.gd
 	var clef: String = "flamantgate_run_" + str(seau)
 ========
-	var clef: String = "rideauguard_run_" + String(seau)
+	var clef: String = "rideauguard_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideauguardkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -13456,15 +13456,15 @@ func run(entree: Dictionary) -> String:
 		return _h_flamantgate_report(charge)
 ========
 func _h_rideauguard_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rideauguard_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rideauguard_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rideauguard_run":
 		return _h_rideauguard_run(charge)
 	if action == "rideauguard_report":
@@ -13693,7 +13693,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/flamant/flamantgate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rideau/rideauguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -13958,7 +13958,7 @@ func _h_avellanegate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rideauledger_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideauledgerkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rideauledger_run:vide")
@@ -13968,7 +13968,7 @@ func _h_rideauledger_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/avellane/avellanegate.gd
 	var clef: String = "avellanegate_run_" + str(seau)
 ========
-	var clef: String = "rideauledger_run_" + String(seau)
+	var clef: String = "rideauledger_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideauledgerkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -13996,15 +13996,15 @@ func run(entree: Dictionary) -> String:
 		return _h_avellanegate_report(charge)
 ========
 func _h_rideauledger_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rideauledger_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rideauledger_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rideauledger_run":
 		return _h_rideauledger_run(charge)
 	if action == "rideauledger_report":
@@ -14233,7 +14233,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/avellane/avellanegate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rideau/rideauledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -14498,7 +14498,7 @@ func _h_brochetplank_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rideaulog_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaulogkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rideaulog_run:vide")
@@ -14508,7 +14508,7 @@ func _h_rideaulog_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/brochet/brochetplank.gd
 	var clef: String = "brochetplank_run_" + str(seau)
 ========
-	var clef: String = "rideaulog_run_" + String(seau)
+	var clef: String = "rideaulog_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaulogkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -14536,15 +14536,15 @@ func run(entree: Dictionary) -> String:
 		return _h_brochetplank_report(charge)
 ========
 func _h_rideaulog_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rideaulog_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rideaulog_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rideaulog_run":
 		return _h_rideaulog_run(charge)
 	if action == "rideaulog_report":
@@ -14773,7 +14773,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/brochet/brochetplank.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rideau/rideaulog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -15038,7 +15038,7 @@ func _h_cumindrill_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rideaumark_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaumarkkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rideaumark_run:vide")
@@ -15048,7 +15048,7 @@ func _h_rideaumark_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cumin/cumindrill.gd
 	var clef: String = "cumindrill_run_" + str(seau)
 ========
-	var clef: String = "rideaumark_run_" + String(seau)
+	var clef: String = "rideaumark_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaumarkkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -15076,15 +15076,15 @@ func run(entree: Dictionary) -> String:
 		return _h_cumindrill_report(charge)
 ========
 func _h_rideaumark_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rideaumark_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rideaumark_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rideaumark_run":
 		return _h_rideaumark_run(charge)
 	if action == "rideaumark_report":
@@ -15313,7 +15313,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cumin/cumindrill.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rideau/rideaumark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -15578,7 +15578,7 @@ func _h_berthefold_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rideaupick_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaupickkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rideaupick_run:vide")
@@ -15588,7 +15588,7 @@ func _h_rideaupick_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/berthe/berthefold.gd
 	var clef: String = "berthefold_run_" + str(seau)
 ========
-	var clef: String = "rideaupick_run_" + String(seau)
+	var clef: String = "rideaupick_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideaupickkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -15616,15 +15616,15 @@ func run(entree: Dictionary) -> String:
 		return _h_berthefold_report(charge)
 ========
 func _h_rideaupick_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rideaupick_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rideaupick_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rideaupick_run":
 		return _h_rideaupick_run(charge)
 	if action == "rideaupick_report":
@@ -15853,7 +15853,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/berthe/berthefold.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rideau/rideaupick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -16118,7 +16118,7 @@ func _h_bouscadelog_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rideauplank_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideauplankkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rideauplank_run:vide")
@@ -16128,7 +16128,7 @@ func _h_rideauplank_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/bouscade/bouscadelog.gd
 	var clef: String = "bouscadelog_run_" + str(seau)
 ========
-	var clef: String = "rideauplank_run_" + String(seau)
+	var clef: String = "rideauplank_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideauplankkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -16156,15 +16156,15 @@ func run(entree: Dictionary) -> String:
 		return _h_bouscadelog_report(charge)
 ========
 func _h_rideauplank_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rideauplank_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rideauplank_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rideauplank_run":
 		return _h_rideauplank_run(charge)
 	if action == "rideauplank_report":
@@ -16393,7 +16393,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/bouscade/bouscadelog.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rideau/rideauplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -16658,7 +16658,7 @@ func _h_adonisfold_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rideauseal_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideausealkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rideauseal_run:vide")
@@ -16668,7 +16668,7 @@ func _h_rideauseal_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/adonis/adonisfold.gd
 	var clef: String = "adonisfold_run_" + str(seau)
 ========
-	var clef: String = "rideauseal_run_" + String(seau)
+	var clef: String = "rideauseal_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rideau_rideausealkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -16696,15 +16696,15 @@ func run(entree: Dictionary) -> String:
 		return _h_adonisfold_report(charge)
 ========
 func _h_rideauseal_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rideauseal_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rideauseal_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rideauseal_run":
 		return _h_rideauseal_run(charge)
 	if action == "rideauseal_report":
@@ -16933,7 +16933,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/adonis/adonisfold.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rideau/rideauseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -18503,7 +18503,7 @@ func _h_bertheledger_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rinceaudrill_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaudrillkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rinceaudrill_run:vide")
@@ -18513,7 +18513,7 @@ func _h_rinceaudrill_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/berthe/bertheledger.gd
 	var clef: String = "bertheledger_run_" + str(seau)
 ========
-	var clef: String = "rinceaudrill_run_" + String(seau)
+	var clef: String = "rinceaudrill_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaudrillkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -18541,15 +18541,15 @@ func run(entree: Dictionary) -> String:
 		return _h_bertheledger_report(charge)
 ========
 func _h_rinceaudrill_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rinceaudrill_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rinceaudrill_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rinceaudrill_run":
 		return _h_rinceaudrill_run(charge)
 	if action == "rinceaudrill_report":
@@ -18778,7 +18778,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/berthe/bertheledger.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rinceau/rinceaudrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -19043,7 +19043,7 @@ func _h_capotledger_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rinceaufold_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaufoldkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rinceaufold_run:vide")
@@ -19053,7 +19053,7 @@ func _h_rinceaufold_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/capot/capotledger.gd
 	var clef: String = "capotledger_run_" + str(seau)
 ========
-	var clef: String = "rinceaufold_run_" + String(seau)
+	var clef: String = "rinceaufold_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaufoldkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -19081,15 +19081,15 @@ func run(entree: Dictionary) -> String:
 		return _h_capotledger_report(charge)
 ========
 func _h_rinceaufold_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rinceaufold_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rinceaufold_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rinceaufold_run":
 		return _h_rinceaufold_run(charge)
 	if action == "rinceaufold_report":
@@ -19318,7 +19318,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/capot/capotledger.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rinceau/rinceaufold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -19583,7 +19583,7 @@ func _h_brisuregate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rinceaugate_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaugatekit.ps1
 	if tampon.is_empty():
 		journaliser("action:rinceaugate_run:vide")
@@ -19593,7 +19593,7 @@ func _h_rinceaugate_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/brisure/brisuregate.gd
 	var clef: String = "brisuregate_run_" + str(seau)
 ========
-	var clef: String = "rinceaugate_run_" + String(seau)
+	var clef: String = "rinceaugate_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaugatekit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -19621,15 +19621,15 @@ func run(entree: Dictionary) -> String:
 		return _h_brisuregate_report(charge)
 ========
 func _h_rinceaugate_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rinceaugate_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rinceaugate_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rinceaugate_run":
 		return _h_rinceaugate_run(charge)
 	if action == "rinceaugate_report":
@@ -19858,7 +19858,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/brisure/brisuregate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rinceau/rinceaugate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -20123,7 +20123,7 @@ func _h_aubepinefold_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rinceauguard_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceauguardkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rinceauguard_run:vide")
@@ -20133,7 +20133,7 @@ func _h_rinceauguard_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/aubepine/aubepinefold.gd
 	var clef: String = "aubepinefold_run_" + str(seau)
 ========
-	var clef: String = "rinceauguard_run_" + String(seau)
+	var clef: String = "rinceauguard_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceauguardkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -20161,15 +20161,15 @@ func run(entree: Dictionary) -> String:
 		return _h_aubepinefold_report(charge)
 ========
 func _h_rinceauguard_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rinceauguard_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rinceauguard_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rinceauguard_run":
 		return _h_rinceauguard_run(charge)
 	if action == "rinceauguard_report":
@@ -20398,7 +20398,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/aubepine/aubepinefold.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rinceau/rinceauguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -20663,7 +20663,7 @@ func _h_tanaisieledger_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rinceauledger_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceauledgerkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rinceauledger_run:vide")
@@ -20673,7 +20673,7 @@ func _h_rinceauledger_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/tanaisie/tanaisieledger.gd
 	var clef: String = "tanaisieledger_run_" + str(seau)
 ========
-	var clef: String = "rinceauledger_run_" + String(seau)
+	var clef: String = "rinceauledger_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceauledgerkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -20701,15 +20701,15 @@ func run(entree: Dictionary) -> String:
 		return _h_tanaisieledger_report(charge)
 ========
 func _h_rinceauledger_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rinceauledger_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rinceauledger_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rinceauledger_run":
 		return _h_rinceauledger_run(charge)
 	if action == "rinceauledger_report":
@@ -20938,7 +20938,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/tanaisie/tanaisieledger.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rinceau/rinceauledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -21203,7 +21203,7 @@ func _h_martinetpick_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rinceaulog_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaulogkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rinceaulog_run:vide")
@@ -21213,7 +21213,7 @@ func _h_rinceaulog_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/martinet/martinetpick.gd
 	var clef: String = "martinetpick_run_" + str(seau)
 ========
-	var clef: String = "rinceaulog_run_" + String(seau)
+	var clef: String = "rinceaulog_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaulogkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -21241,15 +21241,15 @@ func run(entree: Dictionary) -> String:
 		return _h_martinetpick_report(charge)
 ========
 func _h_rinceaulog_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rinceaulog_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rinceaulog_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rinceaulog_run":
 		return _h_rinceaulog_run(charge)
 	if action == "rinceaulog_report":
@@ -21478,7 +21478,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/martinet/martinetpick.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rinceau/rinceaulog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -21743,7 +21743,7 @@ func _h_tilleulgate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rinceaumark_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaumarkkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rinceaumark_run:vide")
@@ -21753,7 +21753,7 @@ func _h_rinceaumark_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/tilleul/tilleulgate.gd
 	var clef: String = "tilleulgate_run_" + str(seau)
 ========
-	var clef: String = "rinceaumark_run_" + String(seau)
+	var clef: String = "rinceaumark_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaumarkkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -21781,15 +21781,15 @@ func run(entree: Dictionary) -> String:
 		return _h_tilleulgate_report(charge)
 ========
 func _h_rinceaumark_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rinceaumark_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rinceaumark_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rinceaumark_run":
 		return _h_rinceaumark_run(charge)
 	if action == "rinceaumark_report":
@@ -22018,7 +22018,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/tilleul/tilleulgate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rinceau/rinceaumark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -22283,7 +22283,7 @@ func _h_bocauxplank_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rinceaupick_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaupickkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rinceaupick_run:vide")
@@ -22293,7 +22293,7 @@ func _h_rinceaupick_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/bocaux/bocauxplank.gd
 	var clef: String = "bocauxplank_run_" + str(seau)
 ========
-	var clef: String = "rinceaupick_run_" + String(seau)
+	var clef: String = "rinceaupick_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceaupickkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -22321,15 +22321,15 @@ func run(entree: Dictionary) -> String:
 		return _h_bocauxplank_report(charge)
 ========
 func _h_rinceaupick_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rinceaupick_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rinceaupick_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rinceaupick_run":
 		return _h_rinceaupick_run(charge)
 	if action == "rinceaupick_report":
@@ -22558,7 +22558,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/bocaux/bocauxplank.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rinceau/rinceaupick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -22823,7 +22823,7 @@ func _h_tritonpick_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rinceauplank_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceauplankkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rinceauplank_run:vide")
@@ -22833,7 +22833,7 @@ func _h_rinceauplank_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/triton/tritonpick.gd
 	var clef: String = "tritonpick_run_" + str(seau)
 ========
-	var clef: String = "rinceauplank_run_" + String(seau)
+	var clef: String = "rinceauplank_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceauplankkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -22861,15 +22861,15 @@ func run(entree: Dictionary) -> String:
 		return _h_tritonpick_report(charge)
 ========
 func _h_rinceauplank_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rinceauplank_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rinceauplank_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rinceauplank_run":
 		return _h_rinceauplank_run(charge)
 	if action == "rinceauplank_report":
@@ -23098,7 +23098,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/triton/tritonpick.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rinceau/rinceauplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -23363,7 +23363,7 @@ func _h_aubadeguard_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_rinceauseal_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceausealkit.ps1
 	if tampon.is_empty():
 		journaliser("action:rinceauseal_run:vide")
@@ -23373,7 +23373,7 @@ func _h_rinceauseal_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/aubade/aubadeguard.gd
 	var clef: String = "aubadeguard_run_" + str(seau)
 ========
-	var clef: String = "rinceauseal_run_" + String(seau)
+	var clef: String = "rinceauseal_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_rinceau_rinceausealkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -23401,15 +23401,15 @@ func run(entree: Dictionary) -> String:
 		return _h_aubadeguard_report(charge)
 ========
 func _h_rinceauseal_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["rinceauseal_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:rinceauseal_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "rinceauseal_run":
 		return _h_rinceauseal_run(charge)
 	if action == "rinceauseal_report":
@@ -23638,7 +23638,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/aubade/aubadeguard.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/rinceau/rinceauseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -27468,7 +27468,7 @@ class MetierRiskOpenKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 512}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 512}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -27492,14 +27492,14 @@ class MetierRiskOpenKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 512,
 			"pile_retours": 8,
@@ -27513,7 +27513,7 @@ class MetierRiskOpenKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 512}
 		return res
 
@@ -27803,7 +27803,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -35862,7 +35862,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:

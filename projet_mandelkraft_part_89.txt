@@ -437,7 +437,7 @@ func _h_quarrylog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_quarrylog_sync(entree)
+		return _h_quarrylog_run(entree)
 	if m == "report":
 		return _h_quarrylog_report(entree)
 	if m == "stats":
@@ -499,7 +499,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_quarrylog_sync("sonde")
+	var sortie: String = _h_quarrylog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -1465,7 +1465,7 @@ func _h_quarrypick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_quarrypick_plan(entree)
+		return _h_quarrypick_run(entree)
 	if m == "report":
 		return _h_quarrypick_report(entree)
 	if m == "stats":
@@ -1527,7 +1527,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_quarrypick_plan("sonde")
+	var sortie: String = _h_quarrypick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -2493,7 +2493,7 @@ func _h_quarryseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_quarryseal_sync(entree)
+		return _h_quarryseal_run(entree)
 	if m == "report":
 		return _h_quarryseal_report(entree)
 	if m == "stats":
@@ -2555,7 +2555,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_quarryseal_sync("sonde")
+	var sortie: String = _h_quarryseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -16019,7 +16019,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -56953,7 +56953,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -57254,7 +57254,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -57962,7 +57962,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -58635,7 +58635,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -59018,7 +59018,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -60882,7 +60882,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -80273,7 +80273,7 @@ func _h_quiltdrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_quiltdrill_set(entree)
+		return _h_quiltdrill_run(entree)
 	if m == "report":
 		return _h_quiltdrill_report(entree)
 	if m == "stats":
@@ -80335,7 +80335,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_quiltdrill_set("sonde")
+	var sortie: String = _h_quiltdrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -80787,7 +80787,7 @@ func _h_quiltfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_quiltfold_set(entree)
+		return _h_quiltfold_run(entree)
 	if m == "report":
 		return _h_quiltfold_report(entree)
 	if m == "stats":
@@ -80849,7 +80849,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_quiltfold_set("sonde")
+	var sortie: String = _h_quiltfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -81815,7 +81815,7 @@ func _h_quiltguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_quiltguard_sync(entree)
+		return _h_quiltguard_run(entree)
 	if m == "report":
 		return _h_quiltguard_report(entree)
 	if m == "stats":
@@ -81877,7 +81877,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_quiltguard_sync("sonde")
+	var sortie: String = _h_quiltguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -82329,7 +82329,7 @@ func _h_quiltledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_quiltledger_plan(entree)
+		return _h_quiltledger_run(entree)
 	if m == "report":
 		return _h_quiltledger_report(entree)
 	if m == "stats":
@@ -82391,7 +82391,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_quiltledger_plan("sonde")
+	var sortie: String = _h_quiltledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -82843,7 +82843,7 @@ func _h_quiltlog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_quiltlog_sync(entree)
+		return _h_quiltlog_run(entree)
 	if m == "report":
 		return _h_quiltlog_report(entree)
 	if m == "stats":
@@ -82905,7 +82905,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_quiltlog_sync("sonde")
+	var sortie: String = _h_quiltlog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -83871,7 +83871,7 @@ func _h_quiltpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_quiltpick_plan(entree)
+		return _h_quiltpick_run(entree)
 	if m == "report":
 		return _h_quiltpick_report(entree)
 	if m == "stats":
@@ -83933,7 +83933,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_quiltpick_plan("sonde")
+	var sortie: String = _h_quiltpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -84899,7 +84899,7 @@ func _h_quiltseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_quiltseal_sync(entree)
+		return _h_quiltseal_run(entree)
 	if m == "report":
 		return _h_quiltseal_report(entree)
 	if m == "stats":
@@ -84961,7 +84961,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_quiltseal_sync("sonde")
+	var sortie: String = _h_quiltseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:

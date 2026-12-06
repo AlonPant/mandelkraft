@@ -1476,7 +1476,7 @@ class MetierToneCheckKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -1500,14 +1500,14 @@ class MetierToneCheckKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 128,
 			"pile_retours": 8,
@@ -1521,7 +1521,7 @@ class MetierToneCheckKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 128}
 		return res
 
@@ -1804,7 +1804,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -15388,7 +15388,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func _journaliser(action: String) -> void:
 	journal.append(_horodatage() + " " + action)
@@ -16200,7 +16200,7 @@ func run(args: Dictionary) -> Dictionary:
 	var ok: bool = rep.get("ok", false)
 	if ok == false:
 		return rep
-	var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+	var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
 	rep["resultat"]["effet"] = echo
 	return rep
 
@@ -16215,14 +16215,14 @@ func aide() -> Dictionary:
 	lignes.append("export : export CSV des entrees")
 	lignes.append("import : import CSV avec garde kit non vide")
 	lignes.append("aide, meta, changelog : introspection")
-	var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+	var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 	return res
 
 # --- meta (args) : metadonnees ---
 func meta() -> Dictionary:
 	var m: Dictionary = {
 		"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-		"kit": nom,
+		"kit": NOM,
 		"version": "1.7",
 		"plafond_items": 256,
 		"pile_retours": 8,
@@ -16236,7 +16236,7 @@ func changelog() -> Dictionary:
 	var hist: Array = []
 	hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id, dispatch et auto-test limites aux methodes reelles du kit")
 	hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 	var res: Dictionary = {"versions": hist, "plafond": 256}
 	return res
 
@@ -16992,7 +16992,7 @@ class MetierTooltipDeckKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -17016,14 +17016,14 @@ class MetierTooltipDeckKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 256,
 			"pile_retours": 8,
@@ -17037,7 +17037,7 @@ class MetierTooltipDeckKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 256}
 		return res
 
@@ -17327,7 +17327,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -70878,7 +70878,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -75146,7 +75146,7 @@ func run(args: Dictionary) -> Dictionary:
 	var ok: bool = rep.get("ok", false)
 	if ok == false:
 		return rep
-	var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 96}
+	var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 96}
 	rep["resultat"]["effet"] = echo
 	return rep
 
@@ -75161,14 +75161,14 @@ func aide() -> Dictionary:
 	lignes.append("export : export CSV des entrees")
 	lignes.append("import : import CSV avec garde kit non vide")
 	lignes.append("aide, meta, changelog : introspection")
-	var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+	var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 	return res
 
 # --- meta (args) : metadonnees ---
 func meta() -> Dictionary:
 	var m: Dictionary = {
 		"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-		"kit": nom,
+		"kit": NOM,
 		"version": "1.7",
 		"plafond_items": 96,
 		"pile_retours": 8,
@@ -75182,7 +75182,7 @@ func changelog() -> Dictionary:
 	var hist: Array = []
 	hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id, dispatch et auto-test limites aux methodes reelles du kit")
 	hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 	var res: Dictionary = {"versions": hist, "plafond": 96}
 	return res
 
@@ -86938,7 +86938,7 @@ func _h_towpathgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_towpathgate_set(entree)
+		return _h_towpathgate_run(entree)
 	if m == "report":
 		return _h_towpathgate_report(entree)
 	if m == "stats":
@@ -87000,7 +87000,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_towpathgate_set("sonde")
+	var sortie: String = _h_towpathgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -87452,7 +87452,7 @@ func _h_towpathguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_towpathguard_plan(entree)
+		return _h_towpathguard_run(entree)
 	if m == "report":
 		return _h_towpathguard_report(entree)
 	if m == "stats":
@@ -87514,7 +87514,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_towpathguard_plan("sonde")
+	var sortie: String = _h_towpathguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -87966,7 +87966,7 @@ func _h_towpathledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_towpathledger_set(entree)
+		return _h_towpathledger_run(entree)
 	if m == "report":
 		return _h_towpathledger_report(entree)
 	if m == "stats":
@@ -88028,7 +88028,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_towpathledger_set("sonde")
+	var sortie: String = _h_towpathledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -88994,7 +88994,7 @@ func _h_towpathmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_towpathmark_sync(entree)
+		return _h_towpathmark_run(entree)
 	if m == "report":
 		return _h_towpathmark_report(entree)
 	if m == "stats":
@@ -89056,7 +89056,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_towpathmark_sync("sonde")
+	var sortie: String = _h_towpathmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -89508,7 +89508,7 @@ func _h_towpathpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_towpathpick_sync(entree)
+		return _h_towpathpick_run(entree)
 	if m == "report":
 		return _h_towpathpick_report(entree)
 	if m == "stats":
@@ -89570,7 +89570,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_towpathpick_sync("sonde")
+	var sortie: String = _h_towpathpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -90022,7 +90022,7 @@ func _h_towpathplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_towpathplank_sync(entree)
+		return _h_towpathplank_run(entree)
 	if m == "report":
 		return _h_towpathplank_report(entree)
 	if m == "stats":
@@ -90084,7 +90084,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_towpathplank_sync("sonde")
+	var sortie: String = _h_towpathplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -90536,7 +90536,7 @@ func _h_towpathseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_towpathseal_plan(entree)
+		return _h_towpathseal_run(entree)
 	if m == "report":
 		return _h_towpathseal_report(entree)
 	if m == "stats":
@@ -90598,7 +90598,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_towpathseal_plan("sonde")
+	var sortie: String = _h_towpathseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -91431,7 +91431,7 @@ func run(args: Dictionary) -> Dictionary:
 	var ok: bool = rep.get("ok", false)
 	if ok == false:
 		return rep
-	var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
+	var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
 	rep["resultat"]["effet"] = echo
 	return rep
 
@@ -91446,14 +91446,14 @@ func aide() -> Dictionary:
 	lignes.append("export : export CSV des entrees")
 	lignes.append("import : import CSV avec garde kit non vide")
 	lignes.append("aide, meta, changelog : introspection")
-	var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+	var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 	return res
 
 # --- meta (args) : metadonnees ---
 func meta() -> Dictionary:
 	var m: Dictionary = {
 		"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-		"kit": nom,
+		"kit": NOM,
 		"version": "1.7",
 		"plafond_items": 128,
 		"pile_retours": 8,
@@ -91467,7 +91467,7 @@ func changelog() -> Dictionary:
 	var hist: Array = []
 	hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id, dispatch et auto-test limites aux methodes reelles du kit")
 	hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 	var res: Dictionary = {"versions": hist, "plafond": 128}
 	return res
 
@@ -92280,7 +92280,7 @@ func run(args: Dictionary) -> Dictionary:
 	var ok: bool = rep.get("ok", false)
 	if ok == false:
 		return rep
-	var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+	var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
 	rep["resultat"]["effet"] = echo
 	return rep
 
@@ -92295,14 +92295,14 @@ func aide() -> Dictionary:
 	lignes.append("export : export CSV des entrees")
 	lignes.append("import : import CSV avec garde kit non vide")
 	lignes.append("aide, meta, changelog : introspection")
-	var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+	var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 	return res
 
 # --- meta (args) : metadonnees ---
 func meta() -> Dictionary:
 	var m: Dictionary = {
 		"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-		"kit": nom,
+		"kit": NOM,
 		"version": "1.7",
 		"plafond_items": 256,
 		"pile_retours": 8,
@@ -92316,7 +92316,7 @@ func changelog() -> Dictionary:
 	var hist: Array = []
 	hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id, dispatch et auto-test limites aux methodes reelles du kit")
 	hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 	var res: Dictionary = {"versions": hist, "plafond": 256}
 	return res
 

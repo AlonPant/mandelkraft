@@ -10818,7 +10818,7 @@ class MetierFaultScheduleKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -10842,14 +10842,14 @@ class MetierFaultScheduleKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 256,
 			"pile_retours": 8,
@@ -10863,7 +10863,7 @@ class MetierFaultScheduleKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 256}
 		return res
 
@@ -11153,7 +11153,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -22173,7 +22173,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -23729,7 +23729,7 @@ func _h_featherbedgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_featherbedgate_sync(entree)
+		return _h_featherbedgate_run(entree)
 	if m == "report":
 		return _h_featherbedgate_report(entree)
 	if m == "stats":
@@ -23791,7 +23791,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_featherbedgate_sync("sonde")
+	var sortie: String = _h_featherbedgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -24243,7 +24243,7 @@ func _h_featherbedguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_featherbedguard_plan(entree)
+		return _h_featherbedguard_run(entree)
 	if m == "report":
 		return _h_featherbedguard_report(entree)
 	if m == "stats":
@@ -24305,7 +24305,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_featherbedguard_plan("sonde")
+	var sortie: String = _h_featherbedguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -24757,7 +24757,7 @@ func _h_featherbedledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_featherbedledger_set(entree)
+		return _h_featherbedledger_run(entree)
 	if m == "report":
 		return _h_featherbedledger_report(entree)
 	if m == "stats":
@@ -24819,7 +24819,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_featherbedledger_set("sonde")
+	var sortie: String = _h_featherbedledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -25271,7 +25271,7 @@ func _h_featherbedlog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_featherbedlog_plan(entree)
+		return _h_featherbedlog_run(entree)
 	if m == "report":
 		return _h_featherbedlog_report(entree)
 	if m == "stats":
@@ -25333,7 +25333,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_featherbedlog_plan("sonde")
+	var sortie: String = _h_featherbedlog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -25785,7 +25785,7 @@ func _h_featherbedmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_featherbedmark_sync(entree)
+		return _h_featherbedmark_run(entree)
 	if m == "report":
 		return _h_featherbedmark_report(entree)
 	if m == "stats":
@@ -25847,7 +25847,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_featherbedmark_sync("sonde")
+	var sortie: String = _h_featherbedmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -26299,7 +26299,7 @@ func _h_featherbedpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_featherbedpick_set(entree)
+		return _h_featherbedpick_run(entree)
 	if m == "report":
 		return _h_featherbedpick_report(entree)
 	if m == "stats":
@@ -26361,7 +26361,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_featherbedpick_set("sonde")
+	var sortie: String = _h_featherbedpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -26813,7 +26813,7 @@ func _h_featherbedplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_featherbedplank_sync(entree)
+		return _h_featherbedplank_run(entree)
 	if m == "report":
 		return _h_featherbedplank_report(entree)
 	if m == "stats":
@@ -26875,7 +26875,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_featherbedplank_sync("sonde")
+	var sortie: String = _h_featherbedplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -27972,7 +27972,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -78407,7 +78407,7 @@ func _h_feuvertdrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_feuvertdrill_plan(entree)
+		return _h_feuvertdrill_run(entree)
 	if m == "report":
 		return _h_feuvertdrill_report(entree)
 	if m == "stats":
@@ -78469,7 +78469,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_feuvertdrill_plan("sonde")
+	var sortie: String = _h_feuvertdrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -79435,7 +79435,7 @@ func _h_feuvertgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_feuvertgate_sync(entree)
+		return _h_feuvertgate_run(entree)
 	if m == "report":
 		return _h_feuvertgate_report(entree)
 	if m == "stats":
@@ -79497,7 +79497,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_feuvertgate_sync("sonde")
+	var sortie: String = _h_feuvertgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -80463,7 +80463,7 @@ func _h_feuvertledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_feuvertledger_sync(entree)
+		return _h_feuvertledger_run(entree)
 	if m == "report":
 		return _h_feuvertledger_report(entree)
 	if m == "stats":
@@ -80525,7 +80525,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_feuvertledger_sync("sonde")
+	var sortie: String = _h_feuvertledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -80977,7 +80977,7 @@ func _h_feuvertlog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_feuvertlog_plan(entree)
+		return _h_feuvertlog_run(entree)
 	if m == "report":
 		return _h_feuvertlog_report(entree)
 	if m == "stats":
@@ -81039,7 +81039,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_feuvertlog_plan("sonde")
+	var sortie: String = _h_feuvertlog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -81491,7 +81491,7 @@ func _h_feuvertmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_feuvertmark_sync(entree)
+		return _h_feuvertmark_run(entree)
 	if m == "report":
 		return _h_feuvertmark_report(entree)
 	if m == "stats":
@@ -81553,7 +81553,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_feuvertmark_sync("sonde")
+	var sortie: String = _h_feuvertmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -82005,7 +82005,7 @@ func _h_feuvertpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_feuvertpick_set(entree)
+		return _h_feuvertpick_run(entree)
 	if m == "report":
 		return _h_feuvertpick_report(entree)
 	if m == "stats":
@@ -82067,7 +82067,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_feuvertpick_set("sonde")
+	var sortie: String = _h_feuvertpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -82519,7 +82519,7 @@ func _h_feuvertplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_feuvertplank_set(entree)
+		return _h_feuvertplank_run(entree)
 	if m == "report":
 		return _h_feuvertplank_report(entree)
 	if m == "stats":
@@ -82581,7 +82581,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_feuvertplank_set("sonde")
+	var sortie: String = _h_feuvertplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -89204,7 +89204,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -89815,7 +89815,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()

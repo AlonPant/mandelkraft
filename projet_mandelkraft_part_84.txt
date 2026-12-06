@@ -1329,7 +1329,7 @@ func run(args: Dictionary) -> Dictionary:
 	var ok: bool = rep.get("ok", false)
 	if ok == false:
 		return rep
-	var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 96}
+	var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 96}
 	rep["resultat"]["effet"] = echo
 	return rep
 
@@ -1344,14 +1344,14 @@ func aide() -> Dictionary:
 	lignes.append("export : export CSV des entrees")
 	lignes.append("import : import CSV avec garde kit non vide")
 	lignes.append("aide, meta, changelog : introspection")
-	var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+	var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 	return res
 
 # --- meta (args) : metadonnees ---
 func meta() -> Dictionary:
 	var m: Dictionary = {
 		"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-		"kit": nom,
+		"kit": NOM,
 		"version": "1.7",
 		"plafond_items": 96,
 		"pile_retours": 8,
@@ -1365,7 +1365,7 @@ func changelog() -> Dictionary:
 	var hist: Array = []
 	hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id, dispatch et auto-test limites aux methodes reelles du kit")
 	hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 	var res: Dictionary = {"versions": hist, "plafond": 96}
 	return res
 
@@ -4248,7 +4248,7 @@ func _h_picklegate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_picklegate_set(entree)
+		return _h_picklegate_run(entree)
 	if m == "report":
 		return _h_picklegate_report(entree)
 	if m == "stats":
@@ -4310,7 +4310,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_picklegate_set("sonde")
+	var sortie: String = _h_picklegate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -4762,7 +4762,7 @@ func _h_pickleguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pickleguard_plan(entree)
+		return _h_pickleguard_run(entree)
 	if m == "report":
 		return _h_pickleguard_report(entree)
 	if m == "stats":
@@ -4824,7 +4824,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pickleguard_plan("sonde")
+	var sortie: String = _h_pickleguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -5276,7 +5276,7 @@ func _h_pickleledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pickleledger_set(entree)
+		return _h_pickleledger_run(entree)
 	if m == "report":
 		return _h_pickleledger_report(entree)
 	if m == "stats":
@@ -5338,7 +5338,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pickleledger_set("sonde")
+	var sortie: String = _h_pickleledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -6304,7 +6304,7 @@ func _h_picklemark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_picklemark_sync(entree)
+		return _h_picklemark_run(entree)
 	if m == "report":
 		return _h_picklemark_report(entree)
 	if m == "stats":
@@ -6366,7 +6366,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_picklemark_sync("sonde")
+	var sortie: String = _h_picklemark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -6818,7 +6818,7 @@ func _h_picklepick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_picklepick_sync(entree)
+		return _h_picklepick_run(entree)
 	if m == "report":
 		return _h_picklepick_report(entree)
 	if m == "stats":
@@ -6880,7 +6880,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_picklepick_sync("sonde")
+	var sortie: String = _h_picklepick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -7332,7 +7332,7 @@ func _h_pickleplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pickleplank_sync(entree)
+		return _h_pickleplank_run(entree)
 	if m == "report":
 		return _h_pickleplank_report(entree)
 	if m == "stats":
@@ -7394,7 +7394,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pickleplank_sync("sonde")
+	var sortie: String = _h_pickleplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -7846,7 +7846,7 @@ func _h_pickleseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pickleseal_plan(entree)
+		return _h_pickleseal_run(entree)
 	if m == "report":
 		return _h_pickleseal_report(entree)
 	if m == "stats":
@@ -7908,7 +7908,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pickleseal_plan("sonde")
+	var sortie: String = _h_pickleseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -32048,7 +32048,7 @@ func _h_pilgrimgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pilgrimgate_sync(entree)
+		return _h_pilgrimgate_run(entree)
 	if m == "report":
 		return _h_pilgrimgate_report(entree)
 	if m == "stats":
@@ -32110,7 +32110,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pilgrimgate_sync("sonde")
+	var sortie: String = _h_pilgrimgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -32562,7 +32562,7 @@ func _h_pilgrimguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pilgrimguard_plan(entree)
+		return _h_pilgrimguard_run(entree)
 	if m == "report":
 		return _h_pilgrimguard_report(entree)
 	if m == "stats":
@@ -32624,7 +32624,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pilgrimguard_plan("sonde")
+	var sortie: String = _h_pilgrimguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -33076,7 +33076,7 @@ func _h_pilgrimledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pilgrimledger_set(entree)
+		return _h_pilgrimledger_run(entree)
 	if m == "report":
 		return _h_pilgrimledger_report(entree)
 	if m == "stats":
@@ -33138,7 +33138,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pilgrimledger_set("sonde")
+	var sortie: String = _h_pilgrimledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -33590,7 +33590,7 @@ func _h_pilgrimlog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pilgrimlog_plan(entree)
+		return _h_pilgrimlog_run(entree)
 	if m == "report":
 		return _h_pilgrimlog_report(entree)
 	if m == "stats":
@@ -33652,7 +33652,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pilgrimlog_plan("sonde")
+	var sortie: String = _h_pilgrimlog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -34104,7 +34104,7 @@ func _h_pilgrimmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pilgrimmark_sync(entree)
+		return _h_pilgrimmark_run(entree)
 	if m == "report":
 		return _h_pilgrimmark_report(entree)
 	if m == "stats":
@@ -34166,7 +34166,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pilgrimmark_sync("sonde")
+	var sortie: String = _h_pilgrimmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -34618,7 +34618,7 @@ func _h_pilgrimpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pilgrimpick_set(entree)
+		return _h_pilgrimpick_run(entree)
 	if m == "report":
 		return _h_pilgrimpick_report(entree)
 	if m == "stats":
@@ -34680,7 +34680,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pilgrimpick_set("sonde")
+	var sortie: String = _h_pilgrimpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -35132,7 +35132,7 @@ func _h_pilgrimplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_pilgrimplank_sync(entree)
+		return _h_pilgrimplank_run(entree)
 	if m == "report":
 		return _h_pilgrimplank_report(entree)
 	if m == "stats":
@@ -35194,7 +35194,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_pilgrimplank_sync("sonde")
+	var sortie: String = _h_pilgrimplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:

@@ -26034,7 +26034,7 @@ func _h_vergerdrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vergerdrill_sync(entree)
+		return _h_vergerdrill_run(entree)
 	if m == "report":
 		return _h_vergerdrill_report(entree)
 	if m == "stats":
@@ -26096,7 +26096,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vergerdrill_sync("sonde")
+	var sortie: String = _h_vergerdrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -30928,7 +30928,7 @@ func _h_vergerfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vergerfold_sync(entree)
+		return _h_vergerfold_run(entree)
 	if m == "report":
 		return _h_vergerfold_report(entree)
 	if m == "stats":
@@ -30990,7 +30990,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vergerfold_sync("sonde")
+	var sortie: String = _h_vergerfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -31442,7 +31442,7 @@ func _h_vergergate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vergergate_plan(entree)
+		return _h_vergergate_run(entree)
 	if m == "report":
 		return _h_vergergate_report(entree)
 	if m == "stats":
@@ -31504,7 +31504,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vergergate_plan("sonde")
+	var sortie: String = _h_vergergate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -31956,7 +31956,7 @@ func _h_vergerguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vergerguard_set(entree)
+		return _h_vergerguard_run(entree)
 	if m == "report":
 		return _h_vergerguard_report(entree)
 	if m == "stats":
@@ -32018,7 +32018,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vergerguard_set("sonde")
+	var sortie: String = _h_vergerguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -32984,7 +32984,7 @@ func _h_vergerlog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vergerlog_set(entree)
+		return _h_vergerlog_run(entree)
 	if m == "report":
 		return _h_vergerlog_report(entree)
 	if m == "stats":
@@ -33046,7 +33046,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vergerlog_set("sonde")
+	var sortie: String = _h_vergerlog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -33498,7 +33498,7 @@ func _h_vergermark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vergermark_plan(entree)
+		return _h_vergermark_run(entree)
 	if m == "report":
 		return _h_vergermark_report(entree)
 	if m == "stats":
@@ -33560,7 +33560,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vergermark_plan("sonde")
+	var sortie: String = _h_vergermark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -35040,7 +35040,7 @@ func _h_vergerseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vergerseal_sync(entree)
+		return _h_vergerseal_run(entree)
 	if m == "report":
 		return _h_vergerseal_report(entree)
 	if m == "stats":
@@ -35102,7 +35102,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vergerseal_sync("sonde")
+	var sortie: String = _h_vergerseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -35777,7 +35777,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func _journaliser(action: String) -> void:
 	journal.append(_horodatage() + " " + action)
@@ -43897,7 +43897,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -44648,7 +44648,7 @@ class MetierVersionDiffKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 128}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -44672,14 +44672,14 @@ class MetierVersionDiffKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 128,
 			"pile_retours": 8,
@@ -44693,7 +44693,7 @@ class MetierVersionDiffKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 128}
 		return res
 
@@ -44976,7 +44976,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -50703,7 +50703,7 @@ func _h_vestrydrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vestrydrill_set(entree)
+		return _h_vestrydrill_run(entree)
 	if m == "report":
 		return _h_vestrydrill_report(entree)
 	if m == "stats":
@@ -50765,7 +50765,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vestrydrill_set("sonde")
+	var sortie: String = _h_vestrydrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -51217,7 +51217,7 @@ func _h_vestryfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vestryfold_sync(entree)
+		return _h_vestryfold_run(entree)
 	if m == "report":
 		return _h_vestryfold_report(entree)
 	if m == "stats":
@@ -51279,7 +51279,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vestryfold_sync("sonde")
+	var sortie: String = _h_vestryfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -51731,7 +51731,7 @@ func _h_vestrygate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vestrygate_plan(entree)
+		return _h_vestrygate_run(entree)
 	if m == "report":
 		return _h_vestrygate_report(entree)
 	if m == "stats":
@@ -51793,7 +51793,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vestrygate_plan("sonde")
+	var sortie: String = _h_vestrygate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -52245,7 +52245,7 @@ func _h_vestryguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vestryguard_sync(entree)
+		return _h_vestryguard_run(entree)
 	if m == "report":
 		return _h_vestryguard_report(entree)
 	if m == "stats":
@@ -52307,7 +52307,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vestryguard_sync("sonde")
+	var sortie: String = _h_vestryguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -52759,7 +52759,7 @@ func _h_vestryledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vestryledger_plan(entree)
+		return _h_vestryledger_run(entree)
 	if m == "report":
 		return _h_vestryledger_report(entree)
 	if m == "stats":
@@ -52821,7 +52821,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vestryledger_plan("sonde")
+	var sortie: String = _h_vestryledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -53273,7 +53273,7 @@ func _h_vestrylog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vestrylog_set(entree)
+		return _h_vestrylog_run(entree)
 	if m == "report":
 		return _h_vestrylog_report(entree)
 	if m == "stats":
@@ -53335,7 +53335,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vestrylog_set("sonde")
+	var sortie: String = _h_vestrylog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -55329,7 +55329,7 @@ func _h_vestryseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vestryseal_sync(entree)
+		return _h_vestryseal_run(entree)
 	if m == "report":
 		return _h_vestryseal_report(entree)
 	if m == "stats":
@@ -55391,7 +55391,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vestryseal_sync("sonde")
+	var sortie: String = _h_vestryseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -55827,7 +55827,7 @@ func _h_chamoisseal_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_viandedrill_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandedrillkit.ps1
 	if tampon.is_empty():
 		journaliser("action:viandedrill_run:vide")
@@ -55837,7 +55837,7 @@ func _h_viandedrill_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/chamois/chamoisseal.gd
 	var clef: String = "chamoisseal_run_" + str(seau)
 ========
-	var clef: String = "viandedrill_run_" + String(seau)
+	var clef: String = "viandedrill_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandedrillkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -55865,15 +55865,15 @@ func run(entree: Dictionary) -> String:
 		return _h_chamoisseal_report(charge)
 ========
 func _h_viandedrill_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["viandedrill_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:viandedrill_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "viandedrill_run":
 		return _h_viandedrill_run(charge)
 	if action == "viandedrill_report":
@@ -56102,7 +56102,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/chamois/chamoisseal.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/viande/viandedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -56367,7 +56367,7 @@ func _h_batonguard_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_viandefold_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandefoldkit.ps1
 	if tampon.is_empty():
 		journaliser("action:viandefold_run:vide")
@@ -56377,7 +56377,7 @@ func _h_viandefold_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/baton/batonguard.gd
 	var clef: String = "batonguard_run_" + str(seau)
 ========
-	var clef: String = "viandefold_run_" + String(seau)
+	var clef: String = "viandefold_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandefoldkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -56405,15 +56405,15 @@ func run(entree: Dictionary) -> String:
 		return _h_batonguard_report(charge)
 ========
 func _h_viandefold_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["viandefold_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:viandefold_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "viandefold_run":
 		return _h_viandefold_run(charge)
 	if action == "viandefold_report":
@@ -56642,7 +56642,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/baton/batonguard.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/viande/viandefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -56907,7 +56907,7 @@ func _h_aconitgate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_viandegate_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandegatekit.ps1
 	if tampon.is_empty():
 		journaliser("action:viandegate_run:vide")
@@ -56917,7 +56917,7 @@ func _h_viandegate_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/aconit/aconitgate.gd
 	var clef: String = "aconitgate_run_" + str(seau)
 ========
-	var clef: String = "viandegate_run_" + String(seau)
+	var clef: String = "viandegate_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandegatekit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -56945,15 +56945,15 @@ func run(entree: Dictionary) -> String:
 		return _h_aconitgate_report(charge)
 ========
 func _h_viandegate_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["viandegate_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:viandegate_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "viandegate_run":
 		return _h_viandegate_run(charge)
 	if action == "viandegate_report":
@@ -57182,7 +57182,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/aconit/aconitgate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/viande/viandegate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -57447,7 +57447,7 @@ func _h_barrageseal_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_viandeguard_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandeguardkit.ps1
 	if tampon.is_empty():
 		journaliser("action:viandeguard_run:vide")
@@ -57457,7 +57457,7 @@ func _h_viandeguard_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/barrage/barrageseal.gd
 	var clef: String = "barrageseal_run_" + str(seau)
 ========
-	var clef: String = "viandeguard_run_" + String(seau)
+	var clef: String = "viandeguard_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandeguardkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -57485,15 +57485,15 @@ func run(entree: Dictionary) -> String:
 		return _h_barrageseal_report(charge)
 ========
 func _h_viandeguard_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["viandeguard_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:viandeguard_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "viandeguard_run":
 		return _h_viandeguard_run(charge)
 	if action == "viandeguard_report":
@@ -57722,7 +57722,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/barrage/barrageseal.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/viande/viandeguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -57987,7 +57987,7 @@ func _h_echeveaufold_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_viandeledger_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandeledgerkit.ps1
 	if tampon.is_empty():
 		journaliser("action:viandeledger_run:vide")
@@ -57997,7 +57997,7 @@ func _h_viandeledger_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/echeveau/echeveaufold.gd
 	var clef: String = "echeveaufold_run_" + str(seau)
 ========
-	var clef: String = "viandeledger_run_" + String(seau)
+	var clef: String = "viandeledger_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandeledgerkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -58025,15 +58025,15 @@ func run(entree: Dictionary) -> String:
 		return _h_echeveaufold_report(charge)
 ========
 func _h_viandeledger_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["viandeledger_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:viandeledger_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "viandeledger_run":
 		return _h_viandeledger_run(charge)
 	if action == "viandeledger_report":
@@ -58262,7 +58262,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/echeveau/echeveaufold.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/viande/viandeledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -58527,7 +58527,7 @@ func _h_argilefold_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_viandelog_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandelogkit.ps1
 	if tampon.is_empty():
 		journaliser("action:viandelog_run:vide")
@@ -58537,7 +58537,7 @@ func _h_viandelog_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/argile/argilefold.gd
 	var clef: String = "argilefold_run_" + str(seau)
 ========
-	var clef: String = "viandelog_run_" + String(seau)
+	var clef: String = "viandelog_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandelogkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -58565,15 +58565,15 @@ func run(entree: Dictionary) -> String:
 		return _h_argilefold_report(charge)
 ========
 func _h_viandelog_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["viandelog_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:viandelog_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "viandelog_run":
 		return _h_viandelog_run(charge)
 	if action == "viandelog_report":
@@ -58802,7 +58802,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/argile/argilefold.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/viande/viandelog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -59067,7 +59067,7 @@ func _h_julepplank_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_viandemark_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandemarkkit.ps1
 	if tampon.is_empty():
 		journaliser("action:viandemark_run:vide")
@@ -59077,7 +59077,7 @@ func _h_viandemark_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/julep/julepplank.gd
 	var clef: String = "julepplank_run_" + str(seau)
 ========
-	var clef: String = "viandemark_run_" + String(seau)
+	var clef: String = "viandemark_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandemarkkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -59105,15 +59105,15 @@ func run(entree: Dictionary) -> String:
 		return _h_julepplank_report(charge)
 ========
 func _h_viandemark_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["viandemark_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:viandemark_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "viandemark_run":
 		return _h_viandemark_run(charge)
 	if action == "viandemark_report":
@@ -59342,7 +59342,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/julep/julepplank.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/viande/viandemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -59607,7 +59607,7 @@ func _h_chitonfold_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_viandepick_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandepickkit.ps1
 	if tampon.is_empty():
 		journaliser("action:viandepick_run:vide")
@@ -59617,7 +59617,7 @@ func _h_viandepick_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/chiton/chitonfold.gd
 	var clef: String = "chitonfold_run_" + str(seau)
 ========
-	var clef: String = "viandepick_run_" + String(seau)
+	var clef: String = "viandepick_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandepickkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -59645,15 +59645,15 @@ func run(entree: Dictionary) -> String:
 		return _h_chitonfold_report(charge)
 ========
 func _h_viandepick_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["viandepick_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:viandepick_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "viandepick_run":
 		return _h_viandepick_run(charge)
 	if action == "viandepick_report":
@@ -59882,7 +59882,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/chiton/chitonfold.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/viande/viandepick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -60147,7 +60147,7 @@ func _h_poivronseal_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_viandeplank_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandeplankkit.ps1
 	if tampon.is_empty():
 		journaliser("action:viandeplank_run:vide")
@@ -60157,7 +60157,7 @@ func _h_viandeplank_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/poivron/poivronseal.gd
 	var clef: String = "poivronseal_run_" + str(seau)
 ========
-	var clef: String = "viandeplank_run_" + String(seau)
+	var clef: String = "viandeplank_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandeplankkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -60185,15 +60185,15 @@ func run(entree: Dictionary) -> String:
 		return _h_poivronseal_report(charge)
 ========
 func _h_viandeplank_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["viandeplank_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:viandeplank_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "viandeplank_run":
 		return _h_viandeplank_run(charge)
 	if action == "viandeplank_report":
@@ -60422,7 +60422,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/poivron/poivronseal.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/viande/viandeplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -60687,7 +60687,7 @@ func _h_imbuiranaseal_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_viandeseal_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandesealkit.ps1
 	if tampon.is_empty():
 		journaliser("action:viandeseal_run:vide")
@@ -60697,7 +60697,7 @@ func _h_viandeseal_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/imbuirana/imbuiranaseal.gd
 	var clef: String = "imbuiranaseal_run_" + str(seau)
 ========
-	var clef: String = "viandeseal_run_" + String(seau)
+	var clef: String = "viandeseal_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_viande_viandesealkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -60725,15 +60725,15 @@ func run(entree: Dictionary) -> String:
 		return _h_imbuiranaseal_report(charge)
 ========
 func _h_viandeseal_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["viandeseal_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:viandeseal_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "viandeseal_run":
 		return _h_viandeseal_run(charge)
 	if action == "viandeseal_report":
@@ -60962,7 +60962,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/imbuirana/imbuiranaseal.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/viande/viandeseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -62461,7 +62461,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -67404,7 +67404,7 @@ func _h_vintnerdrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vintnerdrill_plan(entree)
+		return _h_vintnerdrill_run(entree)
 	if m == "report":
 		return _h_vintnerdrill_report(entree)
 	if m == "stats":
@@ -67466,7 +67466,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vintnerdrill_plan("sonde")
+	var sortie: String = _h_vintnerdrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -68432,7 +68432,7 @@ func _h_vintnergate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vintnergate_sync(entree)
+		return _h_vintnergate_run(entree)
 	if m == "report":
 		return _h_vintnergate_report(entree)
 	if m == "stats":
@@ -68494,7 +68494,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vintnergate_sync("sonde")
+	var sortie: String = _h_vintnergate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -69460,7 +69460,7 @@ func _h_vintnerledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vintnerledger_sync(entree)
+		return _h_vintnerledger_run(entree)
 	if m == "report":
 		return _h_vintnerledger_report(entree)
 	if m == "stats":
@@ -69522,7 +69522,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vintnerledger_sync("sonde")
+	var sortie: String = _h_vintnerledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -69974,7 +69974,7 @@ func _h_vintnerlog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vintnerlog_plan(entree)
+		return _h_vintnerlog_run(entree)
 	if m == "report":
 		return _h_vintnerlog_report(entree)
 	if m == "stats":
@@ -70036,7 +70036,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vintnerlog_plan("sonde")
+	var sortie: String = _h_vintnerlog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -70488,7 +70488,7 @@ func _h_vintnermark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vintnermark_sync(entree)
+		return _h_vintnermark_run(entree)
 	if m == "report":
 		return _h_vintnermark_report(entree)
 	if m == "stats":
@@ -70550,7 +70550,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vintnermark_sync("sonde")
+	var sortie: String = _h_vintnermark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -71002,7 +71002,7 @@ func _h_vintnerpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vintnerpick_set(entree)
+		return _h_vintnerpick_run(entree)
 	if m == "report":
 		return _h_vintnerpick_report(entree)
 	if m == "stats":
@@ -71064,7 +71064,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vintnerpick_set("sonde")
+	var sortie: String = _h_vintnerpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -71516,7 +71516,7 @@ func _h_vintnerplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_vintnerplank_set(entree)
+		return _h_vintnerplank_run(entree)
 	if m == "report":
 		return _h_vintnerplank_report(entree)
 	if m == "stats":
@@ -71578,7 +71578,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_vintnerplank_set("sonde")
+	var sortie: String = _h_vintnerplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -83973,7 +83973,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()

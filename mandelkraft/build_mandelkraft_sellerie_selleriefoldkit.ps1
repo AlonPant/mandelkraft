@@ -209,7 +209,7 @@ func _h_consoudeseal_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_selleriefold_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sellerie_selleriefoldkit.ps1
 	if tampon.is_empty():
 		journaliser("action:selleriefold_run:vide")
@@ -219,7 +219,7 @@ func _h_selleriefold_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/consoude/consoudeseal.gd
 	var clef: String = "consoudeseal_run_" + str(seau)
 ========
-	var clef: String = "selleriefold_run_" + String(seau)
+	var clef: String = "selleriefold_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sellerie_selleriefoldkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -247,15 +247,15 @@ func run(entree: Dictionary) -> String:
 		return _h_consoudeseal_report(charge)
 ========
 func _h_selleriefold_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["selleriefold_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:selleriefold_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "selleriefold_run":
 		return _h_selleriefold_run(charge)
 	if action == "selleriefold_report":
@@ -484,7 +484,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/consoude/consoudeseal.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sellerie/selleriefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD

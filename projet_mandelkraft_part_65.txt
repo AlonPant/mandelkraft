@@ -40719,7 +40719,7 @@ func _h_jamboreegate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jamboreegate_set(entree)
+		return _h_jamboreegate_run(entree)
 	if m == "report":
 		return _h_jamboreegate_report(entree)
 	if m == "stats":
@@ -40781,7 +40781,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jamboreegate_set("sonde")
+	var sortie: String = _h_jamboreegate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -41233,7 +41233,7 @@ func _h_jamboreeguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jamboreeguard_plan(entree)
+		return _h_jamboreeguard_run(entree)
 	if m == "report":
 		return _h_jamboreeguard_report(entree)
 	if m == "stats":
@@ -41295,7 +41295,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jamboreeguard_plan("sonde")
+	var sortie: String = _h_jamboreeguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -41747,7 +41747,7 @@ func _h_jamboreeledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jamboreeledger_set(entree)
+		return _h_jamboreeledger_run(entree)
 	if m == "report":
 		return _h_jamboreeledger_report(entree)
 	if m == "stats":
@@ -41809,7 +41809,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jamboreeledger_set("sonde")
+	var sortie: String = _h_jamboreeledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -42775,7 +42775,7 @@ func _h_jamboreemark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jamboreemark_sync(entree)
+		return _h_jamboreemark_run(entree)
 	if m == "report":
 		return _h_jamboreemark_report(entree)
 	if m == "stats":
@@ -42837,7 +42837,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jamboreemark_sync("sonde")
+	var sortie: String = _h_jamboreemark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -43289,7 +43289,7 @@ func _h_jamboreepick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jamboreepick_sync(entree)
+		return _h_jamboreepick_run(entree)
 	if m == "report":
 		return _h_jamboreepick_report(entree)
 	if m == "stats":
@@ -43351,7 +43351,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jamboreepick_sync("sonde")
+	var sortie: String = _h_jamboreepick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -43803,7 +43803,7 @@ func _h_jamboreeplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jamboreeplank_sync(entree)
+		return _h_jamboreeplank_run(entree)
 	if m == "report":
 		return _h_jamboreeplank_report(entree)
 	if m == "stats":
@@ -43865,7 +43865,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jamboreeplank_sync("sonde")
+	var sortie: String = _h_jamboreeplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -44317,7 +44317,7 @@ func _h_jamboreeseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jamboreeseal_plan(entree)
+		return _h_jamboreeseal_run(entree)
 	if m == "report":
 		return _h_jamboreeseal_report(entree)
 	if m == "stats":
@@ -44379,7 +44379,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jamboreeseal_plan("sonde")
+	var sortie: String = _h_jamboreeseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -45345,7 +45345,7 @@ func _h_jampotfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jampotfold_plan(entree)
+		return _h_jampotfold_run(entree)
 	if m == "report":
 		return _h_jampotfold_report(entree)
 	if m == "stats":
@@ -45407,7 +45407,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jampotfold_plan("sonde")
+	var sortie: String = _h_jampotfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -45859,7 +45859,7 @@ func _h_jampotgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jampotgate_set(entree)
+		return _h_jampotgate_run(entree)
 	if m == "report":
 		return _h_jampotgate_report(entree)
 	if m == "stats":
@@ -45921,7 +45921,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jampotgate_set("sonde")
+	var sortie: String = _h_jampotgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -46887,7 +46887,7 @@ func _h_jampotledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jampotledger_sync(entree)
+		return _h_jampotledger_run(entree)
 	if m == "report":
 		return _h_jampotledger_report(entree)
 	if m == "stats":
@@ -46949,7 +46949,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jampotledger_sync("sonde")
+	var sortie: String = _h_jampotledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -47915,7 +47915,7 @@ func _h_jampotmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jampotmark_set(entree)
+		return _h_jampotmark_run(entree)
 	if m == "report":
 		return _h_jampotmark_report(entree)
 	if m == "stats":
@@ -47977,7 +47977,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jampotmark_set("sonde")
+	var sortie: String = _h_jampotmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -48429,7 +48429,7 @@ func _h_jampotpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jampotpick_sync(entree)
+		return _h_jampotpick_run(entree)
 	if m == "report":
 		return _h_jampotpick_report(entree)
 	if m == "stats":
@@ -48491,7 +48491,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jampotpick_sync("sonde")
+	var sortie: String = _h_jampotpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -48943,7 +48943,7 @@ func _h_jampotplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jampotplank_sync(entree)
+		return _h_jampotplank_run(entree)
 	if m == "report":
 		return _h_jampotplank_report(entree)
 	if m == "stats":
@@ -49005,7 +49005,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jampotplank_sync("sonde")
+	var sortie: String = _h_jampotplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -49457,7 +49457,7 @@ func _h_jampotseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_jampotseal_plan(entree)
+		return _h_jampotseal_run(entree)
 	if m == "report":
 		return _h_jampotseal_report(entree)
 	if m == "stats":
@@ -49519,7 +49519,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_jampotseal_plan("sonde")
+	var sortie: String = _h_jampotseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -87625,7 +87625,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -88178,7 +88178,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -89284,7 +89284,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()

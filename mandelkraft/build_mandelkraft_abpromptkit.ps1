@@ -139,7 +139,7 @@ func reset_etat() -> String:
 	variantes.clear()
 	dernier_verdict = ""
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()

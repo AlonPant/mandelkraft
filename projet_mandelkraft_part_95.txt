@@ -31964,7 +31964,7 @@ func run(args: Dictionary) -> Dictionary:
 	var ok: bool = rep.get("ok", false)
 	if ok == false:
 		return rep
-	var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+	var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
 	rep["resultat"]["effet"] = echo
 	return rep
 
@@ -31979,14 +31979,14 @@ func aide() -> Dictionary:
 	lignes.append("export : export CSV des entrees")
 	lignes.append("import : import CSV avec garde kit non vide")
 	lignes.append("aide, meta, changelog : introspection")
-	var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+	var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 	return res
 
 # --- meta (args) : metadonnees ---
 func meta() -> Dictionary:
 	var m: Dictionary = {
 		"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-		"kit": nom,
+		"kit": NOM,
 		"version": "1.7",
 		"plafond_items": 256,
 		"pile_retours": 8,
@@ -32000,7 +32000,7 @@ func changelog() -> Dictionary:
 	var hist: Array = []
 	hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id, dispatch et auto-test limites aux methodes reelles du kit")
 	hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 	var res: Dictionary = {"versions": hist, "plafond": 256}
 	return res
 
@@ -32941,7 +32941,7 @@ func _h_gravillonledger_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sanglierfold_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sanglierfoldkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sanglierfold_run:vide")
@@ -32951,7 +32951,7 @@ func _h_sanglierfold_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/gravillon/gravillonledger.gd
 	var clef: String = "gravillonledger_run_" + str(seau)
 ========
-	var clef: String = "sanglierfold_run_" + String(seau)
+	var clef: String = "sanglierfold_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sanglierfoldkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -32979,15 +32979,15 @@ func run(entree: Dictionary) -> String:
 		return _h_gravillonledger_report(charge)
 ========
 func _h_sanglierfold_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sanglierfold_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sanglierfold_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sanglierfold_run":
 		return _h_sanglierfold_run(charge)
 	if action == "sanglierfold_report":
@@ -33216,7 +33216,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/gravillon/gravillonledger.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sanglier/sanglierfold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -33481,7 +33481,7 @@ func _h_gyrofleplank_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sangliergate_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sangliergatekit.ps1
 	if tampon.is_empty():
 		journaliser("action:sangliergate_run:vide")
@@ -33491,7 +33491,7 @@ func _h_sangliergate_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/gyrofle/gyrofleplank.gd
 	var clef: String = "gyrofleplank_run_" + str(seau)
 ========
-	var clef: String = "sangliergate_run_" + String(seau)
+	var clef: String = "sangliergate_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sangliergatekit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -33519,15 +33519,15 @@ func run(entree: Dictionary) -> String:
 		return _h_gyrofleplank_report(charge)
 ========
 func _h_sangliergate_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sangliergate_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sangliergate_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sangliergate_run":
 		return _h_sangliergate_run(charge)
 	if action == "sangliergate_report":
@@ -33756,7 +33756,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/gyrofle/gyrofleplank.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sanglier/sangliergate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -35041,7 +35041,7 @@ func _h_artimonmark_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sanglierlog_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sanglierlogkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sanglierlog_run:vide")
@@ -35051,7 +35051,7 @@ func _h_sanglierlog_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/artimon/artimonmark.gd
 	var clef: String = "artimonmark_run_" + str(seau)
 ========
-	var clef: String = "sanglierlog_run_" + String(seau)
+	var clef: String = "sanglierlog_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sanglierlogkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -35079,15 +35079,15 @@ func run(entree: Dictionary) -> String:
 		return _h_artimonmark_report(charge)
 ========
 func _h_sanglierlog_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sanglierlog_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sanglierlog_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sanglierlog_run":
 		return _h_sanglierlog_run(charge)
 	if action == "sanglierlog_report":
@@ -35316,7 +35316,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/artimon/artimonmark.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sanglier/sanglierlog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -36091,7 +36091,7 @@ func _h_alouetteseal_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sanglierpick_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sanglierpickkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sanglierpick_run:vide")
@@ -36101,7 +36101,7 @@ func _h_sanglierpick_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alouette/alouetteseal.gd
 	var clef: String = "alouetteseal_run_" + str(seau)
 ========
-	var clef: String = "sanglierpick_run_" + String(seau)
+	var clef: String = "sanglierpick_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sanglier_sanglierpickkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -36129,15 +36129,15 @@ func run(entree: Dictionary) -> String:
 		return _h_alouetteseal_report(charge)
 ========
 func _h_sanglierpick_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sanglierpick_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sanglierpick_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sanglierpick_run":
 		return _h_sanglierpick_run(charge)
 	if action == "sanglierpick_report":
@@ -36366,7 +36366,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alouette/alouetteseal.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sanglier/sanglierpick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -57826,7 +57826,7 @@ func _h_cabanegate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sapindrill_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapindrillkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapindrill_run:vide")
@@ -57836,7 +57836,7 @@ func _h_sapindrill_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cabane/cabanegate.gd
 	var clef: String = "cabanegate_run_" + str(seau)
 ========
-	var clef: String = "sapindrill_run_" + String(seau)
+	var clef: String = "sapindrill_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapindrillkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -57864,15 +57864,15 @@ func run(entree: Dictionary) -> String:
 		return _h_cabanegate_report(charge)
 ========
 func _h_sapindrill_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sapindrill_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sapindrill_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sapindrill_run":
 		return _h_sapindrill_run(charge)
 	if action == "sapindrill_report":
@@ -58101,7 +58101,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cabane/cabanegate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapindrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -58366,7 +58366,7 @@ func _h_brickfold_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sapinfold_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinfoldkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapinfold_run:vide")
@@ -58376,7 +58376,7 @@ func _h_sapinfold_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/brick/brickfold.gd
 	var clef: String = "brickfold_run_" + str(seau)
 ========
-	var clef: String = "sapinfold_run_" + String(seau)
+	var clef: String = "sapinfold_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinfoldkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -58404,15 +58404,15 @@ func run(entree: Dictionary) -> String:
 		return _h_brickfold_report(charge)
 ========
 func _h_sapinfold_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sapinfold_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sapinfold_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sapinfold_run":
 		return _h_sapinfold_run(charge)
 	if action == "sapinfold_report":
@@ -58641,7 +58641,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/brick/brickfold.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapinfold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -58906,7 +58906,7 @@ func _h_carnavalpick_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sapingate_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapingatekit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapingate_run:vide")
@@ -58916,7 +58916,7 @@ func _h_sapingate_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/carnaval/carnavalpick.gd
 	var clef: String = "carnavalpick_run_" + str(seau)
 ========
-	var clef: String = "sapingate_run_" + String(seau)
+	var clef: String = "sapingate_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapingatekit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -58944,15 +58944,15 @@ func run(entree: Dictionary) -> String:
 		return _h_carnavalpick_report(charge)
 ========
 func _h_sapingate_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sapingate_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sapingate_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sapingate_run":
 		return _h_sapingate_run(charge)
 	if action == "sapingate_report":
@@ -59181,7 +59181,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/carnaval/carnavalpick.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapingate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -59446,7 +59446,7 @@ func _h_chromegate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sapinguard_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinguardkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapinguard_run:vide")
@@ -59456,7 +59456,7 @@ func _h_sapinguard_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/chrome/chromegate.gd
 	var clef: String = "chromegate_run_" + str(seau)
 ========
-	var clef: String = "sapinguard_run_" + String(seau)
+	var clef: String = "sapinguard_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinguardkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -59484,15 +59484,15 @@ func run(entree: Dictionary) -> String:
 		return _h_chromegate_report(charge)
 ========
 func _h_sapinguard_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sapinguard_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sapinguard_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sapinguard_run":
 		return _h_sapinguard_run(charge)
 	if action == "sapinguard_report":
@@ -59721,7 +59721,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/chrome/chromegate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapinguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -59986,7 +59986,7 @@ func _h_canevasgate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sapinledger_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinledgerkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapinledger_run:vide")
@@ -59996,7 +59996,7 @@ func _h_sapinledger_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/canevas/canevasgate.gd
 	var clef: String = "canevasgate_run_" + str(seau)
 ========
-	var clef: String = "sapinledger_run_" + String(seau)
+	var clef: String = "sapinledger_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinledgerkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -60024,15 +60024,15 @@ func run(entree: Dictionary) -> String:
 		return _h_canevasgate_report(charge)
 ========
 func _h_sapinledger_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sapinledger_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sapinledger_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sapinledger_run":
 		return _h_sapinledger_run(charge)
 	if action == "sapinledger_report":
@@ -60261,7 +60261,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/canevas/canevasgate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapinledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -60526,7 +60526,7 @@ func _h_certificationgate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sapinlog_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinlogkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapinlog_run:vide")
@@ -60536,7 +60536,7 @@ func _h_sapinlog_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/certification/certificationgate.gd
 	var clef: String = "certificationgate_run_" + str(seau)
 ========
-	var clef: String = "sapinlog_run_" + String(seau)
+	var clef: String = "sapinlog_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinlogkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -60564,15 +60564,15 @@ func run(entree: Dictionary) -> String:
 		return _h_certificationgate_report(charge)
 ========
 func _h_sapinlog_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sapinlog_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sapinlog_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sapinlog_run":
 		return _h_sapinlog_run(charge)
 	if action == "sapinlog_report":
@@ -60801,7 +60801,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/certification/certificationgate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapinlog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -61066,7 +61066,7 @@ func _h_cahierfold_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sapinmark_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinmarkkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapinmark_run:vide")
@@ -61076,7 +61076,7 @@ func _h_sapinmark_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cahier/cahierfold.gd
 	var clef: String = "cahierfold_run_" + str(seau)
 ========
-	var clef: String = "sapinmark_run_" + String(seau)
+	var clef: String = "sapinmark_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinmarkkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -61104,15 +61104,15 @@ func run(entree: Dictionary) -> String:
 		return _h_cahierfold_report(charge)
 ========
 func _h_sapinmark_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sapinmark_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sapinmark_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sapinmark_run":
 		return _h_sapinmark_run(charge)
 	if action == "sapinmark_report":
@@ -61341,7 +61341,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cahier/cahierfold.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapinmark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -61606,7 +61606,7 @@ func _h_cabaspick_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sapinpick_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinpickkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapinpick_run:vide")
@@ -61616,7 +61616,7 @@ func _h_sapinpick_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cabas/cabaspick.gd
 	var clef: String = "cabaspick_run_" + str(seau)
 ========
-	var clef: String = "sapinpick_run_" + String(seau)
+	var clef: String = "sapinpick_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinpickkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -61644,15 +61644,15 @@ func run(entree: Dictionary) -> String:
 		return _h_cabaspick_report(charge)
 ========
 func _h_sapinpick_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sapinpick_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sapinpick_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sapinpick_run":
 		return _h_sapinpick_run(charge)
 	if action == "sapinpick_report":
@@ -61881,7 +61881,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cabas/cabaspick.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapinpick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -62146,7 +62146,7 @@ func _h_camelineplank_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sapinplank_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinplankkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapinplank_run:vide")
@@ -62156,7 +62156,7 @@ func _h_sapinplank_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cameline/camelineplank.gd
 	var clef: String = "camelineplank_run_" + str(seau)
 ========
-	var clef: String = "sapinplank_run_" + String(seau)
+	var clef: String = "sapinplank_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinplankkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -62184,15 +62184,15 @@ func run(entree: Dictionary) -> String:
 		return _h_camelineplank_report(charge)
 ========
 func _h_sapinplank_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sapinplank_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sapinplank_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sapinplank_run":
 		return _h_sapinplank_run(charge)
 	if action == "sapinplank_report":
@@ -62421,7 +62421,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cameline/camelineplank.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapinplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -62686,7 +62686,7 @@ func _h_balsaminelog_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sapinseal_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinsealkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapinseal_run:vide")
@@ -62696,7 +62696,7 @@ func _h_sapinseal_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/balsamine/balsaminelog.gd
 	var clef: String = "balsaminelog_run_" + str(seau)
 ========
-	var clef: String = "sapinseal_run_" + String(seau)
+	var clef: String = "sapinseal_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinsealkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -62724,15 +62724,15 @@ func run(entree: Dictionary) -> String:
 		return _h_balsaminelog_report(charge)
 ========
 func _h_sapinseal_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sapinseal_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sapinseal_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sapinseal_run":
 		return _h_sapinseal_run(charge)
 	if action == "sapinseal_report":
@@ -62961,7 +62961,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/balsamine/balsaminelog.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapinseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -82966,7 +82966,7 @@ func _h_alosefold_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sarcophagedrill_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophagedrillkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sarcophagedrill_run:vide")
@@ -82976,7 +82976,7 @@ func _h_sarcophagedrill_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alose/alosefold.gd
 	var clef: String = "alosefold_run_" + str(seau)
 ========
-	var clef: String = "sarcophagedrill_run_" + String(seau)
+	var clef: String = "sarcophagedrill_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophagedrillkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -83004,15 +83004,15 @@ func run(entree: Dictionary) -> String:
 		return _h_alosefold_report(charge)
 ========
 func _h_sarcophagedrill_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sarcophagedrill_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sarcophagedrill_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sarcophagedrill_run":
 		return _h_sarcophagedrill_run(charge)
 	if action == "sarcophagedrill_report":
@@ -83241,7 +83241,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alose/alosefold.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sarcophage/sarcophagedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -83506,7 +83506,7 @@ func _h_claviculeguard_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sarcophagefold_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophagefoldkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sarcophagefold_run:vide")
@@ -83516,7 +83516,7 @@ func _h_sarcophagefold_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/clavicule/claviculeguard.gd
 	var clef: String = "claviculeguard_run_" + str(seau)
 ========
-	var clef: String = "sarcophagefold_run_" + String(seau)
+	var clef: String = "sarcophagefold_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophagefoldkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -83544,15 +83544,15 @@ func run(entree: Dictionary) -> String:
 		return _h_claviculeguard_report(charge)
 ========
 func _h_sarcophagefold_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sarcophagefold_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sarcophagefold_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sarcophagefold_run":
 		return _h_sarcophagefold_run(charge)
 	if action == "sarcophagefold_report":
@@ -83781,7 +83781,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/clavicule/claviculeguard.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sarcophage/sarcophagefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -83894,7 +83894,7 @@ var etat: Dictionary = {}
 var config: Dictionary = {}
 
 func _horodatage() -> String:
-	return "t" + String(journal.size()).pad_zeros(4)
+	return "t" + str(journal.size()).pad_zeros(4)
 
 func journaliser(evenement: String) -> void:
 	journal.append(evenement)
@@ -83926,7 +83926,7 @@ func plafond(valeur: int, borne: int) -> int:
 func statistiques() -> Dictionary:
 	var compte_actions: int = 0
 	for entree in journal:
-		if String(entree).begins_with("action:"):
+		if str(entree).begins_with("action:"):
 			compte_actions += 1
 	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
 
@@ -83943,7 +83943,7 @@ func paliers() -> Dictionary:
 func calibrage(sonde: String) -> Dictionary:
 	var empreinte: int = hash_probe(sonde)
 	var calage: int = plafond(empreinte % 100, 99)
-	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(celage)}
+	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(calage)}
 
 func detail_rapport(mode: String) -> Dictionary:
 	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
@@ -83957,7 +83957,7 @@ func joindre(morceaux: Array) -> String:
 	for i in range(morceaux.size()):
 		if i > 0:
 			sortie += String.chr(10)
-		sortie += String(morceaux[i])
+		sortie += str(morceaux[i])
 	return sortie
 
 func recherche_motif(motif: String) -> Array:
@@ -83965,7 +83965,7 @@ func recherche_motif(motif: String) -> Array:
 		return []
 	var resultats: Array = []
 	for clef in etat.keys():
-		if String(clef).find(motif) >= 0:
+		if str(clef).find(motif) >= 0:
 			resultats.append(clef)
 	resultats.sort()
 	return resultats
@@ -83977,7 +83977,7 @@ func export_etat() -> String:
 	clefs.sort()
 	var lignes: Array = []
 	for clef in clefs:
-		lignes.append(String(clef) + "=" + String(etat[clef]))
+		lignes.append(str(clef) + "=" + str(etat[clef]))
 	return joindre(lignes)
 
 func reset() -> void:
@@ -83987,7 +83987,7 @@ func reset() -> void:
 
 func configurer(clefs: Dictionary) -> void:
 	for clef in clefs.keys():
-		config[String(clef)] = clefs[clef]
+		config[str(clef)] = clefs[clef]
 	journaliser("configurer")
 
 func version() -> String:
@@ -84007,7 +84007,7 @@ func audit_socle() -> Dictionary:
 func fusion_etat(ajouts: Dictionary) -> int:
 	var compteur: int = 0
 	for clef in ajouts.keys():
-		etat[String(clef)] = ajouts[clef]
+		etat[str(clef)] = ajouts[clef]
 		compteur += 1
 	tronquer_etat()
 	return compteur
@@ -84015,8 +84015,8 @@ func fusion_etat(ajouts: Dictionary) -> int:
 func filtre_valeurs(prefixe: String) -> Dictionary:
 	var sortie: Dictionary = {}
 	for clef in etat.keys():
-		if String(clef).begins_with(prefixe):
-			sortie[String(clef)] = etat[clef]
+		if str(clef).begins_with(prefixe):
+			sortie[str(clef)] = etat[clef]
 	return sortie
 
 func eglilogue_detail() -> Dictionary:
@@ -84042,32 +84042,32 @@ func aide() -> String:
 	return joindre(lignes)
 
 func _h_sarcophagegate_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 	if tampon.is_empty():
 		journaliser("action:sarcophagegate_run:vide")
 		return ""
 	var empreinte: int = hash_probe(tampon)
 	var seau: int = empreinte % 3
-	var clef: String = "sarcophagegate_run_" + String(seau)
+	var clef: String = "sarcophagegate_run_" + str(seau)
 	etat[clef] = tampon.length()
 	tronquer_etat()
 	journaliser("action:sarcophagegate_run:" + clef)
 	if seau == 0:
 		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
 	if seau == 1:
-		return "B:" + String(empreinte % 1000)
-	return "C:" + String(tampon.length())
+		return "B:" + str(empreinte % 1000)
+	return "C:" + str(tampon.length())
 
 func _h_sarcophagegate_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sarcophagegate_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sarcophagegate_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sarcophagegate_run":
 		return _h_sarcophagegate_run(charge)
 	if action == "sarcophagegate_report":
@@ -84075,15 +84075,15 @@ func run(entree: Dictionary) -> String:
 	if action == "journal":
 		return joindre(journal)
 	if action == "statistiques":
-		return String(statistiques())
+		return str(statistiques())
 	if action == "paliers":
-		return String(paliers())
+		return str(paliers())
 	if action == "calibrage":
-		return String(calibrage(charge))
+		return str(calibrage(charge))
 	if action == "export_etat":
 		return export_etat()
 	if action == "recherche":
-		return String(recherche_motif(charge))
+		return str(recherche_motif(charge))
 	if action == "aide":
 		return aide()
 	if action == "reset":
@@ -84100,7 +84100,7 @@ func self_test() -> Dictionary:
 	verdicts["t2"] = not _h_sarcophagegate_report("sonde").is_empty()
 	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
 	for i in range(MAX_JOURNAL + 5):
-		journaliser("charge_" + String(i))
+		journaliser("charge_" + str(i))
 	verdicts["journal"] = journal.size() <= MAX_JOURNAL
 	etat["cle_test"] = 1
 	etat["cle_test_bis"] = 2
@@ -84127,9 +84127,9 @@ func self_test() -> Dictionary:
 	verdicts["aide"] = aide().length() > 0
 	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
 	configurer({"mode": "complet"})
-	verdicts["configurer"] = config.has("mode") and String(config["mode"]) == "complet"
+	verdicts["configurer"] = config.has("mode") and str(config["mode"]) == "complet"
 	for i in range(MAX_ETAT + 10):
-		etat["ton_" + String(i)] = i
+		etat["ton_" + str(i)] = i
 	tronquer_etat()
 	verdicts["tronquer"] = etat.size() == MAX_ETAT
 	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
@@ -84201,98 +84201,98 @@ func test_t2() -> String:
 	return "OK t2:" + sortie
 
 func test_plafond() -> String:
-	return "OK plafond:" + String(plafond(999, 100))
+	return "OK plafond:" + str(plafond(999, 100))
 
 func test_journal() -> String:
 	reset()
 	journaliser("evenement_test")
-	return "OK journal:" + String(journal.size())
+	return "OK journal:" + str(journal.size())
 
 func test_recherche() -> String:
 	reset()
 	etat["cle_recherche"] = 1
 	var resultats: Array = recherche_motif("cle_recherche")
-	return "OK recherche:" + String(resultats.size())
+	return "OK recherche:" + str(resultats.size())
 
 func test_reset() -> String:
 	reset()
-	return "OK reset:" + String(etat.size())
+	return "OK reset:" + str(etat.size())
 
 func test_extension_1() -> String:
 	var marqueur: String = "ext_mark_1"
-	return "OK ext_1:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_1:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_2() -> String:
 	var marqueur: String = "ext_mark_2"
-	return "OK ext_2:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_2:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_3() -> String:
 	var marqueur: String = "ext_mark_3"
-	return "OK ext_3:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_3:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_4() -> String:
 	var marqueur: String = "ext_mark_4"
-	return "OK ext_4:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_4:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_5() -> String:
 	var marqueur: String = "ext_mark_5"
-	return "OK ext_5:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_5:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_6() -> String:
 	var marqueur: String = "ext_mark_6"
-	return "OK ext_6:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_6:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_7() -> String:
 	var marqueur: String = "ext_mark_7"
-	return "OK ext_7:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_7:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_8() -> String:
 	var marqueur: String = "ext_mark_8"
-	return "OK ext_8:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_8:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_9() -> String:
 	var marqueur: String = "ext_mark_9"
-	return "OK ext_9:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_9:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_10() -> String:
 	var marqueur: String = "ext_mark_10"
-	return "OK ext_10:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_10:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_11() -> String:
 	var marqueur: String = "ext_mark_11"
-	return "OK ext_11:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_11:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_12() -> String:
 	var marqueur: String = "ext_mark_12"
-	return "OK ext_12:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_12:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_13() -> String:
 	var marqueur: String = "ext_mark_13"
-	return "OK ext_13:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_13:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_14() -> String:
 	var marqueur: String = "ext_mark_14"
-	return "OK ext_14:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_14:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_15() -> String:
 	var marqueur: String = "ext_mark_15"
-	return "OK ext_15:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_15:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_16() -> String:
 	var marqueur: String = "ext_mark_16"
-	return "OK ext_16:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_16:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_17() -> String:
 	var marqueur: String = "ext_mark_17"
-	return "OK ext_17:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_17:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_18() -> String:
 	var marqueur: String = "ext_mark_18"
-	return "OK ext_18:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_18:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sarcophage/sarcophagegate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -84556,7 +84556,7 @@ func _h_echeveaumark_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sarcophageguard_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophageguardkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sarcophageguard_run:vide")
@@ -84566,7 +84566,7 @@ func _h_sarcophageguard_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/echeveau/echeveaumark.gd
 	var clef: String = "echeveaumark_run_" + str(seau)
 ========
-	var clef: String = "sarcophageguard_run_" + String(seau)
+	var clef: String = "sarcophageguard_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophageguardkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -84594,15 +84594,15 @@ func run(entree: Dictionary) -> String:
 		return _h_echeveaumark_report(charge)
 ========
 func _h_sarcophageguard_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sarcophageguard_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sarcophageguard_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sarcophageguard_run":
 		return _h_sarcophageguard_run(charge)
 	if action == "sarcophageguard_report":
@@ -84831,7 +84831,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/echeveau/echeveaumark.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sarcophage/sarcophageguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -85096,7 +85096,7 @@ func _h_corneilleledger_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sarcophageledger_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophageledgerkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sarcophageledger_run:vide")
@@ -85106,7 +85106,7 @@ func _h_sarcophageledger_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/corneille/corneilleledger.gd
 	var clef: String = "corneilleledger_run_" + str(seau)
 ========
-	var clef: String = "sarcophageledger_run_" + String(seau)
+	var clef: String = "sarcophageledger_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophageledgerkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -85134,15 +85134,15 @@ func run(entree: Dictionary) -> String:
 		return _h_corneilleledger_report(charge)
 ========
 func _h_sarcophageledger_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sarcophageledger_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sarcophageledger_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sarcophageledger_run":
 		return _h_sarcophageledger_run(charge)
 	if action == "sarcophageledger_report":
@@ -85371,7 +85371,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/corneille/corneilleledger.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sarcophage/sarcophageledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -85636,7 +85636,7 @@ func _h_casuisteplank_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sarcophagelog_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophagelogkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sarcophagelog_run:vide")
@@ -85646,7 +85646,7 @@ func _h_sarcophagelog_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/casuiste/casuisteplank.gd
 	var clef: String = "casuisteplank_run_" + str(seau)
 ========
-	var clef: String = "sarcophagelog_run_" + String(seau)
+	var clef: String = "sarcophagelog_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophagelogkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -85674,15 +85674,15 @@ func run(entree: Dictionary) -> String:
 		return _h_casuisteplank_report(charge)
 ========
 func _h_sarcophagelog_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sarcophagelog_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sarcophagelog_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sarcophagelog_run":
 		return _h_sarcophagelog_run(charge)
 	if action == "sarcophagelog_report":
@@ -85911,7 +85911,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/casuiste/casuisteplank.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sarcophage/sarcophagelog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -86176,7 +86176,7 @@ func _h_brindilledrill_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sarcophagemark_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophagemarkkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sarcophagemark_run:vide")
@@ -86186,7 +86186,7 @@ func _h_sarcophagemark_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/brindille/brindilledrill.gd
 	var clef: String = "brindilledrill_run_" + str(seau)
 ========
-	var clef: String = "sarcophagemark_run_" + String(seau)
+	var clef: String = "sarcophagemark_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophagemarkkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -86214,15 +86214,15 @@ func run(entree: Dictionary) -> String:
 		return _h_brindilledrill_report(charge)
 ========
 func _h_sarcophagemark_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sarcophagemark_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sarcophagemark_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sarcophagemark_run":
 		return _h_sarcophagemark_run(charge)
 	if action == "sarcophagemark_report":
@@ -86451,7 +86451,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/brindille/brindilledrill.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sarcophage/sarcophagemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -86564,7 +86564,7 @@ var etat: Dictionary = {}
 var config: Dictionary = {}
 
 func _horodatage() -> String:
-	return "t" + String(journal.size()).pad_zeros(4)
+	return "t" + str(journal.size()).pad_zeros(4)
 
 func journaliser(evenement: String) -> void:
 	journal.append(evenement)
@@ -86596,7 +86596,7 @@ func plafond(valeur: int, borne: int) -> int:
 func statistiques() -> Dictionary:
 	var compte_actions: int = 0
 	for entree in journal:
-		if String(entree).begins_with("action:"):
+		if str(entree).begins_with("action:"):
 			compte_actions += 1
 	return {"journal": journal.size(), "etat": etat.size(), "actions": compte_actions, "version": VERSION_KIT}
 
@@ -86613,7 +86613,7 @@ func paliers() -> Dictionary:
 func calibrage(sonde: String) -> Dictionary:
 	var empreinte: int = hash_probe(sonde)
 	var calage: int = plafond(empreinte % 100, 99)
-	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(celage)}
+	return {"sonde": sonde, "calage": calage, "palier": _eglilogue(calage)}
 
 func detail_rapport(mode: String) -> Dictionary:
 	var base: Dictionary = {"kit": KIT_TAG, "lot": LOT_KIT, "volet": VOLET_KIT, "version": VERSION_KIT, "chemin": CHEMIN_GD}
@@ -86627,7 +86627,7 @@ func joindre(morceaux: Array) -> String:
 	for i in range(morceaux.size()):
 		if i > 0:
 			sortie += String.chr(10)
-		sortie += String(morceaux[i])
+		sortie += str(morceaux[i])
 	return sortie
 
 func recherche_motif(motif: String) -> Array:
@@ -86635,7 +86635,7 @@ func recherche_motif(motif: String) -> Array:
 		return []
 	var resultats: Array = []
 	for clef in etat.keys():
-		if String(clef).find(motif) >= 0:
+		if str(clef).find(motif) >= 0:
 			resultats.append(clef)
 	resultats.sort()
 	return resultats
@@ -86647,7 +86647,7 @@ func export_etat() -> String:
 	clefs.sort()
 	var lignes: Array = []
 	for clef in clefs:
-		lignes.append(String(clef) + "=" + String(etat[clef]))
+		lignes.append(str(clef) + "=" + str(etat[clef]))
 	return joindre(lignes)
 
 func reset() -> void:
@@ -86657,7 +86657,7 @@ func reset() -> void:
 
 func configurer(clefs: Dictionary) -> void:
 	for clef in clefs.keys():
-		config[String(clef)] = clefs[clef]
+		config[str(clef)] = clefs[clef]
 	journaliser("configurer")
 
 func version() -> String:
@@ -86677,7 +86677,7 @@ func audit_socle() -> Dictionary:
 func fusion_etat(ajouts: Dictionary) -> int:
 	var compteur: int = 0
 	for clef in ajouts.keys():
-		etat[String(clef)] = ajouts[clef]
+		etat[str(clef)] = ajouts[clef]
 		compteur += 1
 	tronquer_etat()
 	return compteur
@@ -86685,8 +86685,8 @@ func fusion_etat(ajouts: Dictionary) -> int:
 func filtre_valeurs(prefixe: String) -> Dictionary:
 	var sortie: Dictionary = {}
 	for clef in etat.keys():
-		if String(clef).begins_with(prefixe):
-			sortie[String(clef)] = etat[clef]
+		if str(clef).begins_with(prefixe):
+			sortie[str(clef)] = etat[clef]
 	return sortie
 
 func eglilogue_detail() -> Dictionary:
@@ -86712,32 +86712,32 @@ func aide() -> String:
 	return joindre(lignes)
 
 func _h_sarcophagepick_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 	if tampon.is_empty():
 		journaliser("action:sarcophagepick_run:vide")
 		return ""
 	var empreinte: int = hash_probe(tampon)
 	var seau: int = empreinte % 3
-	var clef: String = "sarcophagepick_run_" + String(seau)
+	var clef: String = "sarcophagepick_run_" + str(seau)
 	etat[clef] = tampon.length()
 	tronquer_etat()
 	journaliser("action:sarcophagepick_run:" + clef)
 	if seau == 0:
 		return "A:" + tampon.substr(0, plafond(tampon.length(), 8))
 	if seau == 1:
-		return "B:" + String(empreinte % 1000)
-	return "C:" + String(tampon.length())
+		return "B:" + str(empreinte % 1000)
+	return "C:" + str(tampon.length())
 
 func _h_sarcophagepick_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sarcophagepick_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sarcophagepick_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sarcophagepick_run":
 		return _h_sarcophagepick_run(charge)
 	if action == "sarcophagepick_report":
@@ -86745,15 +86745,15 @@ func run(entree: Dictionary) -> String:
 	if action == "journal":
 		return joindre(journal)
 	if action == "statistiques":
-		return String(statistiques())
+		return str(statistiques())
 	if action == "paliers":
-		return String(paliers())
+		return str(paliers())
 	if action == "calibrage":
-		return String(calibrage(charge))
+		return str(calibrage(charge))
 	if action == "export_etat":
 		return export_etat()
 	if action == "recherche":
-		return String(recherche_motif(charge))
+		return str(recherche_motif(charge))
 	if action == "aide":
 		return aide()
 	if action == "reset":
@@ -86770,7 +86770,7 @@ func self_test() -> Dictionary:
 	verdicts["t2"] = not _h_sarcophagepick_report("sonde").is_empty()
 	verdicts["plafond"] = (plafond(999, 100) == 100) and (plafond(-1, 100) == 0)
 	for i in range(MAX_JOURNAL + 5):
-		journaliser("charge_" + String(i))
+		journaliser("charge_" + str(i))
 	verdicts["journal"] = journal.size() <= MAX_JOURNAL
 	etat["cle_test"] = 1
 	etat["cle_test_bis"] = 2
@@ -86797,9 +86797,9 @@ func self_test() -> Dictionary:
 	verdicts["aide"] = aide().length() > 0
 	verdicts["consts"] = MAX_JOURNAL == 64 and MAX_ETAT == 128
 	configurer({"mode": "complet"})
-	verdicts["configurer"] = config.has("mode") and String(config["mode"]) == "complet"
+	verdicts["configurer"] = config.has("mode") and str(config["mode"]) == "complet"
 	for i in range(MAX_ETAT + 10):
-		etat["ton_" + String(i)] = i
+		etat["ton_" + str(i)] = i
 	tronquer_etat()
 	verdicts["tronquer"] = etat.size() == MAX_ETAT
 	verdicts["etat_borne"] = etat.size() <= MAX_ETAT
@@ -86871,98 +86871,98 @@ func test_t2() -> String:
 	return "OK t2:" + sortie
 
 func test_plafond() -> String:
-	return "OK plafond:" + String(plafond(999, 100))
+	return "OK plafond:" + str(plafond(999, 100))
 
 func test_journal() -> String:
 	reset()
 	journaliser("evenement_test")
-	return "OK journal:" + String(journal.size())
+	return "OK journal:" + str(journal.size())
 
 func test_recherche() -> String:
 	reset()
 	etat["cle_recherche"] = 1
 	var resultats: Array = recherche_motif("cle_recherche")
-	return "OK recherche:" + String(resultats.size())
+	return "OK recherche:" + str(resultats.size())
 
 func test_reset() -> String:
 	reset()
-	return "OK reset:" + String(etat.size())
+	return "OK reset:" + str(etat.size())
 
 func test_extension_1() -> String:
 	var marqueur: String = "ext_mark_1"
-	return "OK ext_1:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_1:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_2() -> String:
 	var marqueur: String = "ext_mark_2"
-	return "OK ext_2:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_2:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_3() -> String:
 	var marqueur: String = "ext_mark_3"
-	return "OK ext_3:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_3:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_4() -> String:
 	var marqueur: String = "ext_mark_4"
-	return "OK ext_4:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_4:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_5() -> String:
 	var marqueur: String = "ext_mark_5"
-	return "OK ext_5:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_5:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_6() -> String:
 	var marqueur: String = "ext_mark_6"
-	return "OK ext_6:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_6:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_7() -> String:
 	var marqueur: String = "ext_mark_7"
-	return "OK ext_7:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_7:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_8() -> String:
 	var marqueur: String = "ext_mark_8"
-	return "OK ext_8:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_8:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_9() -> String:
 	var marqueur: String = "ext_mark_9"
-	return "OK ext_9:" + String(plafond(marqueur.length(), 10) == 10)
+	return "OK ext_9:" + str(plafond(marqueur.length(), 10) == 10)
 
 func test_extension_10() -> String:
 	var marqueur: String = "ext_mark_10"
-	return "OK ext_10:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_10:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_11() -> String:
 	var marqueur: String = "ext_mark_11"
-	return "OK ext_11:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_11:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_12() -> String:
 	var marqueur: String = "ext_mark_12"
-	return "OK ext_12:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_12:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_13() -> String:
 	var marqueur: String = "ext_mark_13"
-	return "OK ext_13:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_13:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_14() -> String:
 	var marqueur: String = "ext_mark_14"
-	return "OK ext_14:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_14:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_15() -> String:
 	var marqueur: String = "ext_mark_15"
-	return "OK ext_15:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_15:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_16() -> String:
 	var marqueur: String = "ext_mark_16"
-	return "OK ext_16:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_16:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_17() -> String:
 	var marqueur: String = "ext_mark_17"
-	return "OK ext_17:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_17:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_18() -> String:
 	var marqueur: String = "ext_mark_18"
-	return "OK ext_18:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_18:" + str(plafond(marqueur.length(), 11) == 11)
 
 func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sarcophage/sarcophagepick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -87226,7 +87226,7 @@ func _h_blaireauplank_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sarcophageplank_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophageplankkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sarcophageplank_run:vide")
@@ -87236,7 +87236,7 @@ func _h_sarcophageplank_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/blaireau/blaireauplank.gd
 	var clef: String = "blaireauplank_run_" + str(seau)
 ========
-	var clef: String = "sarcophageplank_run_" + String(seau)
+	var clef: String = "sarcophageplank_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophageplankkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -87264,15 +87264,15 @@ func run(entree: Dictionary) -> String:
 		return _h_blaireauplank_report(charge)
 ========
 func _h_sarcophageplank_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sarcophageplank_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sarcophageplank_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sarcophageplank_run":
 		return _h_sarcophageplank_run(charge)
 	if action == "sarcophageplank_report":
@@ -87501,7 +87501,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/blaireau/blaireauplank.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sarcophage/sarcophageplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -87766,7 +87766,7 @@ func _h_clayettegate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sarcophageseal_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophagesealkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sarcophageseal_run:vide")
@@ -87776,7 +87776,7 @@ func _h_sarcophageseal_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/clayette/clayettegate.gd
 	var clef: String = "clayettegate_run_" + str(seau)
 ========
-	var clef: String = "sarcophageseal_run_" + String(seau)
+	var clef: String = "sarcophageseal_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sarcophage_sarcophagesealkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -87804,15 +87804,15 @@ func run(entree: Dictionary) -> String:
 		return _h_clayettegate_report(charge)
 ========
 func _h_sarcophageseal_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sarcophageseal_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sarcophageseal_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sarcophageseal_run":
 		return _h_sarcophageseal_run(charge)
 	if action == "sarcophageseal_report":
@@ -88041,7 +88041,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/clayette/clayettegate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sarcophage/sarcophageseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -88306,7 +88306,7 @@ func _h_escargotguard_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sardinedrill_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinedrillkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sardinedrill_run:vide")
@@ -88316,7 +88316,7 @@ func _h_sardinedrill_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/escargot/escargotguard.gd
 	var clef: String = "escargotguard_run_" + str(seau)
 ========
-	var clef: String = "sardinedrill_run_" + String(seau)
+	var clef: String = "sardinedrill_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinedrillkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -88344,15 +88344,15 @@ func run(entree: Dictionary) -> String:
 		return _h_escargotguard_report(charge)
 ========
 func _h_sardinedrill_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sardinedrill_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sardinedrill_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sardinedrill_run":
 		return _h_sardinedrill_run(charge)
 	if action == "sardinedrill_report":
@@ -88581,7 +88581,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/escargot/escargotguard.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sardine/sardinedrill.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -88846,7 +88846,7 @@ func _h_bocauxdrill_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sardinefold_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinefoldkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sardinefold_run:vide")
@@ -88856,7 +88856,7 @@ func _h_sardinefold_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/bocaux/bocauxdrill.gd
 	var clef: String = "bocauxdrill_run_" + str(seau)
 ========
-	var clef: String = "sardinefold_run_" + String(seau)
+	var clef: String = "sardinefold_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinefoldkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -88884,15 +88884,15 @@ func run(entree: Dictionary) -> String:
 		return _h_bocauxdrill_report(charge)
 ========
 func _h_sardinefold_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sardinefold_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sardinefold_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sardinefold_run":
 		return _h_sardinefold_run(charge)
 	if action == "sardinefold_report":
@@ -89121,7 +89121,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/bocaux/bocauxdrill.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sardine/sardinefold.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -89386,7 +89386,7 @@ func _h_cocardegate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sardinegate_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinegatekit.ps1
 	if tampon.is_empty():
 		journaliser("action:sardinegate_run:vide")
@@ -89396,7 +89396,7 @@ func _h_sardinegate_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cocarde/cocardegate.gd
 	var clef: String = "cocardegate_run_" + str(seau)
 ========
-	var clef: String = "sardinegate_run_" + String(seau)
+	var clef: String = "sardinegate_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinegatekit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -89424,15 +89424,15 @@ func run(entree: Dictionary) -> String:
 		return _h_cocardegate_report(charge)
 ========
 func _h_sardinegate_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sardinegate_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sardinegate_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sardinegate_run":
 		return _h_sardinegate_run(charge)
 	if action == "sardinegate_report":
@@ -89661,7 +89661,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cocarde/cocardegate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sardine/sardinegate.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -89926,7 +89926,7 @@ func _h_solsticefold_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sardineguard_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardineguardkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sardineguard_run:vide")
@@ -89936,7 +89936,7 @@ func _h_sardineguard_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/solstice/solsticefold.gd
 	var clef: String = "solsticefold_run_" + str(seau)
 ========
-	var clef: String = "sardineguard_run_" + String(seau)
+	var clef: String = "sardineguard_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardineguardkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -89964,15 +89964,15 @@ func run(entree: Dictionary) -> String:
 		return _h_solsticefold_report(charge)
 ========
 func _h_sardineguard_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sardineguard_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sardineguard_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sardineguard_run":
 		return _h_sardineguard_run(charge)
 	if action == "sardineguard_report":
@@ -90201,7 +90201,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/solstice/solsticefold.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sardine/sardineguard.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -90466,7 +90466,7 @@ func _h_apprentissageseal_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sardineledger_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardineledgerkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sardineledger_run:vide")
@@ -90476,7 +90476,7 @@ func _h_sardineledger_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/pprentissage/apprentissageseal.gd
 	var clef: String = "apprentissageseal_run_" + str(seau)
 ========
-	var clef: String = "sardineledger_run_" + String(seau)
+	var clef: String = "sardineledger_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardineledgerkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -90504,15 +90504,15 @@ func run(entree: Dictionary) -> String:
 		return _h_apprentissageseal_report(charge)
 ========
 func _h_sardineledger_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sardineledger_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sardineledger_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sardineledger_run":
 		return _h_sardineledger_run(charge)
 	if action == "sardineledger_report":
@@ -90741,7 +90741,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/pprentissage/apprentissageseal.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sardine/sardineledger.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -91006,7 +91006,7 @@ func _h_alisierlog_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sardinelog_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinelogkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sardinelog_run:vide")
@@ -91016,7 +91016,7 @@ func _h_sardinelog_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alisier/alisierlog.gd
 	var clef: String = "alisierlog_run_" + str(seau)
 ========
-	var clef: String = "sardinelog_run_" + String(seau)
+	var clef: String = "sardinelog_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinelogkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -91044,15 +91044,15 @@ func run(entree: Dictionary) -> String:
 		return _h_alisierlog_report(charge)
 ========
 func _h_sardinelog_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sardinelog_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sardinelog_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sardinelog_run":
 		return _h_sardinelog_run(charge)
 	if action == "sardinelog_report":
@@ -91281,7 +91281,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/alisier/alisierlog.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sardine/sardinelog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -91546,7 +91546,7 @@ func _h_canevasmark_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sardinemark_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinemarkkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sardinemark_run:vide")
@@ -91556,7 +91556,7 @@ func _h_sardinemark_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/canevas/canevasmark.gd
 	var clef: String = "canevasmark_run_" + str(seau)
 ========
-	var clef: String = "sardinemark_run_" + String(seau)
+	var clef: String = "sardinemark_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinemarkkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -91584,15 +91584,15 @@ func run(entree: Dictionary) -> String:
 		return _h_canevasmark_report(charge)
 ========
 func _h_sardinemark_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sardinemark_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sardinemark_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sardinemark_run":
 		return _h_sardinemark_run(charge)
 	if action == "sardinemark_report":
@@ -91821,7 +91821,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/canevas/canevasmark.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sardine/sardinemark.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -92086,7 +92086,7 @@ func _h_renoueeguard_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sardinepick_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinepickkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sardinepick_run:vide")
@@ -92096,7 +92096,7 @@ func _h_sardinepick_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/renouee/renoueeguard.gd
 	var clef: String = "renoueeguard_run_" + str(seau)
 ========
-	var clef: String = "sardinepick_run_" + String(seau)
+	var clef: String = "sardinepick_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinepickkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -92124,15 +92124,15 @@ func run(entree: Dictionary) -> String:
 		return _h_renoueeguard_report(charge)
 ========
 func _h_sardinepick_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sardinepick_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sardinepick_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sardinepick_run":
 		return _h_sardinepick_run(charge)
 	if action == "sardinepick_report":
@@ -92361,7 +92361,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/renouee/renoueeguard.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sardine/sardinepick.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -92626,7 +92626,7 @@ func _h_goussetguard_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sardineplank_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardineplankkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sardineplank_run:vide")
@@ -92636,7 +92636,7 @@ func _h_sardineplank_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/gousset/goussetguard.gd
 	var clef: String = "goussetguard_run_" + str(seau)
 ========
-	var clef: String = "sardineplank_run_" + String(seau)
+	var clef: String = "sardineplank_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardineplankkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -92664,15 +92664,15 @@ func run(entree: Dictionary) -> String:
 		return _h_goussetguard_report(charge)
 ========
 func _h_sardineplank_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sardineplank_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sardineplank_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sardineplank_run":
 		return _h_sardineplank_run(charge)
 	if action == "sardineplank_report":
@@ -92901,7 +92901,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/gousset/goussetguard.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sardine/sardineplank.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
@@ -93166,7 +93166,7 @@ func _h_citerneseal_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sardineseal_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinesealkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sardineseal_run:vide")
@@ -93176,7 +93176,7 @@ func _h_sardineseal_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/citerne/citerneseal.gd
 	var clef: String = "citerneseal_run_" + str(seau)
 ========
-	var clef: String = "sardineseal_run_" + String(seau)
+	var clef: String = "sardineseal_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sardine_sardinesealkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -93204,15 +93204,15 @@ func run(entree: Dictionary) -> String:
 		return _h_citerneseal_report(charge)
 ========
 func _h_sardineseal_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sardineseal_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sardineseal_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sardineseal_run":
 		return _h_sardineseal_run(charge)
 	if action == "sardineseal_report":
@@ -93441,7 +93441,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/citerne/citerneseal.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sardine/sardineseal.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD

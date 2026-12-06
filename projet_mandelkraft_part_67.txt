@@ -335,7 +335,7 @@ func reset_etat() -> String:
 	ordre.clear()
 	focus = ""
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -791,7 +791,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -1419,7 +1419,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -3982,7 +3982,7 @@ class MetierKeySalvageKit:
 		var ok: bool = rep.get("ok", false)
 		if ok == false:
 			return rep
-		var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 192}
+		var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 192}
 		rep["resultat"]["effet"] = echo
 		return rep
 
@@ -4006,14 +4006,14 @@ class MetierKeySalvageKit:
 		lignes.append("export : export CSV des entrees")
 		lignes.append("import : import CSV avec garde kit non vide")
 		lignes.append("aide, meta, changelog : introspection")
-		var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+		var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 		return res
 
 	# --- meta (args) : metadonnees ---
 	func meta() -> Dictionary:
 		var m: Dictionary = {
 			"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-			"kit": nom,
+			"kit": NOM,
 			"version": "1.7",
 			"plafond_items": 192,
 			"pile_retours": 8,
@@ -4027,7 +4027,7 @@ class MetierKeySalvageKit:
 		var hist: Array = []
 		hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id")
 		hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+		hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 		var res: Dictionary = {"versions": hist, "plafond": 192}
 		return res
 
@@ -4317,7 +4317,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -4918,7 +4918,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -18862,7 +18862,7 @@ func _h_kinemadrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kinemadrill_sync(entree)
+		return _h_kinemadrill_run(entree)
 	if m == "report":
 		return _h_kinemadrill_report(entree)
 	if m == "stats":
@@ -18924,7 +18924,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kinemadrill_sync("sonde")
+	var sortie: String = _h_kinemadrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -19376,7 +19376,7 @@ func _h_kinemafold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kinemafold_sync(entree)
+		return _h_kinemafold_run(entree)
 	if m == "report":
 		return _h_kinemafold_report(entree)
 	if m == "stats":
@@ -19438,7 +19438,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kinemafold_sync("sonde")
+	var sortie: String = _h_kinemafold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -19890,7 +19890,7 @@ func _h_kinemagate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kinemagate_plan(entree)
+		return _h_kinemagate_run(entree)
 	if m == "report":
 		return _h_kinemagate_report(entree)
 	if m == "stats":
@@ -19952,7 +19952,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kinemagate_plan("sonde")
+	var sortie: String = _h_kinemagate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -20404,7 +20404,7 @@ func _h_kinemaguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kinemaguard_set(entree)
+		return _h_kinemaguard_run(entree)
 	if m == "report":
 		return _h_kinemaguard_report(entree)
 	if m == "stats":
@@ -20466,7 +20466,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kinemaguard_set("sonde")
+	var sortie: String = _h_kinemaguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -21432,7 +21432,7 @@ func _h_kinemalog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kinemalog_set(entree)
+		return _h_kinemalog_run(entree)
 	if m == "report":
 		return _h_kinemalog_report(entree)
 	if m == "stats":
@@ -21494,7 +21494,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kinemalog_set("sonde")
+	var sortie: String = _h_kinemalog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -21946,7 +21946,7 @@ func _h_kinemamark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kinemamark_plan(entree)
+		return _h_kinemamark_run(entree)
 	if m == "report":
 		return _h_kinemamark_report(entree)
 	if m == "stats":
@@ -22008,7 +22008,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kinemamark_plan("sonde")
+	var sortie: String = _h_kinemamark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -23488,7 +23488,7 @@ func _h_kinemaseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kinemaseal_sync(entree)
+		return _h_kinemaseal_run(entree)
 	if m == "report":
 		return _h_kinemaseal_report(entree)
 	if m == "stats":
@@ -23550,7 +23550,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kinemaseal_sync("sonde")
+	var sortie: String = _h_kinemaseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -28382,7 +28382,7 @@ func _h_kioskdrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kioskdrill_set(entree)
+		return _h_kioskdrill_run(entree)
 	if m == "report":
 		return _h_kioskdrill_report(entree)
 	if m == "stats":
@@ -28444,7 +28444,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kioskdrill_set("sonde")
+	var sortie: String = _h_kioskdrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -28896,7 +28896,7 @@ func _h_kioskfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kioskfold_sync(entree)
+		return _h_kioskfold_run(entree)
 	if m == "report":
 		return _h_kioskfold_report(entree)
 	if m == "stats":
@@ -28958,7 +28958,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kioskfold_sync("sonde")
+	var sortie: String = _h_kioskfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -29410,7 +29410,7 @@ func _h_kioskgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kioskgate_plan(entree)
+		return _h_kioskgate_run(entree)
 	if m == "report":
 		return _h_kioskgate_report(entree)
 	if m == "stats":
@@ -29472,7 +29472,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kioskgate_plan("sonde")
+	var sortie: String = _h_kioskgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -29924,7 +29924,7 @@ func _h_kioskguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kioskguard_sync(entree)
+		return _h_kioskguard_run(entree)
 	if m == "report":
 		return _h_kioskguard_report(entree)
 	if m == "stats":
@@ -29986,7 +29986,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kioskguard_sync("sonde")
+	var sortie: String = _h_kioskguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -30438,7 +30438,7 @@ func _h_kioskledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kioskledger_plan(entree)
+		return _h_kioskledger_run(entree)
 	if m == "report":
 		return _h_kioskledger_report(entree)
 	if m == "stats":
@@ -30500,7 +30500,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kioskledger_plan("sonde")
+	var sortie: String = _h_kioskledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -30952,7 +30952,7 @@ func _h_kiosklog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kiosklog_set(entree)
+		return _h_kiosklog_run(entree)
 	if m == "report":
 		return _h_kiosklog_report(entree)
 	if m == "stats":
@@ -31014,7 +31014,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kiosklog_set("sonde")
+	var sortie: String = _h_kiosklog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -33008,7 +33008,7 @@ func _h_kioskseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_kioskseal_sync(entree)
+		return _h_kioskseal_run(entree)
 	if m == "report":
 		return _h_kioskseal_report(entree)
 	if m == "stats":
@@ -33070,7 +33070,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_kioskseal_sync("sonde")
+	var sortie: String = _h_kioskseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -44032,7 +44032,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()

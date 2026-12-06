@@ -7201,7 +7201,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -12197,7 +12197,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -13403,7 +13403,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -13878,7 +13878,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -14874,7 +14874,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -16302,7 +16302,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -16708,7 +16708,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func _journaliser(action: String) -> void:
 	journal.append(_horodatage() + " " + action)
@@ -18522,7 +18522,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 
 func run(tool_name: String, args: Dictionary) -> Dictionary:
@@ -23342,7 +23342,7 @@ func _h_xebecdrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_xebecdrill_plan(entree)
+		return _h_xebecdrill_run(entree)
 	if m == "report":
 		return _h_xebecdrill_report(entree)
 	if m == "stats":
@@ -23404,7 +23404,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_xebecdrill_plan("sonde")
+	var sortie: String = _h_xebecdrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -23856,7 +23856,7 @@ func _h_xebecfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_xebecfold_plan(entree)
+		return _h_xebecfold_run(entree)
 	if m == "report":
 		return _h_xebecfold_report(entree)
 	if m == "stats":
@@ -23918,7 +23918,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_xebecfold_plan("sonde")
+	var sortie: String = _h_xebecfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -24370,7 +24370,7 @@ func _h_xebecgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_xebecgate_sync(entree)
+		return _h_xebecgate_run(entree)
 	if m == "report":
 		return _h_xebecgate_report(entree)
 	if m == "stats":
@@ -24432,7 +24432,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_xebecgate_sync("sonde")
+	var sortie: String = _h_xebecgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -25398,7 +25398,7 @@ func _h_xebecledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_xebecledger_sync(entree)
+		return _h_xebecledger_run(entree)
 	if m == "report":
 		return _h_xebecledger_report(entree)
 	if m == "stats":
@@ -25460,7 +25460,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_xebecledger_sync("sonde")
+	var sortie: String = _h_xebecledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -26426,7 +26426,7 @@ func _h_xebecmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_xebecmark_set(entree)
+		return _h_xebecmark_run(entree)
 	if m == "report":
 		return _h_xebecmark_report(entree)
 	if m == "stats":
@@ -26488,7 +26488,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_xebecmark_set("sonde")
+	var sortie: String = _h_xebecmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -26940,7 +26940,7 @@ func _h_xebecpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_xebecpick_sync(entree)
+		return _h_xebecpick_run(entree)
 	if m == "report":
 		return _h_xebecpick_report(entree)
 	if m == "stats":
@@ -27002,7 +27002,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_xebecpick_sync("sonde")
+	var sortie: String = _h_xebecpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -27454,7 +27454,7 @@ func _h_xebecplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_xebecplank_set(entree)
+		return _h_xebecplank_run(entree)
 	if m == "report":
 		return _h_xebecplank_report(entree)
 	if m == "stats":
@@ -27516,7 +27516,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_xebecplank_set("sonde")
+	var sortie: String = _h_xebecplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -57506,7 +57506,7 @@ func _h_yawldrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yawldrill_sync(entree)
+		return _h_yawldrill_run(entree)
 	if m == "report":
 		return _h_yawldrill_report(entree)
 	if m == "stats":
@@ -57568,7 +57568,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yawldrill_sync("sonde")
+	var sortie: String = _h_yawldrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -58020,7 +58020,7 @@ func _h_yawlfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yawlfold_sync(entree)
+		return _h_yawlfold_run(entree)
 	if m == "report":
 		return _h_yawlfold_report(entree)
 	if m == "stats":
@@ -58082,7 +58082,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yawlfold_sync("sonde")
+	var sortie: String = _h_yawlfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -59048,7 +59048,7 @@ func _h_yawlguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yawlguard_set(entree)
+		return _h_yawlguard_run(entree)
 	if m == "report":
 		return _h_yawlguard_report(entree)
 	if m == "stats":
@@ -59110,7 +59110,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yawlguard_set("sonde")
+	var sortie: String = _h_yawlguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -60076,7 +60076,7 @@ func _h_yawllog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yawllog_sync(entree)
+		return _h_yawllog_run(entree)
 	if m == "report":
 		return _h_yawllog_report(entree)
 	if m == "stats":
@@ -60138,7 +60138,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yawllog_sync("sonde")
+	var sortie: String = _h_yawllog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -60590,7 +60590,7 @@ func _h_yawlmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yawlmark_plan(entree)
+		return _h_yawlmark_run(entree)
 	if m == "report":
 		return _h_yawlmark_report(entree)
 	if m == "stats":
@@ -60652,7 +60652,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yawlmark_plan("sonde")
+	var sortie: String = _h_yawlmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -61618,7 +61618,7 @@ func _h_yawlplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yawlplank_plan(entree)
+		return _h_yawlplank_run(entree)
 	if m == "report":
 		return _h_yawlplank_report(entree)
 	if m == "stats":
@@ -61680,7 +61680,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yawlplank_plan("sonde")
+	var sortie: String = _h_yawlplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -62132,7 +62132,7 @@ func _h_yawlseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yawlseal_set(entree)
+		return _h_yawlseal_run(entree)
 	if m == "report":
 		return _h_yawlseal_report(entree)
 	if m == "stats":
@@ -62194,7 +62194,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yawlseal_set("sonde")
+	var sortie: String = _h_yawlseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -76560,7 +76560,7 @@ func _h_yodelfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yodelfold_plan(entree)
+		return _h_yodelfold_run(entree)
 	if m == "report":
 		return _h_yodelfold_report(entree)
 	if m == "stats":
@@ -76622,7 +76622,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yodelfold_plan("sonde")
+	var sortie: String = _h_yodelfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -77074,7 +77074,7 @@ func _h_yodelgate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yodelgate_set(entree)
+		return _h_yodelgate_run(entree)
 	if m == "report":
 		return _h_yodelgate_report(entree)
 	if m == "stats":
@@ -77136,7 +77136,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yodelgate_set("sonde")
+	var sortie: String = _h_yodelgate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -78102,7 +78102,7 @@ func _h_yodelledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yodelledger_sync(entree)
+		return _h_yodelledger_run(entree)
 	if m == "report":
 		return _h_yodelledger_report(entree)
 	if m == "stats":
@@ -78164,7 +78164,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yodelledger_sync("sonde")
+	var sortie: String = _h_yodelledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -79130,7 +79130,7 @@ func _h_yodelmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yodelmark_set(entree)
+		return _h_yodelmark_run(entree)
 	if m == "report":
 		return _h_yodelmark_report(entree)
 	if m == "stats":
@@ -79192,7 +79192,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yodelmark_set("sonde")
+	var sortie: String = _h_yodelmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -79644,7 +79644,7 @@ func _h_yodelpick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yodelpick_sync(entree)
+		return _h_yodelpick_run(entree)
 	if m == "report":
 		return _h_yodelpick_report(entree)
 	if m == "stats":
@@ -79706,7 +79706,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yodelpick_sync("sonde")
+	var sortie: String = _h_yodelpick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -80158,7 +80158,7 @@ func _h_yodelplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yodelplank_sync(entree)
+		return _h_yodelplank_run(entree)
 	if m == "report":
 		return _h_yodelplank_report(entree)
 	if m == "stats":
@@ -80220,7 +80220,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yodelplank_sync("sonde")
+	var sortie: String = _h_yodelplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -80672,7 +80672,7 @@ func _h_yodelseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_yodelseal_plan(entree)
+		return _h_yodelseal_run(entree)
 	if m == "report":
 		return _h_yodelseal_report(entree)
 	if m == "stats":
@@ -80734,7 +80734,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_yodelseal_plan("sonde")
+	var sortie: String = _h_yodelseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:

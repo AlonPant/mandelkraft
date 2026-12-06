@@ -445,7 +445,7 @@ func _h_undergrowthmark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_undergrowthmark_plan(entree)
+		return _h_undergrowthmark_run(entree)
 	if m == "report":
 		return _h_undergrowthmark_report(entree)
 	if m == "stats":
@@ -507,7 +507,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_undergrowthmark_plan("sonde")
+	var sortie: String = _h_undergrowthmark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -1987,7 +1987,7 @@ func _h_undergrowthseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_undergrowthseal_sync(entree)
+		return _h_undergrowthseal_run(entree)
 	if m == "report":
 		return _h_undergrowthseal_report(entree)
 	if m == "stats":
@@ -2049,7 +2049,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_undergrowthseal_sync("sonde")
+	var sortie: String = _h_undergrowthseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -3583,7 +3583,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -4880,7 +4880,7 @@ func reset_etat() -> String:
 	entrees.clear()
 	journal.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -5334,7 +5334,7 @@ func reset_etat() -> String:
 	journal.clear()
 	ressources.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -6649,7 +6649,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -7480,7 +7480,7 @@ func _h_upholsterdrill_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_upholsterdrill_set(entree)
+		return _h_upholsterdrill_run(entree)
 	if m == "report":
 		return _h_upholsterdrill_report(entree)
 	if m == "stats":
@@ -7542,7 +7542,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_upholsterdrill_set("sonde")
+	var sortie: String = _h_upholsterdrill_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -7994,7 +7994,7 @@ func _h_upholsterfold_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_upholsterfold_sync(entree)
+		return _h_upholsterfold_run(entree)
 	if m == "report":
 		return _h_upholsterfold_report(entree)
 	if m == "stats":
@@ -8056,7 +8056,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_upholsterfold_sync("sonde")
+	var sortie: String = _h_upholsterfold_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -8508,7 +8508,7 @@ func _h_upholstergate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_upholstergate_plan(entree)
+		return _h_upholstergate_run(entree)
 	if m == "report":
 		return _h_upholstergate_report(entree)
 	if m == "stats":
@@ -8570,7 +8570,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_upholstergate_plan("sonde")
+	var sortie: String = _h_upholstergate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -9022,7 +9022,7 @@ func _h_upholsterguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_upholsterguard_sync(entree)
+		return _h_upholsterguard_run(entree)
 	if m == "report":
 		return _h_upholsterguard_report(entree)
 	if m == "stats":
@@ -9084,7 +9084,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_upholsterguard_sync("sonde")
+	var sortie: String = _h_upholsterguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -9536,7 +9536,7 @@ func _h_upholsterledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_upholsterledger_plan(entree)
+		return _h_upholsterledger_run(entree)
 	if m == "report":
 		return _h_upholsterledger_report(entree)
 	if m == "stats":
@@ -9598,7 +9598,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_upholsterledger_plan("sonde")
+	var sortie: String = _h_upholsterledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -10050,7 +10050,7 @@ func _h_upholsterlog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_upholsterlog_set(entree)
+		return _h_upholsterlog_run(entree)
 	if m == "report":
 		return _h_upholsterlog_report(entree)
 	if m == "stats":
@@ -10112,7 +10112,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_upholsterlog_set("sonde")
+	var sortie: String = _h_upholsterlog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -12106,7 +12106,7 @@ func _h_upholsterseal_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_upholsterseal_sync(entree)
+		return _h_upholsterseal_run(entree)
 	if m == "report":
 		return _h_upholsterseal_report(entree)
 	if m == "stats":
@@ -12168,7 +12168,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_upholsterseal_sync("sonde")
+	var sortie: String = _h_upholsterseal_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -12509,7 +12509,7 @@ func reset_etat() -> String:
 	sessions.clear()
 	redemarrages = 0
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -17846,7 +17846,7 @@ func run(args: Dictionary) -> Dictionary:
 	var ok: bool = rep.get("ok", false)
 	if ok == false:
 		return rep
-	var echo: Dictionary = {"kit": nom, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
+	var echo: Dictionary = {"kit": NOM, "methode": methode, "items": entrees.size(), "retours": retours.size(), "integrite": _integrite(), "plafond": 256}
 	rep["resultat"]["effet"] = echo
 	return rep
 
@@ -17861,14 +17861,14 @@ func aide() -> Dictionary:
 	lignes.append("export : export CSV des entrees")
 	lignes.append("import : import CSV avec garde kit non vide")
 	lignes.append("aide, meta, changelog : introspection")
-	var res: Dictionary = {"kit": nom, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
+	var res: Dictionary = {"kit": NOM, "version": "1.7", "methodes": lignes.size(), "lignes": lignes}
 	return res
 
 # --- meta (args) : metadonnees ---
 func meta() -> Dictionary:
 	var m: Dictionary = {
 		"copyright": "(c) 2026 chris.0 - projet Mandelkrafter - MIT/FOSS - 100 pour cent local via ollama - gratuit, zero paiement, zero DRM",
-		"kit": nom,
+		"kit": NOM,
 		"version": "1.7",
 		"plafond_items": 256,
 		"pile_retours": 8,
@@ -17882,7 +17882,7 @@ func changelog() -> Dictionary:
 	var hist: Array = []
 	hist.append("1.7 : checksum d integrite, _texte_net, export/import CSV, mediane et ecart type, tri numerique id, dispatch et auto-test limites aux methodes reelles du kit")
 	hist.append("1.6 : pile d annulation plafonnee, filtre tri pagination sur report/list, health, doublons refuses")
-	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + nom + ".json")
+	hist.append("1.5 : initialisation du kit avec persistance atomique user://mandelkrafter/" + NOM + ".json")
 	var res: Dictionary = {"versions": hist, "plafond": 256}
 	return res
 
@@ -18414,7 +18414,7 @@ func reset_etat() -> String:
 	config.clear()
 	entrees.clear()
 	if has_method("_sauver"):
-		_sauver()
+		call("_sauver")
 	return "etat reinitialise"
 func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
@@ -60745,7 +60745,7 @@ func _h_valegate_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_valegate_sync(entree)
+		return _h_valegate_run(entree)
 	if m == "report":
 		return _h_valegate_report(entree)
 	if m == "stats":
@@ -60807,7 +60807,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_valegate_sync("sonde")
+	var sortie: String = _h_valegate_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -61259,7 +61259,7 @@ func _h_valeguard_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_valeguard_plan(entree)
+		return _h_valeguard_run(entree)
 	if m == "report":
 		return _h_valeguard_report(entree)
 	if m == "stats":
@@ -61321,7 +61321,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_valeguard_plan("sonde")
+	var sortie: String = _h_valeguard_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -61773,7 +61773,7 @@ func _h_valeledger_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_valeledger_set(entree)
+		return _h_valeledger_run(entree)
 	if m == "report":
 		return _h_valeledger_report(entree)
 	if m == "stats":
@@ -61835,7 +61835,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_valeledger_set("sonde")
+	var sortie: String = _h_valeledger_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -62287,7 +62287,7 @@ func _h_valelog_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_valelog_plan(entree)
+		return _h_valelog_run(entree)
 	if m == "report":
 		return _h_valelog_report(entree)
 	if m == "stats":
@@ -62349,7 +62349,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_valelog_plan("sonde")
+	var sortie: String = _h_valelog_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -62801,7 +62801,7 @@ func _h_valemark_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_valemark_sync(entree)
+		return _h_valemark_run(entree)
 	if m == "report":
 		return _h_valemark_report(entree)
 	if m == "stats":
@@ -62863,7 +62863,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_valemark_sync("sonde")
+	var sortie: String = _h_valemark_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -63315,7 +63315,7 @@ func _h_valepick_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_valepick_set(entree)
+		return _h_valepick_run(entree)
 	if m == "report":
 		return _h_valepick_report(entree)
 	if m == "stats":
@@ -63377,7 +63377,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_valepick_set("sonde")
+	var sortie: String = _h_valepick_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:
@@ -63829,7 +63829,7 @@ func _h_valeplank_report(entree: String) -> String:
 func run(mode: String, entree: String = "") -> String:
 	var m: String = mode
 	if m == "run":
-		return _h_valeplank_sync(entree)
+		return _h_valeplank_run(entree)
 	if m == "report":
 		return _h_valeplank_report(entree)
 	if m == "stats":
@@ -63891,7 +63891,7 @@ func self_test() -> Dictionary:
 	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
 
 func test_run() -> bool:
-	var sortie: String = _h_valeplank_sync("sonde")
+	var sortie: String = _h_valeplank_run("sonde")
 	return sortie.begins_with("run " + NOM_KIT)
 
 func test_report() -> bool:

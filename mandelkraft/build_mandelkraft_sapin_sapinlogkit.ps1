@@ -209,7 +209,7 @@ func _h_certificationgate_run(entree: String) -> String:
 	var tampon: String = str(entree)
 ========
 func _h_sapinlog_run(entree: String) -> String:
-	var tampon: String = String(entree)
+	var tampon: String = str(entree)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinlogkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapinlog_run:vide")
@@ -219,7 +219,7 @@ func _h_sapinlog_run(entree: String) -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/certification/certificationgate.gd
 	var clef: String = "certificationgate_run_" + str(seau)
 ========
-	var clef: String = "sapinlog_run_" + String(seau)
+	var clef: String = "sapinlog_run_" + str(seau)
 >>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinlogkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
@@ -247,15 +247,15 @@ func run(entree: Dictionary) -> String:
 		return _h_certificationgate_report(charge)
 ========
 func _h_sapinlog_report(entree: String) -> String:
-	var empreinte: int = hash_probe(String(entree))
+	var empreinte: int = hash_probe(str(entree))
 	etat["sapinlog_report"] = empreinte
 	tronquer_etat()
 	journaliser("action:sapinlog_report")
-	return "report:" + String(empreinte) + ":" + String(etat.size())
+	return "report:" + str(empreinte) + ":" + str(etat.size())
 
 func run(entree: Dictionary) -> String:
-	var action: String = String(entree.get("action", "run"))
-	var charge: String = String(entree.get("charge", ""))
+	var action: String = str(entree.get("action", "run"))
+	var charge: String = str(entree.get("charge", ""))
 	if action == "sapinlog_run":
 		return _h_sapinlog_run(charge)
 	if action == "sapinlog_report":
@@ -484,7 +484,7 @@ func test_extension_19() -> String:
 <<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/certification/certificationgate.gd
 	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 ========
-	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
+	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapinlog.gd"
 Write-FileUtf8Kraft (Join-Path $Racine $CheminGd) $GD
