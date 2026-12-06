@@ -235,3 +235,4 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
+

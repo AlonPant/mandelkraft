@@ -165,3 +165,4 @@ func test_export_et_rapport() -> String:
 		return "le rapport devrait compter les entrees"
 	_wipe()
 	return ""
+

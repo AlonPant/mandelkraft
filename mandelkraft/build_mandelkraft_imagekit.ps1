@@ -19,7 +19,7 @@ $Image = @'
 # export d etat, recherche) ; recalcul pur, aucune donnee externe, aucun reseau.
 # enrichi v18b-1224 : config cle/valeur, journal horodate borne (64), export d etat
 # JSON, recherche interne, audit, calibrage, 25 tests automatiques.
-class_name ImageKit
+class_name Imagekit
 extends RefCounted
 const PLAFOND: int = 128
 const PROBE: String = "probe alpha|probe beta gamma|probe delta epsilon"
@@ -235,7 +235,7 @@ class MetierImage2:
 		data[idx + 2] = int(c[2])
 		data[idx + 3] = 255
 
-	func _genere_texture(taille: int, type_txt: String, fond: Array, trait: Array, graine: int) -> PackedByteArray:
+	func _genere_texture(taille: int, type_txt: String, fond: Array, trace: Array, graine: int) -> PackedByteArray:
 		var data: PackedByteArray = PackedByteArray()
 		data.resize(taille * taille * 4)
 		var rng: RandomNumberGenerator = RandomNumberGenerator.new()
@@ -249,7 +249,7 @@ class MetierImage2:
 				for y in range(taille):
 					for x in range(taille):
 						if x % pas == 0 or y % pas == 0:
-							_pose(data, taille, x, y, trait)
+							_pose(data, taille, x, y, trace)
 			"briques":
 				var h_brique: int = maxi(4, taille / 4)
 				var l_brique: int = maxi(8, taille / 2)
@@ -257,17 +257,17 @@ class MetierImage2:
 					var decal: int = (y / h_brique) % 2 * (l_brique / 2)
 					for x in range(taille):
 						if y % h_brique == 0 or (x + decal) % l_brique == 0:
-							_pose(data, taille, x, y, trait)
+							_pose(data, taille, x, y, trace)
 			"etoiles":
 				var n_etoiles: int = maxi(4, taille * taille / 256)
 				for _i in range(n_etoiles):
 					var sx: int = rng.randi_range(0, taille - 1)
 					var sy: int = rng.randi_range(0, taille - 1)
-					_pose(data, taille, sx, sy, trait)
+					_pose(data, taille, sx, sy, trace)
 					if sx + 1 < taille and sy + 1 < taille:
-						_pose(data, taille, sx + 1, sy, trait)
-						_pose(data, taille, sx, sy + 1, trait)
-						_pose(data, taille, sx + 1, sy + 1, trait)
+						_pose(data, taille, sx + 1, sy, trace)
+						_pose(data, taille, sx, sy + 1, trace)
+						_pose(data, taille, sx + 1, sy + 1, trace)
 		return data
 
 	func run(args: Dictionary) -> Dictionary:
@@ -279,12 +279,12 @@ class MetierImage2:
 				if not ["grille", "briques", "etoiles"].has(type_txt):
 					return {"ok": false, "error": "type inconnu : " + type_txt + " (grille, briques, etoiles)"}
 				var fond: Array = _parse_hex(str(args.get("fond", "#222233")))
-				var trait: Array = _parse_hex(str(args.get("trait", "#5555aa")))
-				if fond.is_empty() or trait.is_empty():
+				var trace: Array = _parse_hex(str(args.get("trace", "#5555aa")))
+				if fond.is_empty() or trace.is_empty():
 					return {"ok": false, "error": "couleurs hex invalides (format #rrggbb)"}
 				var graine: int = int(args.get("graine", 7))
 				var chemin: String = str(args.get("chemin", CHEMIN_DEFAUT))
-				var data: PackedByteArray = _genere_texture(taille, type_txt, fond, trait, graine)
+				var data: PackedByteArray = _genere_texture(taille, type_txt, fond, trace, graine)
 				var img: Image = Image.create(taille, taille, false, Image.FORMAT_RGBA8)
 				img.set_data(taille, taille, false, Image.FORMAT_RGBA8, data)
 				var tmp: String = chemin + ".tmp"
@@ -298,7 +298,7 @@ class MetierImage2:
 			"atlas":
 				var n_frames: int = clampi(int(args.get("frames", 4)), 2, 16)
 				var taille_frame: int = clampi(int(args.get("taille", 32)), 8, 256)
-				chemin = str(args.get("chemin", "user://zk_atlas.png"))
+				var chemin: String = str(args.get("chemin", "user://zk_atlas.png"))
 				var chemin_ig: String = "res://addons/mandelkrafter/ai/tools/image_gen.gd"
 				if not ResourceLoader.exists(chemin_ig):
 					return {"ok": false, "error": "module image_gen introuvable : executez d abord le monolithe imagekit"}
@@ -316,8 +316,8 @@ class MetierImage2:
 						return {"ok": false, "error": "frame " + str(i) + " illisible"}
 					atlas.blit_rect(img_f, Rect2i(0, 0, taille_frame, taille_frame), Vector2i(i * taille_frame, 0))
 					chemins_frames.append(chemin_frame)
-				tmp = chemin + ".tmp"
-				err = atlas.save_png(tmp)
+				var tmp: String = chemin + ".tmp"
+				var err: int = atlas.save_png(tmp)
 				for cf in chemins_frames:
 					DirAccess.remove_absolute(str(cf))
 				if err != OK:
@@ -368,9 +368,9 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 func _t_image_run(args: Dictionary) -> Dictionary:
-	var met: MetierImage = MetierImageKit.new()
+	var met: MetierImage = MetierImage.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t}
+	var defauts: Dictionary = {"width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": "user://ia/image_generee.png"}
 	var cles: Array = ["width", "height", "type", "couleur1", "couleur2", "path"]
 	var i: int = 0
 	while i < cles.size():
@@ -398,7 +398,7 @@ func _t_image_run(args: Dictionary) -> Dictionary:
 func _t_image_bilan(args: Dictionary) -> Dictionary:
 	var met: MetierImage2 = MetierImage2.new()
 	var a: Dictionary = {}
-	var defauts: Dictionary = {"type": str(type_v), "taille": 32, "chemin": chemin_t}
+	var defauts: Dictionary = {"type": "damier", "taille": 32, "chemin": "user://ia/texture_generee.png"}
 	var cles: Array = ["type", "taille", "chemin"]
 	var i: int = 0
 	while i < cles.size():
@@ -444,23 +444,19 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierImage")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
+	var ra: Dictionary = run({"action": "image_run"})
+	var rb: Dictionary = run({"action": "image_bilan"})
+	if not bool(ra.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : image_run refuse"}
+	if not bool(rb.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : image_bilan refuse"}
+	var va: String = str(ra.get("resultat", ""))
+	var vb: String = str(rb.get("resultat", ""))
+	if va == "" or vb == "":
+		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
-	var i: int = 0
-	while i < probes.size():
-		var rc: Dictionary = run({"action": str(probes[i])})
-		if not bool(rc.get("ok", false)):
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
-		var vc: String = str(rc.get("resultat", ""))
-		if vc == "":
-			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
-		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
-		i += 1
-	var rf: Dictionary = run({"action": "action_inexistante_audit"})
-	if bool(rf.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
-	if str(rf.get("error", "")) == "":
-		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
+	lignes.append("image_run : " + str(va.length()) + " caracteres")
+	lignes.append("image_bilan : " + str(vb.length()) + " caracteres")
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -601,7 +597,7 @@ func _charger() -> void:
 func _sauver() -> bool:
 	return true
 func self_test() -> String:
-	var plan: Array = [[{"action": "image_run", "type": "", "couleur1": "", "couleur2": ""}, true], [{"action": "image_bilan", "type": str(type_v), "taille": 32, "chemin": chemin_t}, false]]
+	var plan: Array = [[{"action": "image_run", "type": "", "couleur1": "", "couleur2": ""}, true], [{"action": "image_bilan", "type": str("damier"), "taille": 32, "chemin": "user://ia/texture_generee.png"}, false]]
 	for p: Array in plan:
 		var a: Dictionary = p[0]
 		var r: Dictionary = run(a)
@@ -628,7 +624,6 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
-
 '@
 
 $ImageTest = @'

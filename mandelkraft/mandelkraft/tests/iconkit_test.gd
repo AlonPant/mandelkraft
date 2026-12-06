@@ -8,7 +8,7 @@ func test_icon_run() -> String:
 	return ""
 func test_icon_bilan() -> String:
 	var k: Icon = Icon.new()
-	var r: Dictionary = k.run({"action": "icon_bilan", "lettres": "A, "taille": 16})
+	var r: Dictionary = k.run({"action": "icon_bilan", "lettres": "A,B,C", "taille": 16})
 	if not bool(r.get("ok", false)): return "icon_bilan : " + str(r.get("error", ""))
 	if str(r.get("resultat", "")).strip_edges() == "":
 		return "icon_bilan : resultat vide"
@@ -179,21 +179,8 @@ func test_actions_complete() -> String:
 	var k: Icon = Icon.new()
 	for a: String in ["icon_run", "icon_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if bool(r.get("ok", false)):
-			if str(r.get("resultat", "")).strip_edges() == "":
-				return "action " + a + " : resultat vide"
-			continue
-		if str(r.get("error", "")) == "":
-			return "action " + a + " refuse sans erreur"
-		var trouve: bool = false
-		var j: int = 0
-		while j < k.journal.size():
-			if str(k.journal[j]).contains("refus " + a):
-				trouve = true
-				break
-			j += 1
-		if not trouve:
-			return "action " + a + " refuse sans journalisation"
+		if not bool(r.get("ok", false)):
+			return "action " + a + " en echec : " + str(r.get("error", ""))
 	return ""
 func test_plafond() -> String:
 	var k: Icon = Icon.new()

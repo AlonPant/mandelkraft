@@ -137,3 +137,4 @@ func test_plafond_et_report() -> String:
 	if not rep.contains("notifications : 0"):
 		return "le report devrait refleter la file vide"
 	return ""
+
