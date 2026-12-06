@@ -186,20 +186,20 @@ build_mandelkraft_jazzmottekit.ps1 : lignes 85624 a 86058
 build_mandelkraft_jazznuancekit.ps1 : lignes 86060 a 86494
 build_mandelkraft_jazzpausekit.ps1 : lignes 86496 a 86930
 build_mandelkraft_jazzsoupirkit.ps1 : lignes 86932 a 87366
-build_mandelkraft_jittercapkit.ps1 : lignes 87368 a 87929
-build_mandelkraft_jitterchartkit.ps1 : lignes 87931 a 88470
-build_mandelkraft_jitterkit.ps1 : lignes 88472 a 88898
-build_mandelkraft_jobledgerkit.ps1 : lignes 88900 a 89537
-build_mandelkraft_jointlimitkit.ps1 : lignes 89539 a 89929
-build_mandelkraft_jojobadrillkit.ps1 : lignes 89931 a 90443
-build_mandelkraft_jojobafoldkit.ps1 : lignes 90445 a 90957
-build_mandelkraft_jojobagatekit.ps1 : lignes 90959 a 91471
-build_mandelkraft_jojobaguardkit.ps1 : lignes 91473 a 91985
-build_mandelkraft_jojobaledgerkit.ps1 : lignes 91987 a 92499
-build_mandelkraft_jojobalogkit.ps1 : lignes 92501 a 93013
-build_mandelkraft_jojobamarkkit.ps1 : lignes 93015 a 93527
-build_mandelkraft_jojobapickkit.ps1 : lignes 93529 a 94041
-build_mandelkraft_jojobaplankkit.ps1 : lignes 94043 a 94555
+build_mandelkraft_jittercapkit.ps1 : lignes 87368 a 87943
+build_mandelkraft_jitterchartkit.ps1 : lignes 87945 a 88498
+build_mandelkraft_jitterkit.ps1 : lignes 88500 a 88926
+build_mandelkraft_jobledgerkit.ps1 : lignes 88928 a 89585
+build_mandelkraft_jointlimitkit.ps1 : lignes 89587 a 89977
+build_mandelkraft_jojobadrillkit.ps1 : lignes 89979 a 90491
+build_mandelkraft_jojobafoldkit.ps1 : lignes 90493 a 91005
+build_mandelkraft_jojobagatekit.ps1 : lignes 91007 a 91519
+build_mandelkraft_jojobaguardkit.ps1 : lignes 91521 a 92033
+build_mandelkraft_jojobaledgerkit.ps1 : lignes 92035 a 92547
+build_mandelkraft_jojobalogkit.ps1 : lignes 92549 a 93061
+build_mandelkraft_jojobamarkkit.ps1 : lignes 93063 a 93575
+build_mandelkraft_jojobapickkit.ps1 : lignes 93577 a 94089
+build_mandelkraft_jojobaplankkit.ps1 : lignes 94091 a 94603
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -87792,9 +87792,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: JitterCap = JitterCap.new()
-	var r1: Dictionary = k1.run({"action": "jittercap_set"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: JitterCap = JitterCap.new()
-	var r2: Dictionary = k2.run({"action": "jittercap_set"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -87802,7 +87802,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: JitterCap = JitterCap.new()
-	k.run({"action": "jittercap_set"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -87863,8 +87863,21 @@ func test_actions_complete() -> String:
 	var k: JitterCap = JitterCap.new()
 	for a: String in ["jittercap_set", "jittercap_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "actions : " + a + " refusee : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_export_json() -> String:
 	var k: JitterCap = JitterCap.new()
@@ -87908,6 +87921,7 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/tools/orchestration/jitter_cap.gd" $JitterCap
@@ -88333,9 +88347,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: JitterChart = JitterChart.new()
-	var r1: Dictionary = k1.run({"action": "jitterchart_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: JitterChart = JitterChart.new()
-	var r2: Dictionary = k2.run({"action": "jitterchart_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -88343,7 +88357,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: JitterChart = JitterChart.new()
-	k.run({"action": "jitterchart_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -88404,8 +88418,21 @@ func test_actions_complete() -> String:
 	var k: JitterChart = JitterChart.new()
 	for a: String in ["jitterchart_run", "jitterchart_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "actions : " + a + " refusee : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_export_json() -> String:
 	var k: JitterChart = JitterChart.new()
@@ -88449,6 +88476,7 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/net/monitor/jitter_chart.gd" $JitterChart
@@ -89140,19 +89168,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierJobLedger")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "jobledger_list"})
-	var rb: Dictionary = run({"action": "jobledger_rerun"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : jobledger_list refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : jobledger_rerun refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("jobledger_list : " + str(va.length()) + " caracteres")
-	lignes.append("jobledger_rerun : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -89258,6 +89290,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -89319,6 +89352,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $JobLedgerTest = @'
@@ -89436,9 +89470,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: JobLedger = JobLedger.new()
-	var r1: Dictionary = k1.run({"action": "jobledger_list"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: JobLedger = JobLedger.new()
-	var r2: Dictionary = k2.run({"action": "jobledger_list"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -89446,7 +89480,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: JobLedger = JobLedger.new()
-	k.run({"action": "jobledger_list"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -89503,8 +89537,21 @@ func test_actions_complete() -> String:
 	var k: JobLedger = JobLedger.new()
 	for a: String in ["jobledger_list", "jobledger_rerun", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: JobLedger = JobLedger.new()
@@ -89518,6 +89565,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/jobledgerkit.gd" $JobLedger

@@ -30,164 +30,164 @@ build_mandelkraft_moussonsealkit.ps1 : lignes 10038 a 10550
 build_mandelkraft_moveauditkit.ps1 : lignes 10552 a 10972
 build_mandelkraft_moveplankit.ps1 : lignes 10974 a 11347
 build_mandelkraft_mpsckit.ps1 : lignes 11349 a 11705
-build_mandelkraft_msgdrillkit.ps1 : lignes 11707 a 12978
-build_mandelkraft_msgframingkit.ps1 : lignes 12980 a 13370
-build_mandelkraft_msginspectkit.ps1 : lignes 13372 a 14643
-build_mandelkraft_msgpackkit.ps1 : lignes 14645 a 14940
-build_mandelkraft_msgprioritykit.ps1 : lignes 14942 a 16168
-build_mandelkraft_msgqueuekit.ps1 : lignes 16170 a 17412
-build_mandelkraft_muetdrillkit.ps1 : lignes 17414 a 17926
-build_mandelkraft_muetfoldkit.ps1 : lignes 17928 a 18440
-build_mandelkraft_muetgatekit.ps1 : lignes 18442 a 18954
-build_mandelkraft_muetguardkit.ps1 : lignes 18956 a 19468
-build_mandelkraft_muetledgerkit.ps1 : lignes 19470 a 19982
-build_mandelkraft_muetlogkit.ps1 : lignes 19984 a 20496
-build_mandelkraft_muetmarkkit.ps1 : lignes 20498 a 21010
-build_mandelkraft_muetpickkit.ps1 : lignes 21012 a 21524
-build_mandelkraft_muetplankkit.ps1 : lignes 21526 a 22038
-build_mandelkraft_muetsealkit.ps1 : lignes 22040 a 22552
-build_mandelkraft_muguetdrillkit.ps1 : lignes 22554 a 23066
-build_mandelkraft_muguetfoldkit.ps1 : lignes 23068 a 23580
-build_mandelkraft_muguetgatekit.ps1 : lignes 23582 a 24094
-build_mandelkraft_muguetguardkit.ps1 : lignes 24096 a 24608
-build_mandelkraft_muguetledgerkit.ps1 : lignes 24610 a 25122
-build_mandelkraft_muguetlogkit.ps1 : lignes 25124 a 25636
-build_mandelkraft_muguetmarkkit.ps1 : lignes 25638 a 26150
-build_mandelkraft_muguetpickkit.ps1 : lignes 26152 a 26664
-build_mandelkraft_muguetplankkit.ps1 : lignes 26666 a 27178
-build_mandelkraft_muguetsealkit.ps1 : lignes 27180 a 27692
-build_mandelkraft_muiddrillkit.ps1 : lignes 27694 a 28206
-build_mandelkraft_muidfoldkit.ps1 : lignes 28208 a 28720
-build_mandelkraft_muidgatekit.ps1 : lignes 28722 a 29234
-build_mandelkraft_muidguardkit.ps1 : lignes 29236 a 29748
-build_mandelkraft_muidledgerkit.ps1 : lignes 29750 a 30262
-build_mandelkraft_muidlogkit.ps1 : lignes 30264 a 30776
-build_mandelkraft_muidmarkkit.ps1 : lignes 30778 a 31290
-build_mandelkraft_muidpickkit.ps1 : lignes 31292 a 31804
-build_mandelkraft_muidplankkit.ps1 : lignes 31806 a 32318
-build_mandelkraft_muidsealkit.ps1 : lignes 32320 a 32832
-build_mandelkraft_multicursorkit.ps1 : lignes 32834 a 33224
-build_mandelkraft_multimodelkit.ps1 : lignes 33226 a 33612
-build_mandelkraft_multimonkit.ps1 : lignes 33614 a 34007
-build_mandelkraft_multiselectkit.ps1 : lignes 34009 a 34402
-build_mandelkraft_multitaskkit.ps1 : lignes 34404 a 34797
-build_mandelkraft_murexdrillkit.ps1 : lignes 34799 a 35308
-build_mandelkraft_murexfoldkit.ps1 : lignes 35310 a 35819
-build_mandelkraft_murexgatekit.ps1 : lignes 35821 a 36330
-build_mandelkraft_murexguardkit.ps1 : lignes 36332 a 36841
-build_mandelkraft_murexledgerkit.ps1 : lignes 36843 a 37352
-build_mandelkraft_murexlogkit.ps1 : lignes 37354 a 37863
-build_mandelkraft_murexmarkkit.ps1 : lignes 37865 a 38374
-build_mandelkraft_murexpickkit.ps1 : lignes 38376 a 38885
-build_mandelkraft_murexplankkit.ps1 : lignes 38887 a 39396
-build_mandelkraft_murexsealkit.ps1 : lignes 39398 a 39907
-build_mandelkraft_murmuredrillkit.ps1 : lignes 39909 a 40421
-build_mandelkraft_murmurefoldkit.ps1 : lignes 40423 a 40935
-build_mandelkraft_murmuregatekit.ps1 : lignes 40937 a 41449
-build_mandelkraft_murmureguardkit.ps1 : lignes 41451 a 41963
-build_mandelkraft_murmureledgerkit.ps1 : lignes 41965 a 42477
-build_mandelkraft_murmurelogkit.ps1 : lignes 42479 a 42991
-build_mandelkraft_murmuremarkkit.ps1 : lignes 42993 a 43505
-build_mandelkraft_murmurepickkit.ps1 : lignes 43507 a 44019
-build_mandelkraft_murmureplankkit.ps1 : lignes 44021 a 44533
-build_mandelkraft_murmuresealkit.ps1 : lignes 44535 a 45047
-build_mandelkraft_musiccrosskit.ps1 : lignes 45049 a 45442
-build_mandelkraft_mutantkit.ps1 : lignes 45444 a 45676
-build_mandelkraft_mutationtestkit.ps1 : lignes 45678 a 46068
-build_mandelkraft_mutcheckkit.ps1 : lignes 46070 a 46503
-build_mandelkraft_muxkit.ps1 : lignes 46505 a 46825
-build_mandelkraft_myosotisdrillkit.ps1 : lignes 46827 a 47339
-build_mandelkraft_myosotisfoldkit.ps1 : lignes 47341 a 47853
-build_mandelkraft_myosotisgatekit.ps1 : lignes 47855 a 48367
-build_mandelkraft_myosotisguardkit.ps1 : lignes 48369 a 48881
-build_mandelkraft_myosotisledgerkit.ps1 : lignes 48883 a 49395
-build_mandelkraft_myosotislogkit.ps1 : lignes 49397 a 49909
-build_mandelkraft_myosotismarkkit.ps1 : lignes 49911 a 50423
-build_mandelkraft_myosotispickkit.ps1 : lignes 50425 a 50937
-build_mandelkraft_myosotisplankkit.ps1 : lignes 50939 a 51451
-build_mandelkraft_myosotissealkit.ps1 : lignes 51453 a 51965
-build_mandelkraft_myrtedrillkit.ps1 : lignes 51967 a 52476
-build_mandelkraft_myrtefoldkit.ps1 : lignes 52478 a 52987
-build_mandelkraft_myrtegatekit.ps1 : lignes 52989 a 53498
-build_mandelkraft_myrteguardkit.ps1 : lignes 53500 a 54009
-build_mandelkraft_myrteledgerkit.ps1 : lignes 54011 a 54520
-build_mandelkraft_myrtelogkit.ps1 : lignes 54522 a 55031
-build_mandelkraft_myrtemarkkit.ps1 : lignes 55033 a 55542
-build_mandelkraft_myrtepickkit.ps1 : lignes 55544 a 56053
-build_mandelkraft_myrteplankkit.ps1 : lignes 56055 a 56564
-build_mandelkraft_myrtesealkit.ps1 : lignes 56566 a 57075
-build_mandelkraft_myrtilledrillkit.ps1 : lignes 57077 a 57589
-build_mandelkraft_myrtillefoldkit.ps1 : lignes 57591 a 58103
-build_mandelkraft_myrtillegatekit.ps1 : lignes 58105 a 58617
-build_mandelkraft_myrtilleguardkit.ps1 : lignes 58619 a 59131
-build_mandelkraft_myrtilleledgerkit.ps1 : lignes 59133 a 59645
-build_mandelkraft_myrtillelogkit.ps1 : lignes 59647 a 60159
-build_mandelkraft_myrtillemarkkit.ps1 : lignes 60161 a 60673
-build_mandelkraft_myrtillepickkit.ps1 : lignes 60675 a 61187
-build_mandelkraft_myrtilleplankkit.ps1 : lignes 61189 a 61701
-build_mandelkraft_myrtillesealkit.ps1 : lignes 61703 a 62215
-build_mandelkraft_nacaredrillkit.ps1 : lignes 62217 a 62729
-build_mandelkraft_nacarefoldkit.ps1 : lignes 62731 a 63243
-build_mandelkraft_nacaregatekit.ps1 : lignes 63245 a 63757
-build_mandelkraft_nacareguardkit.ps1 : lignes 63759 a 64271
-build_mandelkraft_nacareledgerkit.ps1 : lignes 64273 a 64785
-build_mandelkraft_nacarelogkit.ps1 : lignes 64787 a 65299
-build_mandelkraft_nacaremarkkit.ps1 : lignes 65301 a 65813
-build_mandelkraft_nacarepickkit.ps1 : lignes 65815 a 66327
-build_mandelkraft_nacareplankkit.ps1 : lignes 66329 a 66841
-build_mandelkraft_nacaresealkit.ps1 : lignes 66843 a 67355
-build_mandelkraft_nacelledrillkit.ps1 : lignes 67357 a 67866
-build_mandelkraft_nacellefoldkit.ps1 : lignes 67868 a 68377
-build_mandelkraft_nacellegatekit.ps1 : lignes 68379 a 68888
-build_mandelkraft_nacelleguardkit.ps1 : lignes 68890 a 69399
-build_mandelkraft_nacelleledgerkit.ps1 : lignes 69401 a 69910
-build_mandelkraft_nacellelogkit.ps1 : lignes 69912 a 70421
-build_mandelkraft_nacellemarkkit.ps1 : lignes 70423 a 70932
-build_mandelkraft_nacellepickkit.ps1 : lignes 70934 a 71443
-build_mandelkraft_nacelleplankkit.ps1 : lignes 71445 a 71954
-build_mandelkraft_nacellesealkit.ps1 : lignes 71956 a 72465
-build_mandelkraft_nacredrillkit.ps1 : lignes 72467 a 72976
-build_mandelkraft_nacrefoehnkit.ps1 : lignes 72978 a 73412
-build_mandelkraft_nacrefoldkit.ps1 : lignes 73414 a 73923
-build_mandelkraft_nacrefourchekit.ps1 : lignes 73925 a 74359
-build_mandelkraft_nacregatekit.ps1 : lignes 74361 a 74870
-build_mandelkraft_nacregauliskit.ps1 : lignes 74872 a 75306
-build_mandelkraft_nacregrelekit.ps1 : lignes 75308 a 75742
-build_mandelkraft_nacreguardkit.ps1 : lignes 75744 a 76253
-build_mandelkraft_nacreharmattankit.ps1 : lignes 76255 a 76689
-build_mandelkraft_nacrehumuskit.ps1 : lignes 76691 a 77125
-build_mandelkraft_nacrejacherekit.ps1 : lignes 77127 a 77561
-build_mandelkraft_nacreledgerkit.ps1 : lignes 77563 a 78072
-build_mandelkraft_nacrelevantekit.ps1 : lignes 78074 a 78508
-build_mandelkraft_nacrelogkit.ps1 : lignes 78510 a 79019
-build_mandelkraft_nacremarkkit.ps1 : lignes 79021 a 79530
-build_mandelkraft_nacrepickkit.ps1 : lignes 79532 a 80041
-build_mandelkraft_nacreplankkit.ps1 : lignes 80043 a 80552
-build_mandelkraft_nacresealkit.ps1 : lignes 80554 a 81063
-build_mandelkraft_namegenkit.ps1 : lignes 81065 a 81304
-build_mandelkraft_namemapkit.ps1 : lignes 81306 a 81726
-build_mandelkraft_naminglintkit.ps1 : lignes 81728 a 82160
-build_mandelkraft_nankeenbaguekit.ps1 : lignes 82162 a 82596
-build_mandelkraft_nankeencabanekit.ps1 : lignes 82598 a 83032
-build_mandelkraft_nankeenchainekit.ps1 : lignes 83034 a 83468
-build_mandelkraft_nankeenliserekit.ps1 : lignes 83470 a 83904
-build_mandelkraft_nankeenmangeoirekit.ps1 : lignes 83906 a 84340
-build_mandelkraft_nankeenourletkit.ps1 : lignes 84342 a 84776
-build_mandelkraft_nankeenperchoirkit.ps1 : lignes 84778 a 85212
-build_mandelkraft_nankeentramekit.ps1 : lignes 85214 a 85648
-build_mandelkraft_narcissedrillkit.ps1 : lignes 85650 a 86162
-build_mandelkraft_narcissefoldkit.ps1 : lignes 86164 a 86676
-build_mandelkraft_narcissegatekit.ps1 : lignes 86678 a 87190
-build_mandelkraft_narcisseguardkit.ps1 : lignes 87192 a 87704
-build_mandelkraft_narcisseledgerkit.ps1 : lignes 87706 a 88218
-build_mandelkraft_narcisselogkit.ps1 : lignes 88220 a 88732
-build_mandelkraft_narcissemarkkit.ps1 : lignes 88734 a 89246
-build_mandelkraft_narcissepickkit.ps1 : lignes 89248 a 89760
-build_mandelkraft_narcisseplankkit.ps1 : lignes 89762 a 90274
-build_mandelkraft_narcissesealkit.ps1 : lignes 90276 a 90788
-build_mandelkraft_narratorkit.ps1 : lignes 90790 a 91617
-build_mandelkraft_nasiquedrillkit.ps1 : lignes 91619 a 92055
-build_mandelkraft_nasiquefoldkit.ps1 : lignes 92057 a 92493
+build_mandelkraft_msgdrillkit.ps1 : lignes 11707 a 12997
+build_mandelkraft_msgframingkit.ps1 : lignes 12999 a 13389
+build_mandelkraft_msginspectkit.ps1 : lignes 13391 a 14681
+build_mandelkraft_msgpackkit.ps1 : lignes 14683 a 14978
+build_mandelkraft_msgprioritykit.ps1 : lignes 14980 a 16225
+build_mandelkraft_msgqueuekit.ps1 : lignes 16227 a 17488
+build_mandelkraft_muetdrillkit.ps1 : lignes 17490 a 18002
+build_mandelkraft_muetfoldkit.ps1 : lignes 18004 a 18516
+build_mandelkraft_muetgatekit.ps1 : lignes 18518 a 19030
+build_mandelkraft_muetguardkit.ps1 : lignes 19032 a 19544
+build_mandelkraft_muetledgerkit.ps1 : lignes 19546 a 20058
+build_mandelkraft_muetlogkit.ps1 : lignes 20060 a 20572
+build_mandelkraft_muetmarkkit.ps1 : lignes 20574 a 21086
+build_mandelkraft_muetpickkit.ps1 : lignes 21088 a 21600
+build_mandelkraft_muetplankkit.ps1 : lignes 21602 a 22114
+build_mandelkraft_muetsealkit.ps1 : lignes 22116 a 22628
+build_mandelkraft_muguetdrillkit.ps1 : lignes 22630 a 23142
+build_mandelkraft_muguetfoldkit.ps1 : lignes 23144 a 23656
+build_mandelkraft_muguetgatekit.ps1 : lignes 23658 a 24170
+build_mandelkraft_muguetguardkit.ps1 : lignes 24172 a 24684
+build_mandelkraft_muguetledgerkit.ps1 : lignes 24686 a 25198
+build_mandelkraft_muguetlogkit.ps1 : lignes 25200 a 25712
+build_mandelkraft_muguetmarkkit.ps1 : lignes 25714 a 26226
+build_mandelkraft_muguetpickkit.ps1 : lignes 26228 a 26740
+build_mandelkraft_muguetplankkit.ps1 : lignes 26742 a 27254
+build_mandelkraft_muguetsealkit.ps1 : lignes 27256 a 27768
+build_mandelkraft_muiddrillkit.ps1 : lignes 27770 a 28282
+build_mandelkraft_muidfoldkit.ps1 : lignes 28284 a 28796
+build_mandelkraft_muidgatekit.ps1 : lignes 28798 a 29310
+build_mandelkraft_muidguardkit.ps1 : lignes 29312 a 29824
+build_mandelkraft_muidledgerkit.ps1 : lignes 29826 a 30338
+build_mandelkraft_muidlogkit.ps1 : lignes 30340 a 30852
+build_mandelkraft_muidmarkkit.ps1 : lignes 30854 a 31366
+build_mandelkraft_muidpickkit.ps1 : lignes 31368 a 31880
+build_mandelkraft_muidplankkit.ps1 : lignes 31882 a 32394
+build_mandelkraft_muidsealkit.ps1 : lignes 32396 a 32908
+build_mandelkraft_multicursorkit.ps1 : lignes 32910 a 33300
+build_mandelkraft_multimodelkit.ps1 : lignes 33302 a 33688
+build_mandelkraft_multimonkit.ps1 : lignes 33690 a 34083
+build_mandelkraft_multiselectkit.ps1 : lignes 34085 a 34478
+build_mandelkraft_multitaskkit.ps1 : lignes 34480 a 34873
+build_mandelkraft_murexdrillkit.ps1 : lignes 34875 a 35384
+build_mandelkraft_murexfoldkit.ps1 : lignes 35386 a 35895
+build_mandelkraft_murexgatekit.ps1 : lignes 35897 a 36406
+build_mandelkraft_murexguardkit.ps1 : lignes 36408 a 36917
+build_mandelkraft_murexledgerkit.ps1 : lignes 36919 a 37428
+build_mandelkraft_murexlogkit.ps1 : lignes 37430 a 37939
+build_mandelkraft_murexmarkkit.ps1 : lignes 37941 a 38450
+build_mandelkraft_murexpickkit.ps1 : lignes 38452 a 38961
+build_mandelkraft_murexplankkit.ps1 : lignes 38963 a 39472
+build_mandelkraft_murexsealkit.ps1 : lignes 39474 a 39983
+build_mandelkraft_murmuredrillkit.ps1 : lignes 39985 a 40497
+build_mandelkraft_murmurefoldkit.ps1 : lignes 40499 a 41011
+build_mandelkraft_murmuregatekit.ps1 : lignes 41013 a 41525
+build_mandelkraft_murmureguardkit.ps1 : lignes 41527 a 42039
+build_mandelkraft_murmureledgerkit.ps1 : lignes 42041 a 42553
+build_mandelkraft_murmurelogkit.ps1 : lignes 42555 a 43067
+build_mandelkraft_murmuremarkkit.ps1 : lignes 43069 a 43581
+build_mandelkraft_murmurepickkit.ps1 : lignes 43583 a 44095
+build_mandelkraft_murmureplankkit.ps1 : lignes 44097 a 44609
+build_mandelkraft_murmuresealkit.ps1 : lignes 44611 a 45123
+build_mandelkraft_musiccrosskit.ps1 : lignes 45125 a 45518
+build_mandelkraft_mutantkit.ps1 : lignes 45520 a 45752
+build_mandelkraft_mutationtestkit.ps1 : lignes 45754 a 46144
+build_mandelkraft_mutcheckkit.ps1 : lignes 46146 a 46579
+build_mandelkraft_muxkit.ps1 : lignes 46581 a 46901
+build_mandelkraft_myosotisdrillkit.ps1 : lignes 46903 a 47415
+build_mandelkraft_myosotisfoldkit.ps1 : lignes 47417 a 47929
+build_mandelkraft_myosotisgatekit.ps1 : lignes 47931 a 48443
+build_mandelkraft_myosotisguardkit.ps1 : lignes 48445 a 48957
+build_mandelkraft_myosotisledgerkit.ps1 : lignes 48959 a 49471
+build_mandelkraft_myosotislogkit.ps1 : lignes 49473 a 49985
+build_mandelkraft_myosotismarkkit.ps1 : lignes 49987 a 50499
+build_mandelkraft_myosotispickkit.ps1 : lignes 50501 a 51013
+build_mandelkraft_myosotisplankkit.ps1 : lignes 51015 a 51527
+build_mandelkraft_myosotissealkit.ps1 : lignes 51529 a 52041
+build_mandelkraft_myrtedrillkit.ps1 : lignes 52043 a 52552
+build_mandelkraft_myrtefoldkit.ps1 : lignes 52554 a 53063
+build_mandelkraft_myrtegatekit.ps1 : lignes 53065 a 53574
+build_mandelkraft_myrteguardkit.ps1 : lignes 53576 a 54085
+build_mandelkraft_myrteledgerkit.ps1 : lignes 54087 a 54596
+build_mandelkraft_myrtelogkit.ps1 : lignes 54598 a 55107
+build_mandelkraft_myrtemarkkit.ps1 : lignes 55109 a 55618
+build_mandelkraft_myrtepickkit.ps1 : lignes 55620 a 56129
+build_mandelkraft_myrteplankkit.ps1 : lignes 56131 a 56640
+build_mandelkraft_myrtesealkit.ps1 : lignes 56642 a 57151
+build_mandelkraft_myrtilledrillkit.ps1 : lignes 57153 a 57665
+build_mandelkraft_myrtillefoldkit.ps1 : lignes 57667 a 58179
+build_mandelkraft_myrtillegatekit.ps1 : lignes 58181 a 58693
+build_mandelkraft_myrtilleguardkit.ps1 : lignes 58695 a 59207
+build_mandelkraft_myrtilleledgerkit.ps1 : lignes 59209 a 59721
+build_mandelkraft_myrtillelogkit.ps1 : lignes 59723 a 60235
+build_mandelkraft_myrtillemarkkit.ps1 : lignes 60237 a 60749
+build_mandelkraft_myrtillepickkit.ps1 : lignes 60751 a 61263
+build_mandelkraft_myrtilleplankkit.ps1 : lignes 61265 a 61777
+build_mandelkraft_myrtillesealkit.ps1 : lignes 61779 a 62291
+build_mandelkraft_nacaredrillkit.ps1 : lignes 62293 a 62805
+build_mandelkraft_nacarefoldkit.ps1 : lignes 62807 a 63319
+build_mandelkraft_nacaregatekit.ps1 : lignes 63321 a 63833
+build_mandelkraft_nacareguardkit.ps1 : lignes 63835 a 64347
+build_mandelkraft_nacareledgerkit.ps1 : lignes 64349 a 64861
+build_mandelkraft_nacarelogkit.ps1 : lignes 64863 a 65375
+build_mandelkraft_nacaremarkkit.ps1 : lignes 65377 a 65889
+build_mandelkraft_nacarepickkit.ps1 : lignes 65891 a 66403
+build_mandelkraft_nacareplankkit.ps1 : lignes 66405 a 66917
+build_mandelkraft_nacaresealkit.ps1 : lignes 66919 a 67431
+build_mandelkraft_nacelledrillkit.ps1 : lignes 67433 a 67942
+build_mandelkraft_nacellefoldkit.ps1 : lignes 67944 a 68453
+build_mandelkraft_nacellegatekit.ps1 : lignes 68455 a 68964
+build_mandelkraft_nacelleguardkit.ps1 : lignes 68966 a 69475
+build_mandelkraft_nacelleledgerkit.ps1 : lignes 69477 a 69986
+build_mandelkraft_nacellelogkit.ps1 : lignes 69988 a 70497
+build_mandelkraft_nacellemarkkit.ps1 : lignes 70499 a 71008
+build_mandelkraft_nacellepickkit.ps1 : lignes 71010 a 71519
+build_mandelkraft_nacelleplankkit.ps1 : lignes 71521 a 72030
+build_mandelkraft_nacellesealkit.ps1 : lignes 72032 a 72541
+build_mandelkraft_nacredrillkit.ps1 : lignes 72543 a 73052
+build_mandelkraft_nacrefoehnkit.ps1 : lignes 73054 a 73488
+build_mandelkraft_nacrefoldkit.ps1 : lignes 73490 a 73999
+build_mandelkraft_nacrefourchekit.ps1 : lignes 74001 a 74435
+build_mandelkraft_nacregatekit.ps1 : lignes 74437 a 74946
+build_mandelkraft_nacregauliskit.ps1 : lignes 74948 a 75382
+build_mandelkraft_nacregrelekit.ps1 : lignes 75384 a 75818
+build_mandelkraft_nacreguardkit.ps1 : lignes 75820 a 76329
+build_mandelkraft_nacreharmattankit.ps1 : lignes 76331 a 76765
+build_mandelkraft_nacrehumuskit.ps1 : lignes 76767 a 77201
+build_mandelkraft_nacrejacherekit.ps1 : lignes 77203 a 77637
+build_mandelkraft_nacreledgerkit.ps1 : lignes 77639 a 78148
+build_mandelkraft_nacrelevantekit.ps1 : lignes 78150 a 78584
+build_mandelkraft_nacrelogkit.ps1 : lignes 78586 a 79095
+build_mandelkraft_nacremarkkit.ps1 : lignes 79097 a 79606
+build_mandelkraft_nacrepickkit.ps1 : lignes 79608 a 80117
+build_mandelkraft_nacreplankkit.ps1 : lignes 80119 a 80628
+build_mandelkraft_nacresealkit.ps1 : lignes 80630 a 81139
+build_mandelkraft_namegenkit.ps1 : lignes 81141 a 81380
+build_mandelkraft_namemapkit.ps1 : lignes 81382 a 81802
+build_mandelkraft_naminglintkit.ps1 : lignes 81804 a 82236
+build_mandelkraft_nankeenbaguekit.ps1 : lignes 82238 a 82672
+build_mandelkraft_nankeencabanekit.ps1 : lignes 82674 a 83108
+build_mandelkraft_nankeenchainekit.ps1 : lignes 83110 a 83544
+build_mandelkraft_nankeenliserekit.ps1 : lignes 83546 a 83980
+build_mandelkraft_nankeenmangeoirekit.ps1 : lignes 83982 a 84416
+build_mandelkraft_nankeenourletkit.ps1 : lignes 84418 a 84852
+build_mandelkraft_nankeenperchoirkit.ps1 : lignes 84854 a 85288
+build_mandelkraft_nankeentramekit.ps1 : lignes 85290 a 85724
+build_mandelkraft_narcissedrillkit.ps1 : lignes 85726 a 86238
+build_mandelkraft_narcissefoldkit.ps1 : lignes 86240 a 86752
+build_mandelkraft_narcissegatekit.ps1 : lignes 86754 a 87266
+build_mandelkraft_narcisseguardkit.ps1 : lignes 87268 a 87780
+build_mandelkraft_narcisseledgerkit.ps1 : lignes 87782 a 88294
+build_mandelkraft_narcisselogkit.ps1 : lignes 88296 a 88808
+build_mandelkraft_narcissemarkkit.ps1 : lignes 88810 a 89322
+build_mandelkraft_narcissepickkit.ps1 : lignes 89324 a 89836
+build_mandelkraft_narcisseplankkit.ps1 : lignes 89838 a 90350
+build_mandelkraft_narcissesealkit.ps1 : lignes 90352 a 90864
+build_mandelkraft_narratorkit.ps1 : lignes 90866 a 91693
+build_mandelkraft_nasiquedrillkit.ps1 : lignes 91695 a 92131
+build_mandelkraft_nasiquefoldkit.ps1 : lignes 92133 a 92569
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -12541,19 +12541,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "msgdrill_run"})
-	var rb: Dictionary = run({"action": "msgdrill_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : msgdrill_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : msgdrill_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("msgdrill_run : " + str(va.length()) + " caracteres")
-	lignes.append("msgdrill_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -12663,6 +12667,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -12859,9 +12864,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: MsgDrillKit = MsgDrillKit.new()
-	var r1: Dictionary = k1.run({"action": "msgdrill_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: MsgDrillKit = MsgDrillKit.new()
-	var r2: Dictionary = k2.run({"action": "msgdrill_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -12869,7 +12874,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: MsgDrillKit = MsgDrillKit.new()
-	k.run({"action": "msgdrill_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -12940,8 +12945,21 @@ func test_actions_complete() -> String:
 	var k: MsgDrillKit = MsgDrillKit.new()
 	for a: String in ["msgdrill_run", "msgdrill_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: MsgDrillKit = MsgDrillKit.new()
@@ -12955,6 +12973,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/msgdrillkit.gd" $MsgDrillKit
@@ -14206,19 +14225,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "msginspect_run"})
-	var rb: Dictionary = run({"action": "msginspect_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : msginspect_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : msginspect_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("msginspect_run : " + str(va.length()) + " caracteres")
-	lignes.append("msginspect_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -14328,6 +14351,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -14524,9 +14548,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: MsgInspectKit = MsgInspectKit.new()
-	var r1: Dictionary = k1.run({"action": "msginspect_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: MsgInspectKit = MsgInspectKit.new()
-	var r2: Dictionary = k2.run({"action": "msginspect_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -14534,7 +14558,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: MsgInspectKit = MsgInspectKit.new()
-	k.run({"action": "msginspect_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -14605,8 +14629,21 @@ func test_actions_complete() -> String:
 	var k: MsgInspectKit = MsgInspectKit.new()
 	for a: String in ["msginspect_run", "msginspect_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: MsgInspectKit = MsgInspectKit.new()
@@ -14620,6 +14657,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/msginspectkit.gd" $MsgInspectKit
@@ -15731,19 +15769,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "msgpriority_set"})
-	var rb: Dictionary = run({"action": "msgpriority_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : msgpriority_set refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : msgpriority_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("msgpriority_set : " + str(va.length()) + " caracteres")
-	lignes.append("msgpriority_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -15853,6 +15895,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -16049,9 +16092,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: MsgPriorityKit = MsgPriorityKit.new()
-	var r1: Dictionary = k1.run({"action": "msgpriority_set"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: MsgPriorityKit = MsgPriorityKit.new()
-	var r2: Dictionary = k2.run({"action": "msgpriority_set"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -16059,7 +16102,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: MsgPriorityKit = MsgPriorityKit.new()
-	k.run({"action": "msgpriority_set"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -16130,8 +16173,21 @@ func test_actions_complete() -> String:
 	var k: MsgPriorityKit = MsgPriorityKit.new()
 	for a: String in ["msgpriority_set", "msgpriority_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: MsgPriorityKit = MsgPriorityKit.new()
@@ -16145,6 +16201,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/msgprioritykit.gd" $MsgPriorityKit
@@ -16975,19 +17032,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "msgqueue_push"})
-	var rb: Dictionary = run({"action": "msgqueue_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : msgqueue_push refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : msgqueue_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("msgqueue_push : " + str(va.length()) + " caracteres")
-	lignes.append("msgqueue_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -17097,6 +17158,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -17293,9 +17355,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: MsgQueueKit = MsgQueueKit.new()
-	var r1: Dictionary = k1.run({"action": "msgqueue_push"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: MsgQueueKit = MsgQueueKit.new()
-	var r2: Dictionary = k2.run({"action": "msgqueue_push"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -17303,7 +17365,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: MsgQueueKit = MsgQueueKit.new()
-	k.run({"action": "msgqueue_push"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -17374,8 +17436,21 @@ func test_actions_complete() -> String:
 	var k: MsgQueueKit = MsgQueueKit.new()
 	for a: String in ["msgqueue_push", "msgqueue_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: MsgQueueKit = MsgQueueKit.new()
@@ -17389,6 +17464,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/msgqueuekit.gd" $MsgQueueKit

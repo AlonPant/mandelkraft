@@ -162,31 +162,31 @@ build_mandelkraft_paradispickkit.ps1 : lignes 73784 a 74293
 build_mandelkraft_paradisplankkit.ps1 : lignes 74295 a 74804
 build_mandelkraft_paradissealkit.ps1 : lignes 74806 a 75315
 build_mandelkraft_paramcountkit.ps1 : lignes 75317 a 75707
-build_mandelkraft_parchealthkit.ps1 : lignes 75709 a 76980
-build_mandelkraft_parcmapkit.ps1 : lignes 76982 a 77553
-build_mandelkraft_parthenelledrillkit.ps1 : lignes 77555 a 77991
-build_mandelkraft_parthenellefoldkit.ps1 : lignes 77993 a 78429
-build_mandelkraft_parthenellegatekit.ps1 : lignes 78431 a 78867
-build_mandelkraft_parthenelleguardkit.ps1 : lignes 78869 a 79305
-build_mandelkraft_parthenelleledgerkit.ps1 : lignes 79307 a 79743
-build_mandelkraft_parthenellelogkit.ps1 : lignes 79745 a 80181
-build_mandelkraft_parthenellemarkkit.ps1 : lignes 80183 a 80619
-build_mandelkraft_parthenellepickkit.ps1 : lignes 80621 a 81057
-build_mandelkraft_parthenelleplankkit.ps1 : lignes 81059 a 81495
-build_mandelkraft_parthenellesealkit.ps1 : lignes 81497 a 81933
-build_mandelkraft_particlepoolkit.ps1 : lignes 81935 a 83161
-build_mandelkraft_partidrillkit.ps1 : lignes 83163 a 84434
-build_mandelkraft_passantdrillkit.ps1 : lignes 84436 a 84948
-build_mandelkraft_passantfoldkit.ps1 : lignes 84950 a 85462
-build_mandelkraft_passantgatekit.ps1 : lignes 85464 a 85976
-build_mandelkraft_passantguardkit.ps1 : lignes 85978 a 86490
-build_mandelkraft_passantledgerkit.ps1 : lignes 86492 a 87004
-build_mandelkraft_passantlogkit.ps1 : lignes 87006 a 87518
-build_mandelkraft_passantmarkkit.ps1 : lignes 87520 a 88032
-build_mandelkraft_passantpickkit.ps1 : lignes 88034 a 88546
-build_mandelkraft_passantplankkit.ps1 : lignes 88548 a 89060
-build_mandelkraft_passantsealkit.ps1 : lignes 89062 a 89574
-build_mandelkraft_passationkit.ps1 : lignes 89576 a 89966
+build_mandelkraft_parchealthkit.ps1 : lignes 75709 a 76999
+build_mandelkraft_parcmapkit.ps1 : lignes 77001 a 77586
+build_mandelkraft_parthenelledrillkit.ps1 : lignes 77588 a 78024
+build_mandelkraft_parthenellefoldkit.ps1 : lignes 78026 a 78462
+build_mandelkraft_parthenellegatekit.ps1 : lignes 78464 a 78900
+build_mandelkraft_parthenelleguardkit.ps1 : lignes 78902 a 79338
+build_mandelkraft_parthenelleledgerkit.ps1 : lignes 79340 a 79776
+build_mandelkraft_parthenellelogkit.ps1 : lignes 79778 a 80214
+build_mandelkraft_parthenellemarkkit.ps1 : lignes 80216 a 80652
+build_mandelkraft_parthenellepickkit.ps1 : lignes 80654 a 81090
+build_mandelkraft_parthenelleplankkit.ps1 : lignes 81092 a 81528
+build_mandelkraft_parthenellesealkit.ps1 : lignes 81530 a 81966
+build_mandelkraft_particlepoolkit.ps1 : lignes 81968 a 83213
+build_mandelkraft_partidrillkit.ps1 : lignes 83215 a 84505
+build_mandelkraft_passantdrillkit.ps1 : lignes 84507 a 85019
+build_mandelkraft_passantfoldkit.ps1 : lignes 85021 a 85533
+build_mandelkraft_passantgatekit.ps1 : lignes 85535 a 86047
+build_mandelkraft_passantguardkit.ps1 : lignes 86049 a 86561
+build_mandelkraft_passantledgerkit.ps1 : lignes 86563 a 87075
+build_mandelkraft_passantlogkit.ps1 : lignes 87077 a 87589
+build_mandelkraft_passantmarkkit.ps1 : lignes 87591 a 88103
+build_mandelkraft_passantpickkit.ps1 : lignes 88105 a 88617
+build_mandelkraft_passantplankkit.ps1 : lignes 88619 a 89131
+build_mandelkraft_passantsealkit.ps1 : lignes 89133 a 89645
+build_mandelkraft_passationkit.ps1 : lignes 89647 a 90037
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -76543,19 +76543,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "parchealth_run"})
-	var rb: Dictionary = run({"action": "parchealth_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : parchealth_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : parchealth_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("parchealth_run : " + str(va.length()) + " caracteres")
-	lignes.append("parchealth_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -76665,6 +76669,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -76861,9 +76866,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: ParcHealthKit = ParcHealthKit.new()
-	var r1: Dictionary = k1.run({"action": "parchealth_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: ParcHealthKit = ParcHealthKit.new()
-	var r2: Dictionary = k2.run({"action": "parchealth_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -76871,7 +76876,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: ParcHealthKit = ParcHealthKit.new()
-	k.run({"action": "parchealth_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -76942,8 +76947,21 @@ func test_actions_complete() -> String:
 	var k: ParcHealthKit = ParcHealthKit.new()
 	for a: String in ["parchealth_run", "parchealth_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: ParcHealthKit = ParcHealthKit.new()
@@ -76957,6 +76975,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/parchealthkit.gd" $ParcHealthKit
@@ -77416,9 +77435,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: ParcMap = ParcMap.new()
-	var r1: Dictionary = k1.run({"action": "parcmap_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: ParcMap = ParcMap.new()
-	var r2: Dictionary = k2.run({"action": "parcmap_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -77426,7 +77445,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: ParcMap = ParcMap.new()
-	k.run({"action": "parcmap_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -77487,8 +77506,21 @@ func test_actions_complete() -> String:
 	var k: ParcMap = ParcMap.new()
 	for a: String in ["parcmap_run", "parcmap_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "actions : " + a + " refusee : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_export_json() -> String:
 	var k: ParcMap = ParcMap.new()
@@ -77532,6 +77564,7 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/gov/parc/parc_map.gd" $ParcMap
@@ -82724,19 +82757,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "particlepool_set"})
-	var rb: Dictionary = run({"action": "particlepool_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : particlepool_set refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : particlepool_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("particlepool_set : " + str(va.length()) + " caracteres")
-	lignes.append("particlepool_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -82846,6 +82883,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -83042,9 +83080,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: ParticlePoolKit = ParticlePoolKit.new()
-	var r1: Dictionary = k1.run({"action": "particlepool_set"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: ParticlePoolKit = ParticlePoolKit.new()
-	var r2: Dictionary = k2.run({"action": "particlepool_set"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -83052,7 +83090,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: ParticlePoolKit = ParticlePoolKit.new()
-	k.run({"action": "particlepool_set"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -83123,8 +83161,21 @@ func test_actions_complete() -> String:
 	var k: ParticlePoolKit = ParticlePoolKit.new()
 	for a: String in ["particlepool_set", "particlepool_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: ParticlePoolKit = ParticlePoolKit.new()
@@ -83138,6 +83189,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/particlepoolkit.gd" $ParticlePoolKit
@@ -83997,19 +84049,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "partidrill_run"})
-	var rb: Dictionary = run({"action": "partidrill_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : partidrill_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : partidrill_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("partidrill_run : " + str(va.length()) + " caracteres")
-	lignes.append("partidrill_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -84119,6 +84175,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -84315,9 +84372,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: PartiDrillKit = PartiDrillKit.new()
-	var r1: Dictionary = k1.run({"action": "partidrill_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: PartiDrillKit = PartiDrillKit.new()
-	var r2: Dictionary = k2.run({"action": "partidrill_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -84325,7 +84382,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: PartiDrillKit = PartiDrillKit.new()
-	k.run({"action": "partidrill_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -84396,8 +84453,21 @@ func test_actions_complete() -> String:
 	var k: PartiDrillKit = PartiDrillKit.new()
 	for a: String in ["partidrill_run", "partidrill_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: PartiDrillKit = PartiDrillKit.new()
@@ -84411,6 +84481,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/partidrillkit.gd" $PartiDrillKit

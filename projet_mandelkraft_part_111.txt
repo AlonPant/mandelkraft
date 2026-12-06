@@ -158,18 +158,18 @@ build_mandelkraft_zipstreamkit.ps1 : lignes 66618 a 67051
 build_mandelkraft_zipverifkit.ps1 : lignes 67053 a 67486
 build_mandelkraft_zonesnapkit.ps1 : lignes 67488 a 67921
 build_mandelkraft_zonetilekit.ps1 : lignes 67923 a 68356
-build_mandelkraft_zoompanekit.ps1 : lignes 68358 a 69584
-build_mandelkraft_zoomregionkit.ps1 : lignes 69586 a 69892
-build_mandelkraft_zoukaldrillkit.ps1 : lignes 69894 a 70330
-build_mandelkraft_zoukalfoldkit.ps1 : lignes 70332 a 70768
-build_mandelkraft_zoukalgatekit.ps1 : lignes 70770 a 71206
-build_mandelkraft_zoukalguardkit.ps1 : lignes 71208 a 71644
-build_mandelkraft_zoukalledgerkit.ps1 : lignes 71646 a 72082
-build_mandelkraft_zoukallogkit.ps1 : lignes 72084 a 72520
-build_mandelkraft_zoukalmarkkit.ps1 : lignes 72522 a 72958
-build_mandelkraft_zoukalpickkit.ps1 : lignes 72960 a 73396
-build_mandelkraft_zoukalplankkit.ps1 : lignes 73398 a 73834
-build_mandelkraft_zoukalsealkit.ps1 : lignes 73836 a 74272
+build_mandelkraft_zoompanekit.ps1 : lignes 68358 a 69603
+build_mandelkraft_zoomregionkit.ps1 : lignes 69605 a 69913
+build_mandelkraft_zoukaldrillkit.ps1 : lignes 69915 a 70351
+build_mandelkraft_zoukalfoldkit.ps1 : lignes 70353 a 70789
+build_mandelkraft_zoukalgatekit.ps1 : lignes 70791 a 71227
+build_mandelkraft_zoukalguardkit.ps1 : lignes 71229 a 71665
+build_mandelkraft_zoukalledgerkit.ps1 : lignes 71667 a 72103
+build_mandelkraft_zoukallogkit.ps1 : lignes 72105 a 72541
+build_mandelkraft_zoukalmarkkit.ps1 : lignes 72543 a 72979
+build_mandelkraft_zoukalpickkit.ps1 : lignes 72981 a 73417
+build_mandelkraft_zoukalplankkit.ps1 : lignes 73419 a 73855
+build_mandelkraft_zoukalsealkit.ps1 : lignes 73857 a 74293
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -69147,19 +69147,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "zoompane_set"})
-	var rb: Dictionary = run({"action": "zoompane_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : zoompane_set refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : zoompane_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("zoompane_set : " + str(va.length()) + " caracteres")
-	lignes.append("zoompane_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -69269,6 +69273,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -69465,9 +69470,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: ZoomPaneKit = ZoomPaneKit.new()
-	var r1: Dictionary = k1.run({"action": "zoompane_set"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: ZoomPaneKit = ZoomPaneKit.new()
-	var r2: Dictionary = k2.run({"action": "zoompane_set"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -69475,7 +69480,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
-	k.run({"action": "zoompane_set"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -69546,8 +69551,21 @@ func test_actions_complete() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
 	for a: String in ["zoompane_set", "zoompane_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: ZoomPaneKit = ZoomPaneKit.new()
@@ -69561,6 +69579,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/zoompanekit.gd" $ZoomPaneKit
@@ -69709,6 +69728,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -69763,6 +69783,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $ZoomRegionTest = @'

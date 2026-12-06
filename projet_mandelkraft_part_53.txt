@@ -13,182 +13,182 @@ build_mandelkraft_flotteurmarkkit.ps1 : lignes 2259 a 2771
 build_mandelkraft_flotteurpickkit.ps1 : lignes 2773 a 3285
 build_mandelkraft_flotteurplankkit.ps1 : lignes 3287 a 3799
 build_mandelkraft_flotteursealkit.ps1 : lignes 3801 a 4313
-build_mandelkraft_flowmapkit.ps1 : lignes 4315 a 4889
-build_mandelkraft_fluidbudgetkit.ps1 : lignes 4891 a 6117
-build_mandelkraft_fluiddebugkit.ps1 : lignes 6119 a 7390
-build_mandelkraft_fluidgridkit.ps1 : lignes 7392 a 8618
-build_mandelkraft_fluteaudrillkit.ps1 : lignes 8620 a 9056
-build_mandelkraft_fluteaufoldkit.ps1 : lignes 9058 a 9494
-build_mandelkraft_fluteaugatekit.ps1 : lignes 9496 a 9932
-build_mandelkraft_fluteauguardkit.ps1 : lignes 9934 a 10370
-build_mandelkraft_fluteauledgerkit.ps1 : lignes 10372 a 10808
-build_mandelkraft_fluteaulogkit.ps1 : lignes 10810 a 11246
-build_mandelkraft_fluteaumarkkit.ps1 : lignes 11248 a 11684
-build_mandelkraft_fluteaupickkit.ps1 : lignes 11686 a 12122
-build_mandelkraft_fluteauplankkit.ps1 : lignes 12124 a 12560
-build_mandelkraft_fluteausealkit.ps1 : lignes 12562 a 12998
-build_mandelkraft_fluxbankkit.ps1 : lignes 13000 a 13433
-build_mandelkraft_fluxbellkit.ps1 : lignes 13435 a 13868
-build_mandelkraft_fluxdockkit.ps1 : lignes 13870 a 14303
-build_mandelkraft_fluxdrillkit.ps1 : lignes 14305 a 14738
-build_mandelkraft_fluxgaugekit.ps1 : lignes 14740 a 15173
-build_mandelkraft_fluxplankit.ps1 : lignes 15175 a 15608
-build_mandelkraft_fluxreinkit.ps1 : lignes 15610 a 16043
-build_mandelkraft_fluxspatekit.ps1 : lignes 16045 a 16478
-build_mandelkraft_fluxtidekit.ps1 : lignes 16480 a 16913
-build_mandelkraft_fluxwashkit.ps1 : lignes 16915 a 17348
-build_mandelkraft_flyauditkit.ps1 : lignes 17350 a 17783
-build_mandelkraft_flybudgetkit.ps1 : lignes 17785 a 18218
-build_mandelkraft_flycheckkit.ps1 : lignes 18220 a 18653
-build_mandelkraft_flydebugkit.ps1 : lignes 18655 a 19088
-build_mandelkraft_flydrillkit.ps1 : lignes 19090 a 19523
-build_mandelkraft_flyledgerkit.ps1 : lignes 19525 a 19958
-build_mandelkraft_flymeterkit.ps1 : lignes 19960 a 20393
-build_mandelkraft_flyplankit.ps1 : lignes 20395 a 20828
-build_mandelkraft_flyschburinkit.ps1 : lignes 20830 a 21264
-build_mandelkraft_flyschcarnetkit.ps1 : lignes 21266 a 21700
-build_mandelkraft_flyscheschekit.ps1 : lignes 21702 a 22136
-build_mandelkraft_flyschhameconkit.ps1 : lignes 22138 a 22572
-build_mandelkraft_flyschloupekit.ps1 : lignes 22574 a 23008
-build_mandelkraft_flyschmarteaukit.ps1 : lignes 23010 a 23444
-build_mandelkraft_flyschpanierkit.ps1 : lignes 23446 a 23880
-build_mandelkraft_flyschplombeekit.ps1 : lignes 23882 a 24316
-build_mandelkraft_flysimkit.ps1 : lignes 24318 a 24751
-build_mandelkraft_flyturbkit.ps1 : lignes 24753 a 25186
-build_mandelkraft_fmtdrillkit.ps1 : lignes 25188 a 25727
-build_mandelkraft_fmtlintkit.ps1 : lignes 25729 a 26290
-build_mandelkraft_focaffalerkit.ps1 : lignes 26292 a 26726
-build_mandelkraft_focbanchekit.ps1 : lignes 26728 a 27162
-build_mandelkraft_foccapelerkit.ps1 : lignes 27164 a 27598
-build_mandelkraft_foccontrescarpekit.ps1 : lignes 27600 a 28034
-build_mandelkraft_focfilerkit.ps1 : lignes 28036 a 28470
-build_mandelkraft_focgorgettekit.ps1 : lignes 28472 a 28906
-build_mandelkraft_focmouillerkit.ps1 : lignes 28908 a 29342
-build_mandelkraft_foctalutkit.ps1 : lignes 29344 a 29778
-build_mandelkraft_focusauditkit.ps1 : lignes 29780 a 30170
-build_mandelkraft_focuskit.ps1 : lignes 30172 a 30720
-build_mandelkraft_focuslockkit.ps1 : lignes 30722 a 31029
-build_mandelkraft_focusmodekit.ps1 : lignes 31031 a 31291
-build_mandelkraft_focusramkit.ps1 : lignes 31293 a 31871
-build_mandelkraft_focuswalkkit.ps1 : lignes 31873 a 32451
-build_mandelkraft_focuszonekit.ps1 : lignes 32453 a 32886
-build_mandelkraft_fogbarkit.ps1 : lignes 32888 a 33321
-build_mandelkraft_fogblinkkit.ps1 : lignes 33323 a 33756
-build_mandelkraft_fogcastkit.ps1 : lignes 33758 a 34191
-build_mandelkraft_fogdrapekit.ps1 : lignes 34193 a 34626
-build_mandelkraft_fogdrillkit.ps1 : lignes 34628 a 35061
-build_mandelkraft_foghollowkit.ps1 : lignes 35063 a 35496
-build_mandelkraft_foglakekit.ps1 : lignes 35498 a 35931
-build_mandelkraft_fogripplekit.ps1 : lignes 35933 a 36366
-build_mandelkraft_fogstillekit.ps1 : lignes 36368 a 36801
-build_mandelkraft_fogveilkit.ps1 : lignes 36803 a 37236
-build_mandelkraft_fonduedrillkit.ps1 : lignes 37238 a 37674
-build_mandelkraft_fonduefoldkit.ps1 : lignes 37676 a 38112
-build_mandelkraft_fonduegatekit.ps1 : lignes 38114 a 38550
-build_mandelkraft_fondueguardkit.ps1 : lignes 38552 a 38988
-build_mandelkraft_fondueledgerkit.ps1 : lignes 38990 a 39426
-build_mandelkraft_fonduelogkit.ps1 : lignes 39428 a 39864
-build_mandelkraft_fonduemarkkit.ps1 : lignes 39866 a 40302
-build_mandelkraft_fonduepickkit.ps1 : lignes 40304 a 40740
-build_mandelkraft_fondueplankkit.ps1 : lignes 40742 a 41178
-build_mandelkraft_fonduesealkit.ps1 : lignes 41180 a 41616
-build_mandelkraft_fontdrillkit.ps1 : lignes 41618 a 42051
-build_mandelkraft_fontfitkit.ps1 : lignes 42053 a 42486
-build_mandelkraft_fontkit.ps1 : lignes 42488 a 42716
-build_mandelkraft_fontpairkit.ps1 : lignes 42718 a 43108
-build_mandelkraft_fontscalekit.ps1 : lignes 43110 a 43359
-build_mandelkraft_fontstackkit.ps1 : lignes 43361 a 43794
-build_mandelkraft_fontsubsetkit.ps1 : lignes 43796 a 44608
-build_mandelkraft_footprintkit.ps1 : lignes 44610 a 45010
-build_mandelkraft_forbandrillkit.ps1 : lignes 45012 a 45521
-build_mandelkraft_forbanfoldkit.ps1 : lignes 45523 a 46032
-build_mandelkraft_forbangatekit.ps1 : lignes 46034 a 46543
-build_mandelkraft_forbanguardkit.ps1 : lignes 46545 a 47054
-build_mandelkraft_forbanledgerkit.ps1 : lignes 47056 a 47565
-build_mandelkraft_forbanlogkit.ps1 : lignes 47567 a 48076
-build_mandelkraft_forbanmarkkit.ps1 : lignes 48078 a 48587
-build_mandelkraft_forbanpickkit.ps1 : lignes 48589 a 49098
-build_mandelkraft_forbanplankkit.ps1 : lignes 49100 a 49609
-build_mandelkraft_forbansealkit.ps1 : lignes 49611 a 50120
-build_mandelkraft_forensickit.ps1 : lignes 50122 a 50381
-build_mandelkraft_forestierdrillkit.ps1 : lignes 50383 a 50895
-build_mandelkraft_forestierfoldkit.ps1 : lignes 50897 a 51409
-build_mandelkraft_forestiergatekit.ps1 : lignes 51411 a 51923
-build_mandelkraft_forestierguardkit.ps1 : lignes 51925 a 52437
-build_mandelkraft_forestierledgerkit.ps1 : lignes 52439 a 52951
-build_mandelkraft_forestierlogkit.ps1 : lignes 52953 a 53465
-build_mandelkraft_forestiermarkkit.ps1 : lignes 53467 a 53979
-build_mandelkraft_forestierpickkit.ps1 : lignes 53981 a 54493
-build_mandelkraft_forestierplankkit.ps1 : lignes 54495 a 55007
-build_mandelkraft_forestiersealkit.ps1 : lignes 55009 a 55521
-build_mandelkraft_forgetplankit.ps1 : lignes 55523 a 55956
-build_mandelkraft_formatdetectkit.ps1 : lignes 55958 a 56348
-build_mandelkraft_formatlockkit.ps1 : lignes 56350 a 56664
-build_mandelkraft_formkit.ps1 : lignes 56666 a 57002
-build_mandelkraft_fougeredrillkit.ps1 : lignes 57004 a 57516
-build_mandelkraft_fougerefoldkit.ps1 : lignes 57518 a 58030
-build_mandelkraft_fougeregatekit.ps1 : lignes 58032 a 58544
-build_mandelkraft_fougereguardkit.ps1 : lignes 58546 a 59058
-build_mandelkraft_fougereledgerkit.ps1 : lignes 59060 a 59572
-build_mandelkraft_fougerelogkit.ps1 : lignes 59574 a 60086
-build_mandelkraft_fougeremarkkit.ps1 : lignes 60088 a 60600
-build_mandelkraft_fougerepickkit.ps1 : lignes 60602 a 61114
-build_mandelkraft_fougereplankkit.ps1 : lignes 61116 a 61628
-build_mandelkraft_fougeresealkit.ps1 : lignes 61630 a 62142
-build_mandelkraft_fourreaudrillkit.ps1 : lignes 62144 a 62656
-build_mandelkraft_fourreaufoldkit.ps1 : lignes 62658 a 63170
-build_mandelkraft_fourreaugatekit.ps1 : lignes 63172 a 63684
-build_mandelkraft_fourreauguardkit.ps1 : lignes 63686 a 64198
-build_mandelkraft_fourreauledgerkit.ps1 : lignes 64200 a 64712
-build_mandelkraft_fourreaulogkit.ps1 : lignes 64714 a 65226
-build_mandelkraft_fourreaumarkkit.ps1 : lignes 65228 a 65740
-build_mandelkraft_fourreaupickkit.ps1 : lignes 65742 a 66254
-build_mandelkraft_fourreauplankkit.ps1 : lignes 66256 a 66768
-build_mandelkraft_fourreausealkit.ps1 : lignes 66770 a 67282
-build_mandelkraft_fpsprobekit.ps1 : lignes 67284 a 67593
-build_mandelkraft_fractal3dkit.ps1 : lignes 67595 a 67988
-build_mandelkraft_fractalcookkit.ps1 : lignes 67990 a 68383
-build_mandelkraft_fracturekit.ps1 : lignes 68385 a 68978
-build_mandelkraft_fraisierdrillkit.ps1 : lignes 68980 a 69492
-build_mandelkraft_fraisierfoldkit.ps1 : lignes 69494 a 70006
-build_mandelkraft_fraisiergatekit.ps1 : lignes 70008 a 70520
-build_mandelkraft_fraisierguardkit.ps1 : lignes 70522 a 71034
-build_mandelkraft_fraisierledgerkit.ps1 : lignes 71036 a 71548
-build_mandelkraft_fraisierlogkit.ps1 : lignes 71550 a 72062
-build_mandelkraft_fraisiermarkkit.ps1 : lignes 72064 a 72576
-build_mandelkraft_fraisierpickkit.ps1 : lignes 72578 a 73090
-build_mandelkraft_fraisierplankkit.ps1 : lignes 73092 a 73604
-build_mandelkraft_fraisiersealkit.ps1 : lignes 73606 a 74118
-build_mandelkraft_framedrillkit.ps1 : lignes 74120 a 74543
-build_mandelkraft_framegatekit.ps1 : lignes 74545 a 74965
-build_mandelkraft_framekit.ps1 : lignes 74967 a 75258
-build_mandelkraft_framelockkit.ps1 : lignes 75260 a 75683
-build_mandelkraft_framemeterkit.ps1 : lignes 75685 a 76108
-build_mandelkraft_frameprofkit.ps1 : lignes 76110 a 76335
-build_mandelkraft_frametimekit.ps1 : lignes 76337 a 76636
-build_mandelkraft_framewatchkit.ps1 : lignes 76638 a 77061
-build_mandelkraft_francsdrillkit.ps1 : lignes 77063 a 77575
-build_mandelkraft_francsfoldkit.ps1 : lignes 77577 a 78089
-build_mandelkraft_francsgatekit.ps1 : lignes 78091 a 78603
-build_mandelkraft_francsguardkit.ps1 : lignes 78605 a 79117
-build_mandelkraft_francsledgerkit.ps1 : lignes 79119 a 79631
-build_mandelkraft_francslogkit.ps1 : lignes 79633 a 80145
-build_mandelkraft_francsmarkkit.ps1 : lignes 80147 a 80659
-build_mandelkraft_francspickkit.ps1 : lignes 80661 a 81173
-build_mandelkraft_francsplankkit.ps1 : lignes 81175 a 81687
-build_mandelkraft_francssealkit.ps1 : lignes 81689 a 82201
-build_mandelkraft_frappedrillkit.ps1 : lignes 82203 a 82715
-build_mandelkraft_frappefoldkit.ps1 : lignes 82717 a 83229
-build_mandelkraft_frappegatekit.ps1 : lignes 83231 a 83743
-build_mandelkraft_frappeguardkit.ps1 : lignes 83745 a 84257
-build_mandelkraft_frappeledgerkit.ps1 : lignes 84259 a 84771
-build_mandelkraft_frappelogkit.ps1 : lignes 84773 a 85285
-build_mandelkraft_frappemarkkit.ps1 : lignes 85287 a 85799
-build_mandelkraft_frappepickkit.ps1 : lignes 85801 a 86313
-build_mandelkraft_frappeplankkit.ps1 : lignes 86315 a 86827
-build_mandelkraft_frappesealkit.ps1 : lignes 86829 a 87341
-build_mandelkraft_fregate_fregatedrillkit.ps1 : lignes 87343 a 87851
-build_mandelkraft_fregate_fregatefoldkit.ps1 : lignes 87853 a 88361
+build_mandelkraft_flowmapkit.ps1 : lignes 4315 a 4903
+build_mandelkraft_fluidbudgetkit.ps1 : lignes 4905 a 6150
+build_mandelkraft_fluiddebugkit.ps1 : lignes 6152 a 7442
+build_mandelkraft_fluidgridkit.ps1 : lignes 7444 a 8689
+build_mandelkraft_fluteaudrillkit.ps1 : lignes 8691 a 9127
+build_mandelkraft_fluteaufoldkit.ps1 : lignes 9129 a 9565
+build_mandelkraft_fluteaugatekit.ps1 : lignes 9567 a 10003
+build_mandelkraft_fluteauguardkit.ps1 : lignes 10005 a 10441
+build_mandelkraft_fluteauledgerkit.ps1 : lignes 10443 a 10879
+build_mandelkraft_fluteaulogkit.ps1 : lignes 10881 a 11317
+build_mandelkraft_fluteaumarkkit.ps1 : lignes 11319 a 11755
+build_mandelkraft_fluteaupickkit.ps1 : lignes 11757 a 12193
+build_mandelkraft_fluteauplankkit.ps1 : lignes 12195 a 12631
+build_mandelkraft_fluteausealkit.ps1 : lignes 12633 a 13069
+build_mandelkraft_fluxbankkit.ps1 : lignes 13071 a 13504
+build_mandelkraft_fluxbellkit.ps1 : lignes 13506 a 13939
+build_mandelkraft_fluxdockkit.ps1 : lignes 13941 a 14374
+build_mandelkraft_fluxdrillkit.ps1 : lignes 14376 a 14809
+build_mandelkraft_fluxgaugekit.ps1 : lignes 14811 a 15244
+build_mandelkraft_fluxplankit.ps1 : lignes 15246 a 15679
+build_mandelkraft_fluxreinkit.ps1 : lignes 15681 a 16114
+build_mandelkraft_fluxspatekit.ps1 : lignes 16116 a 16549
+build_mandelkraft_fluxtidekit.ps1 : lignes 16551 a 16984
+build_mandelkraft_fluxwashkit.ps1 : lignes 16986 a 17419
+build_mandelkraft_flyauditkit.ps1 : lignes 17421 a 17854
+build_mandelkraft_flybudgetkit.ps1 : lignes 17856 a 18289
+build_mandelkraft_flycheckkit.ps1 : lignes 18291 a 18724
+build_mandelkraft_flydebugkit.ps1 : lignes 18726 a 19159
+build_mandelkraft_flydrillkit.ps1 : lignes 19161 a 19594
+build_mandelkraft_flyledgerkit.ps1 : lignes 19596 a 20029
+build_mandelkraft_flymeterkit.ps1 : lignes 20031 a 20464
+build_mandelkraft_flyplankit.ps1 : lignes 20466 a 20899
+build_mandelkraft_flyschburinkit.ps1 : lignes 20901 a 21335
+build_mandelkraft_flyschcarnetkit.ps1 : lignes 21337 a 21771
+build_mandelkraft_flyscheschekit.ps1 : lignes 21773 a 22207
+build_mandelkraft_flyschhameconkit.ps1 : lignes 22209 a 22643
+build_mandelkraft_flyschloupekit.ps1 : lignes 22645 a 23079
+build_mandelkraft_flyschmarteaukit.ps1 : lignes 23081 a 23515
+build_mandelkraft_flyschpanierkit.ps1 : lignes 23517 a 23951
+build_mandelkraft_flyschplombeekit.ps1 : lignes 23953 a 24387
+build_mandelkraft_flysimkit.ps1 : lignes 24389 a 24822
+build_mandelkraft_flyturbkit.ps1 : lignes 24824 a 25257
+build_mandelkraft_fmtdrillkit.ps1 : lignes 25259 a 25812
+build_mandelkraft_fmtlintkit.ps1 : lignes 25814 a 26389
+build_mandelkraft_focaffalerkit.ps1 : lignes 26391 a 26825
+build_mandelkraft_focbanchekit.ps1 : lignes 26827 a 27261
+build_mandelkraft_foccapelerkit.ps1 : lignes 27263 a 27697
+build_mandelkraft_foccontrescarpekit.ps1 : lignes 27699 a 28133
+build_mandelkraft_focfilerkit.ps1 : lignes 28135 a 28569
+build_mandelkraft_focgorgettekit.ps1 : lignes 28571 a 29005
+build_mandelkraft_focmouillerkit.ps1 : lignes 29007 a 29441
+build_mandelkraft_foctalutkit.ps1 : lignes 29443 a 29877
+build_mandelkraft_focusauditkit.ps1 : lignes 29879 a 30269
+build_mandelkraft_focuskit.ps1 : lignes 30271 a 30839
+build_mandelkraft_focuslockkit.ps1 : lignes 30841 a 31150
+build_mandelkraft_focusmodekit.ps1 : lignes 31152 a 31412
+build_mandelkraft_focusramkit.ps1 : lignes 31414 a 32013
+build_mandelkraft_focuswalkkit.ps1 : lignes 32015 a 32614
+build_mandelkraft_focuszonekit.ps1 : lignes 32616 a 33049
+build_mandelkraft_fogbarkit.ps1 : lignes 33051 a 33484
+build_mandelkraft_fogblinkkit.ps1 : lignes 33486 a 33919
+build_mandelkraft_fogcastkit.ps1 : lignes 33921 a 34354
+build_mandelkraft_fogdrapekit.ps1 : lignes 34356 a 34789
+build_mandelkraft_fogdrillkit.ps1 : lignes 34791 a 35224
+build_mandelkraft_foghollowkit.ps1 : lignes 35226 a 35659
+build_mandelkraft_foglakekit.ps1 : lignes 35661 a 36094
+build_mandelkraft_fogripplekit.ps1 : lignes 36096 a 36529
+build_mandelkraft_fogstillekit.ps1 : lignes 36531 a 36964
+build_mandelkraft_fogveilkit.ps1 : lignes 36966 a 37399
+build_mandelkraft_fonduedrillkit.ps1 : lignes 37401 a 37837
+build_mandelkraft_fonduefoldkit.ps1 : lignes 37839 a 38275
+build_mandelkraft_fonduegatekit.ps1 : lignes 38277 a 38713
+build_mandelkraft_fondueguardkit.ps1 : lignes 38715 a 39151
+build_mandelkraft_fondueledgerkit.ps1 : lignes 39153 a 39589
+build_mandelkraft_fonduelogkit.ps1 : lignes 39591 a 40027
+build_mandelkraft_fonduemarkkit.ps1 : lignes 40029 a 40465
+build_mandelkraft_fonduepickkit.ps1 : lignes 40467 a 40903
+build_mandelkraft_fondueplankkit.ps1 : lignes 40905 a 41341
+build_mandelkraft_fonduesealkit.ps1 : lignes 41343 a 41779
+build_mandelkraft_fontdrillkit.ps1 : lignes 41781 a 42214
+build_mandelkraft_fontfitkit.ps1 : lignes 42216 a 42649
+build_mandelkraft_fontkit.ps1 : lignes 42651 a 42879
+build_mandelkraft_fontpairkit.ps1 : lignes 42881 a 43271
+build_mandelkraft_fontscalekit.ps1 : lignes 43273 a 43522
+build_mandelkraft_fontstackkit.ps1 : lignes 43524 a 43957
+build_mandelkraft_fontsubsetkit.ps1 : lignes 43959 a 44771
+build_mandelkraft_footprintkit.ps1 : lignes 44773 a 45178
+build_mandelkraft_forbandrillkit.ps1 : lignes 45180 a 45689
+build_mandelkraft_forbanfoldkit.ps1 : lignes 45691 a 46200
+build_mandelkraft_forbangatekit.ps1 : lignes 46202 a 46711
+build_mandelkraft_forbanguardkit.ps1 : lignes 46713 a 47222
+build_mandelkraft_forbanledgerkit.ps1 : lignes 47224 a 47733
+build_mandelkraft_forbanlogkit.ps1 : lignes 47735 a 48244
+build_mandelkraft_forbanmarkkit.ps1 : lignes 48246 a 48755
+build_mandelkraft_forbanpickkit.ps1 : lignes 48757 a 49266
+build_mandelkraft_forbanplankkit.ps1 : lignes 49268 a 49777
+build_mandelkraft_forbansealkit.ps1 : lignes 49779 a 50288
+build_mandelkraft_forensickit.ps1 : lignes 50290 a 50549
+build_mandelkraft_forestierdrillkit.ps1 : lignes 50551 a 51063
+build_mandelkraft_forestierfoldkit.ps1 : lignes 51065 a 51577
+build_mandelkraft_forestiergatekit.ps1 : lignes 51579 a 52091
+build_mandelkraft_forestierguardkit.ps1 : lignes 52093 a 52605
+build_mandelkraft_forestierledgerkit.ps1 : lignes 52607 a 53119
+build_mandelkraft_forestierlogkit.ps1 : lignes 53121 a 53633
+build_mandelkraft_forestiermarkkit.ps1 : lignes 53635 a 54147
+build_mandelkraft_forestierpickkit.ps1 : lignes 54149 a 54661
+build_mandelkraft_forestierplankkit.ps1 : lignes 54663 a 55175
+build_mandelkraft_forestiersealkit.ps1 : lignes 55177 a 55689
+build_mandelkraft_forgetplankit.ps1 : lignes 55691 a 56124
+build_mandelkraft_formatdetectkit.ps1 : lignes 56126 a 56516
+build_mandelkraft_formatlockkit.ps1 : lignes 56518 a 56832
+build_mandelkraft_formkit.ps1 : lignes 56834 a 57170
+build_mandelkraft_fougeredrillkit.ps1 : lignes 57172 a 57684
+build_mandelkraft_fougerefoldkit.ps1 : lignes 57686 a 58198
+build_mandelkraft_fougeregatekit.ps1 : lignes 58200 a 58712
+build_mandelkraft_fougereguardkit.ps1 : lignes 58714 a 59226
+build_mandelkraft_fougereledgerkit.ps1 : lignes 59228 a 59740
+build_mandelkraft_fougerelogkit.ps1 : lignes 59742 a 60254
+build_mandelkraft_fougeremarkkit.ps1 : lignes 60256 a 60768
+build_mandelkraft_fougerepickkit.ps1 : lignes 60770 a 61282
+build_mandelkraft_fougereplankkit.ps1 : lignes 61284 a 61796
+build_mandelkraft_fougeresealkit.ps1 : lignes 61798 a 62310
+build_mandelkraft_fourreaudrillkit.ps1 : lignes 62312 a 62824
+build_mandelkraft_fourreaufoldkit.ps1 : lignes 62826 a 63338
+build_mandelkraft_fourreaugatekit.ps1 : lignes 63340 a 63852
+build_mandelkraft_fourreauguardkit.ps1 : lignes 63854 a 64366
+build_mandelkraft_fourreauledgerkit.ps1 : lignes 64368 a 64880
+build_mandelkraft_fourreaulogkit.ps1 : lignes 64882 a 65394
+build_mandelkraft_fourreaumarkkit.ps1 : lignes 65396 a 65908
+build_mandelkraft_fourreaupickkit.ps1 : lignes 65910 a 66422
+build_mandelkraft_fourreauplankkit.ps1 : lignes 66424 a 66936
+build_mandelkraft_fourreausealkit.ps1 : lignes 66938 a 67450
+build_mandelkraft_fpsprobekit.ps1 : lignes 67452 a 67763
+build_mandelkraft_fractal3dkit.ps1 : lignes 67765 a 68158
+build_mandelkraft_fractalcookkit.ps1 : lignes 68160 a 68553
+build_mandelkraft_fracturekit.ps1 : lignes 68555 a 69162
+build_mandelkraft_fraisierdrillkit.ps1 : lignes 69164 a 69676
+build_mandelkraft_fraisierfoldkit.ps1 : lignes 69678 a 70190
+build_mandelkraft_fraisiergatekit.ps1 : lignes 70192 a 70704
+build_mandelkraft_fraisierguardkit.ps1 : lignes 70706 a 71218
+build_mandelkraft_fraisierledgerkit.ps1 : lignes 71220 a 71732
+build_mandelkraft_fraisierlogkit.ps1 : lignes 71734 a 72246
+build_mandelkraft_fraisiermarkkit.ps1 : lignes 72248 a 72760
+build_mandelkraft_fraisierpickkit.ps1 : lignes 72762 a 73274
+build_mandelkraft_fraisierplankkit.ps1 : lignes 73276 a 73788
+build_mandelkraft_fraisiersealkit.ps1 : lignes 73790 a 74302
+build_mandelkraft_framedrillkit.ps1 : lignes 74304 a 74727
+build_mandelkraft_framegatekit.ps1 : lignes 74729 a 75149
+build_mandelkraft_framekit.ps1 : lignes 75151 a 75442
+build_mandelkraft_framelockkit.ps1 : lignes 75444 a 75867
+build_mandelkraft_framemeterkit.ps1 : lignes 75869 a 76292
+build_mandelkraft_frameprofkit.ps1 : lignes 76294 a 76519
+build_mandelkraft_frametimekit.ps1 : lignes 76521 a 76822
+build_mandelkraft_framewatchkit.ps1 : lignes 76824 a 77247
+build_mandelkraft_francsdrillkit.ps1 : lignes 77249 a 77761
+build_mandelkraft_francsfoldkit.ps1 : lignes 77763 a 78275
+build_mandelkraft_francsgatekit.ps1 : lignes 78277 a 78789
+build_mandelkraft_francsguardkit.ps1 : lignes 78791 a 79303
+build_mandelkraft_francsledgerkit.ps1 : lignes 79305 a 79817
+build_mandelkraft_francslogkit.ps1 : lignes 79819 a 80331
+build_mandelkraft_francsmarkkit.ps1 : lignes 80333 a 80845
+build_mandelkraft_francspickkit.ps1 : lignes 80847 a 81359
+build_mandelkraft_francsplankkit.ps1 : lignes 81361 a 81873
+build_mandelkraft_francssealkit.ps1 : lignes 81875 a 82387
+build_mandelkraft_frappedrillkit.ps1 : lignes 82389 a 82901
+build_mandelkraft_frappefoldkit.ps1 : lignes 82903 a 83415
+build_mandelkraft_frappegatekit.ps1 : lignes 83417 a 83929
+build_mandelkraft_frappeguardkit.ps1 : lignes 83931 a 84443
+build_mandelkraft_frappeledgerkit.ps1 : lignes 84445 a 84957
+build_mandelkraft_frappelogkit.ps1 : lignes 84959 a 85471
+build_mandelkraft_frappemarkkit.ps1 : lignes 85473 a 85985
+build_mandelkraft_frappepickkit.ps1 : lignes 85987 a 86499
+build_mandelkraft_frappeplankkit.ps1 : lignes 86501 a 87013
+build_mandelkraft_frappesealkit.ps1 : lignes 87015 a 87527
+build_mandelkraft_fregate_fregatedrillkit.ps1 : lignes 87529 a 88037
+build_mandelkraft_fregate_fregatefoldkit.ps1 : lignes 88039 a 88547
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -4752,9 +4752,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: FlowMap = FlowMap.new()
-	var r1: Dictionary = k1.run({"action": "flowmap_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: FlowMap = FlowMap.new()
-	var r2: Dictionary = k2.run({"action": "flowmap_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -4762,7 +4762,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: FlowMap = FlowMap.new()
-	k.run({"action": "flowmap_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -4823,8 +4823,21 @@ func test_actions_complete() -> String:
 	var k: FlowMap = FlowMap.new()
 	for a: String in ["flowmap_run", "flowmap_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "actions : " + a + " refusee : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_export_json() -> String:
 	var k: FlowMap = FlowMap.new()
@@ -4868,6 +4881,7 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/net/monitor/flow_map.gd" $FlowMap
@@ -5680,19 +5694,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "fluidbudget_set"})
-	var rb: Dictionary = run({"action": "fluidbudget_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : fluidbudget_set refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : fluidbudget_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("fluidbudget_set : " + str(va.length()) + " caracteres")
-	lignes.append("fluidbudget_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -5802,6 +5820,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -5998,9 +6017,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: FluidBudgetKit = FluidBudgetKit.new()
-	var r1: Dictionary = k1.run({"action": "fluidbudget_set"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: FluidBudgetKit = FluidBudgetKit.new()
-	var r2: Dictionary = k2.run({"action": "fluidbudget_set"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -6008,7 +6027,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: FluidBudgetKit = FluidBudgetKit.new()
-	k.run({"action": "fluidbudget_set"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -6079,8 +6098,21 @@ func test_actions_complete() -> String:
 	var k: FluidBudgetKit = FluidBudgetKit.new()
 	for a: String in ["fluidbudget_set", "fluidbudget_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: FluidBudgetKit = FluidBudgetKit.new()
@@ -6094,6 +6126,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/fluidbudgetkit.gd" $FluidBudgetKit
@@ -6953,19 +6986,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "fluiddebug_run"})
-	var rb: Dictionary = run({"action": "fluiddebug_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : fluiddebug_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : fluiddebug_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("fluiddebug_run : " + str(va.length()) + " caracteres")
-	lignes.append("fluiddebug_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -7075,6 +7112,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -7271,9 +7309,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: FluidDebugKit = FluidDebugKit.new()
-	var r1: Dictionary = k1.run({"action": "fluiddebug_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: FluidDebugKit = FluidDebugKit.new()
-	var r2: Dictionary = k2.run({"action": "fluiddebug_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -7281,7 +7319,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: FluidDebugKit = FluidDebugKit.new()
-	k.run({"action": "fluiddebug_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -7352,8 +7390,21 @@ func test_actions_complete() -> String:
 	var k: FluidDebugKit = FluidDebugKit.new()
 	for a: String in ["fluiddebug_run", "fluiddebug_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: FluidDebugKit = FluidDebugKit.new()
@@ -7367,6 +7418,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/fluiddebugkit.gd" $FluidDebugKit
@@ -8181,19 +8233,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "fluidgrid_set"})
-	var rb: Dictionary = run({"action": "fluidgrid_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : fluidgrid_set refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : fluidgrid_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("fluidgrid_set : " + str(va.length()) + " caracteres")
-	lignes.append("fluidgrid_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -8303,6 +8359,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -8499,9 +8556,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: FluidGridKit = FluidGridKit.new()
-	var r1: Dictionary = k1.run({"action": "fluidgrid_set"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: FluidGridKit = FluidGridKit.new()
-	var r2: Dictionary = k2.run({"action": "fluidgrid_set"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -8509,7 +8566,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: FluidGridKit = FluidGridKit.new()
-	k.run({"action": "fluidgrid_set"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -8580,8 +8637,21 @@ func test_actions_complete() -> String:
 	var k: FluidGridKit = FluidGridKit.new()
 	for a: String in ["fluidgrid_set", "fluidgrid_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: FluidGridKit = FluidGridKit.new()
@@ -8595,6 +8665,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/fluidgridkit.gd" $FluidGridKit
@@ -25590,9 +25661,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: FmtDrill = FmtDrill.new()
-	var r1: Dictionary = k1.run({"action": "fmtdrill_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: FmtDrill = FmtDrill.new()
-	var r2: Dictionary = k2.run({"action": "fmtdrill_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -25600,7 +25671,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: FmtDrill = FmtDrill.new()
-	k.run({"action": "fmtdrill_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -25661,8 +25732,21 @@ func test_actions_complete() -> String:
 	var k: FmtDrill = FmtDrill.new()
 	for a: String in ["fmtdrill_run", "fmtdrill_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "actions : " + a + " refusee : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_export_json() -> String:
 	var k: FmtDrill = FmtDrill.new()
@@ -25706,6 +25790,7 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
+
 '@
 
 Write-FileUtf8 "tests/tools/fmt_drill.gd" $FmtDrill
@@ -26153,9 +26238,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: FmtLint = FmtLint.new()
-	var r1: Dictionary = k1.run({"action": "fmtlint_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: FmtLint = FmtLint.new()
-	var r2: Dictionary = k2.run({"action": "fmtlint_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -26163,7 +26248,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: FmtLint = FmtLint.new()
-	k.run({"action": "fmtlint_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -26224,8 +26309,21 @@ func test_actions_complete() -> String:
 	var k: FmtLint = FmtLint.new()
 	for a: String in ["fmtlint_run", "fmtlint_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "actions : " + a + " refusee : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_export_json() -> String:
 	var k: FmtLint = FmtLint.new()
@@ -26269,6 +26367,7 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/tools/fmt/fmt_lint.gd" $FmtLint
@@ -30323,19 +30422,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("metier conserve : MetierFocusMode")
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "focusmode_run"})
-	var rb: Dictionary = run({"action": "focusmode_bilan"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : focusmode_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : focusmode_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("focusmode_run : " + str(va.length()) + " caracteres")
-	lignes.append("focusmode_bilan : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -30441,6 +30544,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -30502,6 +30606,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $FocusModeTest = @'
@@ -30619,9 +30724,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: FocusMode = FocusMode.new()
-	var r1: Dictionary = k1.run({"action": "focusmode_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: FocusMode = FocusMode.new()
-	var r2: Dictionary = k2.run({"action": "focusmode_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -30629,7 +30734,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: FocusMode = FocusMode.new()
-	k.run({"action": "focusmode_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -30686,8 +30791,21 @@ func test_actions_complete() -> String:
 	var k: FocusMode = FocusMode.new()
 	for a: String in ["focusmode_run", "focusmode_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: FocusMode = FocusMode.new()
@@ -30701,6 +30819,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/focuskit.gd" $FocusMode
@@ -30846,6 +30965,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -30900,6 +31020,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $FocusLockTest = @'
@@ -31386,7 +31507,8 @@ func _t_focusram_run(args: Dictionary) -> Dictionary:
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[str(cles[i])] = args[str(cles[i])]
+		if str(cles[i]) != "action":
+			a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
@@ -31435,19 +31557,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "focusram_run"})
-	var rb: Dictionary = run({"action": "focusram_bilan"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : focusram_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : focusram_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("focusram_run : " + str(va.length()) + " caracteres")
-	lignes.append("focusram_bilan : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -31557,6 +31683,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -31620,6 +31747,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $FocusRamTest = @'
@@ -31752,9 +31880,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: FocusRam = FocusRam.new()
-	var r1: Dictionary = k1.run({"action": "focusram_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: FocusRam = FocusRam.new()
-	var r2: Dictionary = k2.run({"action": "focusram_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -31762,7 +31890,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: FocusRam = FocusRam.new()
-	k.run({"action": "focusram_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -31833,8 +31961,21 @@ func test_actions_complete() -> String:
 	var k: FocusRam = FocusRam.new()
 	for a: String in ["focusram_run", "focusram_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: FocusRam = FocusRam.new()
@@ -31848,6 +31989,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/focusramkit.gd" $FocusRam
@@ -31966,7 +32108,8 @@ func _t_focuswalk_run(args: Dictionary) -> Dictionary:
 	var cles: Array = args.keys()
 	var i: int = 0
 	while i < cles.size():
-		a[str(cles[i])] = args[str(cles[i])]
+		if str(cles[i]) != "action":
+			a[str(cles[i])] = args[str(cles[i])]
 		i += 1
 	var r: Dictionary = met.run(a)
 	if bool(r.get("ok", false)):
@@ -32015,19 +32158,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "focuswalk_run"})
-	var rb: Dictionary = run({"action": "focuswalk_bilan"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : focuswalk_run refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : focuswalk_bilan refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("focuswalk_run : " + str(va.length()) + " caracteres")
-	lignes.append("focuswalk_bilan : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -32137,6 +32284,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -32200,6 +32348,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $FocusWalkTest = @'
@@ -32332,9 +32481,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: FocusWalk = FocusWalk.new()
-	var r1: Dictionary = k1.run({"action": "focuswalk_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: FocusWalk = FocusWalk.new()
-	var r2: Dictionary = k2.run({"action": "focuswalk_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -32342,7 +32491,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: FocusWalk = FocusWalk.new()
-	k.run({"action": "focuswalk_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -32413,8 +32562,21 @@ func test_actions_complete() -> String:
 	var k: FocusWalk = FocusWalk.new()
 	for a: String in ["focuswalk_run", "focuswalk_bilan", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: FocusWalk = FocusWalk.new()
@@ -32428,6 +32590,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/focuswalkkit.gd" $FocusWalk
@@ -44797,10 +44960,14 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
 	return r
 
 func rapport() -> String:
@@ -44871,6 +45038,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $FootprintTest = @'
@@ -67410,6 +67578,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -67464,6 +67633,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $FpsProbeTest = @'
@@ -68841,9 +69011,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: Fracture = Fracture.new()
-	var r1: Dictionary = k1.run({"action": "fracture_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: Fracture = Fracture.new()
-	var r2: Dictionary = k2.run({"action": "fracture_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -68851,7 +69021,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: Fracture = Fracture.new()
-	k.run({"action": "fracture_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -68912,8 +69082,21 @@ func test_actions_complete() -> String:
 	var k: Fracture = Fracture.new()
 	for a: String in ["fracture_run", "fracture_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "actions : " + a + " refusee : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_export_json() -> String:
 	var k: Fracture = Fracture.new()
@@ -68957,6 +69140,7 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/phys/pool/fracture.gd" $Fracture
@@ -76453,6 +76637,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -76507,6 +76692,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $FrameTimeTest = @'

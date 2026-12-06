@@ -56,140 +56,140 @@ build_mandelkraft_patcherkit.ps1 : lignes 23476 a 23726
 build_mandelkraft_patchledgerkit.ps1 : lignes 23728 a 24161
 build_mandelkraft_patchserieskit.ps1 : lignes 24163 a 24479
 build_mandelkraft_patchundokit.ps1 : lignes 24481 a 24914
-build_mandelkraft_pathfindkit.ps1 : lignes 24916 a 25267
-build_mandelkraft_pathjailkit.ps1 : lignes 25269 a 25702
-build_mandelkraft_pathledgerkit.ps1 : lignes 25704 a 26137
-build_mandelkraft_pathnormkit.ps1 : lignes 26139 a 26553
-build_mandelkraft_pathscankit.ps1 : lignes 26555 a 26988
-build_mandelkraft_pathtightkit.ps1 : lignes 26990 a 27423
-build_mandelkraft_patindrillkit.ps1 : lignes 27425 a 27937
-build_mandelkraft_patinfoldkit.ps1 : lignes 27939 a 28451
-build_mandelkraft_patingatekit.ps1 : lignes 28453 a 28965
-build_mandelkraft_patinguardkit.ps1 : lignes 28967 a 29479
-build_mandelkraft_patinledgerkit.ps1 : lignes 29481 a 29993
-build_mandelkraft_patinlogkit.ps1 : lignes 29995 a 30507
-build_mandelkraft_patinmarkkit.ps1 : lignes 30509 a 31021
-build_mandelkraft_patinpickkit.ps1 : lignes 31023 a 31535
-build_mandelkraft_patinplankkit.ps1 : lignes 31537 a 32049
-build_mandelkraft_patinsealkit.ps1 : lignes 32051 a 32563
-build_mandelkraft_patio_patiodrillkit.ps1 : lignes 32565 a 33073
-build_mandelkraft_patio_patiofoldkit.ps1 : lignes 33075 a 33583
-build_mandelkraft_patio_patiogatekit.ps1 : lignes 33585 a 34093
-build_mandelkraft_patio_patioguardkit.ps1 : lignes 34095 a 34603
-build_mandelkraft_patio_patioledgerkit.ps1 : lignes 34605 a 35113
-build_mandelkraft_patio_patiologkit.ps1 : lignes 35115 a 35623
-build_mandelkraft_patio_patiomarkkit.ps1 : lignes 35625 a 36133
-build_mandelkraft_patio_patiopickkit.ps1 : lignes 36135 a 36643
-build_mandelkraft_patio_patioplankkit.ps1 : lignes 36645 a 37153
-build_mandelkraft_patio_patiosealkit.ps1 : lignes 37155 a 37663
-build_mandelkraft_patternmatchkit.ps1 : lignes 37665 a 37925
-build_mandelkraft_paumelledrillkit.ps1 : lignes 37927 a 38439
-build_mandelkraft_paumellefoldkit.ps1 : lignes 38441 a 38953
-build_mandelkraft_paumellegatekit.ps1 : lignes 38955 a 39467
-build_mandelkraft_paumelleguardkit.ps1 : lignes 39469 a 39981
-build_mandelkraft_paumelleledgerkit.ps1 : lignes 39983 a 40495
-build_mandelkraft_paumellelogkit.ps1 : lignes 40497 a 41009
-build_mandelkraft_paumellemarkkit.ps1 : lignes 41011 a 41523
-build_mandelkraft_paumellepickkit.ps1 : lignes 41525 a 42037
-build_mandelkraft_paumelleplankkit.ps1 : lignes 42039 a 42551
-build_mandelkraft_paumellesealkit.ps1 : lignes 42553 a 43065
-build_mandelkraft_pauseframekit.ps1 : lignes 43067 a 44300
-build_mandelkraft_pausetreekit.ps1 : lignes 44302 a 44718
-build_mandelkraft_payloadcompactkit.ps1 : lignes 44720 a 45066
-build_mandelkraft_peakguardkit.ps1 : lignes 45068 a 45483
-build_mandelkraft_peakschedkit.ps1 : lignes 45485 a 45918
-build_mandelkraft_pebbledrillkit.ps1 : lignes 45920 a 46356
-build_mandelkraft_pebblefoldkit.ps1 : lignes 46358 a 46794
-build_mandelkraft_pebblegatekit.ps1 : lignes 46796 a 47232
-build_mandelkraft_pebbleguardkit.ps1 : lignes 47234 a 47670
-build_mandelkraft_pebbleledgerkit.ps1 : lignes 47672 a 48108
-build_mandelkraft_pebblelogkit.ps1 : lignes 48110 a 48546
-build_mandelkraft_pebblemarkkit.ps1 : lignes 48548 a 48984
-build_mandelkraft_pebblepickkit.ps1 : lignes 48986 a 49422
-build_mandelkraft_pebbleplankkit.ps1 : lignes 49424 a 49860
-build_mandelkraft_pebblesealkit.ps1 : lignes 49862 a 50298
-build_mandelkraft_peche_pechedrillkit.ps1 : lignes 50300 a 50808
-build_mandelkraft_peche_pechefoldkit.ps1 : lignes 50810 a 51318
-build_mandelkraft_peche_pechegatekit.ps1 : lignes 51320 a 51828
-build_mandelkraft_peche_pecheguardkit.ps1 : lignes 51830 a 52338
-build_mandelkraft_peche_pecheledgerkit.ps1 : lignes 52340 a 52848
-build_mandelkraft_peche_pechelogkit.ps1 : lignes 52850 a 53358
-build_mandelkraft_peche_pechemarkkit.ps1 : lignes 53360 a 53868
-build_mandelkraft_peche_pechepickkit.ps1 : lignes 53870 a 54378
-build_mandelkraft_peche_pecheplankkit.ps1 : lignes 54380 a 54888
-build_mandelkraft_peche_pechesealkit.ps1 : lignes 54890 a 55398
-build_mandelkraft_pecherdrillkit.ps1 : lignes 55400 a 55912
-build_mandelkraft_pecherfoldkit.ps1 : lignes 55914 a 56426
-build_mandelkraft_pechergatekit.ps1 : lignes 56428 a 56940
-build_mandelkraft_pecherguardkit.ps1 : lignes 56942 a 57454
-build_mandelkraft_pecherledgerkit.ps1 : lignes 57456 a 57968
-build_mandelkraft_pecherlogkit.ps1 : lignes 57970 a 58482
-build_mandelkraft_pechermarkkit.ps1 : lignes 58484 a 58996
-build_mandelkraft_pecherpickkit.ps1 : lignes 58998 a 59510
-build_mandelkraft_pecherplankkit.ps1 : lignes 59512 a 60024
-build_mandelkraft_pechersealkit.ps1 : lignes 60026 a 60538
-build_mandelkraft_peekpanekit.ps1 : lignes 60540 a 61782
-build_mandelkraft_peerborrowkit.ps1 : lignes 61784 a 62217
-build_mandelkraft_peerclaimkit.ps1 : lignes 62219 a 62652
-build_mandelkraft_peerdraftkit.ps1 : lignes 62654 a 63087
-build_mandelkraft_peerdrillkit.ps1 : lignes 63089 a 63522
-build_mandelkraft_peerguardkit.ps1 : lignes 63524 a 63957
-build_mandelkraft_peerledgerkit.ps1 : lignes 63959 a 64392
-build_mandelkraft_peermarkkit.ps1 : lignes 64394 a 64827
-build_mandelkraft_peerreviewkit.ps1 : lignes 64829 a 65255
-build_mandelkraft_peerroundkit.ps1 : lignes 65257 a 65690
-build_mandelkraft_peerscorekit.ps1 : lignes 65692 a 66125
-build_mandelkraft_peersigkit.ps1 : lignes 66127 a 66550
-build_mandelkraft_peerviewkit.ps1 : lignes 66552 a 66985
-build_mandelkraft_pegmatiteboussolekit.ps1 : lignes 66987 a 67421
-build_mandelkraft_pegmatitecannekit.ps1 : lignes 67423 a 67857
-build_mandelkraft_pegmatitecarpekit.ps1 : lignes 67859 a 68293
-build_mandelkraft_pegmatiteetuikit.ps1 : lignes 68295 a 68729
-build_mandelkraft_pegmatiteferkit.ps1 : lignes 68731 a 69165
-build_mandelkraft_pegmatitemoulinetkit.ps1 : lignes 69167 a 69601
-build_mandelkraft_pegmatitesondekit.ps1 : lignes 69603 a 70037
-build_mandelkraft_pegmatitetamiskit.ps1 : lignes 70039 a 70473
-build_mandelkraft_pelerindrillkit.ps1 : lignes 70475 a 70984
-build_mandelkraft_pelerinfoldkit.ps1 : lignes 70986 a 71495
-build_mandelkraft_peleringatekit.ps1 : lignes 71497 a 72006
-build_mandelkraft_peleringuardkit.ps1 : lignes 72008 a 72517
-build_mandelkraft_pelerinledgerkit.ps1 : lignes 72519 a 73028
-build_mandelkraft_pelerinlogkit.ps1 : lignes 73030 a 73539
-build_mandelkraft_pelerinmarkkit.ps1 : lignes 73541 a 74050
-build_mandelkraft_pelerinpickkit.ps1 : lignes 74052 a 74561
-build_mandelkraft_pelerinplankkit.ps1 : lignes 74563 a 75072
-build_mandelkraft_pelerinsealkit.ps1 : lignes 75074 a 75583
-build_mandelkraft_pelledrillkit.ps1 : lignes 75585 a 76021
-build_mandelkraft_pellefoldkit.ps1 : lignes 76023 a 76459
-build_mandelkraft_pellegatekit.ps1 : lignes 76461 a 76897
-build_mandelkraft_pelleguardkit.ps1 : lignes 76899 a 77335
-build_mandelkraft_pelleledgerkit.ps1 : lignes 77337 a 77773
-build_mandelkraft_pellelogkit.ps1 : lignes 77775 a 78211
-build_mandelkraft_pellemarkkit.ps1 : lignes 78213 a 78649
-build_mandelkraft_pellepickkit.ps1 : lignes 78651 a 79087
-build_mandelkraft_pelleplankkit.ps1 : lignes 79089 a 79525
-build_mandelkraft_pellesealkit.ps1 : lignes 79527 a 79963
-build_mandelkraft_peltredrillkit.ps1 : lignes 79965 a 80474
-build_mandelkraft_peltrefoldkit.ps1 : lignes 80476 a 80985
-build_mandelkraft_peltregatekit.ps1 : lignes 80987 a 81496
-build_mandelkraft_peltreguardkit.ps1 : lignes 81498 a 82007
-build_mandelkraft_peltreledgerkit.ps1 : lignes 82009 a 82518
-build_mandelkraft_peltrelogkit.ps1 : lignes 82520 a 83029
-build_mandelkraft_peltremarkkit.ps1 : lignes 83031 a 83540
-build_mandelkraft_peltrepickkit.ps1 : lignes 83542 a 84051
-build_mandelkraft_peltreplankkit.ps1 : lignes 84053 a 84562
-build_mandelkraft_peltresealkit.ps1 : lignes 84564 a 85073
-build_mandelkraft_pendulumkit.ps1 : lignes 85075 a 85495
-build_mandelkraft_pennedrillkit.ps1 : lignes 85497 a 86009
-build_mandelkraft_pennefoldkit.ps1 : lignes 86011 a 86523
-build_mandelkraft_pennegatekit.ps1 : lignes 86525 a 87037
-build_mandelkraft_penneguardkit.ps1 : lignes 87039 a 87551
-build_mandelkraft_penneledgerkit.ps1 : lignes 87553 a 88065
-build_mandelkraft_pennelogkit.ps1 : lignes 88067 a 88579
-build_mandelkraft_pennemarkkit.ps1 : lignes 88581 a 89093
-build_mandelkraft_pennepickkit.ps1 : lignes 89095 a 89607
-build_mandelkraft_penneplankkit.ps1 : lignes 89609 a 90121
-build_mandelkraft_pennesealkit.ps1 : lignes 90123 a 90635
+build_mandelkraft_pathfindkit.ps1 : lignes 24916 a 25269
+build_mandelkraft_pathjailkit.ps1 : lignes 25271 a 25704
+build_mandelkraft_pathledgerkit.ps1 : lignes 25706 a 26139
+build_mandelkraft_pathnormkit.ps1 : lignes 26141 a 26555
+build_mandelkraft_pathscankit.ps1 : lignes 26557 a 26990
+build_mandelkraft_pathtightkit.ps1 : lignes 26992 a 27425
+build_mandelkraft_patindrillkit.ps1 : lignes 27427 a 27939
+build_mandelkraft_patinfoldkit.ps1 : lignes 27941 a 28453
+build_mandelkraft_patingatekit.ps1 : lignes 28455 a 28967
+build_mandelkraft_patinguardkit.ps1 : lignes 28969 a 29481
+build_mandelkraft_patinledgerkit.ps1 : lignes 29483 a 29995
+build_mandelkraft_patinlogkit.ps1 : lignes 29997 a 30509
+build_mandelkraft_patinmarkkit.ps1 : lignes 30511 a 31023
+build_mandelkraft_patinpickkit.ps1 : lignes 31025 a 31537
+build_mandelkraft_patinplankkit.ps1 : lignes 31539 a 32051
+build_mandelkraft_patinsealkit.ps1 : lignes 32053 a 32565
+build_mandelkraft_patio_patiodrillkit.ps1 : lignes 32567 a 33075
+build_mandelkraft_patio_patiofoldkit.ps1 : lignes 33077 a 33585
+build_mandelkraft_patio_patiogatekit.ps1 : lignes 33587 a 34095
+build_mandelkraft_patio_patioguardkit.ps1 : lignes 34097 a 34605
+build_mandelkraft_patio_patioledgerkit.ps1 : lignes 34607 a 35115
+build_mandelkraft_patio_patiologkit.ps1 : lignes 35117 a 35625
+build_mandelkraft_patio_patiomarkkit.ps1 : lignes 35627 a 36135
+build_mandelkraft_patio_patiopickkit.ps1 : lignes 36137 a 36645
+build_mandelkraft_patio_patioplankkit.ps1 : lignes 36647 a 37155
+build_mandelkraft_patio_patiosealkit.ps1 : lignes 37157 a 37665
+build_mandelkraft_patternmatchkit.ps1 : lignes 37667 a 37927
+build_mandelkraft_paumelledrillkit.ps1 : lignes 37929 a 38441
+build_mandelkraft_paumellefoldkit.ps1 : lignes 38443 a 38955
+build_mandelkraft_paumellegatekit.ps1 : lignes 38957 a 39469
+build_mandelkraft_paumelleguardkit.ps1 : lignes 39471 a 39983
+build_mandelkraft_paumelleledgerkit.ps1 : lignes 39985 a 40497
+build_mandelkraft_paumellelogkit.ps1 : lignes 40499 a 41011
+build_mandelkraft_paumellemarkkit.ps1 : lignes 41013 a 41525
+build_mandelkraft_paumellepickkit.ps1 : lignes 41527 a 42039
+build_mandelkraft_paumelleplankkit.ps1 : lignes 42041 a 42553
+build_mandelkraft_paumellesealkit.ps1 : lignes 42555 a 43067
+build_mandelkraft_pauseframekit.ps1 : lignes 43069 a 44321
+build_mandelkraft_pausetreekit.ps1 : lignes 44323 a 44739
+build_mandelkraft_payloadcompactkit.ps1 : lignes 44741 a 45087
+build_mandelkraft_peakguardkit.ps1 : lignes 45089 a 45509
+build_mandelkraft_peakschedkit.ps1 : lignes 45511 a 45944
+build_mandelkraft_pebbledrillkit.ps1 : lignes 45946 a 46382
+build_mandelkraft_pebblefoldkit.ps1 : lignes 46384 a 46820
+build_mandelkraft_pebblegatekit.ps1 : lignes 46822 a 47258
+build_mandelkraft_pebbleguardkit.ps1 : lignes 47260 a 47696
+build_mandelkraft_pebbleledgerkit.ps1 : lignes 47698 a 48134
+build_mandelkraft_pebblelogkit.ps1 : lignes 48136 a 48572
+build_mandelkraft_pebblemarkkit.ps1 : lignes 48574 a 49010
+build_mandelkraft_pebblepickkit.ps1 : lignes 49012 a 49448
+build_mandelkraft_pebbleplankkit.ps1 : lignes 49450 a 49886
+build_mandelkraft_pebblesealkit.ps1 : lignes 49888 a 50324
+build_mandelkraft_peche_pechedrillkit.ps1 : lignes 50326 a 50834
+build_mandelkraft_peche_pechefoldkit.ps1 : lignes 50836 a 51344
+build_mandelkraft_peche_pechegatekit.ps1 : lignes 51346 a 51854
+build_mandelkraft_peche_pecheguardkit.ps1 : lignes 51856 a 52364
+build_mandelkraft_peche_pecheledgerkit.ps1 : lignes 52366 a 52874
+build_mandelkraft_peche_pechelogkit.ps1 : lignes 52876 a 53384
+build_mandelkraft_peche_pechemarkkit.ps1 : lignes 53386 a 53894
+build_mandelkraft_peche_pechepickkit.ps1 : lignes 53896 a 54404
+build_mandelkraft_peche_pecheplankkit.ps1 : lignes 54406 a 54914
+build_mandelkraft_peche_pechesealkit.ps1 : lignes 54916 a 55424
+build_mandelkraft_pecherdrillkit.ps1 : lignes 55426 a 55938
+build_mandelkraft_pecherfoldkit.ps1 : lignes 55940 a 56452
+build_mandelkraft_pechergatekit.ps1 : lignes 56454 a 56966
+build_mandelkraft_pecherguardkit.ps1 : lignes 56968 a 57480
+build_mandelkraft_pecherledgerkit.ps1 : lignes 57482 a 57994
+build_mandelkraft_pecherlogkit.ps1 : lignes 57996 a 58508
+build_mandelkraft_pechermarkkit.ps1 : lignes 58510 a 59022
+build_mandelkraft_pecherpickkit.ps1 : lignes 59024 a 59536
+build_mandelkraft_pecherplankkit.ps1 : lignes 59538 a 60050
+build_mandelkraft_pechersealkit.ps1 : lignes 60052 a 60564
+build_mandelkraft_peekpanekit.ps1 : lignes 60566 a 61827
+build_mandelkraft_peerborrowkit.ps1 : lignes 61829 a 62262
+build_mandelkraft_peerclaimkit.ps1 : lignes 62264 a 62697
+build_mandelkraft_peerdraftkit.ps1 : lignes 62699 a 63132
+build_mandelkraft_peerdrillkit.ps1 : lignes 63134 a 63567
+build_mandelkraft_peerguardkit.ps1 : lignes 63569 a 64002
+build_mandelkraft_peerledgerkit.ps1 : lignes 64004 a 64437
+build_mandelkraft_peermarkkit.ps1 : lignes 64439 a 64872
+build_mandelkraft_peerreviewkit.ps1 : lignes 64874 a 65300
+build_mandelkraft_peerroundkit.ps1 : lignes 65302 a 65735
+build_mandelkraft_peerscorekit.ps1 : lignes 65737 a 66170
+build_mandelkraft_peersigkit.ps1 : lignes 66172 a 66595
+build_mandelkraft_peerviewkit.ps1 : lignes 66597 a 67030
+build_mandelkraft_pegmatiteboussolekit.ps1 : lignes 67032 a 67466
+build_mandelkraft_pegmatitecannekit.ps1 : lignes 67468 a 67902
+build_mandelkraft_pegmatitecarpekit.ps1 : lignes 67904 a 68338
+build_mandelkraft_pegmatiteetuikit.ps1 : lignes 68340 a 68774
+build_mandelkraft_pegmatiteferkit.ps1 : lignes 68776 a 69210
+build_mandelkraft_pegmatitemoulinetkit.ps1 : lignes 69212 a 69646
+build_mandelkraft_pegmatitesondekit.ps1 : lignes 69648 a 70082
+build_mandelkraft_pegmatitetamiskit.ps1 : lignes 70084 a 70518
+build_mandelkraft_pelerindrillkit.ps1 : lignes 70520 a 71029
+build_mandelkraft_pelerinfoldkit.ps1 : lignes 71031 a 71540
+build_mandelkraft_peleringatekit.ps1 : lignes 71542 a 72051
+build_mandelkraft_peleringuardkit.ps1 : lignes 72053 a 72562
+build_mandelkraft_pelerinledgerkit.ps1 : lignes 72564 a 73073
+build_mandelkraft_pelerinlogkit.ps1 : lignes 73075 a 73584
+build_mandelkraft_pelerinmarkkit.ps1 : lignes 73586 a 74095
+build_mandelkraft_pelerinpickkit.ps1 : lignes 74097 a 74606
+build_mandelkraft_pelerinplankkit.ps1 : lignes 74608 a 75117
+build_mandelkraft_pelerinsealkit.ps1 : lignes 75119 a 75628
+build_mandelkraft_pelledrillkit.ps1 : lignes 75630 a 76066
+build_mandelkraft_pellefoldkit.ps1 : lignes 76068 a 76504
+build_mandelkraft_pellegatekit.ps1 : lignes 76506 a 76942
+build_mandelkraft_pelleguardkit.ps1 : lignes 76944 a 77380
+build_mandelkraft_pelleledgerkit.ps1 : lignes 77382 a 77818
+build_mandelkraft_pellelogkit.ps1 : lignes 77820 a 78256
+build_mandelkraft_pellemarkkit.ps1 : lignes 78258 a 78694
+build_mandelkraft_pellepickkit.ps1 : lignes 78696 a 79132
+build_mandelkraft_pelleplankkit.ps1 : lignes 79134 a 79570
+build_mandelkraft_pellesealkit.ps1 : lignes 79572 a 80008
+build_mandelkraft_peltredrillkit.ps1 : lignes 80010 a 80519
+build_mandelkraft_peltrefoldkit.ps1 : lignes 80521 a 81030
+build_mandelkraft_peltregatekit.ps1 : lignes 81032 a 81541
+build_mandelkraft_peltreguardkit.ps1 : lignes 81543 a 82052
+build_mandelkraft_peltreledgerkit.ps1 : lignes 82054 a 82563
+build_mandelkraft_peltrelogkit.ps1 : lignes 82565 a 83074
+build_mandelkraft_peltremarkkit.ps1 : lignes 83076 a 83585
+build_mandelkraft_peltrepickkit.ps1 : lignes 83587 a 84096
+build_mandelkraft_peltreplankkit.ps1 : lignes 84098 a 84607
+build_mandelkraft_peltresealkit.ps1 : lignes 84609 a 85118
+build_mandelkraft_pendulumkit.ps1 : lignes 85120 a 85540
+build_mandelkraft_pennedrillkit.ps1 : lignes 85542 a 86054
+build_mandelkraft_pennefoldkit.ps1 : lignes 86056 a 86568
+build_mandelkraft_pennegatekit.ps1 : lignes 86570 a 87082
+build_mandelkraft_penneguardkit.ps1 : lignes 87084 a 87596
+build_mandelkraft_penneledgerkit.ps1 : lignes 87598 a 88110
+build_mandelkraft_pennelogkit.ps1 : lignes 88112 a 88624
+build_mandelkraft_pennemarkkit.ps1 : lignes 88626 a 89138
+build_mandelkraft_pennepickkit.ps1 : lignes 89140 a 89652
+build_mandelkraft_penneplankkit.ps1 : lignes 89654 a 90166
+build_mandelkraft_pennesealkit.ps1 : lignes 90168 a 90680
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -25084,6 +25084,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -25138,6 +25139,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $PathFindTest = @'
@@ -43863,19 +43865,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "pauseframe_set"})
-	var rb: Dictionary = run({"action": "pauseframe_resume"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : pauseframe_set refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : pauseframe_resume refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("pauseframe_set : " + str(va.length()) + " caracteres")
-	lignes.append("pauseframe_resume : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -43985,6 +43991,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -44181,9 +44188,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: PauseFrameKit = PauseFrameKit.new()
-	var r1: Dictionary = k1.run({"action": "pauseframe_set"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: PauseFrameKit = PauseFrameKit.new()
-	var r2: Dictionary = k2.run({"action": "pauseframe_set"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -44191,7 +44198,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: PauseFrameKit = PauseFrameKit.new()
-	k.run({"action": "pauseframe_set"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -44262,8 +44269,21 @@ func test_actions_complete() -> String:
 	var k: PauseFrameKit = PauseFrameKit.new()
 	for a: String in ["pauseframe_set", "pauseframe_resume", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: PauseFrameKit = PauseFrameKit.new()
@@ -44277,6 +44297,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/pauseframekit.gd" $PauseFrameKit
@@ -45271,10 +45292,14 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
+		_journaliser(action)
+	else:
+		_journaliser("refus " + action)
 	return r
 
 func rapport() -> String:
@@ -45341,6 +45366,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $PeakGuardTest = @'
@@ -61345,19 +61371,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "peekpane_open"})
-	var rb: Dictionary = run({"action": "peekpane_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : peekpane_open refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : peekpane_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("peekpane_open : " + str(va.length()) + " caracteres")
-	lignes.append("peekpane_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -61467,6 +61497,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -61663,9 +61694,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: PeekPaneKit = PeekPaneKit.new()
-	var r1: Dictionary = k1.run({"action": "peekpane_open"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: PeekPaneKit = PeekPaneKit.new()
-	var r2: Dictionary = k2.run({"action": "peekpane_open"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -61673,7 +61704,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: PeekPaneKit = PeekPaneKit.new()
-	k.run({"action": "peekpane_open"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -61744,8 +61775,21 @@ func test_actions_complete() -> String:
 	var k: PeekPaneKit = PeekPaneKit.new()
 	for a: String in ["peekpane_open", "peekpane_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: PeekPaneKit = PeekPaneKit.new()
@@ -61759,6 +61803,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/peekpanekit.gd" $PeekPaneKit

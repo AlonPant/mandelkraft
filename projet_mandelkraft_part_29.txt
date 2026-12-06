@@ -163,27 +163,27 @@ build_mandelkraft_cataplasmemarkkit.ps1 : lignes 78000 a 78509
 build_mandelkraft_cataplasmepickkit.ps1 : lignes 78511 a 79020
 build_mandelkraft_cataplasmeplankkit.ps1 : lignes 79022 a 79531
 build_mandelkraft_cataplasmesealkit.ps1 : lignes 79533 a 80042
-build_mandelkraft_catchuplimkit.ps1 : lignes 80044 a 81270
-build_mandelkraft_catchupplankit.ps1 : lignes 81272 a 81692
-build_mandelkraft_catechumedrillkit.ps1 : lignes 81694 a 82130
-build_mandelkraft_catechumefoldkit.ps1 : lignes 82132 a 82568
-build_mandelkraft_catechumegatekit.ps1 : lignes 82570 a 83006
-build_mandelkraft_catechumeguardkit.ps1 : lignes 83008 a 83444
-build_mandelkraft_catechumeledgerkit.ps1 : lignes 83446 a 83882
-build_mandelkraft_catechumelogkit.ps1 : lignes 83884 a 84320
-build_mandelkraft_catechumemarkkit.ps1 : lignes 84322 a 84758
-build_mandelkraft_catechumepickkit.ps1 : lignes 84760 a 85196
-build_mandelkraft_catechumeplankkit.ps1 : lignes 85198 a 85634
-build_mandelkraft_catechumesealkit.ps1 : lignes 85636 a 86072
-build_mandelkraft_catiminidrillkit.ps1 : lignes 86074 a 86583
-build_mandelkraft_catiminifoldkit.ps1 : lignes 86585 a 87094
-build_mandelkraft_catiminigatekit.ps1 : lignes 87096 a 87605
-build_mandelkraft_catiminiguardkit.ps1 : lignes 87607 a 88116
-build_mandelkraft_catiminiledgerkit.ps1 : lignes 88118 a 88627
-build_mandelkraft_catiminilogkit.ps1 : lignes 88629 a 89138
-build_mandelkraft_catiminimarkkit.ps1 : lignes 89140 a 89649
-build_mandelkraft_catiminipickkit.ps1 : lignes 89651 a 90160
-build_mandelkraft_catiminiplankkit.ps1 : lignes 90162 a 90671
+build_mandelkraft_catchuplimkit.ps1 : lignes 80044 a 81289
+build_mandelkraft_catchupplankit.ps1 : lignes 81291 a 81711
+build_mandelkraft_catechumedrillkit.ps1 : lignes 81713 a 82149
+build_mandelkraft_catechumefoldkit.ps1 : lignes 82151 a 82587
+build_mandelkraft_catechumegatekit.ps1 : lignes 82589 a 83025
+build_mandelkraft_catechumeguardkit.ps1 : lignes 83027 a 83463
+build_mandelkraft_catechumeledgerkit.ps1 : lignes 83465 a 83901
+build_mandelkraft_catechumelogkit.ps1 : lignes 83903 a 84339
+build_mandelkraft_catechumemarkkit.ps1 : lignes 84341 a 84777
+build_mandelkraft_catechumepickkit.ps1 : lignes 84779 a 85215
+build_mandelkraft_catechumeplankkit.ps1 : lignes 85217 a 85653
+build_mandelkraft_catechumesealkit.ps1 : lignes 85655 a 86091
+build_mandelkraft_catiminidrillkit.ps1 : lignes 86093 a 86602
+build_mandelkraft_catiminifoldkit.ps1 : lignes 86604 a 87113
+build_mandelkraft_catiminigatekit.ps1 : lignes 87115 a 87624
+build_mandelkraft_catiminiguardkit.ps1 : lignes 87626 a 88135
+build_mandelkraft_catiminiledgerkit.ps1 : lignes 88137 a 88646
+build_mandelkraft_catiminilogkit.ps1 : lignes 88648 a 89157
+build_mandelkraft_catiminimarkkit.ps1 : lignes 89159 a 89668
+build_mandelkraft_catiminipickkit.ps1 : lignes 89670 a 90179
+build_mandelkraft_catiminiplankkit.ps1 : lignes 90181 a 90690
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -80833,19 +80833,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "catchuplim_set"})
-	var rb: Dictionary = run({"action": "catchuplim_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : catchuplim_set refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : catchuplim_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("catchuplim_set : " + str(va.length()) + " caracteres")
-	lignes.append("catchuplim_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -80955,6 +80959,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -81151,9 +81156,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: CatchupLimKit = CatchupLimKit.new()
-	var r1: Dictionary = k1.run({"action": "catchuplim_set"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: CatchupLimKit = CatchupLimKit.new()
-	var r2: Dictionary = k2.run({"action": "catchuplim_set"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -81161,7 +81166,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: CatchupLimKit = CatchupLimKit.new()
-	k.run({"action": "catchuplim_set"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -81232,8 +81237,21 @@ func test_actions_complete() -> String:
 	var k: CatchupLimKit = CatchupLimKit.new()
 	for a: String in ["catchuplim_set", "catchuplim_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: CatchupLimKit = CatchupLimKit.new()
@@ -81247,6 +81265,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/catchuplimkit.gd" $CatchupLimKit

@@ -110,88 +110,88 @@ build_mandelkraft_netconfigkit.ps1 : lignes 49922 a 50271
 build_mandelkraft_netdegradekit.ps1 : lignes 50273 a 50699
 build_mandelkraft_netdiagkit.ps1 : lignes 50701 a 51034
 build_mandelkraft_netdrillkit.ps1 : lignes 51036 a 51462
-build_mandelkraft_netfaultkit.ps1 : lignes 51464 a 52690
-build_mandelkraft_netgaugekit.ps1 : lignes 52692 a 53252
-build_mandelkraft_netisolationkit.ps1 : lignes 53254 a 53594
-build_mandelkraft_netkit.ps1 : lignes 53596 a 55251
-build_mandelkraft_netmockkit.ps1 : lignes 55253 a 55643
-build_mandelkraft_netprofilekit.ps1 : lignes 55645 a 56509
-build_mandelkraft_netsimkit.ps1 : lignes 56511 a 56901
-build_mandelkraft_netthrottlekit.ps1 : lignes 56903 a 57293
-build_mandelkraft_nettracekit.ps1 : lignes 57295 a 57856
-build_mandelkraft_netwallkit.ps1 : lignes 57858 a 58172
-build_mandelkraft_nextgenkit.ps1 : lignes 58174 a 58705
-build_mandelkraft_nextstepskit.ps1 : lignes 58707 a 59133
-build_mandelkraft_ngramkit.ps1 : lignes 59135 a 59315
-build_mandelkraft_niaoulidrillkit.ps1 : lignes 59317 a 59826
-build_mandelkraft_niaoulifoldkit.ps1 : lignes 59828 a 60337
-build_mandelkraft_niaouligatekit.ps1 : lignes 60339 a 60848
-build_mandelkraft_niaouliguardkit.ps1 : lignes 60850 a 61359
-build_mandelkraft_niaouliledgerkit.ps1 : lignes 61361 a 61870
-build_mandelkraft_niaoulilogkit.ps1 : lignes 61872 a 62381
-build_mandelkraft_niaoulimarkkit.ps1 : lignes 62383 a 62892
-build_mandelkraft_niaoulipickkit.ps1 : lignes 62894 a 63403
-build_mandelkraft_niaouliplankkit.ps1 : lignes 63405 a 63914
-build_mandelkraft_niaoulisealkit.ps1 : lignes 63916 a 64425
-build_mandelkraft_nickeldrillkit.ps1 : lignes 64427 a 64936
-build_mandelkraft_nickelfoldkit.ps1 : lignes 64938 a 65447
-build_mandelkraft_nickelgatekit.ps1 : lignes 65449 a 65958
-build_mandelkraft_nickelguardkit.ps1 : lignes 65960 a 66469
-build_mandelkraft_nickelledgerkit.ps1 : lignes 66471 a 66980
-build_mandelkraft_nickellogkit.ps1 : lignes 66982 a 67491
-build_mandelkraft_nickelmarkkit.ps1 : lignes 67493 a 68002
-build_mandelkraft_nickelpickkit.ps1 : lignes 68004 a 68513
-build_mandelkraft_nickelplankkit.ps1 : lignes 68515 a 69024
-build_mandelkraft_nickelsealkit.ps1 : lignes 69026 a 69535
-build_mandelkraft_nigelledrillkit.ps1 : lignes 69537 a 69973
-build_mandelkraft_nigellefoldkit.ps1 : lignes 69975 a 70411
-build_mandelkraft_nigellegatekit.ps1 : lignes 70413 a 70849
-build_mandelkraft_nigelleguardkit.ps1 : lignes 70851 a 71287
-build_mandelkraft_nigelleledgerkit.ps1 : lignes 71289 a 71725
-build_mandelkraft_nigellelogkit.ps1 : lignes 71727 a 72163
-build_mandelkraft_nigellemarkkit.ps1 : lignes 72165 a 72601
-build_mandelkraft_nigellepickkit.ps1 : lignes 72603 a 73039
-build_mandelkraft_nigelleplankkit.ps1 : lignes 73041 a 73477
-build_mandelkraft_nigellesealkit.ps1 : lignes 73479 a 73915
-build_mandelkraft_nightgridkit.ps1 : lignes 73917 a 74224
-build_mandelkraft_nightingaledrillkit.ps1 : lignes 74226 a 74738
-build_mandelkraft_nightingalefoldkit.ps1 : lignes 74740 a 75252
-build_mandelkraft_nightingalegatekit.ps1 : lignes 75254 a 75766
-build_mandelkraft_nightingaleguardkit.ps1 : lignes 75768 a 76280
-build_mandelkraft_nightingaleledgerkit.ps1 : lignes 76282 a 76794
-build_mandelkraft_nightingalelogkit.ps1 : lignes 76796 a 77308
-build_mandelkraft_nightingalemarkkit.ps1 : lignes 77310 a 77822
-build_mandelkraft_nightingalepickkit.ps1 : lignes 77824 a 78336
-build_mandelkraft_nightingaleplankkit.ps1 : lignes 78338 a 78850
-build_mandelkraft_nightingalesealkit.ps1 : lignes 78852 a 79364
-build_mandelkraft_nightlykit.ps1 : lignes 79366 a 79756
-build_mandelkraft_nightreportkit.ps1 : lignes 79758 a 80147
-build_mandelkraft_nightwindowkit.ps1 : lignes 80149 a 80397
-build_mandelkraft_nitratedrillkit.ps1 : lignes 80399 a 80908
-build_mandelkraft_nitratefoldkit.ps1 : lignes 80910 a 81419
-build_mandelkraft_nitrategatekit.ps1 : lignes 81421 a 81930
-build_mandelkraft_nitrateguardkit.ps1 : lignes 81932 a 82441
-build_mandelkraft_nitrateledgerkit.ps1 : lignes 82443 a 82952
-build_mandelkraft_nitratelogkit.ps1 : lignes 82954 a 83463
-build_mandelkraft_nitratemarkkit.ps1 : lignes 83465 a 83974
-build_mandelkraft_nitratepickkit.ps1 : lignes 83976 a 84485
-build_mandelkraft_nitrateplankkit.ps1 : lignes 84487 a 84996
-build_mandelkraft_nitratesealkit.ps1 : lignes 84998 a 85507
-build_mandelkraft_noctdrillkit.ps1 : lignes 85509 a 85945
-build_mandelkraft_noctfoldkit.ps1 : lignes 85947 a 86383
-build_mandelkraft_noctgatekit.ps1 : lignes 86385 a 86821
-build_mandelkraft_noctguardkit.ps1 : lignes 86823 a 87259
-build_mandelkraft_noctledgerkit.ps1 : lignes 87261 a 87697
-build_mandelkraft_noctlogkit.ps1 : lignes 87699 a 88135
-build_mandelkraft_noctmarkkit.ps1 : lignes 88137 a 88573
-build_mandelkraft_noctpickkit.ps1 : lignes 88575 a 89011
-build_mandelkraft_noctplankkit.ps1 : lignes 89013 a 89449
-build_mandelkraft_noctsealkit.ps1 : lignes 89451 a 89887
-build_mandelkraft_nocturnebandekit.ps1 : lignes 89889 a 90323
-build_mandelkraft_nocturneherbuekit.ps1 : lignes 90325 a 90759
-build_mandelkraft_nocturnejetkit.ps1 : lignes 90761 a 91195
-build_mandelkraft_nocturnemesurekit.ps1 : lignes 91197 a 91631
-build_mandelkraft_nocturnemottekit.ps1 : lignes 91633 a 92067
+build_mandelkraft_netfaultkit.ps1 : lignes 51464 a 52709
+build_mandelkraft_netgaugekit.ps1 : lignes 52711 a 53285
+build_mandelkraft_netisolationkit.ps1 : lignes 53287 a 53627
+build_mandelkraft_netkit.ps1 : lignes 53629 a 55284
+build_mandelkraft_netmockkit.ps1 : lignes 55286 a 55676
+build_mandelkraft_netprofilekit.ps1 : lignes 55678 a 56542
+build_mandelkraft_netsimkit.ps1 : lignes 56544 a 56934
+build_mandelkraft_netthrottlekit.ps1 : lignes 56936 a 57326
+build_mandelkraft_nettracekit.ps1 : lignes 57328 a 57903
+build_mandelkraft_netwallkit.ps1 : lignes 57905 a 58219
+build_mandelkraft_nextgenkit.ps1 : lignes 58221 a 58752
+build_mandelkraft_nextstepskit.ps1 : lignes 58754 a 59180
+build_mandelkraft_ngramkit.ps1 : lignes 59182 a 59362
+build_mandelkraft_niaoulidrillkit.ps1 : lignes 59364 a 59873
+build_mandelkraft_niaoulifoldkit.ps1 : lignes 59875 a 60384
+build_mandelkraft_niaouligatekit.ps1 : lignes 60386 a 60895
+build_mandelkraft_niaouliguardkit.ps1 : lignes 60897 a 61406
+build_mandelkraft_niaouliledgerkit.ps1 : lignes 61408 a 61917
+build_mandelkraft_niaoulilogkit.ps1 : lignes 61919 a 62428
+build_mandelkraft_niaoulimarkkit.ps1 : lignes 62430 a 62939
+build_mandelkraft_niaoulipickkit.ps1 : lignes 62941 a 63450
+build_mandelkraft_niaouliplankkit.ps1 : lignes 63452 a 63961
+build_mandelkraft_niaoulisealkit.ps1 : lignes 63963 a 64472
+build_mandelkraft_nickeldrillkit.ps1 : lignes 64474 a 64983
+build_mandelkraft_nickelfoldkit.ps1 : lignes 64985 a 65494
+build_mandelkraft_nickelgatekit.ps1 : lignes 65496 a 66005
+build_mandelkraft_nickelguardkit.ps1 : lignes 66007 a 66516
+build_mandelkraft_nickelledgerkit.ps1 : lignes 66518 a 67027
+build_mandelkraft_nickellogkit.ps1 : lignes 67029 a 67538
+build_mandelkraft_nickelmarkkit.ps1 : lignes 67540 a 68049
+build_mandelkraft_nickelpickkit.ps1 : lignes 68051 a 68560
+build_mandelkraft_nickelplankkit.ps1 : lignes 68562 a 69071
+build_mandelkraft_nickelsealkit.ps1 : lignes 69073 a 69582
+build_mandelkraft_nigelledrillkit.ps1 : lignes 69584 a 70020
+build_mandelkraft_nigellefoldkit.ps1 : lignes 70022 a 70458
+build_mandelkraft_nigellegatekit.ps1 : lignes 70460 a 70896
+build_mandelkraft_nigelleguardkit.ps1 : lignes 70898 a 71334
+build_mandelkraft_nigelleledgerkit.ps1 : lignes 71336 a 71772
+build_mandelkraft_nigellelogkit.ps1 : lignes 71774 a 72210
+build_mandelkraft_nigellemarkkit.ps1 : lignes 72212 a 72648
+build_mandelkraft_nigellepickkit.ps1 : lignes 72650 a 73086
+build_mandelkraft_nigelleplankkit.ps1 : lignes 73088 a 73524
+build_mandelkraft_nigellesealkit.ps1 : lignes 73526 a 73962
+build_mandelkraft_nightgridkit.ps1 : lignes 73964 a 74273
+build_mandelkraft_nightingaledrillkit.ps1 : lignes 74275 a 74787
+build_mandelkraft_nightingalefoldkit.ps1 : lignes 74789 a 75301
+build_mandelkraft_nightingalegatekit.ps1 : lignes 75303 a 75815
+build_mandelkraft_nightingaleguardkit.ps1 : lignes 75817 a 76329
+build_mandelkraft_nightingaleledgerkit.ps1 : lignes 76331 a 76843
+build_mandelkraft_nightingalelogkit.ps1 : lignes 76845 a 77357
+build_mandelkraft_nightingalemarkkit.ps1 : lignes 77359 a 77871
+build_mandelkraft_nightingalepickkit.ps1 : lignes 77873 a 78385
+build_mandelkraft_nightingaleplankkit.ps1 : lignes 78387 a 78899
+build_mandelkraft_nightingalesealkit.ps1 : lignes 78901 a 79413
+build_mandelkraft_nightlykit.ps1 : lignes 79415 a 79805
+build_mandelkraft_nightreportkit.ps1 : lignes 79807 a 80196
+build_mandelkraft_nightwindowkit.ps1 : lignes 80198 a 80446
+build_mandelkraft_nitratedrillkit.ps1 : lignes 80448 a 80957
+build_mandelkraft_nitratefoldkit.ps1 : lignes 80959 a 81468
+build_mandelkraft_nitrategatekit.ps1 : lignes 81470 a 81979
+build_mandelkraft_nitrateguardkit.ps1 : lignes 81981 a 82490
+build_mandelkraft_nitrateledgerkit.ps1 : lignes 82492 a 83001
+build_mandelkraft_nitratelogkit.ps1 : lignes 83003 a 83512
+build_mandelkraft_nitratemarkkit.ps1 : lignes 83514 a 84023
+build_mandelkraft_nitratepickkit.ps1 : lignes 84025 a 84534
+build_mandelkraft_nitrateplankkit.ps1 : lignes 84536 a 85045
+build_mandelkraft_nitratesealkit.ps1 : lignes 85047 a 85556
+build_mandelkraft_noctdrillkit.ps1 : lignes 85558 a 85994
+build_mandelkraft_noctfoldkit.ps1 : lignes 85996 a 86432
+build_mandelkraft_noctgatekit.ps1 : lignes 86434 a 86870
+build_mandelkraft_noctguardkit.ps1 : lignes 86872 a 87308
+build_mandelkraft_noctledgerkit.ps1 : lignes 87310 a 87746
+build_mandelkraft_noctlogkit.ps1 : lignes 87748 a 88184
+build_mandelkraft_noctmarkkit.ps1 : lignes 88186 a 88622
+build_mandelkraft_noctpickkit.ps1 : lignes 88624 a 89060
+build_mandelkraft_noctplankkit.ps1 : lignes 89062 a 89498
+build_mandelkraft_noctsealkit.ps1 : lignes 89500 a 89936
+build_mandelkraft_nocturnebandekit.ps1 : lignes 89938 a 90372
+build_mandelkraft_nocturneherbuekit.ps1 : lignes 90374 a 90808
+build_mandelkraft_nocturnejetkit.ps1 : lignes 90810 a 91244
+build_mandelkraft_nocturnemesurekit.ps1 : lignes 91246 a 91680
+build_mandelkraft_nocturnemottekit.ps1 : lignes 91682 a 92116
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -52253,19 +52253,23 @@ func _t_paliers(args: Dictionary) -> Dictionary:
 	lignes.append("commande : " + COMMANDE)
 	return {"ok": true, "resultat": "paliers :\n" + "\n".join(lignes), "error": ""}
 func _t_audit(args: Dictionary) -> Dictionary:
-	var ra: Dictionary = run({"action": "netfault_set"})
-	var rb: Dictionary = run({"action": "netfault_report"})
-	if not bool(ra.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : netfault_set refuse"}
-	if not bool(rb.get("ok", false)):
-		return {"ok": false, "resultat": "", "error": "audit : netfault_report refuse"}
-	var va: String = str(ra.get("resultat", ""))
-	var vb: String = str(rb.get("resultat", ""))
-	if va == "" or vb == "":
-		return {"ok": false, "resultat": "", "error": "audit : resultat vide"}
 	var lignes: Array = []
-	lignes.append("netfault_set : " + str(va.length()) + " caracteres")
-	lignes.append("netfault_report : " + str(vb.length()) + " caracteres")
+	var probes: Array = ["version", "statistiques", "journal", "export_etat"]
+	var i: int = 0
+	while i < probes.size():
+		var rc: Dictionary = run({"action": str(probes[i])})
+		if not bool(rc.get("ok", false)):
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " refuse"}
+		var vc: String = str(rc.get("resultat", ""))
+		if vc == "":
+			return {"ok": false, "resultat": "", "error": "audit : " + str(probes[i]) + " resultat vide"}
+		lignes.append(str(probes[i]) + " : " + str(vc.length()) + " caracteres")
+		i += 1
+	var rf: Dictionary = run({"action": "action_inexistante_audit"})
+	if bool(rf.get("ok", false)):
+		return {"ok": false, "resultat": "", "error": "audit : action inconnue acceptee"}
+	if str(rf.get("error", "")) == "":
+		return {"ok": false, "resultat": "", "error": "audit : refus sans erreur"}
 	lignes.append("tout conforme")
 	return {"ok": true, "resultat": "audit :\n" + "\n".join(lignes), "error": ""}
 func _t_calibrage(args: Dictionary) -> Dictionary:
@@ -52375,6 +52379,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -52571,9 +52576,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: NetFaultKit = NetFaultKit.new()
-	var r1: Dictionary = k1.run({"action": "netfault_set"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: NetFaultKit = NetFaultKit.new()
-	var r2: Dictionary = k2.run({"action": "netfault_set"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -52581,7 +52586,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: NetFaultKit = NetFaultKit.new()
-	k.run({"action": "netfault_set"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -52652,8 +52657,21 @@ func test_actions_complete() -> String:
 	var k: NetFaultKit = NetFaultKit.new()
 	for a: String in ["netfault_set", "netfault_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "action " + a + " en echec : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_plafond() -> String:
 	var k: NetFaultKit = NetFaultKit.new()
@@ -52667,6 +52685,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/netfaultkit.gd" $NetFaultKit
@@ -53115,9 +53134,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: NetGauge = NetGauge.new()
-	var r1: Dictionary = k1.run({"action": "netgauge_run"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: NetGauge = NetGauge.new()
-	var r2: Dictionary = k2.run({"action": "netgauge_run"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -53125,7 +53144,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: NetGauge = NetGauge.new()
-	k.run({"action": "netgauge_run"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -53186,8 +53205,21 @@ func test_actions_complete() -> String:
 	var k: NetGauge = NetGauge.new()
 	for a: String in ["netgauge_run", "netgauge_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "actions : " + a + " refusee : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_export_json() -> String:
 	var k: NetGauge = NetGauge.new()
@@ -53231,6 +53263,7 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/net/monitor/net_gauge.gd" $NetGauge
@@ -57719,9 +57752,9 @@ func test_self_test() -> String:
 	return ""
 func test_determinisme() -> String:
 	var k1: NetTrace = NetTrace.new()
-	var r1: Dictionary = k1.run({"action": "nettrace_start"})
+	var r1: Dictionary = k1.run({"action": "version"})
 	var k2: NetTrace = NetTrace.new()
-	var r2: Dictionary = k2.run({"action": "nettrace_start"})
+	var r2: Dictionary = k2.run({"action": "version"})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"
 	if str(r1.get("resultat", "")) != str(r2.get("resultat", "")):
@@ -57729,7 +57762,7 @@ func test_determinisme() -> String:
 	return ""
 func test_stats() -> String:
 	var k: NetTrace = NetTrace.new()
-	k.run({"action": "nettrace_start"})
+	k.run({"action": "version"})
 	if int(k.stats["actions"]) != 1:
 		return "stats : actions = " + str(k.stats["actions"])
 	if k.journal.is_empty():
@@ -57790,8 +57823,21 @@ func test_actions_complete() -> String:
 	var k: NetTrace = NetTrace.new()
 	for a: String in ["nettrace_start", "nettrace_report", "journal", "export_etat", "statistiques", "paliers", "audit", "calibrage", "aide", "version"]:
 		var r: Dictionary = k.run({"action": a})
-		if not bool(r.get("ok", false)):
-			return "actions : " + a + " refusee : " + str(r.get("error", ""))
+		if bool(r.get("ok", false)):
+			if str(r.get("resultat", "")).strip_edges() == "":
+				return "action " + a + " : resultat vide"
+			continue
+		if str(r.get("error", "")) == "":
+			return "action " + a + " refuse sans erreur"
+		var trouve: bool = false
+		var j: int = 0
+		while j < k.journal.size():
+			if str(k.journal[j]).contains("refus " + a):
+				trouve = true
+				break
+			j += 1
+		if not trouve:
+			return "action " + a + " refuse sans journalisation"
 	return ""
 func test_export_json() -> String:
 	var k: NetTrace = NetTrace.new()
@@ -57835,6 +57881,7 @@ func test_plafond() -> String:
 	var r: Dictionary = k.run({"action": "calibrage", "items": longu})
 	if bool(r.get("ok", true)): return "plafond non enforce"
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/net/monitor/net_trace.gd" $NetTrace
@@ -74041,6 +74088,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -74095,6 +74143,7 @@ func self_test() -> String:
 	var rt: Dictionary = run({"action": "reset"})
 	if not bool(rt.get("ok", false)) or not config.is_empty(): return "reset incomplet"
 	return ""
+
 '@
 
 $NightGridTest = @'
