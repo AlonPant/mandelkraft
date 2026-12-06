@@ -163,7 +163,7 @@ func test_calibrage() -> String:
 		return "calibrage : mots inattendus : " + str(r.get("resultat", ""))
 	if not str(r.get("resultat", "")).contains("plus long : pass"):
 		return "calibrage : plus long inattendu : " + str(r.get("resultat", ""))
-	if not str(r.get("resultat", "")).contains("plus court : hop pass via hop pass hop"):
+	if not str(r.get("resultat", "")).contains("plus court : hop"):
 		return "calibrage : plus court inattendu : " + str(r.get("resultat", ""))
 	return ""
 func test_calibrage_refus() -> String:

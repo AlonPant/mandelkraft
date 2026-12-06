@@ -168,25 +168,25 @@ build_mandelkraft_celliermarkkit.ps1 : lignes 79783 a 80292
 build_mandelkraft_cellierpickkit.ps1 : lignes 80294 a 80803
 build_mandelkraft_cellierplankkit.ps1 : lignes 80805 a 81314
 build_mandelkraft_celliersealkit.ps1 : lignes 81316 a 81825
-build_mandelkraft_cellrankkit.ps1 : lignes 81827 a 82431
-build_mandelkraft_cellulesdrillkit.ps1 : lignes 82433 a 82942
-build_mandelkraft_cellulesfoldkit.ps1 : lignes 82944 a 83453
-build_mandelkraft_cellulesgatekit.ps1 : lignes 83455 a 83964
-build_mandelkraft_cellulesguardkit.ps1 : lignes 83966 a 84475
-build_mandelkraft_cellulesledgerkit.ps1 : lignes 84477 a 84986
-build_mandelkraft_celluleslogkit.ps1 : lignes 84988 a 85497
-build_mandelkraft_cellulesmarkkit.ps1 : lignes 85499 a 86008
-build_mandelkraft_cellulespickkit.ps1 : lignes 86010 a 86519
-build_mandelkraft_cellulesplankkit.ps1 : lignes 86521 a 87030
-build_mandelkraft_cellulessealkit.ps1 : lignes 87032 a 87541
-build_mandelkraft_cendrierdrillkit.ps1 : lignes 87543 a 88052
-build_mandelkraft_cendrierfoldkit.ps1 : lignes 88054 a 88563
-build_mandelkraft_cendriergatekit.ps1 : lignes 88565 a 89074
-build_mandelkraft_cendrierguardkit.ps1 : lignes 89076 a 89585
-build_mandelkraft_cendrierledgerkit.ps1 : lignes 89587 a 90096
-build_mandelkraft_cendrierlogkit.ps1 : lignes 90098 a 90607
-build_mandelkraft_cendriermarkkit.ps1 : lignes 90609 a 91118
-build_mandelkraft_cendrierpickkit.ps1 : lignes 91120 a 91629
+build_mandelkraft_cellrankkit.ps1 : lignes 81827 a 82432
+build_mandelkraft_cellulesdrillkit.ps1 : lignes 82434 a 82943
+build_mandelkraft_cellulesfoldkit.ps1 : lignes 82945 a 83454
+build_mandelkraft_cellulesgatekit.ps1 : lignes 83456 a 83965
+build_mandelkraft_cellulesguardkit.ps1 : lignes 83967 a 84476
+build_mandelkraft_cellulesledgerkit.ps1 : lignes 84478 a 84987
+build_mandelkraft_celluleslogkit.ps1 : lignes 84989 a 85498
+build_mandelkraft_cellulesmarkkit.ps1 : lignes 85500 a 86009
+build_mandelkraft_cellulespickkit.ps1 : lignes 86011 a 86520
+build_mandelkraft_cellulesplankkit.ps1 : lignes 86522 a 87031
+build_mandelkraft_cellulessealkit.ps1 : lignes 87033 a 87542
+build_mandelkraft_cendrierdrillkit.ps1 : lignes 87544 a 88053
+build_mandelkraft_cendrierfoldkit.ps1 : lignes 88055 a 88564
+build_mandelkraft_cendriergatekit.ps1 : lignes 88566 a 89075
+build_mandelkraft_cendrierguardkit.ps1 : lignes 89077 a 89586
+build_mandelkraft_cendrierledgerkit.ps1 : lignes 89588 a 90097
+build_mandelkraft_cendrierlogkit.ps1 : lignes 90099 a 90608
+build_mandelkraft_cendriermarkkit.ps1 : lignes 90610 a 91119
+build_mandelkraft_cendrierpickkit.ps1 : lignes 91121 a 91630
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -82119,6 +82119,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

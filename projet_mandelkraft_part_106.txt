@@ -155,34 +155,34 @@ build_mandelkraft_uiflowkit.ps1 : lignes 74132 a 74441
 build_mandelkraft_uilogkit.ps1 : lignes 74443 a 74740
 build_mandelkraft_uimockkit.ps1 : lignes 74742 a 75341
 build_mandelkraft_uiprofilekit.ps1 : lignes 75343 a 75733
-build_mandelkraft_uisnapshotkit.ps1 : lignes 75735 a 75957
-build_mandelkraft_uisoundkit.ps1 : lignes 75959 a 76349
-build_mandelkraft_uitestkit.ps1 : lignes 76351 a 76741
-build_mandelkraft_uitipskit.ps1 : lignes 76743 a 76958
-build_mandelkraft_ukulelebemolkit.ps1 : lignes 76960 a 77394
-build_mandelkraft_ukulelediesekit.ps1 : lignes 77396 a 77830
-build_mandelkraft_ukulelefauxkit.ps1 : lignes 77832 a 78266
-build_mandelkraft_ukuleleliaisonkit.ps1 : lignes 78268 a 78702
-build_mandelkraft_ukulelepointkit.ps1 : lignes 78704 a 79138
-build_mandelkraft_ukulelerasetekit.ps1 : lignes 79140 a 79574
-build_mandelkraft_ukuleleserpettekit.ps1 : lignes 79576 a 80010
-build_mandelkraft_ukuleletondeusekit.ps1 : lignes 80012 a 80446
-build_mandelkraft_ultimekit.ps1 : lignes 80448 a 80881
-build_mandelkraft_umiakaffalerkit.ps1 : lignes 80883 a 81317
-build_mandelkraft_umiakbanchekit.ps1 : lignes 81319 a 81753
-build_mandelkraft_umiakcapelerkit.ps1 : lignes 81755 a 82189
-build_mandelkraft_umiakcontrescarpekit.ps1 : lignes 82191 a 82625
-build_mandelkraft_umiakfilerkit.ps1 : lignes 82627 a 83061
-build_mandelkraft_umiakgorgettekit.ps1 : lignes 83063 a 83497
-build_mandelkraft_umiakmouillerkit.ps1 : lignes 83499 a 83933
-build_mandelkraft_umiaktalutkit.ps1 : lignes 83935 a 84369
-build_mandelkraft_undeletekit.ps1 : lignes 84371 a 85611
-build_mandelkraft_undergrowthdrillkit.ps1 : lignes 85613 a 86125
-build_mandelkraft_undergrowthfoldkit.ps1 : lignes 86127 a 86639
-build_mandelkraft_undergrowthgatekit.ps1 : lignes 86641 a 87153
-build_mandelkraft_undergrowthguardkit.ps1 : lignes 87155 a 87667
-build_mandelkraft_undergrowthledgerkit.ps1 : lignes 87669 a 88181
-build_mandelkraft_undergrowthlogkit.ps1 : lignes 88183 a 88695
+build_mandelkraft_uisnapshotkit.ps1 : lignes 75735 a 75958
+build_mandelkraft_uisoundkit.ps1 : lignes 75960 a 76350
+build_mandelkraft_uitestkit.ps1 : lignes 76352 a 76742
+build_mandelkraft_uitipskit.ps1 : lignes 76744 a 76960
+build_mandelkraft_ukulelebemolkit.ps1 : lignes 76962 a 77396
+build_mandelkraft_ukulelediesekit.ps1 : lignes 77398 a 77832
+build_mandelkraft_ukulelefauxkit.ps1 : lignes 77834 a 78268
+build_mandelkraft_ukuleleliaisonkit.ps1 : lignes 78270 a 78704
+build_mandelkraft_ukulelepointkit.ps1 : lignes 78706 a 79140
+build_mandelkraft_ukulelerasetekit.ps1 : lignes 79142 a 79576
+build_mandelkraft_ukuleleserpettekit.ps1 : lignes 79578 a 80012
+build_mandelkraft_ukuleletondeusekit.ps1 : lignes 80014 a 80448
+build_mandelkraft_ultimekit.ps1 : lignes 80450 a 80883
+build_mandelkraft_umiakaffalerkit.ps1 : lignes 80885 a 81319
+build_mandelkraft_umiakbanchekit.ps1 : lignes 81321 a 81755
+build_mandelkraft_umiakcapelerkit.ps1 : lignes 81757 a 82191
+build_mandelkraft_umiakcontrescarpekit.ps1 : lignes 82193 a 82627
+build_mandelkraft_umiakfilerkit.ps1 : lignes 82629 a 83063
+build_mandelkraft_umiakgorgettekit.ps1 : lignes 83065 a 83499
+build_mandelkraft_umiakmouillerkit.ps1 : lignes 83501 a 83935
+build_mandelkraft_umiaktalutkit.ps1 : lignes 83937 a 84371
+build_mandelkraft_undeletekit.ps1 : lignes 84373 a 85613
+build_mandelkraft_undergrowthdrillkit.ps1 : lignes 85615 a 86127
+build_mandelkraft_undergrowthfoldkit.ps1 : lignes 86129 a 86641
+build_mandelkraft_undergrowthgatekit.ps1 : lignes 86643 a 87155
+build_mandelkraft_undergrowthguardkit.ps1 : lignes 87157 a 87669
+build_mandelkraft_undergrowthledgerkit.ps1 : lignes 87671 a 88183
+build_mandelkraft_undergrowthlogkit.ps1 : lignes 88185 a 88697
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -75799,6 +75799,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -76800,6 +76801,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
