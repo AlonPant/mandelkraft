@@ -108,18 +108,3 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-
-
-Write-FileUtf8 "addons/mandelkrafter/ai/core/ev_log.gd" $EvLog
-Write-FileUtf8 "tests/evlogkit_test.gd" $EvLogTest
-
-$AllScripts = @($EvLog, $EvLogTest); $problemes = 0
-for ($i = 0; $i -lt $AllScripts.Count; $i++) { $s = $AllScripts[$i]; foreach ($c in $s.ToCharArray()) { if ([int]$c -gt 127) { $problemes++; Write-Host "[EVLOG] err ascii" } }; if ($s -match ':=') { $problemes++; Write-Host "[EVLOG] err walrus" }; $ouvrantes = ([regex]::Matches($s, '\{')).Count; $fermantes = ([regex]::Matches($s, '\}')).Count; if ($ouvrantes -ne $fermantes) { $problemes++; Write-Host "[EVLOG] err accolades ($ouvrantes / $fermantes)" } }
-$noutils = ([regex]::Matches($EvLog, 'func _t_')).Count; if ($noutils -lt 9) { $problemes++; Write-Host "[EVLOG] err outils ($noutils < 9)" }
-if (-not $EvLog.Contains("class_name EvLog")) { $problemes++; Write-Host "[EVLOG] err class_name" }
-if (-not $EvLog.Contains("extends RefCounted") -or -not $EvLogTest.Contains("extends RefCounted")) { $problemes++; Write-Host "[EVLOG] err heritage" }
-if (-not $EvLog.Contains("func run(") -or -not $EvLog.Contains("func rapport(") -or -not $EvLog.Contains("func self_test(")) { $problemes++; Write-Host "[EVLOG] err squelette" }
-$ntests = ([regex]::Matches($EvLogTest, 'func test_')).Count; if ($ntests -ne 14) { $problemes++; Write-Host "[EVLOG] err tests ($ntests != 14)" }
-if ($problemes -gt 0) { Write-Host "[EVLOG] v9-831 : $problemes probleme(s), livraison refusee"; exit 1 }
-Write-Host "[EVLOG] v9-831 termine : module + test + verification OK - 14 tests"
-

@@ -492,7 +492,7 @@ func _nc() -> RefCounted:
 	n.set("horloge", Callable(self, "_horloge"))
 	return n
 
-	var _t: int = 1000
+var _t: int = 1000
 
 func _horloge() -> int:
 	_t += 1
@@ -622,6 +622,7 @@ func test_plafond_et_report() -> String:
 	if not rep.contains("notifications : 0"):
 		return "le report devrait refleter la file vide"
 	return ""
+
 '@
 Write-FileUtf8 "tests/notification_center_test.gd" $NotificationCenterTest
 # ---------------------------------------------------------------------------

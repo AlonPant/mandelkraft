@@ -235,7 +235,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/length_fit.gd" $core
 Write-FileUtf8 "tests/length_fit_test.gd" $test

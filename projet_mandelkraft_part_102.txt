@@ -125,75 +125,75 @@ build_mandelkraft_teinture_teinturemarkkit.ps1 : lignes 55820 a 56328
 build_mandelkraft_teinture_teintureplankkit.ps1 : lignes 56330 a 56838
 build_mandelkraft_teledrillkit.ps1 : lignes 56840 a 57425
 build_mandelkraft_telemetrykit.ps1 : lignes 57427 a 58020
-build_mandelkraft_telemkit.ps1 : lignes 58022 a 59600
-build_mandelkraft_temperaturekit.ps1 : lignes 59602 a 59909
-build_mandelkraft_templatelibkit.ps1 : lignes 59911 a 60771
-build_mandelkraft_tempokit.ps1 : lignes 60773 a 61196
-build_mandelkraft_tepui_tepuidrillkit.ps1 : lignes 61198 a 61706
-build_mandelkraft_tepui_tepuifoldkit.ps1 : lignes 61708 a 62216
-build_mandelkraft_tepui_tepuigatekit.ps1 : lignes 62218 a 62726
-build_mandelkraft_tepui_tepuiguardkit.ps1 : lignes 62728 a 63236
-build_mandelkraft_tepui_tepuiledgerkit.ps1 : lignes 63238 a 63746
-build_mandelkraft_tepui_tepuilogkit.ps1 : lignes 63748 a 64256
-build_mandelkraft_tepui_tepuimarkkit.ps1 : lignes 64258 a 64766
-build_mandelkraft_tepui_tepuipickkit.ps1 : lignes 64768 a 65276
-build_mandelkraft_tepui_tepuiplankkit.ps1 : lignes 65278 a 65786
-build_mandelkraft_tepui_tepuisealkit.ps1 : lignes 65788 a 66296
-build_mandelkraft_termbasekit.ps1 : lignes 66298 a 67160
-build_mandelkraft_terrainsculptkit.ps1 : lignes 67162 a 67989
-build_mandelkraft_terrasse_terrassedrillkit.ps1 : lignes 67991 a 68499
-build_mandelkraft_terrasse_terrassefoldkit.ps1 : lignes 68501 a 69009
-build_mandelkraft_terrasse_terrassegatekit.ps1 : lignes 69011 a 69519
-build_mandelkraft_terrasse_terrasseguardkit.ps1 : lignes 69521 a 70029
-build_mandelkraft_terrasse_terrasseledgerkit.ps1 : lignes 70031 a 70539
-build_mandelkraft_terrasse_terrasselogkit.ps1 : lignes 70541 a 71049
-build_mandelkraft_terrasse_terrassemarkkit.ps1 : lignes 71051 a 71559
-build_mandelkraft_terrasse_terrassepickkit.ps1 : lignes 71561 a 72069
-build_mandelkraft_terrasse_terrasseplankkit.ps1 : lignes 72071 a 72579
-build_mandelkraft_terrasse_terrassesealkit.ps1 : lignes 72581 a 73089
-build_mandelkraft_terrier_terrierdrillkit.ps1 : lignes 73091 a 73599
-build_mandelkraft_terrier_terrierfoldkit.ps1 : lignes 73601 a 74109
-build_mandelkraft_terrier_terriergatekit.ps1 : lignes 74111 a 74619
-build_mandelkraft_terrier_terrierguardkit.ps1 : lignes 74621 a 75129
-build_mandelkraft_terrier_terrierledgerkit.ps1 : lignes 75131 a 75639
-build_mandelkraft_terrier_terrierlogkit.ps1 : lignes 75641 a 76149
-build_mandelkraft_terrier_terriermarkkit.ps1 : lignes 76151 a 76659
-build_mandelkraft_terrier_terrierpickkit.ps1 : lignes 76661 a 77169
-build_mandelkraft_terrier_terrierplankkit.ps1 : lignes 77171 a 77679
-build_mandelkraft_terrier_terriersealkit.ps1 : lignes 77681 a 78189
-build_mandelkraft_terrinedrillkit.ps1 : lignes 78191 a 78627
-build_mandelkraft_terrinefoldkit.ps1 : lignes 78629 a 79065
-build_mandelkraft_terrinegatekit.ps1 : lignes 79067 a 79503
-build_mandelkraft_terrineguardkit.ps1 : lignes 79505 a 79941
-build_mandelkraft_terrineledgerkit.ps1 : lignes 79943 a 80379
-build_mandelkraft_terrinelogkit.ps1 : lignes 80381 a 80817
-build_mandelkraft_terrinemarkkit.ps1 : lignes 80819 a 81255
-build_mandelkraft_terrinepickkit.ps1 : lignes 81257 a 81693
-build_mandelkraft_terrineplankkit.ps1 : lignes 81695 a 82131
-build_mandelkraft_terrinesealkit.ps1 : lignes 82133 a 82569
-build_mandelkraft_tertre_tertredrillkit.ps1 : lignes 82571 a 83079
-build_mandelkraft_tertre_tertrefoldkit.ps1 : lignes 83081 a 83589
-build_mandelkraft_tertre_tertregatekit.ps1 : lignes 83591 a 84099
-build_mandelkraft_tertre_tertreguardkit.ps1 : lignes 84101 a 84609
-build_mandelkraft_tertre_tertreledgerkit.ps1 : lignes 84611 a 85119
-build_mandelkraft_tertre_tertrelogkit.ps1 : lignes 85121 a 85629
-build_mandelkraft_tertre_tertremarkkit.ps1 : lignes 85631 a 86139
-build_mandelkraft_tertre_tertrepickkit.ps1 : lignes 86141 a 86649
-build_mandelkraft_tertre_tertreplankkit.ps1 : lignes 86651 a 87159
-build_mandelkraft_tertre_tertresealkit.ps1 : lignes 87161 a 87669
-build_mandelkraft_testbudgetkit.ps1 : lignes 87671 a 88061
-build_mandelkraft_testcleanupkit.ps1 : lignes 88063 a 88318
-build_mandelkraft_testdrillkit.ps1 : lignes 88320 a 88710
-build_mandelkraft_testfirstkit.ps1 : lignes 88712 a 89024
-build_mandelkraft_testfreezekit.ps1 : lignes 89026 a 89325
-build_mandelkraft_testfuzzkit.ps1 : lignes 89327 a 89713
-build_mandelkraft_testgenkit.ps1 : lignes 89715 a 90085
-build_mandelkraft_testkit.ps1 : lignes 90087 a 90512
-build_mandelkraft_testmapkit.ps1 : lignes 90514 a 90904
-build_mandelkraft_testmatrixkit.ps1 : lignes 90906 a 91320
-build_mandelkraft_testoraclekit.ps1 : lignes 91322 a 91712
-build_mandelkraft_testorderkit.ps1 : lignes 91714 a 91982
-build_mandelkraft_testprioritykit.ps1 : lignes 91984 a 92374
+build_mandelkraft_telemkit.ps1 : lignes 58022 a 59601
+build_mandelkraft_temperaturekit.ps1 : lignes 59603 a 59910
+build_mandelkraft_templatelibkit.ps1 : lignes 59912 a 60772
+build_mandelkraft_tempokit.ps1 : lignes 60774 a 61197
+build_mandelkraft_tepui_tepuidrillkit.ps1 : lignes 61199 a 61707
+build_mandelkraft_tepui_tepuifoldkit.ps1 : lignes 61709 a 62217
+build_mandelkraft_tepui_tepuigatekit.ps1 : lignes 62219 a 62727
+build_mandelkraft_tepui_tepuiguardkit.ps1 : lignes 62729 a 63237
+build_mandelkraft_tepui_tepuiledgerkit.ps1 : lignes 63239 a 63747
+build_mandelkraft_tepui_tepuilogkit.ps1 : lignes 63749 a 64257
+build_mandelkraft_tepui_tepuimarkkit.ps1 : lignes 64259 a 64767
+build_mandelkraft_tepui_tepuipickkit.ps1 : lignes 64769 a 65277
+build_mandelkraft_tepui_tepuiplankkit.ps1 : lignes 65279 a 65787
+build_mandelkraft_tepui_tepuisealkit.ps1 : lignes 65789 a 66297
+build_mandelkraft_termbasekit.ps1 : lignes 66299 a 67161
+build_mandelkraft_terrainsculptkit.ps1 : lignes 67163 a 67990
+build_mandelkraft_terrasse_terrassedrillkit.ps1 : lignes 67992 a 68500
+build_mandelkraft_terrasse_terrassefoldkit.ps1 : lignes 68502 a 69010
+build_mandelkraft_terrasse_terrassegatekit.ps1 : lignes 69012 a 69520
+build_mandelkraft_terrasse_terrasseguardkit.ps1 : lignes 69522 a 70030
+build_mandelkraft_terrasse_terrasseledgerkit.ps1 : lignes 70032 a 70540
+build_mandelkraft_terrasse_terrasselogkit.ps1 : lignes 70542 a 71050
+build_mandelkraft_terrasse_terrassemarkkit.ps1 : lignes 71052 a 71560
+build_mandelkraft_terrasse_terrassepickkit.ps1 : lignes 71562 a 72070
+build_mandelkraft_terrasse_terrasseplankkit.ps1 : lignes 72072 a 72580
+build_mandelkraft_terrasse_terrassesealkit.ps1 : lignes 72582 a 73090
+build_mandelkraft_terrier_terrierdrillkit.ps1 : lignes 73092 a 73600
+build_mandelkraft_terrier_terrierfoldkit.ps1 : lignes 73602 a 74110
+build_mandelkraft_terrier_terriergatekit.ps1 : lignes 74112 a 74620
+build_mandelkraft_terrier_terrierguardkit.ps1 : lignes 74622 a 75130
+build_mandelkraft_terrier_terrierledgerkit.ps1 : lignes 75132 a 75640
+build_mandelkraft_terrier_terrierlogkit.ps1 : lignes 75642 a 76150
+build_mandelkraft_terrier_terriermarkkit.ps1 : lignes 76152 a 76660
+build_mandelkraft_terrier_terrierpickkit.ps1 : lignes 76662 a 77170
+build_mandelkraft_terrier_terrierplankkit.ps1 : lignes 77172 a 77680
+build_mandelkraft_terrier_terriersealkit.ps1 : lignes 77682 a 78190
+build_mandelkraft_terrinedrillkit.ps1 : lignes 78192 a 78628
+build_mandelkraft_terrinefoldkit.ps1 : lignes 78630 a 79066
+build_mandelkraft_terrinegatekit.ps1 : lignes 79068 a 79504
+build_mandelkraft_terrineguardkit.ps1 : lignes 79506 a 79942
+build_mandelkraft_terrineledgerkit.ps1 : lignes 79944 a 80380
+build_mandelkraft_terrinelogkit.ps1 : lignes 80382 a 80818
+build_mandelkraft_terrinemarkkit.ps1 : lignes 80820 a 81256
+build_mandelkraft_terrinepickkit.ps1 : lignes 81258 a 81694
+build_mandelkraft_terrineplankkit.ps1 : lignes 81696 a 82132
+build_mandelkraft_terrinesealkit.ps1 : lignes 82134 a 82570
+build_mandelkraft_tertre_tertredrillkit.ps1 : lignes 82572 a 83080
+build_mandelkraft_tertre_tertrefoldkit.ps1 : lignes 83082 a 83590
+build_mandelkraft_tertre_tertregatekit.ps1 : lignes 83592 a 84100
+build_mandelkraft_tertre_tertreguardkit.ps1 : lignes 84102 a 84610
+build_mandelkraft_tertre_tertreledgerkit.ps1 : lignes 84612 a 85120
+build_mandelkraft_tertre_tertrelogkit.ps1 : lignes 85122 a 85630
+build_mandelkraft_tertre_tertremarkkit.ps1 : lignes 85632 a 86140
+build_mandelkraft_tertre_tertrepickkit.ps1 : lignes 86142 a 86650
+build_mandelkraft_tertre_tertreplankkit.ps1 : lignes 86652 a 87160
+build_mandelkraft_tertre_tertresealkit.ps1 : lignes 87162 a 87670
+build_mandelkraft_testbudgetkit.ps1 : lignes 87672 a 88062
+build_mandelkraft_testcleanupkit.ps1 : lignes 88064 a 88319
+build_mandelkraft_testdrillkit.ps1 : lignes 88321 a 88711
+build_mandelkraft_testfirstkit.ps1 : lignes 88713 a 89025
+build_mandelkraft_testfreezekit.ps1 : lignes 89027 a 89326
+build_mandelkraft_testfuzzkit.ps1 : lignes 89328 a 89714
+build_mandelkraft_testgenkit.ps1 : lignes 89716 a 90086
+build_mandelkraft_testkit.ps1 : lignes 90088 a 90513
+build_mandelkraft_testmapkit.ps1 : lignes 90515 a 90905
+build_mandelkraft_testmatrixkit.ps1 : lignes 90907 a 91321
+build_mandelkraft_testoraclekit.ps1 : lignes 91323 a 91713
+build_mandelkraft_testorderkit.ps1 : lignes 91715 a 91983
+build_mandelkraft_testprioritykit.ps1 : lignes 91985 a 92375
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -40541,7 +40541,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/task_auction.gd" $core
 Write-FileUtf8 "tests/taskauctionkit_test.gd" $test
@@ -40969,7 +40969,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/task_brief.gd" $core
 Write-FileUtf8 "tests/taskbriefkit_test.gd" $test
@@ -42050,7 +42050,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/task_history.gd" $core
 Write-FileUtf8 "tests/taskhistorykit_test.gd" $test
@@ -54263,7 +54263,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/team_roster.gd" $core
 Write-FileUtf8 "tests/teamrosterkit_test.gd" $test
@@ -59410,7 +59410,7 @@ func _store() -> RefCounted:
 	s.call("load_user")
 	return s
 
-	var _t: int = 5000
+var _t: int = 5000
 
 func _horloge() -> int:
 	_t += 1
@@ -59564,6 +59564,7 @@ func test_export_et_rapport() -> String:
 		return "le rapport devrait compter les entrees"
 	_wipe()
 	return ""
+
 '@
 Write-FileUtf8 "tests/journal_store_test.gd" $JournalStoreTest
 

@@ -286,7 +286,7 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/ev_log.gd" $EvLog
 Write-FileUtf8 "tests/evlogkit_test.gd" $EvLogTest

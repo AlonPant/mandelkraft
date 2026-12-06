@@ -1,4 +1,5 @@
 extends RefCounted
+var tmp: String = "user://zk_doclint_test.gd"
 func test_doclint_run() -> String:
 	var k: Doclint = Doclint.new()
 	var r: Dictionary = k.run({"action": "doclint_run", "path": tmp})

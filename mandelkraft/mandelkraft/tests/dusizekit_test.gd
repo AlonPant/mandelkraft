@@ -1,4 +1,5 @@
 extends RefCounted
+var tmp: String = "user://zk_dusize_test"
 func test_dusize_run() -> String:
 	var k: Dusize = Dusize.new()
 	var r: Dictionary = k.run({"action": "dusize_run", "dir": tmp})

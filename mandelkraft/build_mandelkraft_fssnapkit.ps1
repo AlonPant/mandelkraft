@@ -401,7 +401,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/fs_snap.gd" $core
 Write-FileUtf8 "tests/fssnapkit_test.gd" $test

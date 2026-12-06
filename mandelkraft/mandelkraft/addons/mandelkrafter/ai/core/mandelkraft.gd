@@ -274,8 +274,7 @@ class MetierUndoRedoMgr4:
 	func windows() -> Array:
 		return origins.keys()
 
-		var layout_path: String = "user://ia/docks.json"
-
+	var layout_path: String = "user://ia/docks.json"
 
 	func save_layout() -> Dictionary:
 		## v6.23 : persiste titre -> position / taille des fenetres detachees

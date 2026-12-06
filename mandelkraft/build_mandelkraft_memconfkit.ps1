@@ -302,7 +302,7 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/mem_conf.gd" $MemConf
 Write-FileUtf8 "tests/memconfkit_test.gd" $MemConfTest

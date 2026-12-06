@@ -147,16 +147,16 @@ func self_test() -> Dictionary:
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("dossier inconnu accepte")
-		var rex: Dictionary = _t_qualification_export({})
-		if not bool(rex.get("ok", false)):
-			echecs += 1
-			notes.append("export en echec")
-		var vch: Dictionary = vers_dico()
-		var vc: Qualification = Qualification.new()
-		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-			echecs += 1
-			notes.append("aller-retour dico en echec")
-		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+	var rex: Dictionary = _t_qualification_export({})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: Qualification = Qualification.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dossiers": dossiers, "entrees": entrees}
@@ -223,6 +223,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $QualificationTest = @'

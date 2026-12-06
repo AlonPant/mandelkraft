@@ -421,7 +421,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/case_conv.gd" $core
 Write-FileUtf8 "tests/caseconvkit_test.gd" $test

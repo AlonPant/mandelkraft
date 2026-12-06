@@ -189,13 +189,13 @@ build_mandelkraft_eventripplekit.ps1 : lignes 87408 a 87986
 build_mandelkraft_evictkit.ps1 : lignes 87988 a 88357
 build_mandelkraft_evidencekit.ps1 : lignes 88359 a 88670
 build_mandelkraft_evlogkit.ps1 : lignes 88672 a 88975
-build_mandelkraft_exceptionkit.ps1 : lignes 88977 a 89346
-build_mandelkraft_exemplarkit.ps1 : lignes 89348 a 89631
-build_mandelkraft_exportalarmkit.ps1 : lignes 89633 a 90066
-build_mandelkraft_exportauditkit.ps1 : lignes 90068 a 90705
-build_mandelkraft_exportcheckkit.ps1 : lignes 90707 a 91140
-build_mandelkraft_exportdiffkit.ps1 : lignes 91142 a 91575
-build_mandelkraft_exportdrillkit.ps1 : lignes 91577 a 92010
+build_mandelkraft_exceptionkit.ps1 : lignes 88977 a 89347
+build_mandelkraft_exemplarkit.ps1 : lignes 89349 a 89632
+build_mandelkraft_exportalarmkit.ps1 : lignes 89634 a 90067
+build_mandelkraft_exportauditkit.ps1 : lignes 90069 a 90706
+build_mandelkraft_exportcheckkit.ps1 : lignes 90708 a 91141
+build_mandelkraft_exportdiffkit.ps1 : lignes 91143 a 91576
+build_mandelkraft_exportdrillkit.ps1 : lignes 91578 a 92011
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -84508,7 +84508,7 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/eval_regress.gd" $EvalRegress
 Write-FileUtf8 "tests/evalregresskit_test.gd" $EvalRegressTest
@@ -88958,7 +88958,7 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/ev_log.gd" $EvLog
 Write-FileUtf8 "tests/evlogkit_test.gd" $EvLogTest
@@ -89134,16 +89134,16 @@ func self_test() -> Dictionary:
 	if not bool(r3.get("ok", false)):
 		echecs += 1
 		notes.append("report en echec")
-		var rex: Dictionary = _t_exception_export({})
-		if not bool(rex.get("ok", false)):
-			echecs += 1
-			notes.append("export en echec")
-		var vch: Dictionary = vers_dico()
-		var vc: Exception = Exception.new()
-		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-			echecs += 1
-			notes.append("aller-retour dico en echec")
-		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+	var rex: Dictionary = _t_exception_export({})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: Exception = Exception.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "exceptions": exceptions, "entrees": entrees}
@@ -89210,6 +89210,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $ExceptionTest = @'

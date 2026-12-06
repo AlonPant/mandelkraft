@@ -401,7 +401,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/peer_review.gd" $core
 Write-FileUtf8 "tests/peerreviewkit_test.gd" $test

@@ -160,32 +160,32 @@ build_mandelkraft_auroreechokit.ps1 : lignes 75530 a 75964
 build_mandelkraft_auroreetesienkit.ps1 : lignes 75966 a 76400
 build_mandelkraft_authkit.ps1 : lignes 76402 a 76947
 build_mandelkraft_autodrillkit.ps1 : lignes 76949 a 77382
-build_mandelkraft_autoloadorderkit.ps1 : lignes 77384 a 77711
-build_mandelkraft_automatakit.ps1 : lignes 77713 a 78289
-build_mandelkraft_automatisationdrillkit.ps1 : lignes 78291 a 78800
-build_mandelkraft_automatisationfoldkit.ps1 : lignes 78802 a 79311
-build_mandelkraft_automatisationgatekit.ps1 : lignes 79313 a 79822
-build_mandelkraft_automatisationguardkit.ps1 : lignes 79824 a 80333
-build_mandelkraft_automatisationledgerkit.ps1 : lignes 80335 a 80844
-build_mandelkraft_automatisationlogkit.ps1 : lignes 80846 a 81355
-build_mandelkraft_automatisationmarkkit.ps1 : lignes 81357 a 81866
-build_mandelkraft_automatisationpickkit.ps1 : lignes 81868 a 82377
-build_mandelkraft_automatisationplankkit.ps1 : lignes 82379 a 82888
-build_mandelkraft_automatisationsealkit.ps1 : lignes 82890 a 83399
-build_mandelkraft_autonometerkit.ps1 : lignes 83401 a 83834
-build_mandelkraft_autonomiedrillkit.ps1 : lignes 83836 a 84345
-build_mandelkraft_autonomiefoldkit.ps1 : lignes 84347 a 84856
-build_mandelkraft_autonomiegatekit.ps1 : lignes 84858 a 85367
-build_mandelkraft_autonomieguardkit.ps1 : lignes 85369 a 85878
-build_mandelkraft_autonomieledgerkit.ps1 : lignes 85880 a 86389
-build_mandelkraft_autonomielogkit.ps1 : lignes 86391 a 86900
-build_mandelkraft_autonomiemarkkit.ps1 : lignes 86902 a 87411
-build_mandelkraft_autonomiepickkit.ps1 : lignes 87413 a 87922
-build_mandelkraft_autonomieplankkit.ps1 : lignes 87924 a 88433
-build_mandelkraft_autonomiesealkit.ps1 : lignes 88435 a 88944
-build_mandelkraft_autopausekit.ps1 : lignes 88946 a 89758
-build_mandelkraft_autopilotkit.ps1 : lignes 89760 a 90395
-build_mandelkraft_autosavekit.ps1 : lignes 90397 a 90790
+build_mandelkraft_autoloadorderkit.ps1 : lignes 77384 a 77712
+build_mandelkraft_automatakit.ps1 : lignes 77714 a 78290
+build_mandelkraft_automatisationdrillkit.ps1 : lignes 78292 a 78801
+build_mandelkraft_automatisationfoldkit.ps1 : lignes 78803 a 79312
+build_mandelkraft_automatisationgatekit.ps1 : lignes 79314 a 79823
+build_mandelkraft_automatisationguardkit.ps1 : lignes 79825 a 80334
+build_mandelkraft_automatisationledgerkit.ps1 : lignes 80336 a 80845
+build_mandelkraft_automatisationlogkit.ps1 : lignes 80847 a 81356
+build_mandelkraft_automatisationmarkkit.ps1 : lignes 81358 a 81867
+build_mandelkraft_automatisationpickkit.ps1 : lignes 81869 a 82378
+build_mandelkraft_automatisationplankkit.ps1 : lignes 82380 a 82889
+build_mandelkraft_automatisationsealkit.ps1 : lignes 82891 a 83400
+build_mandelkraft_autonometerkit.ps1 : lignes 83402 a 83835
+build_mandelkraft_autonomiedrillkit.ps1 : lignes 83837 a 84346
+build_mandelkraft_autonomiefoldkit.ps1 : lignes 84348 a 84857
+build_mandelkraft_autonomiegatekit.ps1 : lignes 84859 a 85368
+build_mandelkraft_autonomieguardkit.ps1 : lignes 85370 a 85879
+build_mandelkraft_autonomieledgerkit.ps1 : lignes 85881 a 86390
+build_mandelkraft_autonomielogkit.ps1 : lignes 86392 a 86901
+build_mandelkraft_autonomiemarkkit.ps1 : lignes 86903 a 87412
+build_mandelkraft_autonomiepickkit.ps1 : lignes 87414 a 87923
+build_mandelkraft_autonomieplankkit.ps1 : lignes 87925 a 88434
+build_mandelkraft_autonomiesealkit.ps1 : lignes 88436 a 88945
+build_mandelkraft_autopausekit.ps1 : lignes 88947 a 89759
+build_mandelkraft_autopilotkit.ps1 : lignes 89761 a 90396
+build_mandelkraft_autosavekit.ps1 : lignes 90398 a 90791
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -77509,16 +77509,16 @@ func self_test() -> Dictionary:
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("check vide accepte")
-		var rex: Dictionary = _t_autoloadorder_export({})
-		if not bool(rex.get("ok", false)):
-			echecs += 1
-			notes.append("export en echec")
-		var vch: Dictionary = vers_dico()
-		var vc: AutoloadOrder = AutoloadOrder.new()
-		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-			echecs += 1
-			notes.append("aller-retour dico en echec")
-		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+	var rex: Dictionary = _t_autoloadorder_export({})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: AutoloadOrder = AutoloadOrder.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "dernier_rapport": dernier_rapport, "entrees": entrees}
@@ -77583,6 +77583,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $AutoloadOrderTest = @'

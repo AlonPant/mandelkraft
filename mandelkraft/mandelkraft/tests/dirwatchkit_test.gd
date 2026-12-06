@@ -64,26 +64,3 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
-
-Write-FileUtf8 "addons/mandelkrafter/ai/tools/dir_watch.gd" $core
-Write-FileUtf8 "tests/dirwatchkit_test.gd" $test
-
-# --- Verification standard ---
-$Erreurs = @()
-$Fichiers = @("addons/mandelkrafter/ai/tools/dir_watch.gd", "tests/dirwatchkit_test.gd")
-foreach ($F in $Fichiers) {
-	$Contenu = Get-Content (Join-Path $TargetDir $F) -Raw
-	if ($Contenu -match '[^\x00-\x7F]') { $Erreurs += "ascii pur viole : $F" }
-	if ($Contenu -match ':=') { $Erreurs += "walrus detecte : $F" }
-	$Ouv = ([regex]::Matches($Contenu, '\{')).Count
-	$Fer = ([regex]::Matches($Contenu, '\}')).Count
-	if ($Ouv -ne $Fer) { $Erreurs += "accolades desequilibrees : $F ($Ouv / $Fer)" }
-}
-if ($Erreurs.Count -gt 0) {
-	foreach ($E in $Erreurs) { Write-Host "[DIRWATCHKIT] ERREUR : $E" }
-	exit 1
-}
-
-Write-Host "[DIRWATCHKIT] termine."
-

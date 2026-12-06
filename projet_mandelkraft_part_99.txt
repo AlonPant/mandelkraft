@@ -57,139 +57,139 @@ build_mandelkraft_slotfairkit.ps1 : lignes 21696 a 22274
 build_mandelkraft_slotplankit.ps1 : lignes 22276 a 22850
 build_mandelkraft_slotpoolkit.ps1 : lignes 22852 a 23029
 build_mandelkraft_slowcasekit.ps1 : lignes 23031 a 23454
-build_mandelkraft_slowfitkit.ps1 : lignes 23456 a 24681
-build_mandelkraft_slowleakkit.ps1 : lignes 24683 a 24988
-build_mandelkraft_slowmokit.ps1 : lignes 24990 a 25386
-build_mandelkraft_slowuikit.ps1 : lignes 25388 a 25949
-build_mandelkraft_slugkit.ps1 : lignes 25951 a 26218
-build_mandelkraft_smokefullkit.ps1 : lignes 26220 a 26609
-build_mandelkraft_smokepuffkit.ps1 : lignes 26611 a 27852
-build_mandelkraft_smokeregkit.ps1 : lignes 27854 a 28244
-build_mandelkraft_smokesimkit.ps1 : lignes 28246 a 28636
-build_mandelkraft_smoketestkit.ps1 : lignes 28638 a 28893
-build_mandelkraft_snapgridkit.ps1 : lignes 28895 a 29288
-build_mandelkraft_snapshotdiffkit.ps1 : lignes 29290 a 29680
-build_mandelkraft_snapshotkit.ps1 : lignes 29682 a 29924
-build_mandelkraft_snapshotringkit.ps1 : lignes 29926 a 31167
-build_mandelkraft_snapshottestkit.ps1 : lignes 31169 a 31559
-build_mandelkraft_snippetextractkit.ps1 : lignes 31561 a 31947
-build_mandelkraft_snippetkit.ps1 : lignes 31949 a 32207
-build_mandelkraft_soakit.ps1 : lignes 32209 a 32433
-build_mandelkraft_soakkit.ps1 : lignes 32435 a 32732
-build_mandelkraft_soaklitekit.ps1 : lignes 32734 a 32959
-build_mandelkraft_socketleakkit.ps1 : lignes 32961 a 33351
-build_mandelkraft_socle_autoloads.ps1 : lignes 33353 a 33803
-build_mandelkraft_soclekit.ps1 : lignes 33805 a 34285
-build_mandelkraft_soleil_soleildrillkit.ps1 : lignes 34287 a 34795
-build_mandelkraft_soleil_soleilfoldkit.ps1 : lignes 34797 a 35305
-build_mandelkraft_soleil_soleilgatekit.ps1 : lignes 35307 a 35815
-build_mandelkraft_soleil_soleilguardkit.ps1 : lignes 35817 a 36325
-build_mandelkraft_soleil_soleilledgerkit.ps1 : lignes 36327 a 36835
-build_mandelkraft_soleil_soleillogkit.ps1 : lignes 36837 a 37345
-build_mandelkraft_soleil_soleilmarkkit.ps1 : lignes 37347 a 37855
-build_mandelkraft_soleil_soleilpickkit.ps1 : lignes 37857 a 38365
-build_mandelkraft_soleil_soleilplankkit.ps1 : lignes 38367 a 38875
-build_mandelkraft_soleil_soleilsealkit.ps1 : lignes 38877 a 39385
-build_mandelkraft_solsticedrillkit.ps1 : lignes 39387 a 39896
-build_mandelkraft_solsticefoldkit.ps1 : lignes 39898 a 40407
-build_mandelkraft_solsticegatekit.ps1 : lignes 40409 a 40918
-build_mandelkraft_solsticeguardkit.ps1 : lignes 40920 a 41429
-build_mandelkraft_solsticeledgerkit.ps1 : lignes 41431 a 41940
-build_mandelkraft_solsticelogkit.ps1 : lignes 41942 a 42451
-build_mandelkraft_solsticemarkkit.ps1 : lignes 42453 a 42962
-build_mandelkraft_solsticepickkit.ps1 : lignes 42964 a 43473
-build_mandelkraft_solsticeplankkit.ps1 : lignes 43475 a 43984
-build_mandelkraft_solsticesealkit.ps1 : lignes 43986 a 44495
-build_mandelkraft_sommet_sommetdrillkit.ps1 : lignes 44497 a 45005
-build_mandelkraft_sommet_sommetgatekit.ps1 : lignes 45007 a 45515
-build_mandelkraft_sommet_sommetguardkit.ps1 : lignes 45517 a 46025
-build_mandelkraft_sommet_sommetledgerkit.ps1 : lignes 46027 a 46535
-build_mandelkraft_sommet_sommetmarkkit.ps1 : lignes 46537 a 47045
-build_mandelkraft_sommet_sommetplankkit.ps1 : lignes 47047 a 47555
-build_mandelkraft_sommet_sommetsealkit.ps1 : lignes 47557 a 48065
-build_mandelkraft_sommetkit.ps1 : lignes 48067 a 48598
-build_mandelkraft_sonatebemolkit.ps1 : lignes 48600 a 49034
-build_mandelkraft_sonatediesekit.ps1 : lignes 49036 a 49470
-build_mandelkraft_sonatefauxkit.ps1 : lignes 49472 a 49906
-build_mandelkraft_sonateliaisonkit.ps1 : lignes 49908 a 50342
-build_mandelkraft_sonatepointkit.ps1 : lignes 50344 a 50778
-build_mandelkraft_sonaterasetekit.ps1 : lignes 50780 a 51214
-build_mandelkraft_sonateserpettekit.ps1 : lignes 51216 a 51650
-build_mandelkraft_sonatetondeusekit.ps1 : lignes 51652 a 52086
-build_mandelkraft_sondedrillkit.ps1 : lignes 52088 a 52524
-build_mandelkraft_sondefoldkit.ps1 : lignes 52526 a 52962
-build_mandelkraft_sondegatekit.ps1 : lignes 52964 a 53400
-build_mandelkraft_sondeguardkit.ps1 : lignes 53402 a 53838
-build_mandelkraft_sondeledgerkit.ps1 : lignes 53840 a 54276
-build_mandelkraft_sondelogkit.ps1 : lignes 54278 a 54714
-build_mandelkraft_sondemarkkit.ps1 : lignes 54716 a 55152
-build_mandelkraft_sondepickkit.ps1 : lignes 55154 a 55590
-build_mandelkraft_sondeplankkit.ps1 : lignes 55592 a 56028
-build_mandelkraft_sondesealkit.ps1 : lignes 56030 a 56466
-build_mandelkraft_sorbeeurdrillkit.ps1 : lignes 56468 a 56980
-build_mandelkraft_sorbeeurfoldkit.ps1 : lignes 56982 a 57494
-build_mandelkraft_sorbeeurgatekit.ps1 : lignes 57496 a 58008
-build_mandelkraft_sorbeeurguardkit.ps1 : lignes 58010 a 58522
-build_mandelkraft_sorbeeurledgerkit.ps1 : lignes 58524 a 59036
-build_mandelkraft_sorbeeurlogkit.ps1 : lignes 59038 a 59550
-build_mandelkraft_sorbeeurmarkkit.ps1 : lignes 59552 a 60064
-build_mandelkraft_sorbeeurpickkit.ps1 : lignes 60066 a 60578
-build_mandelkraft_sorbeeurplankkit.ps1 : lignes 60580 a 61092
-build_mandelkraft_sorbeeursealkit.ps1 : lignes 61094 a 61606
-build_mandelkraft_sortablekit.ps1 : lignes 61608 a 62182
-build_mandelkraft_souchetdrillkit.ps1 : lignes 62184 a 62620
-build_mandelkraft_souchetfoldkit.ps1 : lignes 62622 a 63058
-build_mandelkraft_souchetgatekit.ps1 : lignes 63060 a 63496
-build_mandelkraft_souchetguardkit.ps1 : lignes 63498 a 63934
-build_mandelkraft_souchetledgerkit.ps1 : lignes 63936 a 64372
-build_mandelkraft_souchetlogkit.ps1 : lignes 64374 a 64810
-build_mandelkraft_souchetmarkkit.ps1 : lignes 64812 a 65248
-build_mandelkraft_souchetpickkit.ps1 : lignes 65250 a 65686
-build_mandelkraft_souchetplankkit.ps1 : lignes 65688 a 66124
-build_mandelkraft_souchetsealkit.ps1 : lignes 66126 a 66562
-build_mandelkraft_soulier_soulierdrillkit.ps1 : lignes 66564 a 67072
-build_mandelkraft_soulier_soulierfoldkit.ps1 : lignes 67074 a 67582
-build_mandelkraft_soulier_souliergatekit.ps1 : lignes 67584 a 68092
-build_mandelkraft_soulier_soulierguardkit.ps1 : lignes 68094 a 68602
-build_mandelkraft_soulier_soulierledgerkit.ps1 : lignes 68604 a 69112
-build_mandelkraft_soulier_soulierlogkit.ps1 : lignes 69114 a 69622
-build_mandelkraft_soulier_souliermarkkit.ps1 : lignes 69624 a 70132
-build_mandelkraft_soulier_soulierpickkit.ps1 : lignes 70134 a 70642
-build_mandelkraft_soulier_soulierplankkit.ps1 : lignes 70644 a 71152
-build_mandelkraft_soulier_souliersealkit.ps1 : lignes 71154 a 71662
-build_mandelkraft_soundexkit.ps1 : lignes 71664 a 71864
-build_mandelkraft_soundmemkit.ps1 : lignes 71866 a 72163
-build_mandelkraft_soundspacekit.ps1 : lignes 72165 a 72558
-build_mandelkraft_spacedrepkit.ps1 : lignes 72560 a 72993
-build_mandelkraft_spacingkit.ps1 : lignes 72995 a 73385
-build_mandelkraft_spankit.ps1 : lignes 73387 a 73834
-build_mandelkraft_spanscrubkit.ps1 : lignes 73836 a 74414
-build_mandelkraft_sparadrapdrillkit.ps1 : lignes 74416 a 74925
-build_mandelkraft_sparadrapfoldkit.ps1 : lignes 74927 a 75436
-build_mandelkraft_sparadrapgatekit.ps1 : lignes 75438 a 75947
-build_mandelkraft_sparadrapguardkit.ps1 : lignes 75949 a 76458
-build_mandelkraft_sparadrapledgerkit.ps1 : lignes 76460 a 76969
-build_mandelkraft_sparadraplogkit.ps1 : lignes 76971 a 77480
-build_mandelkraft_sparadrapmarkkit.ps1 : lignes 77482 a 77991
-build_mandelkraft_sparadrappickkit.ps1 : lignes 77993 a 78502
-build_mandelkraft_sparadrapplankkit.ps1 : lignes 78504 a 79013
-build_mandelkraft_sparadrapsealkit.ps1 : lignes 79015 a 79524
-build_mandelkraft_sparassisdrillkit.ps1 : lignes 79526 a 80035
-build_mandelkraft_sparassisfoldkit.ps1 : lignes 80037 a 80546
-build_mandelkraft_sparassisgatekit.ps1 : lignes 80548 a 81057
-build_mandelkraft_sparassisguardkit.ps1 : lignes 81059 a 81568
-build_mandelkraft_sparassisledgerkit.ps1 : lignes 81570 a 82079
-build_mandelkraft_sparassislogkit.ps1 : lignes 82081 a 82590
-build_mandelkraft_sparassismarkkit.ps1 : lignes 82592 a 83101
-build_mandelkraft_sparassispickkit.ps1 : lignes 83103 a 83612
-build_mandelkraft_sparassisplankkit.ps1 : lignes 83614 a 84123
-build_mandelkraft_sparassissealkit.ps1 : lignes 84125 a 84634
-build_mandelkraft_sparkburstkit.ps1 : lignes 84636 a 85877
-build_mandelkraft_sparkkit.ps1 : lignes 85879 a 86045
-build_mandelkraft_sparklinekit.ps1 : lignes 86047 a 86437
-build_mandelkraft_sparsecopykit.ps1 : lignes 86439 a 86862
-build_mandelkraft_spatialkit.ps1 : lignes 86864 a 87184
-build_mandelkraft_spatialmixkit.ps1 : lignes 87186 a 87619
+build_mandelkraft_slowfitkit.ps1 : lignes 23456 a 24682
+build_mandelkraft_slowleakkit.ps1 : lignes 24684 a 24989
+build_mandelkraft_slowmokit.ps1 : lignes 24991 a 25387
+build_mandelkraft_slowuikit.ps1 : lignes 25389 a 25950
+build_mandelkraft_slugkit.ps1 : lignes 25952 a 26219
+build_mandelkraft_smokefullkit.ps1 : lignes 26221 a 26610
+build_mandelkraft_smokepuffkit.ps1 : lignes 26612 a 27854
+build_mandelkraft_smokeregkit.ps1 : lignes 27856 a 28246
+build_mandelkraft_smokesimkit.ps1 : lignes 28248 a 28638
+build_mandelkraft_smoketestkit.ps1 : lignes 28640 a 28895
+build_mandelkraft_snapgridkit.ps1 : lignes 28897 a 29290
+build_mandelkraft_snapshotdiffkit.ps1 : lignes 29292 a 29682
+build_mandelkraft_snapshotkit.ps1 : lignes 29684 a 29926
+build_mandelkraft_snapshotringkit.ps1 : lignes 29928 a 31170
+build_mandelkraft_snapshottestkit.ps1 : lignes 31172 a 31562
+build_mandelkraft_snippetextractkit.ps1 : lignes 31564 a 31950
+build_mandelkraft_snippetkit.ps1 : lignes 31952 a 32210
+build_mandelkraft_soakit.ps1 : lignes 32212 a 32436
+build_mandelkraft_soakkit.ps1 : lignes 32438 a 32735
+build_mandelkraft_soaklitekit.ps1 : lignes 32737 a 32962
+build_mandelkraft_socketleakkit.ps1 : lignes 32964 a 33354
+build_mandelkraft_socle_autoloads.ps1 : lignes 33356 a 33806
+build_mandelkraft_soclekit.ps1 : lignes 33808 a 34288
+build_mandelkraft_soleil_soleildrillkit.ps1 : lignes 34290 a 34798
+build_mandelkraft_soleil_soleilfoldkit.ps1 : lignes 34800 a 35308
+build_mandelkraft_soleil_soleilgatekit.ps1 : lignes 35310 a 35818
+build_mandelkraft_soleil_soleilguardkit.ps1 : lignes 35820 a 36328
+build_mandelkraft_soleil_soleilledgerkit.ps1 : lignes 36330 a 36838
+build_mandelkraft_soleil_soleillogkit.ps1 : lignes 36840 a 37348
+build_mandelkraft_soleil_soleilmarkkit.ps1 : lignes 37350 a 37858
+build_mandelkraft_soleil_soleilpickkit.ps1 : lignes 37860 a 38368
+build_mandelkraft_soleil_soleilplankkit.ps1 : lignes 38370 a 38878
+build_mandelkraft_soleil_soleilsealkit.ps1 : lignes 38880 a 39388
+build_mandelkraft_solsticedrillkit.ps1 : lignes 39390 a 39899
+build_mandelkraft_solsticefoldkit.ps1 : lignes 39901 a 40410
+build_mandelkraft_solsticegatekit.ps1 : lignes 40412 a 40921
+build_mandelkraft_solsticeguardkit.ps1 : lignes 40923 a 41432
+build_mandelkraft_solsticeledgerkit.ps1 : lignes 41434 a 41943
+build_mandelkraft_solsticelogkit.ps1 : lignes 41945 a 42454
+build_mandelkraft_solsticemarkkit.ps1 : lignes 42456 a 42965
+build_mandelkraft_solsticepickkit.ps1 : lignes 42967 a 43476
+build_mandelkraft_solsticeplankkit.ps1 : lignes 43478 a 43987
+build_mandelkraft_solsticesealkit.ps1 : lignes 43989 a 44498
+build_mandelkraft_sommet_sommetdrillkit.ps1 : lignes 44500 a 45008
+build_mandelkraft_sommet_sommetgatekit.ps1 : lignes 45010 a 45518
+build_mandelkraft_sommet_sommetguardkit.ps1 : lignes 45520 a 46028
+build_mandelkraft_sommet_sommetledgerkit.ps1 : lignes 46030 a 46538
+build_mandelkraft_sommet_sommetmarkkit.ps1 : lignes 46540 a 47048
+build_mandelkraft_sommet_sommetplankkit.ps1 : lignes 47050 a 47558
+build_mandelkraft_sommet_sommetsealkit.ps1 : lignes 47560 a 48068
+build_mandelkraft_sommetkit.ps1 : lignes 48070 a 48601
+build_mandelkraft_sonatebemolkit.ps1 : lignes 48603 a 49037
+build_mandelkraft_sonatediesekit.ps1 : lignes 49039 a 49473
+build_mandelkraft_sonatefauxkit.ps1 : lignes 49475 a 49909
+build_mandelkraft_sonateliaisonkit.ps1 : lignes 49911 a 50345
+build_mandelkraft_sonatepointkit.ps1 : lignes 50347 a 50781
+build_mandelkraft_sonaterasetekit.ps1 : lignes 50783 a 51217
+build_mandelkraft_sonateserpettekit.ps1 : lignes 51219 a 51653
+build_mandelkraft_sonatetondeusekit.ps1 : lignes 51655 a 52089
+build_mandelkraft_sondedrillkit.ps1 : lignes 52091 a 52527
+build_mandelkraft_sondefoldkit.ps1 : lignes 52529 a 52965
+build_mandelkraft_sondegatekit.ps1 : lignes 52967 a 53403
+build_mandelkraft_sondeguardkit.ps1 : lignes 53405 a 53841
+build_mandelkraft_sondeledgerkit.ps1 : lignes 53843 a 54279
+build_mandelkraft_sondelogkit.ps1 : lignes 54281 a 54717
+build_mandelkraft_sondemarkkit.ps1 : lignes 54719 a 55155
+build_mandelkraft_sondepickkit.ps1 : lignes 55157 a 55593
+build_mandelkraft_sondeplankkit.ps1 : lignes 55595 a 56031
+build_mandelkraft_sondesealkit.ps1 : lignes 56033 a 56469
+build_mandelkraft_sorbeeurdrillkit.ps1 : lignes 56471 a 56983
+build_mandelkraft_sorbeeurfoldkit.ps1 : lignes 56985 a 57497
+build_mandelkraft_sorbeeurgatekit.ps1 : lignes 57499 a 58011
+build_mandelkraft_sorbeeurguardkit.ps1 : lignes 58013 a 58525
+build_mandelkraft_sorbeeurledgerkit.ps1 : lignes 58527 a 59039
+build_mandelkraft_sorbeeurlogkit.ps1 : lignes 59041 a 59553
+build_mandelkraft_sorbeeurmarkkit.ps1 : lignes 59555 a 60067
+build_mandelkraft_sorbeeurpickkit.ps1 : lignes 60069 a 60581
+build_mandelkraft_sorbeeurplankkit.ps1 : lignes 60583 a 61095
+build_mandelkraft_sorbeeursealkit.ps1 : lignes 61097 a 61609
+build_mandelkraft_sortablekit.ps1 : lignes 61611 a 62185
+build_mandelkraft_souchetdrillkit.ps1 : lignes 62187 a 62623
+build_mandelkraft_souchetfoldkit.ps1 : lignes 62625 a 63061
+build_mandelkraft_souchetgatekit.ps1 : lignes 63063 a 63499
+build_mandelkraft_souchetguardkit.ps1 : lignes 63501 a 63937
+build_mandelkraft_souchetledgerkit.ps1 : lignes 63939 a 64375
+build_mandelkraft_souchetlogkit.ps1 : lignes 64377 a 64813
+build_mandelkraft_souchetmarkkit.ps1 : lignes 64815 a 65251
+build_mandelkraft_souchetpickkit.ps1 : lignes 65253 a 65689
+build_mandelkraft_souchetplankkit.ps1 : lignes 65691 a 66127
+build_mandelkraft_souchetsealkit.ps1 : lignes 66129 a 66565
+build_mandelkraft_soulier_soulierdrillkit.ps1 : lignes 66567 a 67075
+build_mandelkraft_soulier_soulierfoldkit.ps1 : lignes 67077 a 67585
+build_mandelkraft_soulier_souliergatekit.ps1 : lignes 67587 a 68095
+build_mandelkraft_soulier_soulierguardkit.ps1 : lignes 68097 a 68605
+build_mandelkraft_soulier_soulierledgerkit.ps1 : lignes 68607 a 69115
+build_mandelkraft_soulier_soulierlogkit.ps1 : lignes 69117 a 69625
+build_mandelkraft_soulier_souliermarkkit.ps1 : lignes 69627 a 70135
+build_mandelkraft_soulier_soulierpickkit.ps1 : lignes 70137 a 70645
+build_mandelkraft_soulier_soulierplankkit.ps1 : lignes 70647 a 71155
+build_mandelkraft_soulier_souliersealkit.ps1 : lignes 71157 a 71665
+build_mandelkraft_soundexkit.ps1 : lignes 71667 a 71867
+build_mandelkraft_soundmemkit.ps1 : lignes 71869 a 72166
+build_mandelkraft_soundspacekit.ps1 : lignes 72168 a 72561
+build_mandelkraft_spacedrepkit.ps1 : lignes 72563 a 72996
+build_mandelkraft_spacingkit.ps1 : lignes 72998 a 73388
+build_mandelkraft_spankit.ps1 : lignes 73390 a 73837
+build_mandelkraft_spanscrubkit.ps1 : lignes 73839 a 74417
+build_mandelkraft_sparadrapdrillkit.ps1 : lignes 74419 a 74928
+build_mandelkraft_sparadrapfoldkit.ps1 : lignes 74930 a 75439
+build_mandelkraft_sparadrapgatekit.ps1 : lignes 75441 a 75950
+build_mandelkraft_sparadrapguardkit.ps1 : lignes 75952 a 76461
+build_mandelkraft_sparadrapledgerkit.ps1 : lignes 76463 a 76972
+build_mandelkraft_sparadraplogkit.ps1 : lignes 76974 a 77483
+build_mandelkraft_sparadrapmarkkit.ps1 : lignes 77485 a 77994
+build_mandelkraft_sparadrappickkit.ps1 : lignes 77996 a 78505
+build_mandelkraft_sparadrapplankkit.ps1 : lignes 78507 a 79016
+build_mandelkraft_sparadrapsealkit.ps1 : lignes 79018 a 79527
+build_mandelkraft_sparassisdrillkit.ps1 : lignes 79529 a 80038
+build_mandelkraft_sparassisfoldkit.ps1 : lignes 80040 a 80549
+build_mandelkraft_sparassisgatekit.ps1 : lignes 80551 a 81060
+build_mandelkraft_sparassisguardkit.ps1 : lignes 81062 a 81571
+build_mandelkraft_sparassisledgerkit.ps1 : lignes 81573 a 82082
+build_mandelkraft_sparassislogkit.ps1 : lignes 82084 a 82593
+build_mandelkraft_sparassismarkkit.ps1 : lignes 82595 a 83104
+build_mandelkraft_sparassispickkit.ps1 : lignes 83106 a 83615
+build_mandelkraft_sparassisplankkit.ps1 : lignes 83617 a 84126
+build_mandelkraft_sparassissealkit.ps1 : lignes 84128 a 84637
+build_mandelkraft_sparkburstkit.ps1 : lignes 84639 a 85881
+build_mandelkraft_sparkkit.ps1 : lignes 85883 a 86049
+build_mandelkraft_sparklinekit.ps1 : lignes 86051 a 86441
+build_mandelkraft_sparsecopykit.ps1 : lignes 86443 a 86866
+build_mandelkraft_spatialkit.ps1 : lignes 86868 a 87188
+build_mandelkraft_spatialmixkit.ps1 : lignes 87190 a 87623
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -2367,7 +2367,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/skill_map.gd" $core
 Write-FileUtf8 "tests/skillmapkit_test.gd" $test
@@ -23489,458 +23489,458 @@ const COMMANDE: String = "/slowfitkit"
 
 class MetierSlowFitKit:
 
-		const NOM: String = "slowfitkit"
-		const VERSION_KIT: String = "1.7"
-		const LOT: int = 164
-		const MAX_ITEMS: int = 256
-		const LIMITE_LONGUEUR: int = 128
-		const MAX_RETOURS: int = 8
-		const TAILLE_PAGE: int = 64
-		const MODULO_INTEGRITE: int = 2147483647
-		const CHEMIN_KIT: String = "res://mandelkrafter/parking/slowfitkit.gd"
-		const CHEMIN_STORE: String = "user://mandelkrafter/slowfitkit.json"
+	const NOM: String = "slowfitkit"
+	const VERSION_KIT: String = "1.7"
+	const LOT: int = 164
+	const MAX_ITEMS: int = 256
+	const LIMITE_LONGUEUR: int = 128
+	const MAX_RETOURS: int = 8
+	const TAILLE_PAGE: int = 64
+	const MODULO_INTEGRITE: int = 2147483647
+	const CHEMIN_KIT: String = "res://mandelkrafter/parking/slowfitkit.gd"
+	const CHEMIN_STORE: String = "user://mandelkrafter/slowfitkit.json"
 
-		enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
+	enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
 
-		var entrees: Array = []
-		var registre: Dictionary = {}
-		var retours: Array = []
-		var derniere_erreur: String = ""
-		var seuil_audit: String = ""
-		var mini_cache: int = -1
-		var maxi_cache: int = 0
+	var entrees: Array = []
+	var registre: Dictionary = {}
+	var retours: Array = []
+	var derniere_erreur: String = ""
+	var seuil_audit: String = ""
+	var mini_cache: int = -1
+	var maxi_cache: int = 0
 
-		func _en_str(v: Variant) -> String:
-			var s: String = str(v)
-			if s == "<null>":
-				return ""
-			return s
-
-		func _en_int(v: Variant, defaut: int) -> int:
-			var n: int = defaut
-			if v is int:
-				n = v
-			elif v is float:
-				n = int(v)
-			elif v is String:
-				var t: String = v
-				if t.is_valid_int():
-					n = int(t)
-			return n
-
-		func _en_flt(v: Variant, defaut: float) -> float:
-			var x: float = defaut
-			if v is float:
-				x = v
-			elif v is int:
-				x = float(v)
-			elif v is String:
-				var t: String = v
-				if t.is_valid_float():
-					x = float(t)
-			return x
-
-		func _texte_net(texte: String) -> bool:
-			if texte == "":
-				return true
-			if texte.contains(";") == false and texte.contains("\"") == false:
-				if texte.contains("\n") == false and texte.contains("\r") == false:
-					if texte.contains("\t") == false and texte.contains("/") == false:
-						return true
-			return false
-
-		func _valeur_valide(valeur: String, cle: String) -> String:
-			if cle == "valeur" and valeur == "":
-				return "valeur vide"
-			if valeur.length() > LIMITE_LONGUEUR:
-				return "texte trop long : " + str(valeur.length()) + " sur " + str(LIMITE_LONGUEUR)
-			if _texte_net(valeur) == false:
-				return "caractere interdit dans le texte (csv non securitaire)"
+	func _en_str(v: Variant) -> String:
+		var s: String = str(v)
+		if s == "<null>":
 			return ""
+		return s
 
-		func _date_fr(depuis: Variant) -> String:
-			var d: String = _en_str(depuis)
-			if d == "":
-				return "sans date"
-			return d
+	func _en_int(v: Variant, defaut: int) -> int:
+		var n: int = defaut
+		if v is int:
+			n = v
+		elif v is float:
+			n = int(v)
+		elif v is String:
+			var t: String = v
+			if t.is_valid_int():
+				n = int(t)
+		return n
 
-		func _integrite() -> int:
-			var s: int = 0
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					s += _en_int(d.get("id"), 0) * (1 + _en_str(d.get("valeur")).length())
-				i += 1
-			s += registre.size() * 7
-			s += retours.size() * 13
-			return s % MODULO_INTEGRITE
+	func _en_flt(v: Variant, defaut: float) -> float:
+		var x: float = defaut
+		if v is float:
+			x = v
+		elif v is int:
+			x = float(v)
+		elif v is String:
+			var t: String = v
+			if t.is_valid_float():
+				x = float(t)
+		return x
 
-		func _instantanee() -> Dictionary:
-			var instant: Dictionary = {
-				"entrees": entrees.duplicate(true),
-				"registre": registre.duplicate(true),
-				"seuil_audit": seuil_audit
-			}
-			return instant
+	func _texte_net(texte: String) -> bool:
+		if texte == "":
+			return true
+		if texte.contains(";") == false and texte.contains("\"") == false:
+			if texte.contains("\n") == false and texte.contains("\r") == false:
+				if texte.contains("\t") == false and texte.contains("/") == false:
+					return true
+		return false
 
-		func _empiler() -> void:
-			retours.append(_instantanee().duplicate(true))
-			while retours.size() > MAX_RETOURS:
-				retours.pop_front()
+	func _valeur_valide(valeur: String, cle: String) -> String:
+		if cle == "valeur" and valeur == "":
+			return "valeur vide"
+		if valeur.length() > LIMITE_LONGUEUR:
+			return "texte trop long : " + str(valeur.length()) + " sur " + str(LIMITE_LONGUEUR)
+		if _texte_net(valeur) == false:
+			return "caractere interdit dans le texte (csv non securitaire)"
+		return ""
 
-		func _charger() -> void:
-			entrees.clear()
-			registre.clear()
-			retours.clear()
-			derniere_erreur = ""
-			if FileAccess.file_exists(CHEMIN_STORE) == false:
-				return
-			var f: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.READ)
-			if f == null:
-				return
-			var txt: String = f.get_as_text()
-			f.close()
-			var brut: Variant = JSON.parse_string(txt)
-			if brut is Dictionary:
-				var dc: Dictionary = brut
-				var le: Variant = dc.get("entrees")
+	func _date_fr(depuis: Variant) -> String:
+		var d: String = _en_str(depuis)
+		if d == "":
+			return "sans date"
+		return d
+
+	func _integrite() -> int:
+		var s: int = 0
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				s += _en_int(d.get("id"), 0) * (1 + _en_str(d.get("valeur")).length())
+			i += 1
+		s += registre.size() * 7
+		s += retours.size() * 13
+		return s % MODULO_INTEGRITE
+
+	func _instantanee() -> Dictionary:
+		var instant: Dictionary = {
+			"entrees": entrees.duplicate(true),
+			"registre": registre.duplicate(true),
+			"seuil_audit": seuil_audit
+		}
+		return instant
+
+	func _empiler() -> void:
+		retours.append(_instantanee().duplicate(true))
+		while retours.size() > MAX_RETOURS:
+			retours.pop_front()
+
+	func _charger() -> void:
+		entrees.clear()
+		registre.clear()
+		retours.clear()
+		derniere_erreur = ""
+		if FileAccess.file_exists(CHEMIN_STORE) == false:
+			return
+		var f: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.READ)
+		if f == null:
+			return
+		var txt: String = f.get_as_text()
+		f.close()
+		var brut: Variant = JSON.parse_string(txt)
+		if brut is Dictionary:
+			var dc: Dictionary = brut
+			var le: Variant = dc.get("entrees")
+			if le is Array:
+				entrees = le.duplicate(true)
+				if entrees.size() > MAX_ITEMS:
+					entrees.resize(MAX_ITEMS)
+			var cr: Variant = dc.get("registre")
+			if cr is Dictionary:
+				registre = cr.duplicate(true)
+			var ls: Variant = dc.get("seuil_audit")
+			if ls is String:
+				seuil_audit = ls
+			var lk: Variant = dc.get("retours")
+			if lk is Array:
+				retours = lk.duplicate(true)
+				while retours.size() > MAX_RETOURS:
+					retours.pop_front()
+			var stocke: int = _en_int(dc.get("checksum"), -1)
+			if stocke != -1 and stocke != _integrite():
+				derniere_erreur = "somme de controle incoherente au chargement"
+
+	func _sauver() -> bool:
+		var paquet: Dictionary = {
+			"entrees": entrees,
+			"registre": registre,
+			"retours": retours,
+			"seuil_audit": seuil_audit,
+			"version": VERSION_KIT,
+			"checksum": _integrite()
+		}
+		var txt: String = JSON.stringify(paquet)
+		var tmp: String = CHEMIN_STORE + ".tmp"
+		var d: int = DirAccess.make_dir_recursive_absolute(CHEMIN_STORE.get_base_dir())
+		if d != OK:
+			derniere_erreur = "dossier de persistance inaccessible"
+			return false
+		if FileAccess.file_exists(tmp):
+			DirAccess.remove_absolute(tmp)
+		var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+		if f == null:
+			derniere_erreur = "ecriture impossible dans le store"
+			return false
+		f.store_string(txt)
+		f.close()
+		if FileAccess.file_exists(CHEMIN_STORE):
+			DirAccess.remove_absolute(CHEMIN_STORE)
+		var r: int = DirAccess.rename_absolute(tmp, CHEMIN_STORE)
+		if r != OK:
+			derniere_erreur = "renommage atomique impossible"
+			return false
+		return true	# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+	func _trier(liste: Array, champ: String) -> Array:
+		var sortie: Array = []
+		var numerique: bool = champ == "id"
+		var i: int = 0
+		while i < liste.size():
+			var elt: Variant = liste[i]
+			var cle: int = 0
+			var clet: String = ""
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if numerique:
+					cle = _en_int(d.get(champ), 0)
+				else:
+					clet = _en_str(d.get(champ))
+			if sortie.is_empty():
+				sortie.append(elt.duplicate(true))
+			else:
+				var k: int = sortie.size() - 1
+				var pose: bool = false
+				while k >= 0 and pose == false:
+					var e2: Variant = sortie[k]
+					var grande: bool = false
+					if e2 is Dictionary:
+						var d2: Dictionary = e2
+						if numerique:
+							if _en_int(d2.get(champ), 0) > cle:
+								grande = true
+						else:
+							if _en_str(d2.get(champ)) > clet:
+								grande = true
+					if grande == false:
+						pose = true
+					else:
+						k -= 1
+				sortie.insert(k + 1, elt.duplicate(true))
+			i += 1
+		return sortie
+
+	func _h_report(args: Dictionary) -> Dictionary:
+		var page: int = _en_int(args.get("page"), 1)
+		if page < 1:
+			page = 1
+		var taille: int = _en_int(args.get("taille"), TAILLE_PAGE)
+		if taille < 1:
+			taille = 1
+		if taille > TAILLE_PAGE:
+			taille = TAILLE_PAGE
+		var filtre: String = _en_str(args.get("filtre"))
+		if filtre.length() > LIMITE_LONGUEUR:
+			filtre = filtre.substr(0, LIMITE_LONGUEUR)
+		var tri: String = _en_str(args.get("tri"))
+		if tri != "valeur" and tri != "categorie" and tri != "date":
+			tri = "id"
+		var selection: Array = []
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if filtre == "":
+					selection.append(d.duplicate(true))
+				else:
+					var texte: String = _en_str(d.get("valeur")) + " " + _en_str(d.get("categorie"))
+					if texte.contains(filtre):
+						selection.append(d.duplicate(true))
+			i += 1
+		if tri != "id":
+			selection = _trier(selection, tri)
+		else:
+			selection = _trier(selection, "id")
+		var total: int = selection.size()
+		var debut: int = (page - 1) * taille
+		if debut > total:
+			debut = total
+		var fin: int = debut + taille
+		if fin > total:
+			fin = total
+		var lignes: Array = selection.slice(debut, fin)
+		var categories: Array = []
+		var k: int = 0
+		while k < entrees.size():
+			var e3: Variant = entrees[k]
+			if e3 is Dictionary:
+				var d3: Dictionary = e3
+				var c: String = _en_str(d3.get("categorie"))
+				if c != "" and categories.has(c) == false:
+					categories.append(c)
+			k += 1
+		var objet: Dictionary = {
+			"nom": NOM,
+			"version": VERSION_KIT,
+			"etat": EtatKit.ACTIF,
+			"enregistre": entrees.size(),
+			"filtrees": total,
+			"plafond": MAX_ITEMS,
+			"page": page,
+			"tri": tri,
+			"filtre": filtre,
+			"categories": categories.size(),
+			"integrite": _integrite(),
+			"lignes": lignes
+		}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	func _h_reset(args: Dictionary) -> Dictionary:
+		var annuler: bool = args.get("annuler") == true
+		if annuler and retours.size() > 0:
+			var prit: Variant = retours.pop_back()
+			if prit is Dictionary:
+				var snap: Dictionary = prit
+				var le: Variant = snap.get("entrees")
+				var lr: Variant = snap.get("registre")
 				if le is Array:
 					entrees = le.duplicate(true)
-					if entrees.size() > MAX_ITEMS:
-						entrees.resize(MAX_ITEMS)
-				var cr: Variant = dc.get("registre")
-				if cr is Dictionary:
-					registre = cr.duplicate(true)
-				var ls: Variant = dc.get("seuil_audit")
-				if ls is String:
-					seuil_audit = ls
-				var lk: Variant = dc.get("retours")
-				if lk is Array:
-					retours = lk.duplicate(true)
-					while retours.size() > MAX_RETOURS:
-						retours.pop_front()
-				var stocke: int = _en_int(dc.get("checksum"), -1)
-				if stocke != -1 and stocke != _integrite():
-					derniere_erreur = "somme de controle incoherente au chargement"
+				if lr is Dictionary:
+					registre = lr.duplicate(true)
+				var ok: bool = _sauver()
+				if ok == false:
+					var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+					return echec
+				var objet_u: Dictionary = {"annulee": true, "restantes": entrees.size(), "retours": retours.size()}
+				var res_u: Dictionary = {"ok": true, "resultat": objet_u, "error": ""}
+				return res_u
+		var avant: int = entrees.size()
+		_empiler()
+		_charger()
+		var ok2: bool = _sauver()
+		if ok2 == false:
+			var echec2: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec2
+		var objet: Dictionary = {"supprimees": avant, "restantes": entrees.size(), "retours": retours.size()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _sauver() -> bool:
-			var paquet: Dictionary = {
-				"entrees": entrees,
-				"registre": registre,
-				"retours": retours,
-				"seuil_audit": seuil_audit,
-				"version": VERSION_KIT,
-				"checksum": _integrite()
-			}
-			var txt: String = JSON.stringify(paquet)
-			var tmp: String = CHEMIN_STORE + ".tmp"
-			var d: int = DirAccess.make_dir_recursive_absolute(CHEMIN_STORE.get_base_dir())
-			if d != OK:
-				derniere_erreur = "dossier de persistance inaccessible"
-				return false
-			if FileAccess.file_exists(tmp):
-				DirAccess.remove_absolute(tmp)
-			var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
-			if f == null:
-				derniere_erreur = "ecriture impossible dans le store"
-				return false
-			f.store_string(txt)
-			f.close()
-			if FileAccess.file_exists(CHEMIN_STORE):
-				DirAccess.remove_absolute(CHEMIN_STORE)
-			var r: int = DirAccess.rename_absolute(tmp, CHEMIN_STORE)
-			if r != OK:
-				derniere_erreur = "renommage atomique impossible"
-				return false
-			return true	# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
-		func _trier(liste: Array, champ: String) -> Array:
-			var sortie: Array = []
-			var numerique: bool = champ == "id"
-			var i: int = 0
-			while i < liste.size():
-				var elt: Variant = liste[i]
-				var cle: int = 0
-				var clet: String = ""
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if numerique:
-						cle = _en_int(d.get(champ), 0)
-					else:
-						clet = _en_str(d.get(champ))
-				if sortie.is_empty():
-					sortie.append(elt.duplicate(true))
-				else:
-					var k: int = sortie.size() - 1
-					var pose: bool = false
-					while k >= 0 and pose == false:
-						var e2: Variant = sortie[k]
-						var grande: bool = false
-						if e2 is Dictionary:
-							var d2: Dictionary = e2
-							if numerique:
-								if _en_int(d2.get(champ), 0) > cle:
-									grande = true
-							else:
-								if _en_str(d2.get(champ)) > clet:
-									grande = true
-						if grande == false:
-							pose = true
-						else:
-							k -= 1
-					sortie.insert(k + 1, elt.duplicate(true))
-				i += 1
-			return sortie
-
-		func _h_report(args: Dictionary) -> Dictionary:
-			var page: int = _en_int(args.get("page"), 1)
-			if page < 1:
-				page = 1
-			var taille: int = _en_int(args.get("taille"), TAILLE_PAGE)
-			if taille < 1:
-				taille = 1
-			if taille > TAILLE_PAGE:
-				taille = TAILLE_PAGE
-			var filtre: String = _en_str(args.get("filtre"))
-			if filtre.length() > LIMITE_LONGUEUR:
-				filtre = filtre.substr(0, LIMITE_LONGUEUR)
-			var tri: String = _en_str(args.get("tri"))
-			if tri != "valeur" and tri != "categorie" and tri != "date":
-				tri = "id"
-			var selection: Array = []
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if filtre == "":
-						selection.append(d.duplicate(true))
-					else:
-						var texte: String = _en_str(d.get("valeur")) + " " + _en_str(d.get("categorie"))
-						if texte.contains(filtre):
-							selection.append(d.duplicate(true))
-				i += 1
-			if tri != "id":
-				selection = _trier(selection, tri)
-			else:
-				selection = _trier(selection, "id")
-			var total: int = selection.size()
-			var debut: int = (page - 1) * taille
-			if debut > total:
-				debut = total
-			var fin: int = debut + taille
-			if fin > total:
-				fin = total
-			var lignes: Array = selection.slice(debut, fin)
-			var categories: Array = []
-			var k: int = 0
-			while k < entrees.size():
-				var e3: Variant = entrees[k]
-				if e3 is Dictionary:
-					var d3: Dictionary = e3
-					var c: String = _en_str(d3.get("categorie"))
-					if c != "" and categories.has(c) == false:
-						categories.append(c)
-				k += 1
-			var objet: Dictionary = {
-				"nom": NOM,
-				"version": VERSION_KIT,
-				"etat": EtatKit.ACTIF,
-				"enregistre": entrees.size(),
-				"filtrees": total,
-				"plafond": MAX_ITEMS,
-				"page": page,
-				"tri": tri,
-				"filtre": filtre,
-				"categories": categories.size(),
-				"integrite": _integrite(),
-				"lignes": lignes
-			}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		func _h_reset(args: Dictionary) -> Dictionary:
-			var annuler: bool = args.get("annuler") == true
-			if annuler and retours.size() > 0:
-				var prit: Variant = retours.pop_back()
-				if prit is Dictionary:
-					var snap: Dictionary = prit
-					var le: Variant = snap.get("entrees")
-					var lr: Variant = snap.get("registre")
-					if le is Array:
-						entrees = le.duplicate(true)
-					if lr is Dictionary:
-						registre = lr.duplicate(true)
-					var ok: bool = _sauver()
-					if ok == false:
-						var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-						return echec
-					var objet_u: Dictionary = {"annulee": true, "restantes": entrees.size(), "retours": retours.size()}
-					var res_u: Dictionary = {"ok": true, "resultat": objet_u, "error": ""}
-					return res_u
-			var avant: int = entrees.size()
-			_empiler()
-			_charger()
-			var ok2: bool = _sauver()
-			if ok2 == false:
-				var echec2: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec2
-			var objet: Dictionary = {"supprimees": avant, "restantes": entrees.size(), "retours": retours.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		func _h_health(args: Dictionary) -> Dictionary:
-			args.clear()
-			var etat: int = EtatKit.ACTIF
-			if entrees.size() >= MAX_ITEMS:
-				etat = EtatKit.LIMITE
-			elif entrees.size() == 0:
-				etat = EtatKit.VIDE
-			var problemes: int = 0
-			var details: Array = []
-			if derniere_erreur != "":
-				problemes += 1
-				details.append(derniere_erreur)
-			if entrees.size() > MAX_ITEMS:
-				problemes += 1
-				details.append("plafond depasse")
-			var vus: Dictionary = {}
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var ident: String = "#" + str(_en_int(d.get("id"), 0))
-					if vus.has(ident):
-						problemes += 1
-						if details.size() < 8:
-							details.append("id duplique " + ident)
-					else:
-						vus[ident] = 1
-					var texte: String = _en_str(d.get("valeur"))
-					if texte == "":
-						problemes += 1
-						if details.size() < 8:
-							details.append("valeur vide " + ident)
-					if _texte_net(texte) == false:
-						problemes += 1
-						if details.size() < 8:
-							details.append("caractere interdit " + ident)
-				else:
+	func _h_health(args: Dictionary) -> Dictionary:
+		args.clear()
+		var etat: int = EtatKit.ACTIF
+		if entrees.size() >= MAX_ITEMS:
+			etat = EtatKit.LIMITE
+		elif entrees.size() == 0:
+			etat = EtatKit.VIDE
+		var problemes: int = 0
+		var details: Array = []
+		if derniere_erreur != "":
+			problemes += 1
+			details.append(derniere_erreur)
+		if entrees.size() > MAX_ITEMS:
+			problemes += 1
+			details.append("plafond depasse")
+		var vus: Dictionary = {}
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var ident: String = "#" + str(_en_int(d.get("id"), 0))
+				if vus.has(ident):
 					problemes += 1
 					if details.size() < 8:
-						details.append("entree non dictionnaire au rang " + str(i))
-				i += 1
-			var objet: Dictionary = {
-				"nom": NOM,
-				"version": VERSION_KIT,
-				"etat": etat,
-				"entrees": entrees.size(),
-				"registre": registre.size(),
-				"retours": retours.size(),
-				"plafond": MAX_ITEMS,
-				"integrite": _integrite(),
-				"problemes": problemes,
-				"details": details,
-				"erreur": derniere_erreur
-			}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+						details.append("id duplique " + ident)
+				else:
+					vus[ident] = 1
+				var texte: String = _en_str(d.get("valeur"))
+				if texte == "":
+					problemes += 1
+					if details.size() < 8:
+						details.append("valeur vide " + ident)
+				if _texte_net(texte) == false:
+					problemes += 1
+					if details.size() < 8:
+						details.append("caractere interdit " + ident)
+			else:
+				problemes += 1
+				if details.size() < 8:
+					details.append("entree non dictionnaire au rang " + str(i))
+			i += 1
+		var objet: Dictionary = {
+			"nom": NOM,
+			"version": VERSION_KIT,
+			"etat": etat,
+			"entrees": entrees.size(),
+			"registre": registre.size(),
+			"retours": retours.size(),
+			"plafond": MAX_ITEMS,
+			"integrite": _integrite(),
+			"problemes": problemes,
+			"details": details,
+			"erreur": derniere_erreur
+		}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _h_export(args: Dictionary) -> Dictionary:
-			var filtre: String = _en_str(args.get("filtre"))
-			var n: int = 0
-			var texte: String = "# id;valeur;categorie;date\n"
-			var i: int = 0
-			while i < entrees.size() and n < MAX_ITEMS:
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var valeur: String = _en_str(d.get("valeur"))
-					if filtre == "" or valeur.contains(filtre) or _en_str(d.get("categorie")).contains(filtre):
-						texte += str(_en_int(d.get("id"), 0)) + ";" + valeur + ";" + _en_str(d.get("categorie")) + ";" + _en_str(d.get("date")) + "\n"
-						n += 1
-				i += 1
-			var objet: Dictionary = {"format": "csv", "lignes": n, "csv": texte}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+	func _h_export(args: Dictionary) -> Dictionary:
+		var filtre: String = _en_str(args.get("filtre"))
+		var n: int = 0
+		var texte: String = "# id;valeur;categorie;date\n"
+		var i: int = 0
+		while i < entrees.size() and n < MAX_ITEMS:
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var valeur: String = _en_str(d.get("valeur"))
+				if filtre == "" or valeur.contains(filtre) or _en_str(d.get("categorie")).contains(filtre):
+					texte += str(_en_int(d.get("id"), 0)) + ";" + valeur + ";" + _en_str(d.get("categorie")) + ";" + _en_str(d.get("date")) + "\n"
+					n += 1
+			i += 1
+		var objet: Dictionary = {"format": "csv", "lignes": n, "csv": texte}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _h_import(args: Dictionary) -> Dictionary:
-			var brut: String = _en_str(args.get("csv"))
-			if brut == "":
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "csv absent"}
-				return sans
-			if entrees.size() > 0:
-				var plein: Dictionary = {"ok": false, "resultat": {}, "error": "kit non vide, reset avant import"}
-				return plein
-			var lignes: PackedStringArray = brut.split("\n", false)
-			var importees: int = 0
-			var ignorees: int = 0
-			_empiler()
-			var i: int = 0
-			while i < lignes.size() and entrees.size() < MAX_ITEMS:
-				var ligne: String = lignes[i].strip_edges()
-				if ligne == "" or ligne.begins_with("#"):
-					i += 1
-					continue
-				var parties: PackedStringArray = ligne.split(";", true)
-				if parties.size() != 4:
-					ignorees += 1
-					i += 1
-					continue
-				var valeur: String = parties[1]
-				var categorie: String = parties[2]
-				var erreur: String = _valeur_valide(valeur, "valeur")
-				if erreur != "" or _texte_net(categorie) == false or _texte_net(parties[3]) == false:
-					retours.pop_back()
-					var refuse: Dictionary = {"ok": false, "resultat": {}, "error": "ligne csv refusee au rang " + str(importees + ignorees + 1)}
-					return refuse
-				var item: Dictionary = {
-					"id": entrees.size() + 1,
-					"valeur": valeur,
-					"categorie": categorie,
-					"date": parties[3]
-				}
-				entrees.append(item)
-				importees += 1
+	func _h_import(args: Dictionary) -> Dictionary:
+		var brut: String = _en_str(args.get("csv"))
+		if brut == "":
+			var sans: Dictionary = {"ok": false, "resultat": {}, "error": "csv absent"}
+			return sans
+		if entrees.size() > 0:
+			var plein: Dictionary = {"ok": false, "resultat": {}, "error": "kit non vide, reset avant import"}
+			return plein
+		var lignes: PackedStringArray = brut.split("\n", false)
+		var importees: int = 0
+		var ignorees: int = 0
+		_empiler()
+		var i: int = 0
+		while i < lignes.size() and entrees.size() < MAX_ITEMS:
+			var ligne: String = lignes[i].strip_edges()
+			if ligne == "" or ligne.begins_with("#"):
 				i += 1
-			var ok: bool = _sauver()
-			if ok == false:
-				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "total": entrees.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_set v1.7 : cle bornee, caracteres controles ---
-		func _h_set(args: Dictionary) -> Dictionary:
-			var cle: String = _en_str(args.get("cle"))
-			var valeur: String = _en_str(args.get("valeur"))
-			if cle == "":
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "cle vide"}
-				return sans
-			if cle.length() > LIMITE_LONGUEUR or _texte_net(cle) == false:
-				var longue: Dictionary = {"ok": false, "resultat": {}, "error": "cle invalide ou trop longue"}
-				return longue
+				continue
+			var parties: PackedStringArray = ligne.split(";", true)
+			if parties.size() != 4:
+				ignorees += 1
+				i += 1
+				continue
+			var valeur: String = parties[1]
+			var categorie: String = parties[2]
 			var erreur: String = _valeur_valide(valeur, "valeur")
-			if erreur != "":
-				var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
-				return refus
-			if registre.has(cle) == false and registre.size() >= MAX_ITEMS:
-				var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond du registre atteint"}
-				return plein
-			_empiler()
-			registre[cle] = valeur
-			var ok: bool = _sauver()
-			if ok == false:
+			if erreur != "" or _texte_net(categorie) == false or _texte_net(parties[3]) == false:
 				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"cle": cle, "valeur": valeur, "taille": registre.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+				var refuse: Dictionary = {"ok": false, "resultat": {}, "error": "ligne csv refusee au rang " + str(importees + ignorees + 1)}
+				return refuse
+			var item: Dictionary = {
+				"id": entrees.size() + 1,
+				"valeur": valeur,
+				"categorie": categorie,
+				"date": parties[3]
+			}
+			entrees.append(item)
+			importees += 1
+			i += 1
+		var ok: bool = _sauver()
+		if ok == false:
+			retours.pop_back()
+			var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec
+		var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "total": entrees.size()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_set v1.7 : cle bornee, caracteres controles ---
+	func _h_set(args: Dictionary) -> Dictionary:
+		var cle: String = _en_str(args.get("cle"))
+		var valeur: String = _en_str(args.get("valeur"))
+		if cle == "":
+			var sans: Dictionary = {"ok": false, "resultat": {}, "error": "cle vide"}
+			return sans
+		if cle.length() > LIMITE_LONGUEUR or _texte_net(cle) == false:
+			var longue: Dictionary = {"ok": false, "resultat": {}, "error": "cle invalide ou trop longue"}
+			return longue
+		var erreur: String = _valeur_valide(valeur, "valeur")
+		if erreur != "":
+			var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
+			return refus
+		if registre.has(cle) == false and registre.size() >= MAX_ITEMS:
+			var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond du registre atteint"}
+			return plein
+		_empiler()
+		registre[cle] = valeur
+		var ok: bool = _sauver()
+		if ok == false:
+			retours.pop_back()
+			var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec
+		var objet: Dictionary = {"cle": cle, "valeur": valeur, "taille": registre.size()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
@@ -24104,9 +24104,9 @@ class MetierSlowFitKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-		var items: Array = []
-		var liens: Dictionary = {}
-		var purgees: int = 0
+	var items: Array = []
+	var liens: Dictionary = {}
+	var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "slowfitkit_new")).strip_edges()
@@ -24430,6 +24430,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $SlowFitKitTest = @'
@@ -26644,474 +26645,474 @@ const COMMANDE: String = "/smokepuffkit"
 
 class MetierSmokePuffKit:
 
-		const NOM: String = "smokepuffkit"
-		const VERSION_KIT: String = "1.7"
-		const LOT: int = 165
-		const MAX_ITEMS: int = 256
-		const LIMITE_LONGUEUR: int = 128
-		const MAX_RETOURS: int = 8
-		const TAILLE_PAGE: int = 64
-		const MODULO_INTEGRITE: int = 2147483647
-		const CHEMIN_KIT: String = "res://mandelkrafter/parking/smokepuffkit.gd"
-		const CHEMIN_STORE: String = "user://mandelkrafter/smokepuffkit.json"
+	const NOM: String = "smokepuffkit"
+	const VERSION_KIT: String = "1.7"
+	const LOT: int = 165
+	const MAX_ITEMS: int = 256
+	const LIMITE_LONGUEUR: int = 128
+	const MAX_RETOURS: int = 8
+	const TAILLE_PAGE: int = 64
+	const MODULO_INTEGRITE: int = 2147483647
+	const CHEMIN_KIT: String = "res://mandelkrafter/parking/smokepuffkit.gd"
+	const CHEMIN_STORE: String = "user://mandelkrafter/smokepuffkit.json"
 
-		enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
+	enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
 
-		var entrees: Array = []
-		var registre: Dictionary = {}
-		var retours: Array = []
-		var derniere_erreur: String = ""
-		var seuil_audit: String = ""
-		var mini_cache: int = -1
-		var maxi_cache: int = 0
+	var entrees: Array = []
+	var registre: Dictionary = {}
+	var retours: Array = []
+	var derniere_erreur: String = ""
+	var seuil_audit: String = ""
+	var mini_cache: int = -1
+	var maxi_cache: int = 0
 
-		func _en_str(v: Variant) -> String:
-			var s: String = str(v)
-			if s == "<null>":
-				return ""
-			return s
-
-		func _en_int(v: Variant, defaut: int) -> int:
-			var n: int = defaut
-			if v is int:
-				n = v
-			elif v is float:
-				n = int(v)
-			elif v is String:
-				var t: String = v
-				if t.is_valid_int():
-					n = int(t)
-			return n
-
-		func _en_flt(v: Variant, defaut: float) -> float:
-			var x: float = defaut
-			if v is float:
-				x = v
-			elif v is int:
-				x = float(v)
-			elif v is String:
-				var t: String = v
-				if t.is_valid_float():
-					x = float(t)
-			return x
-
-		func _texte_net(texte: String) -> bool:
-			if texte == "":
-				return true
-			if texte.contains(";") == false and texte.contains("\"") == false:
-				if texte.contains("\n") == false and texte.contains("\r") == false:
-					if texte.contains("\t") == false and texte.contains("/") == false:
-						return true
-			return false
-
-		func _valeur_valide(valeur: String, cle: String) -> String:
-			if cle == "valeur" and valeur == "":
-				return "valeur vide"
-			if valeur.length() > LIMITE_LONGUEUR:
-				return "texte trop long : " + str(valeur.length()) + " sur " + str(LIMITE_LONGUEUR)
-			if _texte_net(valeur) == false:
-				return "caractere interdit dans le texte (csv non securitaire)"
+	func _en_str(v: Variant) -> String:
+		var s: String = str(v)
+		if s == "<null>":
 			return ""
+		return s
 
-		func _date_fr(depuis: Variant) -> String:
-			var d: String = _en_str(depuis)
-			if d == "":
-				return "sans date"
-			return d
+	func _en_int(v: Variant, defaut: int) -> int:
+		var n: int = defaut
+		if v is int:
+			n = v
+		elif v is float:
+			n = int(v)
+		elif v is String:
+			var t: String = v
+			if t.is_valid_int():
+				n = int(t)
+		return n
 
-		func _integrite() -> int:
-			var s: int = 0
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					s += _en_int(d.get("id"), 0) * (1 + _en_str(d.get("valeur")).length())
-				i += 1
-			s += registre.size() * 7
-			s += retours.size() * 13
-			return s % MODULO_INTEGRITE
+	func _en_flt(v: Variant, defaut: float) -> float:
+		var x: float = defaut
+		if v is float:
+			x = v
+		elif v is int:
+			x = float(v)
+		elif v is String:
+			var t: String = v
+			if t.is_valid_float():
+				x = float(t)
+		return x
 
-		func _instantanee() -> Dictionary:
-			var instant: Dictionary = {
-				"entrees": entrees.duplicate(true),
-				"registre": registre.duplicate(true),
-				"seuil_audit": seuil_audit
-			}
-			return instant
+	func _texte_net(texte: String) -> bool:
+		if texte == "":
+			return true
+		if texte.contains(";") == false and texte.contains("\"") == false:
+			if texte.contains("\n") == false and texte.contains("\r") == false:
+				if texte.contains("\t") == false and texte.contains("/") == false:
+					return true
+		return false
 
-		func _empiler() -> void:
-			retours.append(_instantanee().duplicate(true))
-			while retours.size() > MAX_RETOURS:
-				retours.pop_front()
+	func _valeur_valide(valeur: String, cle: String) -> String:
+		if cle == "valeur" and valeur == "":
+			return "valeur vide"
+		if valeur.length() > LIMITE_LONGUEUR:
+			return "texte trop long : " + str(valeur.length()) + " sur " + str(LIMITE_LONGUEUR)
+		if _texte_net(valeur) == false:
+			return "caractere interdit dans le texte (csv non securitaire)"
+		return ""
 
-		func _charger() -> void:
-			entrees.clear()
-			registre.clear()
-			retours.clear()
-			derniere_erreur = ""
-			if FileAccess.file_exists(CHEMIN_STORE) == false:
-				return
-			var f: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.READ)
-			if f == null:
-				return
-			var txt: String = f.get_as_text()
-			f.close()
-			var brut: Variant = JSON.parse_string(txt)
-			if brut is Dictionary:
-				var dc: Dictionary = brut
-				var le: Variant = dc.get("entrees")
+	func _date_fr(depuis: Variant) -> String:
+		var d: String = _en_str(depuis)
+		if d == "":
+			return "sans date"
+		return d
+
+	func _integrite() -> int:
+		var s: int = 0
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				s += _en_int(d.get("id"), 0) * (1 + _en_str(d.get("valeur")).length())
+			i += 1
+		s += registre.size() * 7
+		s += retours.size() * 13
+		return s % MODULO_INTEGRITE
+
+	func _instantanee() -> Dictionary:
+		var instant: Dictionary = {
+			"entrees": entrees.duplicate(true),
+			"registre": registre.duplicate(true),
+			"seuil_audit": seuil_audit
+		}
+		return instant
+
+	func _empiler() -> void:
+		retours.append(_instantanee().duplicate(true))
+		while retours.size() > MAX_RETOURS:
+			retours.pop_front()
+
+	func _charger() -> void:
+		entrees.clear()
+		registre.clear()
+		retours.clear()
+		derniere_erreur = ""
+		if FileAccess.file_exists(CHEMIN_STORE) == false:
+			return
+		var f: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.READ)
+		if f == null:
+			return
+		var txt: String = f.get_as_text()
+		f.close()
+		var brut: Variant = JSON.parse_string(txt)
+		if brut is Dictionary:
+			var dc: Dictionary = brut
+			var le: Variant = dc.get("entrees")
+			if le is Array:
+				entrees = le.duplicate(true)
+				if entrees.size() > MAX_ITEMS:
+					entrees.resize(MAX_ITEMS)
+			var cr: Variant = dc.get("registre")
+			if cr is Dictionary:
+				registre = cr.duplicate(true)
+			var ls: Variant = dc.get("seuil_audit")
+			if ls is String:
+				seuil_audit = ls
+			var lk: Variant = dc.get("retours")
+			if lk is Array:
+				retours = lk.duplicate(true)
+				while retours.size() > MAX_RETOURS:
+					retours.pop_front()
+			var stocke: int = _en_int(dc.get("checksum"), -1)
+			if stocke != -1 and stocke != _integrite():
+				derniere_erreur = "somme de controle incoherente au chargement"
+
+	func _sauver() -> bool:
+		var paquet: Dictionary = {
+			"entrees": entrees,
+			"registre": registre,
+			"retours": retours,
+			"seuil_audit": seuil_audit,
+			"version": VERSION_KIT,
+			"checksum": _integrite()
+		}
+		var txt: String = JSON.stringify(paquet)
+		var tmp: String = CHEMIN_STORE + ".tmp"
+		var d: int = DirAccess.make_dir_recursive_absolute(CHEMIN_STORE.get_base_dir())
+		if d != OK:
+			derniere_erreur = "dossier de persistance inaccessible"
+			return false
+		if FileAccess.file_exists(tmp):
+			DirAccess.remove_absolute(tmp)
+		var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+		if f == null:
+			derniere_erreur = "ecriture impossible dans le store"
+			return false
+		f.store_string(txt)
+		f.close()
+		if FileAccess.file_exists(CHEMIN_STORE):
+			DirAccess.remove_absolute(CHEMIN_STORE)
+		var r: int = DirAccess.rename_absolute(tmp, CHEMIN_STORE)
+		if r != OK:
+			derniere_erreur = "renommage atomique impossible"
+			return false
+		return true	# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+	func _trier(liste: Array, champ: String) -> Array:
+		var sortie: Array = []
+		var numerique: bool = champ == "id"
+		var i: int = 0
+		while i < liste.size():
+			var elt: Variant = liste[i]
+			var cle: int = 0
+			var clet: String = ""
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if numerique:
+					cle = _en_int(d.get(champ), 0)
+				else:
+					clet = _en_str(d.get(champ))
+			if sortie.is_empty():
+				sortie.append(elt.duplicate(true))
+			else:
+				var k: int = sortie.size() - 1
+				var pose: bool = false
+				while k >= 0 and pose == false:
+					var e2: Variant = sortie[k]
+					var grande: bool = false
+					if e2 is Dictionary:
+						var d2: Dictionary = e2
+						if numerique:
+							if _en_int(d2.get(champ), 0) > cle:
+								grande = true
+						else:
+							if _en_str(d2.get(champ)) > clet:
+								grande = true
+					if grande == false:
+						pose = true
+					else:
+						k -= 1
+				sortie.insert(k + 1, elt.duplicate(true))
+			i += 1
+		return sortie
+
+	func _h_report(args: Dictionary) -> Dictionary:
+		var page: int = _en_int(args.get("page"), 1)
+		if page < 1:
+			page = 1
+		var taille: int = _en_int(args.get("taille"), TAILLE_PAGE)
+		if taille < 1:
+			taille = 1
+		if taille > TAILLE_PAGE:
+			taille = TAILLE_PAGE
+		var filtre: String = _en_str(args.get("filtre"))
+		if filtre.length() > LIMITE_LONGUEUR:
+			filtre = filtre.substr(0, LIMITE_LONGUEUR)
+		var tri: String = _en_str(args.get("tri"))
+		if tri != "valeur" and tri != "categorie" and tri != "date":
+			tri = "id"
+		var selection: Array = []
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if filtre == "":
+					selection.append(d.duplicate(true))
+				else:
+					var texte: String = _en_str(d.get("valeur")) + " " + _en_str(d.get("categorie"))
+					if texte.contains(filtre):
+						selection.append(d.duplicate(true))
+			i += 1
+		if tri != "id":
+			selection = _trier(selection, tri)
+		else:
+			selection = _trier(selection, "id")
+		var total: int = selection.size()
+		var debut: int = (page - 1) * taille
+		if debut > total:
+			debut = total
+		var fin: int = debut + taille
+		if fin > total:
+			fin = total
+		var lignes: Array = selection.slice(debut, fin)
+		var categories: Array = []
+		var k: int = 0
+		while k < entrees.size():
+			var e3: Variant = entrees[k]
+			if e3 is Dictionary:
+				var d3: Dictionary = e3
+				var c: String = _en_str(d3.get("categorie"))
+				if c != "" and categories.has(c) == false:
+					categories.append(c)
+			k += 1
+		var objet: Dictionary = {
+			"nom": NOM,
+			"version": VERSION_KIT,
+			"etat": EtatKit.ACTIF,
+			"enregistre": entrees.size(),
+			"filtrees": total,
+			"plafond": MAX_ITEMS,
+			"page": page,
+			"tri": tri,
+			"filtre": filtre,
+			"categories": categories.size(),
+			"integrite": _integrite(),
+			"lignes": lignes
+		}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	func _h_reset(args: Dictionary) -> Dictionary:
+		var annuler: bool = args.get("annuler") == true
+		if annuler and retours.size() > 0:
+			var prit: Variant = retours.pop_back()
+			if prit is Dictionary:
+				var snap: Dictionary = prit
+				var le: Variant = snap.get("entrees")
+				var lr: Variant = snap.get("registre")
 				if le is Array:
 					entrees = le.duplicate(true)
-					if entrees.size() > MAX_ITEMS:
-						entrees.resize(MAX_ITEMS)
-				var cr: Variant = dc.get("registre")
-				if cr is Dictionary:
-					registre = cr.duplicate(true)
-				var ls: Variant = dc.get("seuil_audit")
-				if ls is String:
-					seuil_audit = ls
-				var lk: Variant = dc.get("retours")
-				if lk is Array:
-					retours = lk.duplicate(true)
-					while retours.size() > MAX_RETOURS:
-						retours.pop_front()
-				var stocke: int = _en_int(dc.get("checksum"), -1)
-				if stocke != -1 and stocke != _integrite():
-					derniere_erreur = "somme de controle incoherente au chargement"
+				if lr is Dictionary:
+					registre = lr.duplicate(true)
+				var ok: bool = _sauver()
+				if ok == false:
+					var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+					return echec
+				var objet_u: Dictionary = {"annulee": true, "restantes": entrees.size(), "retours": retours.size()}
+				var res_u: Dictionary = {"ok": true, "resultat": objet_u, "error": ""}
+				return res_u
+		var avant: int = entrees.size()
+		_empiler()
+		_charger()
+		var ok2: bool = _sauver()
+		if ok2 == false:
+			var echec2: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec2
+		var objet: Dictionary = {"supprimees": avant, "restantes": entrees.size(), "retours": retours.size()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _sauver() -> bool:
-			var paquet: Dictionary = {
-				"entrees": entrees,
-				"registre": registre,
-				"retours": retours,
-				"seuil_audit": seuil_audit,
-				"version": VERSION_KIT,
-				"checksum": _integrite()
-			}
-			var txt: String = JSON.stringify(paquet)
-			var tmp: String = CHEMIN_STORE + ".tmp"
-			var d: int = DirAccess.make_dir_recursive_absolute(CHEMIN_STORE.get_base_dir())
-			if d != OK:
-				derniere_erreur = "dossier de persistance inaccessible"
-				return false
-			if FileAccess.file_exists(tmp):
-				DirAccess.remove_absolute(tmp)
-			var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
-			if f == null:
-				derniere_erreur = "ecriture impossible dans le store"
-				return false
-			f.store_string(txt)
-			f.close()
-			if FileAccess.file_exists(CHEMIN_STORE):
-				DirAccess.remove_absolute(CHEMIN_STORE)
-			var r: int = DirAccess.rename_absolute(tmp, CHEMIN_STORE)
-			if r != OK:
-				derniere_erreur = "renommage atomique impossible"
-				return false
-			return true	# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
-		func _trier(liste: Array, champ: String) -> Array:
-			var sortie: Array = []
-			var numerique: bool = champ == "id"
-			var i: int = 0
-			while i < liste.size():
-				var elt: Variant = liste[i]
-				var cle: int = 0
-				var clet: String = ""
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if numerique:
-						cle = _en_int(d.get(champ), 0)
-					else:
-						clet = _en_str(d.get(champ))
-				if sortie.is_empty():
-					sortie.append(elt.duplicate(true))
-				else:
-					var k: int = sortie.size() - 1
-					var pose: bool = false
-					while k >= 0 and pose == false:
-						var e2: Variant = sortie[k]
-						var grande: bool = false
-						if e2 is Dictionary:
-							var d2: Dictionary = e2
-							if numerique:
-								if _en_int(d2.get(champ), 0) > cle:
-									grande = true
-							else:
-								if _en_str(d2.get(champ)) > clet:
-									grande = true
-						if grande == false:
-							pose = true
-						else:
-							k -= 1
-					sortie.insert(k + 1, elt.duplicate(true))
-				i += 1
-			return sortie
-
-		func _h_report(args: Dictionary) -> Dictionary:
-			var page: int = _en_int(args.get("page"), 1)
-			if page < 1:
-				page = 1
-			var taille: int = _en_int(args.get("taille"), TAILLE_PAGE)
-			if taille < 1:
-				taille = 1
-			if taille > TAILLE_PAGE:
-				taille = TAILLE_PAGE
-			var filtre: String = _en_str(args.get("filtre"))
-			if filtre.length() > LIMITE_LONGUEUR:
-				filtre = filtre.substr(0, LIMITE_LONGUEUR)
-			var tri: String = _en_str(args.get("tri"))
-			if tri != "valeur" and tri != "categorie" and tri != "date":
-				tri = "id"
-			var selection: Array = []
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if filtre == "":
-						selection.append(d.duplicate(true))
-					else:
-						var texte: String = _en_str(d.get("valeur")) + " " + _en_str(d.get("categorie"))
-						if texte.contains(filtre):
-							selection.append(d.duplicate(true))
-				i += 1
-			if tri != "id":
-				selection = _trier(selection, tri)
-			else:
-				selection = _trier(selection, "id")
-			var total: int = selection.size()
-			var debut: int = (page - 1) * taille
-			if debut > total:
-				debut = total
-			var fin: int = debut + taille
-			if fin > total:
-				fin = total
-			var lignes: Array = selection.slice(debut, fin)
-			var categories: Array = []
-			var k: int = 0
-			while k < entrees.size():
-				var e3: Variant = entrees[k]
-				if e3 is Dictionary:
-					var d3: Dictionary = e3
-					var c: String = _en_str(d3.get("categorie"))
-					if c != "" and categories.has(c) == false:
-						categories.append(c)
-				k += 1
-			var objet: Dictionary = {
-				"nom": NOM,
-				"version": VERSION_KIT,
-				"etat": EtatKit.ACTIF,
-				"enregistre": entrees.size(),
-				"filtrees": total,
-				"plafond": MAX_ITEMS,
-				"page": page,
-				"tri": tri,
-				"filtre": filtre,
-				"categories": categories.size(),
-				"integrite": _integrite(),
-				"lignes": lignes
-			}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		func _h_reset(args: Dictionary) -> Dictionary:
-			var annuler: bool = args.get("annuler") == true
-			if annuler and retours.size() > 0:
-				var prit: Variant = retours.pop_back()
-				if prit is Dictionary:
-					var snap: Dictionary = prit
-					var le: Variant = snap.get("entrees")
-					var lr: Variant = snap.get("registre")
-					if le is Array:
-						entrees = le.duplicate(true)
-					if lr is Dictionary:
-						registre = lr.duplicate(true)
-					var ok: bool = _sauver()
-					if ok == false:
-						var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-						return echec
-					var objet_u: Dictionary = {"annulee": true, "restantes": entrees.size(), "retours": retours.size()}
-					var res_u: Dictionary = {"ok": true, "resultat": objet_u, "error": ""}
-					return res_u
-			var avant: int = entrees.size()
-			_empiler()
-			_charger()
-			var ok2: bool = _sauver()
-			if ok2 == false:
-				var echec2: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec2
-			var objet: Dictionary = {"supprimees": avant, "restantes": entrees.size(), "retours": retours.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		func _h_health(args: Dictionary) -> Dictionary:
-			args.clear()
-			var etat: int = EtatKit.ACTIF
-			if entrees.size() >= MAX_ITEMS:
-				etat = EtatKit.LIMITE
-			elif entrees.size() == 0:
-				etat = EtatKit.VIDE
-			var problemes: int = 0
-			var details: Array = []
-			if derniere_erreur != "":
-				problemes += 1
-				details.append(derniere_erreur)
-			if entrees.size() > MAX_ITEMS:
-				problemes += 1
-				details.append("plafond depasse")
-			var vus: Dictionary = {}
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var ident: String = "#" + str(_en_int(d.get("id"), 0))
-					if vus.has(ident):
-						problemes += 1
-						if details.size() < 8:
-							details.append("id duplique " + ident)
-					else:
-						vus[ident] = 1
-					var texte: String = _en_str(d.get("valeur"))
-					if texte == "":
-						problemes += 1
-						if details.size() < 8:
-							details.append("valeur vide " + ident)
-					if _texte_net(texte) == false:
-						problemes += 1
-						if details.size() < 8:
-							details.append("caractere interdit " + ident)
-				else:
+	func _h_health(args: Dictionary) -> Dictionary:
+		args.clear()
+		var etat: int = EtatKit.ACTIF
+		if entrees.size() >= MAX_ITEMS:
+			etat = EtatKit.LIMITE
+		elif entrees.size() == 0:
+			etat = EtatKit.VIDE
+		var problemes: int = 0
+		var details: Array = []
+		if derniere_erreur != "":
+			problemes += 1
+			details.append(derniere_erreur)
+		if entrees.size() > MAX_ITEMS:
+			problemes += 1
+			details.append("plafond depasse")
+		var vus: Dictionary = {}
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var ident: String = "#" + str(_en_int(d.get("id"), 0))
+				if vus.has(ident):
 					problemes += 1
 					if details.size() < 8:
-						details.append("entree non dictionnaire au rang " + str(i))
-				i += 1
-			var objet: Dictionary = {
-				"nom": NOM,
-				"version": VERSION_KIT,
-				"etat": etat,
-				"entrees": entrees.size(),
-				"registre": registre.size(),
-				"retours": retours.size(),
-				"plafond": MAX_ITEMS,
-				"integrite": _integrite(),
-				"problemes": problemes,
-				"details": details,
-				"erreur": derniere_erreur
-			}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+						details.append("id duplique " + ident)
+				else:
+					vus[ident] = 1
+				var texte: String = _en_str(d.get("valeur"))
+				if texte == "":
+					problemes += 1
+					if details.size() < 8:
+						details.append("valeur vide " + ident)
+				if _texte_net(texte) == false:
+					problemes += 1
+					if details.size() < 8:
+						details.append("caractere interdit " + ident)
+			else:
+				problemes += 1
+				if details.size() < 8:
+					details.append("entree non dictionnaire au rang " + str(i))
+			i += 1
+		var objet: Dictionary = {
+			"nom": NOM,
+			"version": VERSION_KIT,
+			"etat": etat,
+			"entrees": entrees.size(),
+			"registre": registre.size(),
+			"retours": retours.size(),
+			"plafond": MAX_ITEMS,
+			"integrite": _integrite(),
+			"problemes": problemes,
+			"details": details,
+			"erreur": derniere_erreur
+		}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _h_export(args: Dictionary) -> Dictionary:
-			var filtre: String = _en_str(args.get("filtre"))
-			var n: int = 0
-			var texte: String = "# id;valeur;categorie;date\n"
-			var i: int = 0
-			while i < entrees.size() and n < MAX_ITEMS:
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var valeur: String = _en_str(d.get("valeur"))
-					if filtre == "" or valeur.contains(filtre) or _en_str(d.get("categorie")).contains(filtre):
-						texte += str(_en_int(d.get("id"), 0)) + ";" + valeur + ";" + _en_str(d.get("categorie")) + ";" + _en_str(d.get("date")) + "\n"
-						n += 1
-				i += 1
-			var objet: Dictionary = {"format": "csv", "lignes": n, "csv": texte}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+	func _h_export(args: Dictionary) -> Dictionary:
+		var filtre: String = _en_str(args.get("filtre"))
+		var n: int = 0
+		var texte: String = "# id;valeur;categorie;date\n"
+		var i: int = 0
+		while i < entrees.size() and n < MAX_ITEMS:
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var valeur: String = _en_str(d.get("valeur"))
+				if filtre == "" or valeur.contains(filtre) or _en_str(d.get("categorie")).contains(filtre):
+					texte += str(_en_int(d.get("id"), 0)) + ";" + valeur + ";" + _en_str(d.get("categorie")) + ";" + _en_str(d.get("date")) + "\n"
+					n += 1
+			i += 1
+		var objet: Dictionary = {"format": "csv", "lignes": n, "csv": texte}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _h_import(args: Dictionary) -> Dictionary:
-			var brut: String = _en_str(args.get("csv"))
-			if brut == "":
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "csv absent"}
-				return sans
-			if entrees.size() > 0:
-				var plein: Dictionary = {"ok": false, "resultat": {}, "error": "kit non vide, reset avant import"}
-				return plein
-			var lignes: PackedStringArray = brut.split("\n", false)
-			var importees: int = 0
-			var ignorees: int = 0
-			_empiler()
-			var i: int = 0
-			while i < lignes.size() and entrees.size() < MAX_ITEMS:
-				var ligne: String = lignes[i].strip_edges()
-				if ligne == "" or ligne.begins_with("#"):
-					i += 1
-					continue
-				var parties: PackedStringArray = ligne.split(";", true)
-				if parties.size() != 4:
-					ignorees += 1
-					i += 1
-					continue
-				var valeur: String = parties[1]
-				var categorie: String = parties[2]
-				var erreur: String = _valeur_valide(valeur, "valeur")
-				if erreur != "" or _texte_net(categorie) == false or _texte_net(parties[3]) == false:
-					retours.pop_back()
-					var refuse: Dictionary = {"ok": false, "resultat": {}, "error": "ligne csv refusee au rang " + str(importees + ignorees + 1)}
-					return refuse
-				var item: Dictionary = {
-					"id": entrees.size() + 1,
-					"valeur": valeur,
-					"categorie": categorie,
-					"date": parties[3]
-				}
-				entrees.append(item)
-				importees += 1
+	func _h_import(args: Dictionary) -> Dictionary:
+		var brut: String = _en_str(args.get("csv"))
+		if brut == "":
+			var sans: Dictionary = {"ok": false, "resultat": {}, "error": "csv absent"}
+			return sans
+		if entrees.size() > 0:
+			var plein: Dictionary = {"ok": false, "resultat": {}, "error": "kit non vide, reset avant import"}
+			return plein
+		var lignes: PackedStringArray = brut.split("\n", false)
+		var importees: int = 0
+		var ignorees: int = 0
+		_empiler()
+		var i: int = 0
+		while i < lignes.size() and entrees.size() < MAX_ITEMS:
+			var ligne: String = lignes[i].strip_edges()
+			if ligne == "" or ligne.begins_with("#"):
 				i += 1
-			var ok: bool = _sauver()
-			if ok == false:
-				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "total": entrees.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_append v1.7 : ajout borne, sans doublon, caracteres controles ---
-		func _h_append(args: Dictionary) -> Dictionary:
-			var valeur: String = _en_str(args.get("valeur"))
+				continue
+			var parties: PackedStringArray = ligne.split(";", true)
+			if parties.size() != 4:
+				ignorees += 1
+				i += 1
+				continue
+			var valeur: String = parties[1]
+			var categorie: String = parties[2]
 			var erreur: String = _valeur_valide(valeur, "valeur")
-			if erreur != "":
-				var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
-				return refus
-			var categorie: String = _en_str(args.get("categorie"))
-			if categorie.length() > LIMITE_LONGUEUR or _texte_net(categorie) == false:
-				var trop: Dictionary = {"ok": false, "resultat": {}, "error": "categorie invalide ou trop longue"}
-				return trop
-			var ladate: String = _date_fr(args.get("date"))
-			if _texte_net(ladate) == false or ladate.length() > 40:
-				var hors: Dictionary = {"ok": false, "resultat": {}, "error": "date invalide"}
-				return hors
-			if entrees.size() >= MAX_ITEMS:
-				var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond des entrees atteint"}
-				return plein
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if _en_str(d.get("valeur")) == valeur and _en_str(d.get("categorie")) == categorie:
-						var double: Dictionary = {"ok": false, "resultat": {}, "error": "doublon exact refuse"}
-						return double
-				i += 1
-			_empiler()
+			if erreur != "" or _texte_net(categorie) == false or _texte_net(parties[3]) == false:
+				retours.pop_back()
+				var refuse: Dictionary = {"ok": false, "resultat": {}, "error": "ligne csv refusee au rang " + str(importees + ignorees + 1)}
+				return refuse
 			var item: Dictionary = {
 				"id": entrees.size() + 1,
 				"valeur": valeur,
 				"categorie": categorie,
-				"date": ladate
+				"date": parties[3]
 			}
 			entrees.append(item)
-			var ok: bool = _sauver()
-			if ok == false:
-				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+			importees += 1
+			i += 1
+		var ok: bool = _sauver()
+		if ok == false:
+			retours.pop_back()
+			var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec
+		var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "total": entrees.size()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_append v1.7 : ajout borne, sans doublon, caracteres controles ---
+	func _h_append(args: Dictionary) -> Dictionary:
+		var valeur: String = _en_str(args.get("valeur"))
+		var erreur: String = _valeur_valide(valeur, "valeur")
+		if erreur != "":
+			var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
+			return refus
+		var categorie: String = _en_str(args.get("categorie"))
+		if categorie.length() > LIMITE_LONGUEUR or _texte_net(categorie) == false:
+			var trop: Dictionary = {"ok": false, "resultat": {}, "error": "categorie invalide ou trop longue"}
+			return trop
+		var ladate: String = _date_fr(args.get("date"))
+		if _texte_net(ladate) == false or ladate.length() > 40:
+			var hors: Dictionary = {"ok": false, "resultat": {}, "error": "date invalide"}
+			return hors
+		if entrees.size() >= MAX_ITEMS:
+			var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond des entrees atteint"}
+			return plein
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if _en_str(d.get("valeur")) == valeur and _en_str(d.get("categorie")) == categorie:
+					var double: Dictionary = {"ok": false, "resultat": {}, "error": "doublon exact refuse"}
+					return double
+			i += 1
+		_empiler()
+		var item: Dictionary = {
+			"id": entrees.size() + 1,
+			"valeur": valeur,
+			"categorie": categorie,
+			"date": ladate
+		}
+		entrees.append(item)
+		var ok: bool = _sauver()
+		if ok == false:
+			retours.pop_back()
+			var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec
+		var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
@@ -27275,9 +27276,9 @@ class MetierSmokePuffKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-		var items: Array = []
-		var liens: Dictionary = {}
-		var purgees: int = 0
+	var items: Array = []
+	var liens: Dictionary = {}
+	var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "smokepuffkit_new")).strip_edges()
@@ -27601,6 +27602,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $SmokePuffKitTest = @'
@@ -29959,474 +29961,474 @@ const COMMANDE: String = "/snapshotringkit"
 
 class MetierSnapshotRingKit:
 
-		const NOM: String = "snapshotringkit"
-		const VERSION_KIT: String = "1.7"
-		const LOT: int = 167
-		const MAX_ITEMS: int = 256
-		const LIMITE_LONGUEUR: int = 128
-		const MAX_RETOURS: int = 8
-		const TAILLE_PAGE: int = 64
-		const MODULO_INTEGRITE: int = 2147483647
-		const CHEMIN_KIT: String = "res://mandelkrafter/parking/snapshotringkit.gd"
-		const CHEMIN_STORE: String = "user://mandelkrafter/snapshotringkit.json"
+	const NOM: String = "snapshotringkit"
+	const VERSION_KIT: String = "1.7"
+	const LOT: int = 167
+	const MAX_ITEMS: int = 256
+	const LIMITE_LONGUEUR: int = 128
+	const MAX_RETOURS: int = 8
+	const TAILLE_PAGE: int = 64
+	const MODULO_INTEGRITE: int = 2147483647
+	const CHEMIN_KIT: String = "res://mandelkrafter/parking/snapshotringkit.gd"
+	const CHEMIN_STORE: String = "user://mandelkrafter/snapshotringkit.json"
 
-		enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
+	enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
 
-		var entrees: Array = []
-		var registre: Dictionary = {}
-		var retours: Array = []
-		var derniere_erreur: String = ""
-		var seuil_audit: String = ""
-		var mini_cache: int = -1
-		var maxi_cache: int = 0
+	var entrees: Array = []
+	var registre: Dictionary = {}
+	var retours: Array = []
+	var derniere_erreur: String = ""
+	var seuil_audit: String = ""
+	var mini_cache: int = -1
+	var maxi_cache: int = 0
 
-		func _en_str(v: Variant) -> String:
-			var s: String = str(v)
-			if s == "<null>":
-				return ""
-			return s
-
-		func _en_int(v: Variant, defaut: int) -> int:
-			var n: int = defaut
-			if v is int:
-				n = v
-			elif v is float:
-				n = int(v)
-			elif v is String:
-				var t: String = v
-				if t.is_valid_int():
-					n = int(t)
-			return n
-
-		func _en_flt(v: Variant, defaut: float) -> float:
-			var x: float = defaut
-			if v is float:
-				x = v
-			elif v is int:
-				x = float(v)
-			elif v is String:
-				var t: String = v
-				if t.is_valid_float():
-					x = float(t)
-			return x
-
-		func _texte_net(texte: String) -> bool:
-			if texte == "":
-				return true
-			if texte.contains(";") == false and texte.contains("\"") == false:
-				if texte.contains("\n") == false and texte.contains("\r") == false:
-					if texte.contains("\t") == false and texte.contains("/") == false:
-						return true
-			return false
-
-		func _valeur_valide(valeur: String, cle: String) -> String:
-			if cle == "valeur" and valeur == "":
-				return "valeur vide"
-			if valeur.length() > LIMITE_LONGUEUR:
-				return "texte trop long : " + str(valeur.length()) + " sur " + str(LIMITE_LONGUEUR)
-			if _texte_net(valeur) == false:
-				return "caractere interdit dans le texte (csv non securitaire)"
+	func _en_str(v: Variant) -> String:
+		var s: String = str(v)
+		if s == "<null>":
 			return ""
+		return s
 
-		func _date_fr(depuis: Variant) -> String:
-			var d: String = _en_str(depuis)
-			if d == "":
-				return "sans date"
-			return d
+	func _en_int(v: Variant, defaut: int) -> int:
+		var n: int = defaut
+		if v is int:
+			n = v
+		elif v is float:
+			n = int(v)
+		elif v is String:
+			var t: String = v
+			if t.is_valid_int():
+				n = int(t)
+		return n
 
-		func _integrite() -> int:
-			var s: int = 0
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					s += _en_int(d.get("id"), 0) * (1 + _en_str(d.get("valeur")).length())
-				i += 1
-			s += registre.size() * 7
-			s += retours.size() * 13
-			return s % MODULO_INTEGRITE
+	func _en_flt(v: Variant, defaut: float) -> float:
+		var x: float = defaut
+		if v is float:
+			x = v
+		elif v is int:
+			x = float(v)
+		elif v is String:
+			var t: String = v
+			if t.is_valid_float():
+				x = float(t)
+		return x
 
-		func _instantanee() -> Dictionary:
-			var instant: Dictionary = {
-				"entrees": entrees.duplicate(true),
-				"registre": registre.duplicate(true),
-				"seuil_audit": seuil_audit
-			}
-			return instant
+	func _texte_net(texte: String) -> bool:
+		if texte == "":
+			return true
+		if texte.contains(";") == false and texte.contains("\"") == false:
+			if texte.contains("\n") == false and texte.contains("\r") == false:
+				if texte.contains("\t") == false and texte.contains("/") == false:
+					return true
+		return false
 
-		func _empiler() -> void:
-			retours.append(_instantanee().duplicate(true))
-			while retours.size() > MAX_RETOURS:
-				retours.pop_front()
+	func _valeur_valide(valeur: String, cle: String) -> String:
+		if cle == "valeur" and valeur == "":
+			return "valeur vide"
+		if valeur.length() > LIMITE_LONGUEUR:
+			return "texte trop long : " + str(valeur.length()) + " sur " + str(LIMITE_LONGUEUR)
+		if _texte_net(valeur) == false:
+			return "caractere interdit dans le texte (csv non securitaire)"
+		return ""
 
-		func _charger() -> void:
-			entrees.clear()
-			registre.clear()
-			retours.clear()
-			derniere_erreur = ""
-			if FileAccess.file_exists(CHEMIN_STORE) == false:
-				return
-			var f: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.READ)
-			if f == null:
-				return
-			var txt: String = f.get_as_text()
-			f.close()
-			var brut: Variant = JSON.parse_string(txt)
-			if brut is Dictionary:
-				var dc: Dictionary = brut
-				var le: Variant = dc.get("entrees")
+	func _date_fr(depuis: Variant) -> String:
+		var d: String = _en_str(depuis)
+		if d == "":
+			return "sans date"
+		return d
+
+	func _integrite() -> int:
+		var s: int = 0
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				s += _en_int(d.get("id"), 0) * (1 + _en_str(d.get("valeur")).length())
+			i += 1
+		s += registre.size() * 7
+		s += retours.size() * 13
+		return s % MODULO_INTEGRITE
+
+	func _instantanee() -> Dictionary:
+		var instant: Dictionary = {
+			"entrees": entrees.duplicate(true),
+			"registre": registre.duplicate(true),
+			"seuil_audit": seuil_audit
+		}
+		return instant
+
+	func _empiler() -> void:
+		retours.append(_instantanee().duplicate(true))
+		while retours.size() > MAX_RETOURS:
+			retours.pop_front()
+
+	func _charger() -> void:
+		entrees.clear()
+		registre.clear()
+		retours.clear()
+		derniere_erreur = ""
+		if FileAccess.file_exists(CHEMIN_STORE) == false:
+			return
+		var f: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.READ)
+		if f == null:
+			return
+		var txt: String = f.get_as_text()
+		f.close()
+		var brut: Variant = JSON.parse_string(txt)
+		if brut is Dictionary:
+			var dc: Dictionary = brut
+			var le: Variant = dc.get("entrees")
+			if le is Array:
+				entrees = le.duplicate(true)
+				if entrees.size() > MAX_ITEMS:
+					entrees.resize(MAX_ITEMS)
+			var cr: Variant = dc.get("registre")
+			if cr is Dictionary:
+				registre = cr.duplicate(true)
+			var ls: Variant = dc.get("seuil_audit")
+			if ls is String:
+				seuil_audit = ls
+			var lk: Variant = dc.get("retours")
+			if lk is Array:
+				retours = lk.duplicate(true)
+				while retours.size() > MAX_RETOURS:
+					retours.pop_front()
+			var stocke: int = _en_int(dc.get("checksum"), -1)
+			if stocke != -1 and stocke != _integrite():
+				derniere_erreur = "somme de controle incoherente au chargement"
+
+	func _sauver() -> bool:
+		var paquet: Dictionary = {
+			"entrees": entrees,
+			"registre": registre,
+			"retours": retours,
+			"seuil_audit": seuil_audit,
+			"version": VERSION_KIT,
+			"checksum": _integrite()
+		}
+		var txt: String = JSON.stringify(paquet)
+		var tmp: String = CHEMIN_STORE + ".tmp"
+		var d: int = DirAccess.make_dir_recursive_absolute(CHEMIN_STORE.get_base_dir())
+		if d != OK:
+			derniere_erreur = "dossier de persistance inaccessible"
+			return false
+		if FileAccess.file_exists(tmp):
+			DirAccess.remove_absolute(tmp)
+		var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+		if f == null:
+			derniere_erreur = "ecriture impossible dans le store"
+			return false
+		f.store_string(txt)
+		f.close()
+		if FileAccess.file_exists(CHEMIN_STORE):
+			DirAccess.remove_absolute(CHEMIN_STORE)
+		var r: int = DirAccess.rename_absolute(tmp, CHEMIN_STORE)
+		if r != OK:
+			derniere_erreur = "renommage atomique impossible"
+			return false
+		return true	# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+	func _trier(liste: Array, champ: String) -> Array:
+		var sortie: Array = []
+		var numerique: bool = champ == "id"
+		var i: int = 0
+		while i < liste.size():
+			var elt: Variant = liste[i]
+			var cle: int = 0
+			var clet: String = ""
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if numerique:
+					cle = _en_int(d.get(champ), 0)
+				else:
+					clet = _en_str(d.get(champ))
+			if sortie.is_empty():
+				sortie.append(elt.duplicate(true))
+			else:
+				var k: int = sortie.size() - 1
+				var pose: bool = false
+				while k >= 0 and pose == false:
+					var e2: Variant = sortie[k]
+					var grande: bool = false
+					if e2 is Dictionary:
+						var d2: Dictionary = e2
+						if numerique:
+							if _en_int(d2.get(champ), 0) > cle:
+								grande = true
+						else:
+							if _en_str(d2.get(champ)) > clet:
+								grande = true
+					if grande == false:
+						pose = true
+					else:
+						k -= 1
+				sortie.insert(k + 1, elt.duplicate(true))
+			i += 1
+		return sortie
+
+	func _h_report(args: Dictionary) -> Dictionary:
+		var page: int = _en_int(args.get("page"), 1)
+		if page < 1:
+			page = 1
+		var taille: int = _en_int(args.get("taille"), TAILLE_PAGE)
+		if taille < 1:
+			taille = 1
+		if taille > TAILLE_PAGE:
+			taille = TAILLE_PAGE
+		var filtre: String = _en_str(args.get("filtre"))
+		if filtre.length() > LIMITE_LONGUEUR:
+			filtre = filtre.substr(0, LIMITE_LONGUEUR)
+		var tri: String = _en_str(args.get("tri"))
+		if tri != "valeur" and tri != "categorie" and tri != "date":
+			tri = "id"
+		var selection: Array = []
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if filtre == "":
+					selection.append(d.duplicate(true))
+				else:
+					var texte: String = _en_str(d.get("valeur")) + " " + _en_str(d.get("categorie"))
+					if texte.contains(filtre):
+						selection.append(d.duplicate(true))
+			i += 1
+		if tri != "id":
+			selection = _trier(selection, tri)
+		else:
+			selection = _trier(selection, "id")
+		var total: int = selection.size()
+		var debut: int = (page - 1) * taille
+		if debut > total:
+			debut = total
+		var fin: int = debut + taille
+		if fin > total:
+			fin = total
+		var lignes: Array = selection.slice(debut, fin)
+		var categories: Array = []
+		var k: int = 0
+		while k < entrees.size():
+			var e3: Variant = entrees[k]
+			if e3 is Dictionary:
+				var d3: Dictionary = e3
+				var c: String = _en_str(d3.get("categorie"))
+				if c != "" and categories.has(c) == false:
+					categories.append(c)
+			k += 1
+		var objet: Dictionary = {
+			"nom": NOM,
+			"version": VERSION_KIT,
+			"etat": EtatKit.ACTIF,
+			"enregistre": entrees.size(),
+			"filtrees": total,
+			"plafond": MAX_ITEMS,
+			"page": page,
+			"tri": tri,
+			"filtre": filtre,
+			"categories": categories.size(),
+			"integrite": _integrite(),
+			"lignes": lignes
+		}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	func _h_reset(args: Dictionary) -> Dictionary:
+		var annuler: bool = args.get("annuler") == true
+		if annuler and retours.size() > 0:
+			var prit: Variant = retours.pop_back()
+			if prit is Dictionary:
+				var snap: Dictionary = prit
+				var le: Variant = snap.get("entrees")
+				var lr: Variant = snap.get("registre")
 				if le is Array:
 					entrees = le.duplicate(true)
-					if entrees.size() > MAX_ITEMS:
-						entrees.resize(MAX_ITEMS)
-				var cr: Variant = dc.get("registre")
-				if cr is Dictionary:
-					registre = cr.duplicate(true)
-				var ls: Variant = dc.get("seuil_audit")
-				if ls is String:
-					seuil_audit = ls
-				var lk: Variant = dc.get("retours")
-				if lk is Array:
-					retours = lk.duplicate(true)
-					while retours.size() > MAX_RETOURS:
-						retours.pop_front()
-				var stocke: int = _en_int(dc.get("checksum"), -1)
-				if stocke != -1 and stocke != _integrite():
-					derniere_erreur = "somme de controle incoherente au chargement"
+				if lr is Dictionary:
+					registre = lr.duplicate(true)
+				var ok: bool = _sauver()
+				if ok == false:
+					var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+					return echec
+				var objet_u: Dictionary = {"annulee": true, "restantes": entrees.size(), "retours": retours.size()}
+				var res_u: Dictionary = {"ok": true, "resultat": objet_u, "error": ""}
+				return res_u
+		var avant: int = entrees.size()
+		_empiler()
+		_charger()
+		var ok2: bool = _sauver()
+		if ok2 == false:
+			var echec2: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec2
+		var objet: Dictionary = {"supprimees": avant, "restantes": entrees.size(), "retours": retours.size()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _sauver() -> bool:
-			var paquet: Dictionary = {
-				"entrees": entrees,
-				"registre": registre,
-				"retours": retours,
-				"seuil_audit": seuil_audit,
-				"version": VERSION_KIT,
-				"checksum": _integrite()
-			}
-			var txt: String = JSON.stringify(paquet)
-			var tmp: String = CHEMIN_STORE + ".tmp"
-			var d: int = DirAccess.make_dir_recursive_absolute(CHEMIN_STORE.get_base_dir())
-			if d != OK:
-				derniere_erreur = "dossier de persistance inaccessible"
-				return false
-			if FileAccess.file_exists(tmp):
-				DirAccess.remove_absolute(tmp)
-			var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
-			if f == null:
-				derniere_erreur = "ecriture impossible dans le store"
-				return false
-			f.store_string(txt)
-			f.close()
-			if FileAccess.file_exists(CHEMIN_STORE):
-				DirAccess.remove_absolute(CHEMIN_STORE)
-			var r: int = DirAccess.rename_absolute(tmp, CHEMIN_STORE)
-			if r != OK:
-				derniere_erreur = "renommage atomique impossible"
-				return false
-			return true	# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
-		func _trier(liste: Array, champ: String) -> Array:
-			var sortie: Array = []
-			var numerique: bool = champ == "id"
-			var i: int = 0
-			while i < liste.size():
-				var elt: Variant = liste[i]
-				var cle: int = 0
-				var clet: String = ""
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if numerique:
-						cle = _en_int(d.get(champ), 0)
-					else:
-						clet = _en_str(d.get(champ))
-				if sortie.is_empty():
-					sortie.append(elt.duplicate(true))
-				else:
-					var k: int = sortie.size() - 1
-					var pose: bool = false
-					while k >= 0 and pose == false:
-						var e2: Variant = sortie[k]
-						var grande: bool = false
-						if e2 is Dictionary:
-							var d2: Dictionary = e2
-							if numerique:
-								if _en_int(d2.get(champ), 0) > cle:
-									grande = true
-							else:
-								if _en_str(d2.get(champ)) > clet:
-									grande = true
-						if grande == false:
-							pose = true
-						else:
-							k -= 1
-					sortie.insert(k + 1, elt.duplicate(true))
-				i += 1
-			return sortie
-
-		func _h_report(args: Dictionary) -> Dictionary:
-			var page: int = _en_int(args.get("page"), 1)
-			if page < 1:
-				page = 1
-			var taille: int = _en_int(args.get("taille"), TAILLE_PAGE)
-			if taille < 1:
-				taille = 1
-			if taille > TAILLE_PAGE:
-				taille = TAILLE_PAGE
-			var filtre: String = _en_str(args.get("filtre"))
-			if filtre.length() > LIMITE_LONGUEUR:
-				filtre = filtre.substr(0, LIMITE_LONGUEUR)
-			var tri: String = _en_str(args.get("tri"))
-			if tri != "valeur" and tri != "categorie" and tri != "date":
-				tri = "id"
-			var selection: Array = []
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if filtre == "":
-						selection.append(d.duplicate(true))
-					else:
-						var texte: String = _en_str(d.get("valeur")) + " " + _en_str(d.get("categorie"))
-						if texte.contains(filtre):
-							selection.append(d.duplicate(true))
-				i += 1
-			if tri != "id":
-				selection = _trier(selection, tri)
-			else:
-				selection = _trier(selection, "id")
-			var total: int = selection.size()
-			var debut: int = (page - 1) * taille
-			if debut > total:
-				debut = total
-			var fin: int = debut + taille
-			if fin > total:
-				fin = total
-			var lignes: Array = selection.slice(debut, fin)
-			var categories: Array = []
-			var k: int = 0
-			while k < entrees.size():
-				var e3: Variant = entrees[k]
-				if e3 is Dictionary:
-					var d3: Dictionary = e3
-					var c: String = _en_str(d3.get("categorie"))
-					if c != "" and categories.has(c) == false:
-						categories.append(c)
-				k += 1
-			var objet: Dictionary = {
-				"nom": NOM,
-				"version": VERSION_KIT,
-				"etat": EtatKit.ACTIF,
-				"enregistre": entrees.size(),
-				"filtrees": total,
-				"plafond": MAX_ITEMS,
-				"page": page,
-				"tri": tri,
-				"filtre": filtre,
-				"categories": categories.size(),
-				"integrite": _integrite(),
-				"lignes": lignes
-			}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		func _h_reset(args: Dictionary) -> Dictionary:
-			var annuler: bool = args.get("annuler") == true
-			if annuler and retours.size() > 0:
-				var prit: Variant = retours.pop_back()
-				if prit is Dictionary:
-					var snap: Dictionary = prit
-					var le: Variant = snap.get("entrees")
-					var lr: Variant = snap.get("registre")
-					if le is Array:
-						entrees = le.duplicate(true)
-					if lr is Dictionary:
-						registre = lr.duplicate(true)
-					var ok: bool = _sauver()
-					if ok == false:
-						var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-						return echec
-					var objet_u: Dictionary = {"annulee": true, "restantes": entrees.size(), "retours": retours.size()}
-					var res_u: Dictionary = {"ok": true, "resultat": objet_u, "error": ""}
-					return res_u
-			var avant: int = entrees.size()
-			_empiler()
-			_charger()
-			var ok2: bool = _sauver()
-			if ok2 == false:
-				var echec2: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec2
-			var objet: Dictionary = {"supprimees": avant, "restantes": entrees.size(), "retours": retours.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		func _h_health(args: Dictionary) -> Dictionary:
-			args.clear()
-			var etat: int = EtatKit.ACTIF
-			if entrees.size() >= MAX_ITEMS:
-				etat = EtatKit.LIMITE
-			elif entrees.size() == 0:
-				etat = EtatKit.VIDE
-			var problemes: int = 0
-			var details: Array = []
-			if derniere_erreur != "":
-				problemes += 1
-				details.append(derniere_erreur)
-			if entrees.size() > MAX_ITEMS:
-				problemes += 1
-				details.append("plafond depasse")
-			var vus: Dictionary = {}
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var ident: String = "#" + str(_en_int(d.get("id"), 0))
-					if vus.has(ident):
-						problemes += 1
-						if details.size() < 8:
-							details.append("id duplique " + ident)
-					else:
-						vus[ident] = 1
-					var texte: String = _en_str(d.get("valeur"))
-					if texte == "":
-						problemes += 1
-						if details.size() < 8:
-							details.append("valeur vide " + ident)
-					if _texte_net(texte) == false:
-						problemes += 1
-						if details.size() < 8:
-							details.append("caractere interdit " + ident)
-				else:
+	func _h_health(args: Dictionary) -> Dictionary:
+		args.clear()
+		var etat: int = EtatKit.ACTIF
+		if entrees.size() >= MAX_ITEMS:
+			etat = EtatKit.LIMITE
+		elif entrees.size() == 0:
+			etat = EtatKit.VIDE
+		var problemes: int = 0
+		var details: Array = []
+		if derniere_erreur != "":
+			problemes += 1
+			details.append(derniere_erreur)
+		if entrees.size() > MAX_ITEMS:
+			problemes += 1
+			details.append("plafond depasse")
+		var vus: Dictionary = {}
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var ident: String = "#" + str(_en_int(d.get("id"), 0))
+				if vus.has(ident):
 					problemes += 1
 					if details.size() < 8:
-						details.append("entree non dictionnaire au rang " + str(i))
-				i += 1
-			var objet: Dictionary = {
-				"nom": NOM,
-				"version": VERSION_KIT,
-				"etat": etat,
-				"entrees": entrees.size(),
-				"registre": registre.size(),
-				"retours": retours.size(),
-				"plafond": MAX_ITEMS,
-				"integrite": _integrite(),
-				"problemes": problemes,
-				"details": details,
-				"erreur": derniere_erreur
-			}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+						details.append("id duplique " + ident)
+				else:
+					vus[ident] = 1
+				var texte: String = _en_str(d.get("valeur"))
+				if texte == "":
+					problemes += 1
+					if details.size() < 8:
+						details.append("valeur vide " + ident)
+				if _texte_net(texte) == false:
+					problemes += 1
+					if details.size() < 8:
+						details.append("caractere interdit " + ident)
+			else:
+				problemes += 1
+				if details.size() < 8:
+					details.append("entree non dictionnaire au rang " + str(i))
+			i += 1
+		var objet: Dictionary = {
+			"nom": NOM,
+			"version": VERSION_KIT,
+			"etat": etat,
+			"entrees": entrees.size(),
+			"registre": registre.size(),
+			"retours": retours.size(),
+			"plafond": MAX_ITEMS,
+			"integrite": _integrite(),
+			"problemes": problemes,
+			"details": details,
+			"erreur": derniere_erreur
+		}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _h_export(args: Dictionary) -> Dictionary:
-			var filtre: String = _en_str(args.get("filtre"))
-			var n: int = 0
-			var texte: String = "# id;valeur;categorie;date\n"
-			var i: int = 0
-			while i < entrees.size() and n < MAX_ITEMS:
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var valeur: String = _en_str(d.get("valeur"))
-					if filtre == "" or valeur.contains(filtre) or _en_str(d.get("categorie")).contains(filtre):
-						texte += str(_en_int(d.get("id"), 0)) + ";" + valeur + ";" + _en_str(d.get("categorie")) + ";" + _en_str(d.get("date")) + "\n"
-						n += 1
-				i += 1
-			var objet: Dictionary = {"format": "csv", "lignes": n, "csv": texte}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+	func _h_export(args: Dictionary) -> Dictionary:
+		var filtre: String = _en_str(args.get("filtre"))
+		var n: int = 0
+		var texte: String = "# id;valeur;categorie;date\n"
+		var i: int = 0
+		while i < entrees.size() and n < MAX_ITEMS:
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var valeur: String = _en_str(d.get("valeur"))
+				if filtre == "" or valeur.contains(filtre) or _en_str(d.get("categorie")).contains(filtre):
+					texte += str(_en_int(d.get("id"), 0)) + ";" + valeur + ";" + _en_str(d.get("categorie")) + ";" + _en_str(d.get("date")) + "\n"
+					n += 1
+			i += 1
+		var objet: Dictionary = {"format": "csv", "lignes": n, "csv": texte}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _h_import(args: Dictionary) -> Dictionary:
-			var brut: String = _en_str(args.get("csv"))
-			if brut == "":
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "csv absent"}
-				return sans
-			if entrees.size() > 0:
-				var plein: Dictionary = {"ok": false, "resultat": {}, "error": "kit non vide, reset avant import"}
-				return plein
-			var lignes: PackedStringArray = brut.split("\n", false)
-			var importees: int = 0
-			var ignorees: int = 0
-			_empiler()
-			var i: int = 0
-			while i < lignes.size() and entrees.size() < MAX_ITEMS:
-				var ligne: String = lignes[i].strip_edges()
-				if ligne == "" or ligne.begins_with("#"):
-					i += 1
-					continue
-				var parties: PackedStringArray = ligne.split(";", true)
-				if parties.size() != 4:
-					ignorees += 1
-					i += 1
-					continue
-				var valeur: String = parties[1]
-				var categorie: String = parties[2]
-				var erreur: String = _valeur_valide(valeur, "valeur")
-				if erreur != "" or _texte_net(categorie) == false or _texte_net(parties[3]) == false:
-					retours.pop_back()
-					var refuse: Dictionary = {"ok": false, "resultat": {}, "error": "ligne csv refusee au rang " + str(importees + ignorees + 1)}
-					return refuse
-				var item: Dictionary = {
-					"id": entrees.size() + 1,
-					"valeur": valeur,
-					"categorie": categorie,
-					"date": parties[3]
-				}
-				entrees.append(item)
-				importees += 1
+	func _h_import(args: Dictionary) -> Dictionary:
+		var brut: String = _en_str(args.get("csv"))
+		if brut == "":
+			var sans: Dictionary = {"ok": false, "resultat": {}, "error": "csv absent"}
+			return sans
+		if entrees.size() > 0:
+			var plein: Dictionary = {"ok": false, "resultat": {}, "error": "kit non vide, reset avant import"}
+			return plein
+		var lignes: PackedStringArray = brut.split("\n", false)
+		var importees: int = 0
+		var ignorees: int = 0
+		_empiler()
+		var i: int = 0
+		while i < lignes.size() and entrees.size() < MAX_ITEMS:
+			var ligne: String = lignes[i].strip_edges()
+			if ligne == "" or ligne.begins_with("#"):
 				i += 1
-			var ok: bool = _sauver()
-			if ok == false:
-				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "total": entrees.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_append v1.7 : ajout borne, sans doublon, caracteres controles ---
-		func _h_append(args: Dictionary) -> Dictionary:
-			var valeur: String = _en_str(args.get("valeur"))
+				continue
+			var parties: PackedStringArray = ligne.split(";", true)
+			if parties.size() != 4:
+				ignorees += 1
+				i += 1
+				continue
+			var valeur: String = parties[1]
+			var categorie: String = parties[2]
 			var erreur: String = _valeur_valide(valeur, "valeur")
-			if erreur != "":
-				var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
-				return refus
-			var categorie: String = _en_str(args.get("categorie"))
-			if categorie.length() > LIMITE_LONGUEUR or _texte_net(categorie) == false:
-				var trop: Dictionary = {"ok": false, "resultat": {}, "error": "categorie invalide ou trop longue"}
-				return trop
-			var ladate: String = _date_fr(args.get("date"))
-			if _texte_net(ladate) == false or ladate.length() > 40:
-				var hors: Dictionary = {"ok": false, "resultat": {}, "error": "date invalide"}
-				return hors
-			if entrees.size() >= MAX_ITEMS:
-				var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond des entrees atteint"}
-				return plein
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if _en_str(d.get("valeur")) == valeur and _en_str(d.get("categorie")) == categorie:
-						var double: Dictionary = {"ok": false, "resultat": {}, "error": "doublon exact refuse"}
-						return double
-				i += 1
-			_empiler()
+			if erreur != "" or _texte_net(categorie) == false or _texte_net(parties[3]) == false:
+				retours.pop_back()
+				var refuse: Dictionary = {"ok": false, "resultat": {}, "error": "ligne csv refusee au rang " + str(importees + ignorees + 1)}
+				return refuse
 			var item: Dictionary = {
 				"id": entrees.size() + 1,
 				"valeur": valeur,
 				"categorie": categorie,
-				"date": ladate
+				"date": parties[3]
 			}
 			entrees.append(item)
-			var ok: bool = _sauver()
-			if ok == false:
-				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+			importees += 1
+			i += 1
+		var ok: bool = _sauver()
+		if ok == false:
+			retours.pop_back()
+			var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec
+		var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "total": entrees.size()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_append v1.7 : ajout borne, sans doublon, caracteres controles ---
+	func _h_append(args: Dictionary) -> Dictionary:
+		var valeur: String = _en_str(args.get("valeur"))
+		var erreur: String = _valeur_valide(valeur, "valeur")
+		if erreur != "":
+			var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
+			return refus
+		var categorie: String = _en_str(args.get("categorie"))
+		if categorie.length() > LIMITE_LONGUEUR or _texte_net(categorie) == false:
+			var trop: Dictionary = {"ok": false, "resultat": {}, "error": "categorie invalide ou trop longue"}
+			return trop
+		var ladate: String = _date_fr(args.get("date"))
+		if _texte_net(ladate) == false or ladate.length() > 40:
+			var hors: Dictionary = {"ok": false, "resultat": {}, "error": "date invalide"}
+			return hors
+		if entrees.size() >= MAX_ITEMS:
+			var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond des entrees atteint"}
+			return plein
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if _en_str(d.get("valeur")) == valeur and _en_str(d.get("categorie")) == categorie:
+					var double: Dictionary = {"ok": false, "resultat": {}, "error": "doublon exact refuse"}
+					return double
+			i += 1
+		_empiler()
+		var item: Dictionary = {
+			"id": entrees.size() + 1,
+			"valeur": valeur,
+			"categorie": categorie,
+			"date": ladate
+		}
+		entrees.append(item)
+		var ok: bool = _sauver()
+		if ok == false:
+			retours.pop_back()
+			var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec
+		var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
@@ -30590,9 +30592,9 @@ class MetierSnapshotRingKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-		var items: Array = []
-		var liens: Dictionary = {}
-		var purgees: int = 0
+	var items: Array = []
+	var liens: Dictionary = {}
+	var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "snapshotringkit_new")).strip_edges()
@@ -30916,6 +30918,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $SnapshotRingKitTest = @'
@@ -73809,7 +73812,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/span.gd" $core
 Write-FileUtf8 "tests/spankit_test.gd" $test
@@ -84669,474 +84672,474 @@ const COMMANDE: String = "/sparkburstkit"
 
 class MetierSparkBurstKit:
 
-		const NOM: String = "sparkburstkit"
-		const VERSION_KIT: String = "1.7"
-		const LOT: int = 165
-		const MAX_ITEMS: int = 256
-		const LIMITE_LONGUEUR: int = 128
-		const MAX_RETOURS: int = 8
-		const TAILLE_PAGE: int = 64
-		const MODULO_INTEGRITE: int = 2147483647
-		const CHEMIN_KIT: String = "res://mandelkrafter/parking/sparkburstkit.gd"
-		const CHEMIN_STORE: String = "user://mandelkrafter/sparkburstkit.json"
+	const NOM: String = "sparkburstkit"
+	const VERSION_KIT: String = "1.7"
+	const LOT: int = 165
+	const MAX_ITEMS: int = 256
+	const LIMITE_LONGUEUR: int = 128
+	const MAX_RETOURS: int = 8
+	const TAILLE_PAGE: int = 64
+	const MODULO_INTEGRITE: int = 2147483647
+	const CHEMIN_KIT: String = "res://mandelkrafter/parking/sparkburstkit.gd"
+	const CHEMIN_STORE: String = "user://mandelkrafter/sparkburstkit.json"
 
-		enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
+	enum EtatKit { ACTIF, VIDE, LIMITE, COMPLET }
 
-		var entrees: Array = []
-		var registre: Dictionary = {}
-		var retours: Array = []
-		var derniere_erreur: String = ""
-		var seuil_audit: String = ""
-		var mini_cache: int = -1
-		var maxi_cache: int = 0
+	var entrees: Array = []
+	var registre: Dictionary = {}
+	var retours: Array = []
+	var derniere_erreur: String = ""
+	var seuil_audit: String = ""
+	var mini_cache: int = -1
+	var maxi_cache: int = 0
 
-		func _en_str(v: Variant) -> String:
-			var s: String = str(v)
-			if s == "<null>":
-				return ""
-			return s
-
-		func _en_int(v: Variant, defaut: int) -> int:
-			var n: int = defaut
-			if v is int:
-				n = v
-			elif v is float:
-				n = int(v)
-			elif v is String:
-				var t: String = v
-				if t.is_valid_int():
-					n = int(t)
-			return n
-
-		func _en_flt(v: Variant, defaut: float) -> float:
-			var x: float = defaut
-			if v is float:
-				x = v
-			elif v is int:
-				x = float(v)
-			elif v is String:
-				var t: String = v
-				if t.is_valid_float():
-					x = float(t)
-			return x
-
-		func _texte_net(texte: String) -> bool:
-			if texte == "":
-				return true
-			if texte.contains(";") == false and texte.contains("\"") == false:
-				if texte.contains("\n") == false and texte.contains("\r") == false:
-					if texte.contains("\t") == false and texte.contains("/") == false:
-						return true
-			return false
-
-		func _valeur_valide(valeur: String, cle: String) -> String:
-			if cle == "valeur" and valeur == "":
-				return "valeur vide"
-			if valeur.length() > LIMITE_LONGUEUR:
-				return "texte trop long : " + str(valeur.length()) + " sur " + str(LIMITE_LONGUEUR)
-			if _texte_net(valeur) == false:
-				return "caractere interdit dans le texte (csv non securitaire)"
+	func _en_str(v: Variant) -> String:
+		var s: String = str(v)
+		if s == "<null>":
 			return ""
+		return s
 
-		func _date_fr(depuis: Variant) -> String:
-			var d: String = _en_str(depuis)
-			if d == "":
-				return "sans date"
-			return d
+	func _en_int(v: Variant, defaut: int) -> int:
+		var n: int = defaut
+		if v is int:
+			n = v
+		elif v is float:
+			n = int(v)
+		elif v is String:
+			var t: String = v
+			if t.is_valid_int():
+				n = int(t)
+		return n
 
-		func _integrite() -> int:
-			var s: int = 0
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					s += _en_int(d.get("id"), 0) * (1 + _en_str(d.get("valeur")).length())
-				i += 1
-			s += registre.size() * 7
-			s += retours.size() * 13
-			return s % MODULO_INTEGRITE
+	func _en_flt(v: Variant, defaut: float) -> float:
+		var x: float = defaut
+		if v is float:
+			x = v
+		elif v is int:
+			x = float(v)
+		elif v is String:
+			var t: String = v
+			if t.is_valid_float():
+				x = float(t)
+		return x
 
-		func _instantanee() -> Dictionary:
-			var instant: Dictionary = {
-				"entrees": entrees.duplicate(true),
-				"registre": registre.duplicate(true),
-				"seuil_audit": seuil_audit
-			}
-			return instant
+	func _texte_net(texte: String) -> bool:
+		if texte == "":
+			return true
+		if texte.contains(";") == false and texte.contains("\"") == false:
+			if texte.contains("\n") == false and texte.contains("\r") == false:
+				if texte.contains("\t") == false and texte.contains("/") == false:
+					return true
+		return false
 
-		func _empiler() -> void:
-			retours.append(_instantanee().duplicate(true))
-			while retours.size() > MAX_RETOURS:
-				retours.pop_front()
+	func _valeur_valide(valeur: String, cle: String) -> String:
+		if cle == "valeur" and valeur == "":
+			return "valeur vide"
+		if valeur.length() > LIMITE_LONGUEUR:
+			return "texte trop long : " + str(valeur.length()) + " sur " + str(LIMITE_LONGUEUR)
+		if _texte_net(valeur) == false:
+			return "caractere interdit dans le texte (csv non securitaire)"
+		return ""
 
-		func _charger() -> void:
-			entrees.clear()
-			registre.clear()
-			retours.clear()
-			derniere_erreur = ""
-			if FileAccess.file_exists(CHEMIN_STORE) == false:
-				return
-			var f: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.READ)
-			if f == null:
-				return
-			var txt: String = f.get_as_text()
-			f.close()
-			var brut: Variant = JSON.parse_string(txt)
-			if brut is Dictionary:
-				var dc: Dictionary = brut
-				var le: Variant = dc.get("entrees")
+	func _date_fr(depuis: Variant) -> String:
+		var d: String = _en_str(depuis)
+		if d == "":
+			return "sans date"
+		return d
+
+	func _integrite() -> int:
+		var s: int = 0
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				s += _en_int(d.get("id"), 0) * (1 + _en_str(d.get("valeur")).length())
+			i += 1
+		s += registre.size() * 7
+		s += retours.size() * 13
+		return s % MODULO_INTEGRITE
+
+	func _instantanee() -> Dictionary:
+		var instant: Dictionary = {
+			"entrees": entrees.duplicate(true),
+			"registre": registre.duplicate(true),
+			"seuil_audit": seuil_audit
+		}
+		return instant
+
+	func _empiler() -> void:
+		retours.append(_instantanee().duplicate(true))
+		while retours.size() > MAX_RETOURS:
+			retours.pop_front()
+
+	func _charger() -> void:
+		entrees.clear()
+		registre.clear()
+		retours.clear()
+		derniere_erreur = ""
+		if FileAccess.file_exists(CHEMIN_STORE) == false:
+			return
+		var f: FileAccess = FileAccess.open(CHEMIN_STORE, FileAccess.READ)
+		if f == null:
+			return
+		var txt: String = f.get_as_text()
+		f.close()
+		var brut: Variant = JSON.parse_string(txt)
+		if brut is Dictionary:
+			var dc: Dictionary = brut
+			var le: Variant = dc.get("entrees")
+			if le is Array:
+				entrees = le.duplicate(true)
+				if entrees.size() > MAX_ITEMS:
+					entrees.resize(MAX_ITEMS)
+			var cr: Variant = dc.get("registre")
+			if cr is Dictionary:
+				registre = cr.duplicate(true)
+			var ls: Variant = dc.get("seuil_audit")
+			if ls is String:
+				seuil_audit = ls
+			var lk: Variant = dc.get("retours")
+			if lk is Array:
+				retours = lk.duplicate(true)
+				while retours.size() > MAX_RETOURS:
+					retours.pop_front()
+			var stocke: int = _en_int(dc.get("checksum"), -1)
+			if stocke != -1 and stocke != _integrite():
+				derniere_erreur = "somme de controle incoherente au chargement"
+
+	func _sauver() -> bool:
+		var paquet: Dictionary = {
+			"entrees": entrees,
+			"registre": registre,
+			"retours": retours,
+			"seuil_audit": seuil_audit,
+			"version": VERSION_KIT,
+			"checksum": _integrite()
+		}
+		var txt: String = JSON.stringify(paquet)
+		var tmp: String = CHEMIN_STORE + ".tmp"
+		var d: int = DirAccess.make_dir_recursive_absolute(CHEMIN_STORE.get_base_dir())
+		if d != OK:
+			derniere_erreur = "dossier de persistance inaccessible"
+			return false
+		if FileAccess.file_exists(tmp):
+			DirAccess.remove_absolute(tmp)
+		var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
+		if f == null:
+			derniere_erreur = "ecriture impossible dans le store"
+			return false
+		f.store_string(txt)
+		f.close()
+		if FileAccess.file_exists(CHEMIN_STORE):
+			DirAccess.remove_absolute(CHEMIN_STORE)
+		var r: int = DirAccess.rename_absolute(tmp, CHEMIN_STORE)
+		if r != OK:
+			derniere_erreur = "renommage atomique impossible"
+			return false
+		return true	# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
+	func _trier(liste: Array, champ: String) -> Array:
+		var sortie: Array = []
+		var numerique: bool = champ == "id"
+		var i: int = 0
+		while i < liste.size():
+			var elt: Variant = liste[i]
+			var cle: int = 0
+			var clet: String = ""
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if numerique:
+					cle = _en_int(d.get(champ), 0)
+				else:
+					clet = _en_str(d.get(champ))
+			if sortie.is_empty():
+				sortie.append(elt.duplicate(true))
+			else:
+				var k: int = sortie.size() - 1
+				var pose: bool = false
+				while k >= 0 and pose == false:
+					var e2: Variant = sortie[k]
+					var grande: bool = false
+					if e2 is Dictionary:
+						var d2: Dictionary = e2
+						if numerique:
+							if _en_int(d2.get(champ), 0) > cle:
+								grande = true
+						else:
+							if _en_str(d2.get(champ)) > clet:
+								grande = true
+					if grande == false:
+						pose = true
+					else:
+						k -= 1
+				sortie.insert(k + 1, elt.duplicate(true))
+			i += 1
+		return sortie
+
+	func _h_report(args: Dictionary) -> Dictionary:
+		var page: int = _en_int(args.get("page"), 1)
+		if page < 1:
+			page = 1
+		var taille: int = _en_int(args.get("taille"), TAILLE_PAGE)
+		if taille < 1:
+			taille = 1
+		if taille > TAILLE_PAGE:
+			taille = TAILLE_PAGE
+		var filtre: String = _en_str(args.get("filtre"))
+		if filtre.length() > LIMITE_LONGUEUR:
+			filtre = filtre.substr(0, LIMITE_LONGUEUR)
+		var tri: String = _en_str(args.get("tri"))
+		if tri != "valeur" and tri != "categorie" and tri != "date":
+			tri = "id"
+		var selection: Array = []
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if filtre == "":
+					selection.append(d.duplicate(true))
+				else:
+					var texte: String = _en_str(d.get("valeur")) + " " + _en_str(d.get("categorie"))
+					if texte.contains(filtre):
+						selection.append(d.duplicate(true))
+			i += 1
+		if tri != "id":
+			selection = _trier(selection, tri)
+		else:
+			selection = _trier(selection, "id")
+		var total: int = selection.size()
+		var debut: int = (page - 1) * taille
+		if debut > total:
+			debut = total
+		var fin: int = debut + taille
+		if fin > total:
+			fin = total
+		var lignes: Array = selection.slice(debut, fin)
+		var categories: Array = []
+		var k: int = 0
+		while k < entrees.size():
+			var e3: Variant = entrees[k]
+			if e3 is Dictionary:
+				var d3: Dictionary = e3
+				var c: String = _en_str(d3.get("categorie"))
+				if c != "" and categories.has(c) == false:
+					categories.append(c)
+			k += 1
+		var objet: Dictionary = {
+			"nom": NOM,
+			"version": VERSION_KIT,
+			"etat": EtatKit.ACTIF,
+			"enregistre": entrees.size(),
+			"filtrees": total,
+			"plafond": MAX_ITEMS,
+			"page": page,
+			"tri": tri,
+			"filtre": filtre,
+			"categories": categories.size(),
+			"integrite": _integrite(),
+			"lignes": lignes
+		}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	func _h_reset(args: Dictionary) -> Dictionary:
+		var annuler: bool = args.get("annuler") == true
+		if annuler and retours.size() > 0:
+			var prit: Variant = retours.pop_back()
+			if prit is Dictionary:
+				var snap: Dictionary = prit
+				var le: Variant = snap.get("entrees")
+				var lr: Variant = snap.get("registre")
 				if le is Array:
 					entrees = le.duplicate(true)
-					if entrees.size() > MAX_ITEMS:
-						entrees.resize(MAX_ITEMS)
-				var cr: Variant = dc.get("registre")
-				if cr is Dictionary:
-					registre = cr.duplicate(true)
-				var ls: Variant = dc.get("seuil_audit")
-				if ls is String:
-					seuil_audit = ls
-				var lk: Variant = dc.get("retours")
-				if lk is Array:
-					retours = lk.duplicate(true)
-					while retours.size() > MAX_RETOURS:
-						retours.pop_front()
-				var stocke: int = _en_int(dc.get("checksum"), -1)
-				if stocke != -1 and stocke != _integrite():
-					derniere_erreur = "somme de controle incoherente au chargement"
+				if lr is Dictionary:
+					registre = lr.duplicate(true)
+				var ok: bool = _sauver()
+				if ok == false:
+					var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+					return echec
+				var objet_u: Dictionary = {"annulee": true, "restantes": entrees.size(), "retours": retours.size()}
+				var res_u: Dictionary = {"ok": true, "resultat": objet_u, "error": ""}
+				return res_u
+		var avant: int = entrees.size()
+		_empiler()
+		_charger()
+		var ok2: bool = _sauver()
+		if ok2 == false:
+			var echec2: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec2
+		var objet: Dictionary = {"supprimees": avant, "restantes": entrees.size(), "retours": retours.size()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _sauver() -> bool:
-			var paquet: Dictionary = {
-				"entrees": entrees,
-				"registre": registre,
-				"retours": retours,
-				"seuil_audit": seuil_audit,
-				"version": VERSION_KIT,
-				"checksum": _integrite()
-			}
-			var txt: String = JSON.stringify(paquet)
-			var tmp: String = CHEMIN_STORE + ".tmp"
-			var d: int = DirAccess.make_dir_recursive_absolute(CHEMIN_STORE.get_base_dir())
-			if d != OK:
-				derniere_erreur = "dossier de persistance inaccessible"
-				return false
-			if FileAccess.file_exists(tmp):
-				DirAccess.remove_absolute(tmp)
-			var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
-			if f == null:
-				derniere_erreur = "ecriture impossible dans le store"
-				return false
-			f.store_string(txt)
-			f.close()
-			if FileAccess.file_exists(CHEMIN_STORE):
-				DirAccess.remove_absolute(CHEMIN_STORE)
-			var r: int = DirAccess.rename_absolute(tmp, CHEMIN_STORE)
-			if r != OK:
-				derniere_erreur = "renommage atomique impossible"
-				return false
-			return true	# --- handlers communs v1.7 : report, reset, health, export csv, import csv ---
-		func _trier(liste: Array, champ: String) -> Array:
-			var sortie: Array = []
-			var numerique: bool = champ == "id"
-			var i: int = 0
-			while i < liste.size():
-				var elt: Variant = liste[i]
-				var cle: int = 0
-				var clet: String = ""
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if numerique:
-						cle = _en_int(d.get(champ), 0)
-					else:
-						clet = _en_str(d.get(champ))
-				if sortie.is_empty():
-					sortie.append(elt.duplicate(true))
-				else:
-					var k: int = sortie.size() - 1
-					var pose: bool = false
-					while k >= 0 and pose == false:
-						var e2: Variant = sortie[k]
-						var grande: bool = false
-						if e2 is Dictionary:
-							var d2: Dictionary = e2
-							if numerique:
-								if _en_int(d2.get(champ), 0) > cle:
-									grande = true
-							else:
-								if _en_str(d2.get(champ)) > clet:
-									grande = true
-						if grande == false:
-							pose = true
-						else:
-							k -= 1
-					sortie.insert(k + 1, elt.duplicate(true))
-				i += 1
-			return sortie
-
-		func _h_report(args: Dictionary) -> Dictionary:
-			var page: int = _en_int(args.get("page"), 1)
-			if page < 1:
-				page = 1
-			var taille: int = _en_int(args.get("taille"), TAILLE_PAGE)
-			if taille < 1:
-				taille = 1
-			if taille > TAILLE_PAGE:
-				taille = TAILLE_PAGE
-			var filtre: String = _en_str(args.get("filtre"))
-			if filtre.length() > LIMITE_LONGUEUR:
-				filtre = filtre.substr(0, LIMITE_LONGUEUR)
-			var tri: String = _en_str(args.get("tri"))
-			if tri != "valeur" and tri != "categorie" and tri != "date":
-				tri = "id"
-			var selection: Array = []
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if filtre == "":
-						selection.append(d.duplicate(true))
-					else:
-						var texte: String = _en_str(d.get("valeur")) + " " + _en_str(d.get("categorie"))
-						if texte.contains(filtre):
-							selection.append(d.duplicate(true))
-				i += 1
-			if tri != "id":
-				selection = _trier(selection, tri)
-			else:
-				selection = _trier(selection, "id")
-			var total: int = selection.size()
-			var debut: int = (page - 1) * taille
-			if debut > total:
-				debut = total
-			var fin: int = debut + taille
-			if fin > total:
-				fin = total
-			var lignes: Array = selection.slice(debut, fin)
-			var categories: Array = []
-			var k: int = 0
-			while k < entrees.size():
-				var e3: Variant = entrees[k]
-				if e3 is Dictionary:
-					var d3: Dictionary = e3
-					var c: String = _en_str(d3.get("categorie"))
-					if c != "" and categories.has(c) == false:
-						categories.append(c)
-				k += 1
-			var objet: Dictionary = {
-				"nom": NOM,
-				"version": VERSION_KIT,
-				"etat": EtatKit.ACTIF,
-				"enregistre": entrees.size(),
-				"filtrees": total,
-				"plafond": MAX_ITEMS,
-				"page": page,
-				"tri": tri,
-				"filtre": filtre,
-				"categories": categories.size(),
-				"integrite": _integrite(),
-				"lignes": lignes
-			}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		func _h_reset(args: Dictionary) -> Dictionary:
-			var annuler: bool = args.get("annuler") == true
-			if annuler and retours.size() > 0:
-				var prit: Variant = retours.pop_back()
-				if prit is Dictionary:
-					var snap: Dictionary = prit
-					var le: Variant = snap.get("entrees")
-					var lr: Variant = snap.get("registre")
-					if le is Array:
-						entrees = le.duplicate(true)
-					if lr is Dictionary:
-						registre = lr.duplicate(true)
-					var ok: bool = _sauver()
-					if ok == false:
-						var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-						return echec
-					var objet_u: Dictionary = {"annulee": true, "restantes": entrees.size(), "retours": retours.size()}
-					var res_u: Dictionary = {"ok": true, "resultat": objet_u, "error": ""}
-					return res_u
-			var avant: int = entrees.size()
-			_empiler()
-			_charger()
-			var ok2: bool = _sauver()
-			if ok2 == false:
-				var echec2: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec2
-			var objet: Dictionary = {"supprimees": avant, "restantes": entrees.size(), "retours": retours.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		func _h_health(args: Dictionary) -> Dictionary:
-			args.clear()
-			var etat: int = EtatKit.ACTIF
-			if entrees.size() >= MAX_ITEMS:
-				etat = EtatKit.LIMITE
-			elif entrees.size() == 0:
-				etat = EtatKit.VIDE
-			var problemes: int = 0
-			var details: Array = []
-			if derniere_erreur != "":
-				problemes += 1
-				details.append(derniere_erreur)
-			if entrees.size() > MAX_ITEMS:
-				problemes += 1
-				details.append("plafond depasse")
-			var vus: Dictionary = {}
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var ident: String = "#" + str(_en_int(d.get("id"), 0))
-					if vus.has(ident):
-						problemes += 1
-						if details.size() < 8:
-							details.append("id duplique " + ident)
-					else:
-						vus[ident] = 1
-					var texte: String = _en_str(d.get("valeur"))
-					if texte == "":
-						problemes += 1
-						if details.size() < 8:
-							details.append("valeur vide " + ident)
-					if _texte_net(texte) == false:
-						problemes += 1
-						if details.size() < 8:
-							details.append("caractere interdit " + ident)
-				else:
+	func _h_health(args: Dictionary) -> Dictionary:
+		args.clear()
+		var etat: int = EtatKit.ACTIF
+		if entrees.size() >= MAX_ITEMS:
+			etat = EtatKit.LIMITE
+		elif entrees.size() == 0:
+			etat = EtatKit.VIDE
+		var problemes: int = 0
+		var details: Array = []
+		if derniere_erreur != "":
+			problemes += 1
+			details.append(derniere_erreur)
+		if entrees.size() > MAX_ITEMS:
+			problemes += 1
+			details.append("plafond depasse")
+		var vus: Dictionary = {}
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var ident: String = "#" + str(_en_int(d.get("id"), 0))
+				if vus.has(ident):
 					problemes += 1
 					if details.size() < 8:
-						details.append("entree non dictionnaire au rang " + str(i))
-				i += 1
-			var objet: Dictionary = {
-				"nom": NOM,
-				"version": VERSION_KIT,
-				"etat": etat,
-				"entrees": entrees.size(),
-				"registre": registre.size(),
-				"retours": retours.size(),
-				"plafond": MAX_ITEMS,
-				"integrite": _integrite(),
-				"problemes": problemes,
-				"details": details,
-				"erreur": derniere_erreur
-			}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+						details.append("id duplique " + ident)
+				else:
+					vus[ident] = 1
+				var texte: String = _en_str(d.get("valeur"))
+				if texte == "":
+					problemes += 1
+					if details.size() < 8:
+						details.append("valeur vide " + ident)
+				if _texte_net(texte) == false:
+					problemes += 1
+					if details.size() < 8:
+						details.append("caractere interdit " + ident)
+			else:
+				problemes += 1
+				if details.size() < 8:
+					details.append("entree non dictionnaire au rang " + str(i))
+			i += 1
+		var objet: Dictionary = {
+			"nom": NOM,
+			"version": VERSION_KIT,
+			"etat": etat,
+			"entrees": entrees.size(),
+			"registre": registre.size(),
+			"retours": retours.size(),
+			"plafond": MAX_ITEMS,
+			"integrite": _integrite(),
+			"problemes": problemes,
+			"details": details,
+			"erreur": derniere_erreur
+		}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _h_export(args: Dictionary) -> Dictionary:
-			var filtre: String = _en_str(args.get("filtre"))
-			var n: int = 0
-			var texte: String = "# id;valeur;categorie;date\n"
-			var i: int = 0
-			while i < entrees.size() and n < MAX_ITEMS:
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					var valeur: String = _en_str(d.get("valeur"))
-					if filtre == "" or valeur.contains(filtre) or _en_str(d.get("categorie")).contains(filtre):
-						texte += str(_en_int(d.get("id"), 0)) + ";" + valeur + ";" + _en_str(d.get("categorie")) + ";" + _en_str(d.get("date")) + "\n"
-						n += 1
-				i += 1
-			var objet: Dictionary = {"format": "csv", "lignes": n, "csv": texte}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+	func _h_export(args: Dictionary) -> Dictionary:
+		var filtre: String = _en_str(args.get("filtre"))
+		var n: int = 0
+		var texte: String = "# id;valeur;categorie;date\n"
+		var i: int = 0
+		while i < entrees.size() and n < MAX_ITEMS:
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				var valeur: String = _en_str(d.get("valeur"))
+				if filtre == "" or valeur.contains(filtre) or _en_str(d.get("categorie")).contains(filtre):
+					texte += str(_en_int(d.get("id"), 0)) + ";" + valeur + ";" + _en_str(d.get("categorie")) + ";" + _en_str(d.get("date")) + "\n"
+					n += 1
+			i += 1
+		var objet: Dictionary = {"format": "csv", "lignes": n, "csv": texte}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 
-		func _h_import(args: Dictionary) -> Dictionary:
-			var brut: String = _en_str(args.get("csv"))
-			if brut == "":
-				var sans: Dictionary = {"ok": false, "resultat": {}, "error": "csv absent"}
-				return sans
-			if entrees.size() > 0:
-				var plein: Dictionary = {"ok": false, "resultat": {}, "error": "kit non vide, reset avant import"}
-				return plein
-			var lignes: PackedStringArray = brut.split("\n", false)
-			var importees: int = 0
-			var ignorees: int = 0
-			_empiler()
-			var i: int = 0
-			while i < lignes.size() and entrees.size() < MAX_ITEMS:
-				var ligne: String = lignes[i].strip_edges()
-				if ligne == "" or ligne.begins_with("#"):
-					i += 1
-					continue
-				var parties: PackedStringArray = ligne.split(";", true)
-				if parties.size() != 4:
-					ignorees += 1
-					i += 1
-					continue
-				var valeur: String = parties[1]
-				var categorie: String = parties[2]
-				var erreur: String = _valeur_valide(valeur, "valeur")
-				if erreur != "" or _texte_net(categorie) == false or _texte_net(parties[3]) == false:
-					retours.pop_back()
-					var refuse: Dictionary = {"ok": false, "resultat": {}, "error": "ligne csv refusee au rang " + str(importees + ignorees + 1)}
-					return refuse
-				var item: Dictionary = {
-					"id": entrees.size() + 1,
-					"valeur": valeur,
-					"categorie": categorie,
-					"date": parties[3]
-				}
-				entrees.append(item)
-				importees += 1
+	func _h_import(args: Dictionary) -> Dictionary:
+		var brut: String = _en_str(args.get("csv"))
+		if brut == "":
+			var sans: Dictionary = {"ok": false, "resultat": {}, "error": "csv absent"}
+			return sans
+		if entrees.size() > 0:
+			var plein: Dictionary = {"ok": false, "resultat": {}, "error": "kit non vide, reset avant import"}
+			return plein
+		var lignes: PackedStringArray = brut.split("\n", false)
+		var importees: int = 0
+		var ignorees: int = 0
+		_empiler()
+		var i: int = 0
+		while i < lignes.size() and entrees.size() < MAX_ITEMS:
+			var ligne: String = lignes[i].strip_edges()
+			if ligne == "" or ligne.begins_with("#"):
 				i += 1
-			var ok: bool = _sauver()
-			if ok == false:
-				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "total": entrees.size()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
-
-		# --- handler _h_append v1.7 : ajout borne, sans doublon, caracteres controles ---
-		func _h_append(args: Dictionary) -> Dictionary:
-			var valeur: String = _en_str(args.get("valeur"))
+				continue
+			var parties: PackedStringArray = ligne.split(";", true)
+			if parties.size() != 4:
+				ignorees += 1
+				i += 1
+				continue
+			var valeur: String = parties[1]
+			var categorie: String = parties[2]
 			var erreur: String = _valeur_valide(valeur, "valeur")
-			if erreur != "":
-				var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
-				return refus
-			var categorie: String = _en_str(args.get("categorie"))
-			if categorie.length() > LIMITE_LONGUEUR or _texte_net(categorie) == false:
-				var trop: Dictionary = {"ok": false, "resultat": {}, "error": "categorie invalide ou trop longue"}
-				return trop
-			var ladate: String = _date_fr(args.get("date"))
-			if _texte_net(ladate) == false or ladate.length() > 40:
-				var hors: Dictionary = {"ok": false, "resultat": {}, "error": "date invalide"}
-				return hors
-			if entrees.size() >= MAX_ITEMS:
-				var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond des entrees atteint"}
-				return plein
-			var i: int = 0
-			while i < entrees.size():
-				var elt: Variant = entrees[i]
-				if elt is Dictionary:
-					var d: Dictionary = elt
-					if _en_str(d.get("valeur")) == valeur and _en_str(d.get("categorie")) == categorie:
-						var double: Dictionary = {"ok": false, "resultat": {}, "error": "doublon exact refuse"}
-						return double
-				i += 1
-			_empiler()
+			if erreur != "" or _texte_net(categorie) == false or _texte_net(parties[3]) == false:
+				retours.pop_back()
+				var refuse: Dictionary = {"ok": false, "resultat": {}, "error": "ligne csv refusee au rang " + str(importees + ignorees + 1)}
+				return refuse
 			var item: Dictionary = {
 				"id": entrees.size() + 1,
 				"valeur": valeur,
 				"categorie": categorie,
-				"date": ladate
+				"date": parties[3]
 			}
 			entrees.append(item)
-			var ok: bool = _sauver()
-			if ok == false:
-				retours.pop_back()
-				var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
-				return echec
-			var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
-			var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
-			return res
+			importees += 1
+			i += 1
+		var ok: bool = _sauver()
+		if ok == false:
+			retours.pop_back()
+			var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec
+		var objet: Dictionary = {"importees": importees, "ignorees": ignorees, "total": entrees.size()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
+
+	# --- handler _h_append v1.7 : ajout borne, sans doublon, caracteres controles ---
+	func _h_append(args: Dictionary) -> Dictionary:
+		var valeur: String = _en_str(args.get("valeur"))
+		var erreur: String = _valeur_valide(valeur, "valeur")
+		if erreur != "":
+			var refus: Dictionary = {"ok": false, "resultat": {}, "error": erreur}
+			return refus
+		var categorie: String = _en_str(args.get("categorie"))
+		if categorie.length() > LIMITE_LONGUEUR or _texte_net(categorie) == false:
+			var trop: Dictionary = {"ok": false, "resultat": {}, "error": "categorie invalide ou trop longue"}
+			return trop
+		var ladate: String = _date_fr(args.get("date"))
+		if _texte_net(ladate) == false or ladate.length() > 40:
+			var hors: Dictionary = {"ok": false, "resultat": {}, "error": "date invalide"}
+			return hors
+		if entrees.size() >= MAX_ITEMS:
+			var plein: Dictionary = {"ok": false, "resultat": {}, "error": "plafond des entrees atteint"}
+			return plein
+		var i: int = 0
+		while i < entrees.size():
+			var elt: Variant = entrees[i]
+			if elt is Dictionary:
+				var d: Dictionary = elt
+				if _en_str(d.get("valeur")) == valeur and _en_str(d.get("categorie")) == categorie:
+					var double: Dictionary = {"ok": false, "resultat": {}, "error": "doublon exact refuse"}
+					return double
+			i += 1
+		_empiler()
+		var item: Dictionary = {
+			"id": entrees.size() + 1,
+			"valeur": valeur,
+			"categorie": categorie,
+			"date": ladate
+		}
+		entrees.append(item)
+		var ok: bool = _sauver()
+		if ok == false:
+			retours.pop_back()
+			var echec: Dictionary = {"ok": false, "resultat": {}, "error": derniere_erreur}
+			return echec
+		var objet: Dictionary = {"id": entrees.size(), "ajoutee": true, "retours": retours.size(), "integrite": _integrite()}
+		var res: Dictionary = {"ok": true, "resultat": objet, "error": ""}
+		return res
 	# --- run (args) : point d entree, dispatch v1.7 vers les handlers reels du kit ---
 	func run(args: Dictionary) -> Dictionary:
 		var methode: String = _en_str(args.get("methode"))
@@ -85300,9 +85303,9 @@ class MetierSparkBurstKit:
 			if cols[cle] != true:
 				tout_vert = false
 		return {"ok": tout_vert, "resultat": cols, "error": ""}
-		var items: Array = []
-		var liens: Dictionary = {}
-		var purgees: int = 0
+	var items: Array = []
+	var liens: Dictionary = {}
+	var purgees: int = 0
 
 	func run(args: Dictionary) -> Dictionary:
 		var action: String = str(args.get("action", "sparkburstkit_new")).strip_edges()
@@ -85626,6 +85629,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $SparkBurstKitTest = @'

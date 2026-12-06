@@ -178,17 +178,17 @@ build_mandelkraft_pagedrillkit.ps1 : lignes 82893 a 83326
 build_mandelkraft_pageflowkit.ps1 : lignes 83328 a 83761
 build_mandelkraft_pageguardkit.ps1 : lignes 83763 a 84067
 build_mandelkraft_pagelinkkit.ps1 : lignes 84069 a 84502
-build_mandelkraft_pagerkit.ps1 : lignes 84504 a 84868
-build_mandelkraft_pageseekkit.ps1 : lignes 84870 a 85303
-build_mandelkraft_pageshellkit.ps1 : lignes 85305 a 85738
-build_mandelkraft_pagestackkit.ps1 : lignes 85740 a 86173
-build_mandelkraft_pagetagkit.ps1 : lignes 86175 a 86608
-build_mandelkraft_pagewatchkit.ps1 : lignes 86610 a 87043
-build_mandelkraft_pagodadrillkit.ps1 : lignes 87045 a 87557
-build_mandelkraft_pagodafoldkit.ps1 : lignes 87559 a 88071
-build_mandelkraft_pagodagatekit.ps1 : lignes 88073 a 88585
-build_mandelkraft_pagodaguardkit.ps1 : lignes 88587 a 89099
-build_mandelkraft_pagodaledgerkit.ps1 : lignes 89101 a 89613
+build_mandelkraft_pagerkit.ps1 : lignes 84504 a 84869
+build_mandelkraft_pageseekkit.ps1 : lignes 84871 a 85304
+build_mandelkraft_pageshellkit.ps1 : lignes 85306 a 85739
+build_mandelkraft_pagestackkit.ps1 : lignes 85741 a 86174
+build_mandelkraft_pagetagkit.ps1 : lignes 86176 a 86609
+build_mandelkraft_pagewatchkit.ps1 : lignes 86611 a 87044
+build_mandelkraft_pagodadrillkit.ps1 : lignes 87046 a 87558
+build_mandelkraft_pagodafoldkit.ps1 : lignes 87560 a 88072
+build_mandelkraft_pagodagatekit.ps1 : lignes 88074 a 88586
+build_mandelkraft_pagodaguardkit.ps1 : lignes 88588 a 89100
+build_mandelkraft_pagodaledgerkit.ps1 : lignes 89102 a 89614
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -17028,7 +17028,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/orphan_file.gd" $core
 Write-FileUtf8 "tests/orphanfilekit_test.gd" $test
@@ -84656,16 +84656,16 @@ func self_test() -> Dictionary:
 	if bool(r3.get("ok", true)):
 		echecs += 1
 		notes.append("texte vide accepte")
-		var rex: Dictionary = _t_pager_export({})
-		if not bool(rex.get("ok", false)):
-			echecs += 1
-			notes.append("export en echec")
-		var vch: Dictionary = vers_dico()
-		var vc: Pager = Pager.new()
-		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-			echecs += 1
-			notes.append("aller-retour dico en echec")
-		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+	var rex: Dictionary = _t_pager_export({})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: Pager = Pager.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "texte": texte, "entrees": entrees}
@@ -84732,6 +84732,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $PagerTest = @'

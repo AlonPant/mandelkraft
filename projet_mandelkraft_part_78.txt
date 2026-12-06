@@ -195,11 +195,11 @@ build_mandelkraft_oenanthepickkit.ps1 : lignes 86238 a 86747
 build_mandelkraft_oenantheplankkit.ps1 : lignes 86749 a 87258
 build_mandelkraft_oenanthesealkit.ps1 : lignes 87260 a 87769
 build_mandelkraft_offlinecheckkit.ps1 : lignes 87771 a 88157
-build_mandelkraft_offlinefirstkit.ps1 : lignes 88159 a 88501
-build_mandelkraft_offlinequeuekit.ps1 : lignes 88503 a 88848
-build_mandelkraft_olifantdrillkit.ps1 : lignes 88850 a 89362
-build_mandelkraft_olifantfoldkit.ps1 : lignes 89364 a 89876
-build_mandelkraft_olifantgatekit.ps1 : lignes 89878 a 90390
+build_mandelkraft_offlinefirstkit.ps1 : lignes 88159 a 88502
+build_mandelkraft_offlinequeuekit.ps1 : lignes 88504 a 88850
+build_mandelkraft_olifantdrillkit.ps1 : lignes 88852 a 89364
+build_mandelkraft_olifantfoldkit.ps1 : lignes 89366 a 89878
+build_mandelkraft_olifantgatekit.ps1 : lignes 89880 a 90392
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -1929,7 +1929,7 @@ func _initialize() -> void:
 		quit(0)
 	else:
 		quit(1)
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/tools/node_audit.gd" $core
 Write-FileUtf8 "tests/nodeauditkit_test.gd" $test
@@ -88292,16 +88292,16 @@ func self_test() -> Dictionary:
 	if not bool(r3.get("ok", false)) or not r3.has("couverture"):
 		echecs += 1
 		notes.append("audit attendu")
-		var rex: Dictionary = _t_offlinefirst_export({})
-		if not bool(rex.get("ok", false)):
-			echecs += 1
-			notes.append("export en echec")
-		var vch: Dictionary = vers_dico()
-		var vc: OfflineFirst = OfflineFirst.new()
-		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-			echecs += 1
-			notes.append("aller-retour dico en echec")
-		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+	var rex: Dictionary = _t_offlinefirst_export({})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: OfflineFirst = OfflineFirst.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "fonctionnalites": fonctionnalites, "entrees": entrees}
@@ -88368,6 +88368,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $OfflineFirstTest = @'
@@ -88637,16 +88638,16 @@ func self_test() -> Dictionary:
 	if not bool(r3.get("ok", false)) or int(r3.get("traitees", 0)) != 1:
 		echecs += 1
 		notes.append("flush attendu : 1")
-		var rex: Dictionary = _t_offlinequeue_export({})
-		if not bool(rex.get("ok", false)):
-			echecs += 1
-			notes.append("export en echec")
-		var vch: Dictionary = vers_dico()
-		var vc: OfflineQueue = OfflineQueue.new()
-		if not vc.charger_dico(vch) or vc.vers_dico() != vch:
-			echecs += 1
-			notes.append("aller-retour dico en echec")
-		return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
+	var rex: Dictionary = _t_offlinequeue_export({})
+	if not bool(rex.get("ok", false)):
+		echecs += 1
+		notes.append("export en echec")
+	var vch: Dictionary = vers_dico()
+	var vc: OfflineQueue = OfflineQueue.new()
+	if not vc.charger_dico(vch) or vc.vers_dico() != vch:
+		echecs += 1
+		notes.append("aller-retour dico en echec")
+	return {"ok": echecs == 0, "tests": 5, "echecs": echecs, "notes": notes, "resultat": ("OK : " if echecs == 0 else "ECHEC : ") + str(5 - echecs) + "/5 tests reussis"}
 
 func vers_dico() -> Dictionary:
 	return {"marqueur": MARQUEUR, "file": file, "journal": journal, "entrees": entrees}
@@ -88715,6 +88716,7 @@ func _sauver() -> bool:
 	if FileAccess.file_exists(chemin_fichier):
 		DirAccess.remove_absolute(chemin_fichier)
 	return DirAccess.rename_absolute(tmp, chemin_fichier) == OK
+
 '@
 
 $OfflineQueueTest = @'

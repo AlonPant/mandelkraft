@@ -289,8 +289,7 @@ class MetierUndoRedoMgr4:
 	func windows() -> Array:
 		return origins.keys()
 
-		var layout_path: String = "user://ia/docks.json"
-
+	var layout_path: String = "user://ia/docks.json"
 
 	func save_layout() -> Dictionary:
 		## v6.23 : persiste titre -> position / taille des fenetres detachees
@@ -614,6 +613,7 @@ func detail_rapport() -> String:
 	lignes.append("elements evalues : " + str(entrees.size()))
 	lignes.append("journal : " + str(journal.size()) + " evenement(s)")
 	return "\n".join(lignes)
+
 '@
 
 $UndoRedoMgrTest = @'

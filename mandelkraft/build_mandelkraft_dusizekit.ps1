@@ -481,6 +481,7 @@ func detail_rapport() -> String:
 
 $DusizeTest = @'
 extends RefCounted
+var tmp: String = "user://zk_dusize_test"
 func test_dusize_run() -> String:
 	var k: Dusize = Dusize.new()
 	var r: Dictionary = k.run({"action": "dusize_run", "dir": tmp})
@@ -676,6 +677,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/dusizekit.gd" $Dusize

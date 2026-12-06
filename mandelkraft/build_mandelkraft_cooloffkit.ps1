@@ -286,7 +286,7 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/cool_off.gd" $CoolOff
 Write-FileUtf8 "tests/cooloffkit_test.gd" $CoolOffTest

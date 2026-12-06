@@ -280,7 +280,7 @@ func test_stats() -> String:
 	if k.journal.is_empty():
 		return "stats : journal vide"
 	return ""
-
+'@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/thermal_budget.gd" $ThermalBudget
 Write-FileUtf8 "tests/thermalbudgetkit_test.gd" $ThermalBudgetTest

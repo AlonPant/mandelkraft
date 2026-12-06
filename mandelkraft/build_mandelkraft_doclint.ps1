@@ -445,6 +445,7 @@ func detail_rapport() -> String:
 
 $DoclintTest = @'
 extends RefCounted
+var tmp: String = "user://zk_doclint_test.gd"
 func test_doclint_run() -> String:
 	var k: Doclint = Doclint.new()
 	var r: Dictionary = k.run({"action": "doclint_run", "path": tmp})
@@ -640,6 +641,7 @@ func test_plafond() -> String:
 	if refus_vus < 1:
 		return "plafond config non enforce : " + str(refus_vus)
 	return ""
+
 '@
 
 Write-FileUtf8 "addons/mandelkrafter/ai/core/doclint.gd" $Doclint
