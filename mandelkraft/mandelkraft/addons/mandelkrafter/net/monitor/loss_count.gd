@@ -6,7 +6,7 @@
 class_name LossCount
 extends RefCounted
 const PLAFOND: int = 128
-const ITEMS: String = "5-7|8-8|9-4|3-6"
+const ITEMS: String = "5-7 8-12 9-4 3-6"
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}

@@ -6,7 +6,7 @@ const TMP: String = "user://mk_wordcountkit_test/texte.txt"
 
 func _fresh() -> RefCounted:
 	var g: GDScript = GDScript.new()
-	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/word_count.gd")
+	g.source_code = FileAccess.get_file_as_string("res://addons/mandelkrafter/ai/tools/word_count.gd").replace("class_name WordCount\n", "")
 	g.reload()
 	return g.new()
 
