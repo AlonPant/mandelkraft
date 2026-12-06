@@ -114,88 +114,88 @@ build_mandelkraft_sessdrillkit.ps1 : lignes 50460 a 50893
 build_mandelkraft_sessforkkit.ps1 : lignes 50895 a 51328
 build_mandelkraft_sessionkit.ps1 : lignes 51330 a 51876
 build_mandelkraft_sessionrecapkit.ps1 : lignes 51878 a 53168
-build_mandelkraft_sessionreplaykit.ps1 : lignes 53170 a 53411
-build_mandelkraft_sessionsealkit.ps1 : lignes 53413 a 53715
-build_mandelkraft_sesslatchkit.ps1 : lignes 53717 a 54150
-build_mandelkraft_sessopenkit.ps1 : lignes 54152 a 54585
-build_mandelkraft_sesspipekit.ps1 : lignes 54587 a 55020
-build_mandelkraft_sessplumbkit.ps1 : lignes 55022 a 55455
-build_mandelkraft_sessquenchkit.ps1 : lignes 55457 a 55890
-build_mandelkraft_sessresumekit.ps1 : lignes 55892 a 56325
-build_mandelkraft_sesssplitkit.ps1 : lignes 56327 a 56760
-build_mandelkraft_setkit.ps1 : lignes 56762 a 57029
-build_mandelkraft_setopskit.ps1 : lignes 57031 a 57417
-build_mandelkraft_settingscenterkit.ps1 : lignes 57419 a 57769
-build_mandelkraft_sextantdrillkit.ps1 : lignes 57771 a 58207
-build_mandelkraft_sextantfoldkit.ps1 : lignes 58209 a 58645
-build_mandelkraft_sextantgatekit.ps1 : lignes 58647 a 59083
-build_mandelkraft_sextantguardkit.ps1 : lignes 59085 a 59521
-build_mandelkraft_sextantledgerkit.ps1 : lignes 59523 a 59959
-build_mandelkraft_sextantlogkit.ps1 : lignes 59961 a 60397
-build_mandelkraft_sextantmarkkit.ps1 : lignes 60399 a 60835
-build_mandelkraft_sextantpickkit.ps1 : lignes 60837 a 61273
-build_mandelkraft_sextantplankkit.ps1 : lignes 61275 a 61711
-build_mandelkraft_sextantsealkit.ps1 : lignes 61713 a 62149
-build_mandelkraft_sfxkit.ps1 : lignes 62151 a 62377 (v1.0 - SFX PROCEDURAUX - 2 TOOL(s))
-build_mandelkraft_sfxpoolkit.ps1 : lignes 62379 a 62772
-build_mandelkraft_shaderbudgetkit.ps1 : lignes 62774 a 63164
-build_mandelkraft_shaderdebugkit.ps1 : lignes 63166 a 63559
-build_mandelkraft_shaderguardkit.ps1 : lignes 63561 a 63993 (v1.5 - ShaderGuard - 1 TOOL(s))
-build_mandelkraft_shaderkit.ps1 : lignes 63995 a 64311
-build_mandelkraft_shaderlibkit.ps1 : lignes 64313 a 64706
-build_mandelkraft_shaderprecompkit.ps1 : lignes 64708 a 64930
-build_mandelkraft_shadowbudgetkit.ps1 : lignes 64932 a 65325
-build_mandelkraft_shadowcastkit.ps1 : lignes 65327 a 65760
-build_mandelkraft_shadowdebugkit.ps1 : lignes 65762 a 66195
-build_mandelkraft_shadowdrillkit.ps1 : lignes 66197 a 66630
-build_mandelkraft_shadowmapkit.ps1 : lignes 66632 a 67065
-build_mandelkraft_shadowquotakit.ps1 : lignes 67067 a 67500
-build_mandelkraft_shadowtabkit.ps1 : lignes 67502 a 67935
-build_mandelkraft_shaledrillkit.ps1 : lignes 67937 a 68373
-build_mandelkraft_shalefoldkit.ps1 : lignes 68375 a 68811
-build_mandelkraft_shalegatekit.ps1 : lignes 68813 a 69249
-build_mandelkraft_shaleguardkit.ps1 : lignes 69251 a 69687
-build_mandelkraft_shaleledgerkit.ps1 : lignes 69689 a 70125
-build_mandelkraft_shalelogkit.ps1 : lignes 70127 a 70563
-build_mandelkraft_shalemarkkit.ps1 : lignes 70565 a 71001
-build_mandelkraft_shalepickkit.ps1 : lignes 71003 a 71439
-build_mandelkraft_shaleplankkit.ps1 : lignes 71441 a 71877
-build_mandelkraft_shalesealkit.ps1 : lignes 71879 a 72315
-build_mandelkraft_shapelintkit.ps1 : lignes 72317 a 72916
-build_mandelkraft_shardplankit.ps1 : lignes 72918 a 73332
-build_mandelkraft_sharekit.ps1 : lignes 73334 a 73523 (v6.44 - SHAREKIT - 2 TOOL(s))
-build_mandelkraft_shatterplankit.ps1 : lignes 73525 a 74091
-build_mandelkraft_sheetkit.ps1 : lignes 74093 a 74328 (v1.0 - SPRITESHEETS - 2 TOOL(s))
-build_mandelkraft_shepherddrillkit.ps1 : lignes 74330 a 74766
-build_mandelkraft_shepherdfoldkit.ps1 : lignes 74768 a 75204
-build_mandelkraft_shepherdgatekit.ps1 : lignes 75206 a 75642
-build_mandelkraft_shepherdguardkit.ps1 : lignes 75644 a 76080
-build_mandelkraft_shepherdledgerkit.ps1 : lignes 76082 a 76518
-build_mandelkraft_shepherdlogkit.ps1 : lignes 76520 a 76956
-build_mandelkraft_shepherdmarkkit.ps1 : lignes 76958 a 77394
-build_mandelkraft_shepherdpickkit.ps1 : lignes 77396 a 77832
-build_mandelkraft_shepherdplankkit.ps1 : lignes 77834 a 78270
-build_mandelkraft_shepherdsealkit.ps1 : lignes 78272 a 78708
-build_mandelkraft_shiftlogkit.ps1 : lignes 78710 a 79143
-build_mandelkraft_shiftswapkit.ps1 : lignes 79145 a 79744
-build_mandelkraft_shortcutcoachkit.ps1 : lignes 79746 a 80044
-build_mandelkraft_shortcutfactkit.ps1 : lignes 80046 a 80479
-build_mandelkraft_shortcutmapkit.ps1 : lignes 80481 a 80792
-build_mandelkraft_shrinkcasekit.ps1 : lignes 80794 a 81184
-build_mandelkraft_shutseqkit.ps1 : lignes 81186 a 81576
-build_mandelkraft_siffletdrillkit.ps1 : lignes 81578 a 82090
-build_mandelkraft_siffletfoldkit.ps1 : lignes 82092 a 82604
-build_mandelkraft_siffletgatekit.ps1 : lignes 82606 a 83118
-build_mandelkraft_siffletguardkit.ps1 : lignes 83120 a 83632
-build_mandelkraft_siffletledgerkit.ps1 : lignes 83634 a 84146
-build_mandelkraft_siffletlogkit.ps1 : lignes 84148 a 84660
-build_mandelkraft_siffletmarkkit.ps1 : lignes 84662 a 85174
-build_mandelkraft_siffletpickkit.ps1 : lignes 85176 a 85688
-build_mandelkraft_siffletplankkit.ps1 : lignes 85690 a 86202
-build_mandelkraft_siffletsealkit.ps1 : lignes 86204 a 86716
-build_mandelkraft_sightocclkit.ps1 : lignes 86718 a 87114
-build_mandelkraft_signaldeclkit.ps1 : lignes 87116 a 87463
-build_mandelkraft_signalkit.ps1 : lignes 87465 a 87709 (v1.0 - CARTE DES SIGNAUX - 2 TOOL(s))
+build_mandelkraft_sessionreplaykit.ps1 : lignes 53170 a 53412
+build_mandelkraft_sessionsealkit.ps1 : lignes 53414 a 53716
+build_mandelkraft_sesslatchkit.ps1 : lignes 53718 a 54151
+build_mandelkraft_sessopenkit.ps1 : lignes 54153 a 54586
+build_mandelkraft_sesspipekit.ps1 : lignes 54588 a 55021
+build_mandelkraft_sessplumbkit.ps1 : lignes 55023 a 55456
+build_mandelkraft_sessquenchkit.ps1 : lignes 55458 a 55891
+build_mandelkraft_sessresumekit.ps1 : lignes 55893 a 56326
+build_mandelkraft_sesssplitkit.ps1 : lignes 56328 a 56761
+build_mandelkraft_setkit.ps1 : lignes 56763 a 57030
+build_mandelkraft_setopskit.ps1 : lignes 57032 a 57418
+build_mandelkraft_settingscenterkit.ps1 : lignes 57420 a 57770
+build_mandelkraft_sextantdrillkit.ps1 : lignes 57772 a 58208
+build_mandelkraft_sextantfoldkit.ps1 : lignes 58210 a 58646
+build_mandelkraft_sextantgatekit.ps1 : lignes 58648 a 59084
+build_mandelkraft_sextantguardkit.ps1 : lignes 59086 a 59522
+build_mandelkraft_sextantledgerkit.ps1 : lignes 59524 a 59960
+build_mandelkraft_sextantlogkit.ps1 : lignes 59962 a 60398
+build_mandelkraft_sextantmarkkit.ps1 : lignes 60400 a 60836
+build_mandelkraft_sextantpickkit.ps1 : lignes 60838 a 61274
+build_mandelkraft_sextantplankkit.ps1 : lignes 61276 a 61712
+build_mandelkraft_sextantsealkit.ps1 : lignes 61714 a 62150
+build_mandelkraft_sfxkit.ps1 : lignes 62152 a 62378 (v1.0 - SFX PROCEDURAUX - 2 TOOL(s))
+build_mandelkraft_sfxpoolkit.ps1 : lignes 62380 a 62773
+build_mandelkraft_shaderbudgetkit.ps1 : lignes 62775 a 63165
+build_mandelkraft_shaderdebugkit.ps1 : lignes 63167 a 63560
+build_mandelkraft_shaderguardkit.ps1 : lignes 63562 a 63994 (v1.5 - ShaderGuard - 1 TOOL(s))
+build_mandelkraft_shaderkit.ps1 : lignes 63996 a 64312
+build_mandelkraft_shaderlibkit.ps1 : lignes 64314 a 64707
+build_mandelkraft_shaderprecompkit.ps1 : lignes 64709 a 64932
+build_mandelkraft_shadowbudgetkit.ps1 : lignes 64934 a 65327
+build_mandelkraft_shadowcastkit.ps1 : lignes 65329 a 65762
+build_mandelkraft_shadowdebugkit.ps1 : lignes 65764 a 66197
+build_mandelkraft_shadowdrillkit.ps1 : lignes 66199 a 66632
+build_mandelkraft_shadowmapkit.ps1 : lignes 66634 a 67067
+build_mandelkraft_shadowquotakit.ps1 : lignes 67069 a 67502
+build_mandelkraft_shadowtabkit.ps1 : lignes 67504 a 67937
+build_mandelkraft_shaledrillkit.ps1 : lignes 67939 a 68375
+build_mandelkraft_shalefoldkit.ps1 : lignes 68377 a 68813
+build_mandelkraft_shalegatekit.ps1 : lignes 68815 a 69251
+build_mandelkraft_shaleguardkit.ps1 : lignes 69253 a 69689
+build_mandelkraft_shaleledgerkit.ps1 : lignes 69691 a 70127
+build_mandelkraft_shalelogkit.ps1 : lignes 70129 a 70565
+build_mandelkraft_shalemarkkit.ps1 : lignes 70567 a 71003
+build_mandelkraft_shalepickkit.ps1 : lignes 71005 a 71441
+build_mandelkraft_shaleplankkit.ps1 : lignes 71443 a 71879
+build_mandelkraft_shalesealkit.ps1 : lignes 71881 a 72317
+build_mandelkraft_shapelintkit.ps1 : lignes 72319 a 72918
+build_mandelkraft_shardplankit.ps1 : lignes 72920 a 73334
+build_mandelkraft_sharekit.ps1 : lignes 73336 a 73525 (v6.44 - SHAREKIT - 2 TOOL(s))
+build_mandelkraft_shatterplankit.ps1 : lignes 73527 a 74094
+build_mandelkraft_sheetkit.ps1 : lignes 74096 a 74331 (v1.0 - SPRITESHEETS - 2 TOOL(s))
+build_mandelkraft_shepherddrillkit.ps1 : lignes 74333 a 74769
+build_mandelkraft_shepherdfoldkit.ps1 : lignes 74771 a 75207
+build_mandelkraft_shepherdgatekit.ps1 : lignes 75209 a 75645
+build_mandelkraft_shepherdguardkit.ps1 : lignes 75647 a 76083
+build_mandelkraft_shepherdledgerkit.ps1 : lignes 76085 a 76521
+build_mandelkraft_shepherdlogkit.ps1 : lignes 76523 a 76959
+build_mandelkraft_shepherdmarkkit.ps1 : lignes 76961 a 77397
+build_mandelkraft_shepherdpickkit.ps1 : lignes 77399 a 77835
+build_mandelkraft_shepherdplankkit.ps1 : lignes 77837 a 78273
+build_mandelkraft_shepherdsealkit.ps1 : lignes 78275 a 78711
+build_mandelkraft_shiftlogkit.ps1 : lignes 78713 a 79146
+build_mandelkraft_shiftswapkit.ps1 : lignes 79148 a 79747
+build_mandelkraft_shortcutcoachkit.ps1 : lignes 79749 a 80047
+build_mandelkraft_shortcutfactkit.ps1 : lignes 80049 a 80482
+build_mandelkraft_shortcutmapkit.ps1 : lignes 80484 a 80795
+build_mandelkraft_shrinkcasekit.ps1 : lignes 80797 a 81187
+build_mandelkraft_shutseqkit.ps1 : lignes 81189 a 81579
+build_mandelkraft_siffletdrillkit.ps1 : lignes 81581 a 82093
+build_mandelkraft_siffletfoldkit.ps1 : lignes 82095 a 82607
+build_mandelkraft_siffletgatekit.ps1 : lignes 82609 a 83121
+build_mandelkraft_siffletguardkit.ps1 : lignes 83123 a 83635
+build_mandelkraft_siffletledgerkit.ps1 : lignes 83637 a 84149
+build_mandelkraft_siffletlogkit.ps1 : lignes 84151 a 84663
+build_mandelkraft_siffletmarkkit.ps1 : lignes 84665 a 85177
+build_mandelkraft_siffletpickkit.ps1 : lignes 85179 a 85691
+build_mandelkraft_siffletplankkit.ps1 : lignes 85693 a 86205
+build_mandelkraft_siffletsealkit.ps1 : lignes 86207 a 86719
+build_mandelkraft_sightocclkit.ps1 : lignes 86721 a 87117
+build_mandelkraft_signaldeclkit.ps1 : lignes 87119 a 87466
+build_mandelkraft_signalkit.ps1 : lignes 87468 a 87712 (v1.0 - CARTE DES SIGNAUX - 2 TOOL(s))
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -53240,6 +53240,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -64773,6 +64774,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -73779,6 +73781,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

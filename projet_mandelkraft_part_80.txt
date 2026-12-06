@@ -95,102 +95,102 @@ build_mandelkraft_pacemitekit.ps1 : lignes 41671 a 42104
 build_mandelkraft_pacepeakkit.ps1 : lignes 42106 a 42539
 build_mandelkraft_pacescalekit.ps1 : lignes 42541 a 42974
 build_mandelkraft_pacetreadkit.ps1 : lignes 42976 a 43409
-build_mandelkraft_packbuildkit.ps1 : lignes 43411 a 43953
-build_mandelkraft_packcheckkit.ps1 : lignes 43955 a 44529
-build_mandelkraft_packdiffkit.ps1 : lignes 44531 a 45105
-build_mandelkraft_packdrillkit.ps1 : lignes 45107 a 45693
-build_mandelkraft_packedopkit.ps1 : lignes 45695 a 45907
-build_mandelkraft_packextractkit.ps1 : lignes 45909 a 46484
-build_mandelkraft_packindexkit.ps1 : lignes 46486 a 47071
-build_mandelkraft_packledgerkit.ps1 : lignes 47073 a 47680
-build_mandelkraft_packlistkit.ps1 : lignes 47682 a 48270
-build_mandelkraft_packmigrakit.ps1 : lignes 48272 a 48814
-build_mandelkraft_packstagingkit.ps1 : lignes 48816 a 49378
-build_mandelkraft_pageclaimkit.ps1 : lignes 49380 a 49813
-build_mandelkraft_pagedraftkit.ps1 : lignes 49815 a 50248
-build_mandelkraft_pagedrillkit.ps1 : lignes 50250 a 50683
-build_mandelkraft_pageflowkit.ps1 : lignes 50685 a 51118
-build_mandelkraft_pageguardkit.ps1 : lignes 51120 a 51424
-build_mandelkraft_pagelinkkit.ps1 : lignes 51426 a 51859
-build_mandelkraft_pagerkit.ps1 : lignes 51861 a 52226
-build_mandelkraft_pageseekkit.ps1 : lignes 52228 a 52661
-build_mandelkraft_pageshellkit.ps1 : lignes 52663 a 53096
-build_mandelkraft_pagestackkit.ps1 : lignes 53098 a 53531
-build_mandelkraft_pagetagkit.ps1 : lignes 53533 a 53966
-build_mandelkraft_pagewatchkit.ps1 : lignes 53968 a 54401
-build_mandelkraft_pagodadrillkit.ps1 : lignes 54403 a 54915
-build_mandelkraft_pagodafoldkit.ps1 : lignes 54917 a 55429
-build_mandelkraft_pagodagatekit.ps1 : lignes 55431 a 55943
-build_mandelkraft_pagodaguardkit.ps1 : lignes 55945 a 56457
-build_mandelkraft_pagodaledgerkit.ps1 : lignes 56459 a 56971
-build_mandelkraft_pagodalogkit.ps1 : lignes 56973 a 57485
-build_mandelkraft_pagodamarkkit.ps1 : lignes 57487 a 57999
-build_mandelkraft_pagodapickkit.ps1 : lignes 58001 a 58513
-build_mandelkraft_pagodaplankkit.ps1 : lignes 58515 a 59027
-build_mandelkraft_pagodasealkit.ps1 : lignes 59029 a 59541
-build_mandelkraft_pagodedrillkit.ps1 : lignes 59543 a 60052
-build_mandelkraft_pagodefoldkit.ps1 : lignes 60054 a 60563
-build_mandelkraft_pagodegatekit.ps1 : lignes 60565 a 61074
-build_mandelkraft_pagodeguardkit.ps1 : lignes 61076 a 61585
-build_mandelkraft_pagodeledgerkit.ps1 : lignes 61587 a 62096
-build_mandelkraft_pagodelogkit.ps1 : lignes 62098 a 62607
-build_mandelkraft_pagodemarkkit.ps1 : lignes 62609 a 63118
-build_mandelkraft_pagodepickkit.ps1 : lignes 63120 a 63629
-build_mandelkraft_pagodeplankkit.ps1 : lignes 63631 a 64140
-build_mandelkraft_pagodesealkit.ps1 : lignes 64142 a 64651
-build_mandelkraft_paletkit.ps1 : lignes 64653 a 64869 (v1.0 - PALETTES - 2 TOOL(s))
-build_mandelkraft_paletotdrillkit.ps1 : lignes 64871 a 65383
-build_mandelkraft_paletotfoldkit.ps1 : lignes 65385 a 65897
-build_mandelkraft_paletotgatekit.ps1 : lignes 65899 a 66411
-build_mandelkraft_paletotguardkit.ps1 : lignes 66413 a 66925
-build_mandelkraft_paletotledgerkit.ps1 : lignes 66927 a 67439
-build_mandelkraft_paletotlogkit.ps1 : lignes 67441 a 67953
-build_mandelkraft_paletotmarkkit.ps1 : lignes 67955 a 68467
-build_mandelkraft_paletotpickkit.ps1 : lignes 68469 a 68981
-build_mandelkraft_paletotplankkit.ps1 : lignes 68983 a 69495
-build_mandelkraft_paletotsealkit.ps1 : lignes 69497 a 70009
-build_mandelkraft_palettedrillkit.ps1 : lignes 70011 a 70447
-build_mandelkraft_paletteextractkit.ps1 : lignes 70449 a 70835
-build_mandelkraft_palettefoldkit.ps1 : lignes 70837 a 71273
-build_mandelkraft_palettegatekit.ps1 : lignes 71275 a 71711
-build_mandelkraft_palettegenkit.ps1 : lignes 71713 a 71882
-build_mandelkraft_paletteguardkit.ps1 : lignes 71884 a 72320
-build_mandelkraft_paletteledgerkit.ps1 : lignes 72322 a 72758
-build_mandelkraft_palettelogkit.ps1 : lignes 72760 a 73196
-build_mandelkraft_palettemarkkit.ps1 : lignes 73198 a 73634
-build_mandelkraft_palettepickkit.ps1 : lignes 73636 a 74072
-build_mandelkraft_paletteplankkit.ps1 : lignes 74074 a 74510
-build_mandelkraft_palettesealkit.ps1 : lignes 74512 a 74948
-build_mandelkraft_palfilterkit.ps1 : lignes 74950 a 75373
-build_mandelkraft_palier_palierdrillkit.ps1 : lignes 75375 a 75883
-build_mandelkraft_palier_palierfoldkit.ps1 : lignes 75885 a 76393
-build_mandelkraft_palier_paliergatekit.ps1 : lignes 76395 a 76903
-build_mandelkraft_palier_palierguardkit.ps1 : lignes 76905 a 77413
-build_mandelkraft_palier_palierledgerkit.ps1 : lignes 77415 a 77923
-build_mandelkraft_palier_palierlogkit.ps1 : lignes 77925 a 78433
-build_mandelkraft_palier_paliermarkkit.ps1 : lignes 78435 a 78943
-build_mandelkraft_palier_palierpickkit.ps1 : lignes 78945 a 79453
-build_mandelkraft_palier_palierplankkit.ps1 : lignes 79455 a 79963
-build_mandelkraft_palier_paliersealkit.ps1 : lignes 79965 a 80473
-build_mandelkraft_palissadedrillkit.ps1 : lignes 80475 a 80911
-build_mandelkraft_palissadefoldkit.ps1 : lignes 80913 a 81349
-build_mandelkraft_palissadegatekit.ps1 : lignes 81351 a 81787
-build_mandelkraft_palissadeguardkit.ps1 : lignes 81789 a 82225
-build_mandelkraft_palissadeledgerkit.ps1 : lignes 82227 a 82663
-build_mandelkraft_palissadelogkit.ps1 : lignes 82665 a 83101
-build_mandelkraft_palissademarkkit.ps1 : lignes 83103 a 83539
-build_mandelkraft_palissadepickkit.ps1 : lignes 83541 a 83977
-build_mandelkraft_palissadeplankkit.ps1 : lignes 83979 a 84415
-build_mandelkraft_palissadesealkit.ps1 : lignes 84417 a 84853
-build_mandelkraft_palmierdrillkit.ps1 : lignes 84855 a 85367
-build_mandelkraft_palmierfoldkit.ps1 : lignes 85369 a 85881
-build_mandelkraft_palmiergatekit.ps1 : lignes 85883 a 86395
-build_mandelkraft_palmierguardkit.ps1 : lignes 86397 a 86909
-build_mandelkraft_palmierledgerkit.ps1 : lignes 86911 a 87423
-build_mandelkraft_palmierlogkit.ps1 : lignes 87425 a 87937
-build_mandelkraft_palmiermarkkit.ps1 : lignes 87939 a 88451
-build_mandelkraft_palmierpickkit.ps1 : lignes 88453 a 88965
-build_mandelkraft_palmierplankkit.ps1 : lignes 88967 a 89479
+build_mandelkraft_packbuildkit.ps1 : lignes 43411 a 43954
+build_mandelkraft_packcheckkit.ps1 : lignes 43956 a 44531
+build_mandelkraft_packdiffkit.ps1 : lignes 44533 a 45108
+build_mandelkraft_packdrillkit.ps1 : lignes 45110 a 45697
+build_mandelkraft_packedopkit.ps1 : lignes 45699 a 45912
+build_mandelkraft_packextractkit.ps1 : lignes 45914 a 46490
+build_mandelkraft_packindexkit.ps1 : lignes 46492 a 47078
+build_mandelkraft_packledgerkit.ps1 : lignes 47080 a 47688
+build_mandelkraft_packlistkit.ps1 : lignes 47690 a 48279
+build_mandelkraft_packmigrakit.ps1 : lignes 48281 a 48824
+build_mandelkraft_packstagingkit.ps1 : lignes 48826 a 49389
+build_mandelkraft_pageclaimkit.ps1 : lignes 49391 a 49824
+build_mandelkraft_pagedraftkit.ps1 : lignes 49826 a 50259
+build_mandelkraft_pagedrillkit.ps1 : lignes 50261 a 50694
+build_mandelkraft_pageflowkit.ps1 : lignes 50696 a 51129
+build_mandelkraft_pageguardkit.ps1 : lignes 51131 a 51435
+build_mandelkraft_pagelinkkit.ps1 : lignes 51437 a 51870
+build_mandelkraft_pagerkit.ps1 : lignes 51872 a 52237
+build_mandelkraft_pageseekkit.ps1 : lignes 52239 a 52672
+build_mandelkraft_pageshellkit.ps1 : lignes 52674 a 53107
+build_mandelkraft_pagestackkit.ps1 : lignes 53109 a 53542
+build_mandelkraft_pagetagkit.ps1 : lignes 53544 a 53977
+build_mandelkraft_pagewatchkit.ps1 : lignes 53979 a 54412
+build_mandelkraft_pagodadrillkit.ps1 : lignes 54414 a 54926
+build_mandelkraft_pagodafoldkit.ps1 : lignes 54928 a 55440
+build_mandelkraft_pagodagatekit.ps1 : lignes 55442 a 55954
+build_mandelkraft_pagodaguardkit.ps1 : lignes 55956 a 56468
+build_mandelkraft_pagodaledgerkit.ps1 : lignes 56470 a 56982
+build_mandelkraft_pagodalogkit.ps1 : lignes 56984 a 57496
+build_mandelkraft_pagodamarkkit.ps1 : lignes 57498 a 58010
+build_mandelkraft_pagodapickkit.ps1 : lignes 58012 a 58524
+build_mandelkraft_pagodaplankkit.ps1 : lignes 58526 a 59038
+build_mandelkraft_pagodasealkit.ps1 : lignes 59040 a 59552
+build_mandelkraft_pagodedrillkit.ps1 : lignes 59554 a 60063
+build_mandelkraft_pagodefoldkit.ps1 : lignes 60065 a 60574
+build_mandelkraft_pagodegatekit.ps1 : lignes 60576 a 61085
+build_mandelkraft_pagodeguardkit.ps1 : lignes 61087 a 61596
+build_mandelkraft_pagodeledgerkit.ps1 : lignes 61598 a 62107
+build_mandelkraft_pagodelogkit.ps1 : lignes 62109 a 62618
+build_mandelkraft_pagodemarkkit.ps1 : lignes 62620 a 63129
+build_mandelkraft_pagodepickkit.ps1 : lignes 63131 a 63640
+build_mandelkraft_pagodeplankkit.ps1 : lignes 63642 a 64151
+build_mandelkraft_pagodesealkit.ps1 : lignes 64153 a 64662
+build_mandelkraft_paletkit.ps1 : lignes 64664 a 64880 (v1.0 - PALETTES - 2 TOOL(s))
+build_mandelkraft_paletotdrillkit.ps1 : lignes 64882 a 65394
+build_mandelkraft_paletotfoldkit.ps1 : lignes 65396 a 65908
+build_mandelkraft_paletotgatekit.ps1 : lignes 65910 a 66422
+build_mandelkraft_paletotguardkit.ps1 : lignes 66424 a 66936
+build_mandelkraft_paletotledgerkit.ps1 : lignes 66938 a 67450
+build_mandelkraft_paletotlogkit.ps1 : lignes 67452 a 67964
+build_mandelkraft_paletotmarkkit.ps1 : lignes 67966 a 68478
+build_mandelkraft_paletotpickkit.ps1 : lignes 68480 a 68992
+build_mandelkraft_paletotplankkit.ps1 : lignes 68994 a 69506
+build_mandelkraft_paletotsealkit.ps1 : lignes 69508 a 70020
+build_mandelkraft_palettedrillkit.ps1 : lignes 70022 a 70458
+build_mandelkraft_paletteextractkit.ps1 : lignes 70460 a 70846
+build_mandelkraft_palettefoldkit.ps1 : lignes 70848 a 71284
+build_mandelkraft_palettegatekit.ps1 : lignes 71286 a 71722
+build_mandelkraft_palettegenkit.ps1 : lignes 71724 a 71894
+build_mandelkraft_paletteguardkit.ps1 : lignes 71896 a 72332
+build_mandelkraft_paletteledgerkit.ps1 : lignes 72334 a 72770
+build_mandelkraft_palettelogkit.ps1 : lignes 72772 a 73208
+build_mandelkraft_palettemarkkit.ps1 : lignes 73210 a 73646
+build_mandelkraft_palettepickkit.ps1 : lignes 73648 a 74084
+build_mandelkraft_paletteplankkit.ps1 : lignes 74086 a 74522
+build_mandelkraft_palettesealkit.ps1 : lignes 74524 a 74960
+build_mandelkraft_palfilterkit.ps1 : lignes 74962 a 75385
+build_mandelkraft_palier_palierdrillkit.ps1 : lignes 75387 a 75895
+build_mandelkraft_palier_palierfoldkit.ps1 : lignes 75897 a 76405
+build_mandelkraft_palier_paliergatekit.ps1 : lignes 76407 a 76915
+build_mandelkraft_palier_palierguardkit.ps1 : lignes 76917 a 77425
+build_mandelkraft_palier_palierledgerkit.ps1 : lignes 77427 a 77935
+build_mandelkraft_palier_palierlogkit.ps1 : lignes 77937 a 78445
+build_mandelkraft_palier_paliermarkkit.ps1 : lignes 78447 a 78955
+build_mandelkraft_palier_palierpickkit.ps1 : lignes 78957 a 79465
+build_mandelkraft_palier_palierplankkit.ps1 : lignes 79467 a 79975
+build_mandelkraft_palier_paliersealkit.ps1 : lignes 79977 a 80485
+build_mandelkraft_palissadedrillkit.ps1 : lignes 80487 a 80923
+build_mandelkraft_palissadefoldkit.ps1 : lignes 80925 a 81361
+build_mandelkraft_palissadegatekit.ps1 : lignes 81363 a 81799
+build_mandelkraft_palissadeguardkit.ps1 : lignes 81801 a 82237
+build_mandelkraft_palissadeledgerkit.ps1 : lignes 82239 a 82675
+build_mandelkraft_palissadelogkit.ps1 : lignes 82677 a 83113
+build_mandelkraft_palissademarkkit.ps1 : lignes 83115 a 83551
+build_mandelkraft_palissadepickkit.ps1 : lignes 83553 a 83989
+build_mandelkraft_palissadeplankkit.ps1 : lignes 83991 a 84427
+build_mandelkraft_palissadesealkit.ps1 : lignes 84429 a 84865
+build_mandelkraft_palmierdrillkit.ps1 : lignes 84867 a 85379
+build_mandelkraft_palmierfoldkit.ps1 : lignes 85381 a 85893
+build_mandelkraft_palmiergatekit.ps1 : lignes 85895 a 86407
+build_mandelkraft_palmierguardkit.ps1 : lignes 86409 a 86921
+build_mandelkraft_palmierledgerkit.ps1 : lignes 86923 a 87435
+build_mandelkraft_palmierlogkit.ps1 : lignes 87437 a 87949
+build_mandelkraft_palmiermarkkit.ps1 : lignes 87951 a 88463
+build_mandelkraft_palmierpickkit.ps1 : lignes 88465 a 88977
+build_mandelkraft_palmierplankkit.ps1 : lignes 88979 a 89491
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -43637,6 +43637,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -44217,6 +44218,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -44793,6 +44795,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -45379,6 +45382,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -45796,6 +45800,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -46172,6 +46177,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -46757,6 +46763,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -47366,6 +47373,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -47956,6 +47964,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -48498,6 +48507,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -49066,6 +49076,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -71771,6 +71782,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

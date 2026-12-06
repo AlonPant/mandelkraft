@@ -1,4 +1,4 @@
-# build_mandelkraft_endurancekit.ps1 - v9-862 - Lot 87
+﻿# build_mandelkraft_endurancekit.ps1 - v9-862 - Lot 87
 # Monolithe 862/900 endurancekit : Endurance (TESTS)
 # TOOLs : endurance_run, endurance_wear, configurer, journal, export_etat, recherche, aide, reset, version (9 TOOL(s))
 
@@ -111,6 +111,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

@@ -177,19 +177,19 @@ build_mandelkraft_corralmarkkit.ps1 : lignes 84703 a 85212
 build_mandelkraft_corralpickkit.ps1 : lignes 85214 a 85723
 build_mandelkraft_corralplankkit.ps1 : lignes 85725 a 86234
 build_mandelkraft_corralsealkit.ps1 : lignes 86236 a 86745
-build_mandelkraft_corrcheckkit.ps1 : lignes 86747 a 87321
-build_mandelkraft_corridadrillkit.ps1 : lignes 87323 a 87759
-build_mandelkraft_corridafoldkit.ps1 : lignes 87761 a 88197
-build_mandelkraft_corridagatekit.ps1 : lignes 88199 a 88635
-build_mandelkraft_corridaguardkit.ps1 : lignes 88637 a 89073
-build_mandelkraft_corridaledgerkit.ps1 : lignes 89075 a 89511
-build_mandelkraft_corridalogkit.ps1 : lignes 89513 a 89949
-build_mandelkraft_corridamarkkit.ps1 : lignes 89951 a 90387
-build_mandelkraft_corridapickkit.ps1 : lignes 90389 a 90825
-build_mandelkraft_corridaplankkit.ps1 : lignes 90827 a 91263
-build_mandelkraft_corridasealkit.ps1 : lignes 91265 a 91701
-build_mandelkraft_corvettedrillkit.ps1 : lignes 91703 a 92212
-build_mandelkraft_corvettefoldkit.ps1 : lignes 92214 a 92723
+build_mandelkraft_corrcheckkit.ps1 : lignes 86747 a 87322
+build_mandelkraft_corridadrillkit.ps1 : lignes 87324 a 87760
+build_mandelkraft_corridafoldkit.ps1 : lignes 87762 a 88198
+build_mandelkraft_corridagatekit.ps1 : lignes 88200 a 88636
+build_mandelkraft_corridaguardkit.ps1 : lignes 88638 a 89074
+build_mandelkraft_corridaledgerkit.ps1 : lignes 89076 a 89512
+build_mandelkraft_corridalogkit.ps1 : lignes 89514 a 89950
+build_mandelkraft_corridamarkkit.ps1 : lignes 89952 a 90388
+build_mandelkraft_corridapickkit.ps1 : lignes 90390 a 90826
+build_mandelkraft_corridaplankkit.ps1 : lignes 90828 a 91264
+build_mandelkraft_corridasealkit.ps1 : lignes 91266 a 91702
+build_mandelkraft_corvettedrillkit.ps1 : lignes 91704 a 92213
+build_mandelkraft_corvettefoldkit.ps1 : lignes 92215 a 92724
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -87009,6 +87009,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

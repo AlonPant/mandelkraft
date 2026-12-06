@@ -22,173 +22,173 @@ build_mandelkraft_saveur_saveurmarkkit.ps1 : lignes 6370 a 6878
 build_mandelkraft_saveur_saveurpickkit.ps1 : lignes 6880 a 7388
 build_mandelkraft_saveur_saveurplankkit.ps1 : lignes 7390 a 7898
 build_mandelkraft_saveur_saveursealkit.ps1 : lignes 7900 a 8408
-build_mandelkraft_savoircheckkit.ps1 : lignes 8410 a 8985
-build_mandelkraft_savoirdiffkit.ps1 : lignes 8987 a 9420
-build_mandelkraft_savoirfinalkit.ps1 : lignes 9422 a 9855
-build_mandelkraft_savoirmapkit.ps1 : lignes 9857 a 10277
-build_mandelkraft_savoirpickkit.ps1 : lignes 10279 a 10712
-build_mandelkraft_savoirringkit.ps1 : lignes 10714 a 11147
-build_mandelkraft_savoirwellkit.ps1 : lignes 11149 a 11582
-build_mandelkraft_savon_savondrillkit.ps1 : lignes 11584 a 12092
-build_mandelkraft_savon_savonfoldkit.ps1 : lignes 12094 a 12602
-build_mandelkraft_savon_savongatekit.ps1 : lignes 12604 a 13112
-build_mandelkraft_savon_savonguardkit.ps1 : lignes 13114 a 13622
-build_mandelkraft_savon_savonledgerkit.ps1 : lignes 13624 a 14132
-build_mandelkraft_savon_savonlogkit.ps1 : lignes 14134 a 14642
-build_mandelkraft_savon_savonmarkkit.ps1 : lignes 14644 a 15152
-build_mandelkraft_savon_savonpickkit.ps1 : lignes 15154 a 15662
-build_mandelkraft_savon_savonplankkit.ps1 : lignes 15664 a 16172
-build_mandelkraft_savon_savonsealkit.ps1 : lignes 16174 a 16682
-build_mandelkraft_sbomkit.ps1 : lignes 16684 a 17074
-build_mandelkraft_scaffold.ps1 : lignes 17076 a 17980 (v6.19 - GENERATEUR DE GABARITS - 7 TOOL(s))
-build_mandelkraft_scaffoldkit.ps1 : lignes 17982 a 18844
-build_mandelkraft_scarabeedrillkit.ps1 : lignes 18846 a 19355
-build_mandelkraft_scarabeefoldkit.ps1 : lignes 19357 a 19866
-build_mandelkraft_scarabeegatekit.ps1 : lignes 19868 a 20377
-build_mandelkraft_scarabeeguardkit.ps1 : lignes 20379 a 20888
-build_mandelkraft_scarabeeledgerkit.ps1 : lignes 20890 a 21399
-build_mandelkraft_scarabeelogkit.ps1 : lignes 21401 a 21910
-build_mandelkraft_scarabeemarkkit.ps1 : lignes 21912 a 22421
-build_mandelkraft_scarabeepickkit.ps1 : lignes 22423 a 22932
-build_mandelkraft_scarabeeplankkit.ps1 : lignes 22934 a 23443
-build_mandelkraft_scarabeesealkit.ps1 : lignes 23445 a 23954
-build_mandelkraft_scatterkit.ps1 : lignes 23956 a 24389
-build_mandelkraft_scenebudgetkit.ps1 : lignes 24391 a 24817 (v1.5 - SceneBudget - 1 TOOL(s))
-build_mandelkraft_scenecomparekit.ps1 : lignes 24819 a 25209
-build_mandelkraft_scenedocskit.ps1 : lignes 25211 a 25810
-build_mandelkraft_scenedrillkit.ps1 : lignes 25812 a 26411
-build_mandelkraft_scenegridkit.ps1 : lignes 26413 a 27012
-build_mandelkraft_scenehealthkit.ps1 : lignes 27014 a 27613
-build_mandelkraft_scenekit.ps1 : lignes 27615 a 28056
-build_mandelkraft_sceneloadkit.ps1 : lignes 28058 a 28484 (v1.5 - SceneLoad - 1 TOOL(s))
-build_mandelkraft_scenemetricskit.ps1 : lignes 28486 a 28822
-build_mandelkraft_sceneparitykit.ps1 : lignes 28824 a 29160
-build_mandelkraft_scenepoolkit.ps1 : lignes 29162 a 29479
-build_mandelkraft_scenesnipkit.ps1 : lignes 29481 a 30080
-build_mandelkraft_sceneunloadkit.ps1 : lignes 30082 a 30321
-build_mandelkraft_scheddrillkit.ps1 : lignes 30323 a 30915
-build_mandelkraft_schedkit.ps1 : lignes 30917 a 32291 (v6.19 - ORDONNANCEUR DE TACHES - 12 TOOL(s))
-build_mandelkraft_schedreportkit.ps1 : lignes 32293 a 32900
-build_mandelkraft_schemacheckkit.ps1 : lignes 32902 a 33164 (v1.4 - SCHEMACHECK - 1 TOOL(s))
-build_mandelkraft_schemadocskit.ps1 : lignes 33166 a 33582
-build_mandelkraft_schemaevolkit.ps1 : lignes 33584 a 33977
-build_mandelkraft_schemafrozekit.ps1 : lignes 33979 a 34373
-build_mandelkraft_schemakit.ps1 : lignes 34375 a 34701
-build_mandelkraft_schemaoutkit.ps1 : lignes 34703 a 35136
-build_mandelkraft_schisteboussolekit.ps1 : lignes 35138 a 35572
-build_mandelkraft_schistecannekit.ps1 : lignes 35574 a 36008
-build_mandelkraft_schistecarpekit.ps1 : lignes 36010 a 36444
-build_mandelkraft_schisteetuikit.ps1 : lignes 36446 a 36880
-build_mandelkraft_schisteferkit.ps1 : lignes 36882 a 37316
-build_mandelkraft_schistemoulinetkit.ps1 : lignes 37318 a 37752
-build_mandelkraft_schistesondekit.ps1 : lignes 37754 a 38188
-build_mandelkraft_schistetamiskit.ps1 : lignes 38190 a 38624
-build_mandelkraft_scilledrillkit.ps1 : lignes 38626 a 39135
-build_mandelkraft_scillefoldkit.ps1 : lignes 39137 a 39646
-build_mandelkraft_scillegatekit.ps1 : lignes 39648 a 40157
-build_mandelkraft_scilleguardkit.ps1 : lignes 40159 a 40668
-build_mandelkraft_scilleledgerkit.ps1 : lignes 40670 a 41179
-build_mandelkraft_scillelogkit.ps1 : lignes 41181 a 41690
-build_mandelkraft_scillemarkkit.ps1 : lignes 41692 a 42201
-build_mandelkraft_scillepickkit.ps1 : lignes 42203 a 42712
-build_mandelkraft_scilleplankkit.ps1 : lignes 42714 a 43223
-build_mandelkraft_scillesealkit.ps1 : lignes 43225 a 43734
-build_mandelkraft_scnegen10kit.ps1 : lignes 43736 a 44122
-build_mandelkraft_scnegen1kit.ps1 : lignes 44124 a 44510
-build_mandelkraft_scnegen2kit.ps1 : lignes 44512 a 44898
-build_mandelkraft_scnegen3kit.ps1 : lignes 44900 a 45286
-build_mandelkraft_scnegen4kit.ps1 : lignes 45288 a 45674
-build_mandelkraft_scnegen5kit.ps1 : lignes 45676 a 46062
-build_mandelkraft_scnegen6kit.ps1 : lignes 46064 a 46450
-build_mandelkraft_scnegen7kit.ps1 : lignes 46452 a 46838
-build_mandelkraft_scnegen8kit.ps1 : lignes 46840 a 47226
-build_mandelkraft_scnegen9kit.ps1 : lignes 47228 a 47614
-build_mandelkraft_scopefoldkit.ps1 : lignes 47616 a 48215
-build_mandelkraft_scopeguardkit.ps1 : lignes 48217 a 48607
-build_mandelkraft_scopekit.ps1 : lignes 48609 a 48898 (v1.4 - SCOPE - 3 TOOL(s))
-build_mandelkraft_scopesearchkit.ps1 : lignes 48900 a 49290
-build_mandelkraft_scorecardkit.ps1 : lignes 49292 a 49623
-build_mandelkraft_scorie_scoriedrillkit.ps1 : lignes 49625 a 50133
-build_mandelkraft_scorie_scoriefoldkit.ps1 : lignes 50135 a 50673
-build_mandelkraft_scorie_scoriegatekit.ps1 : lignes 50675 a 51213
-build_mandelkraft_scorie_scorieguardkit.ps1 : lignes 51215 a 51723
-build_mandelkraft_scorie_scorieledgerkit.ps1 : lignes 51725 a 52233
-build_mandelkraft_scorie_scorielogkit.ps1 : lignes 52235 a 52773
-build_mandelkraft_scorie_scoriemarkkit.ps1 : lignes 52775 a 53283
-build_mandelkraft_scorie_scoriepickkit.ps1 : lignes 53285 a 53823
-build_mandelkraft_scorie_scorieplankkit.ps1 : lignes 53825 a 54333
-build_mandelkraft_scorie_scoriesealkit.ps1 : lignes 54335 a 54843
-build_mandelkraft_scorpion_scorpiondrillkit.ps1 : lignes 54845 a 55383
-build_mandelkraft_scorpion_scorpionfoldkit.ps1 : lignes 55385 a 55923
-build_mandelkraft_scorpion_scorpiongatekit.ps1 : lignes 55925 a 56463
-build_mandelkraft_scorpion_scorpionguardkit.ps1 : lignes 56465 a 57003
-build_mandelkraft_scorpion_scorpionledgerkit.ps1 : lignes 57005 a 57543
-build_mandelkraft_scorpion_scorpionlogkit.ps1 : lignes 57545 a 58083
-build_mandelkraft_scorpion_scorpionmarkkit.ps1 : lignes 58085 a 58623
-build_mandelkraft_scorpion_scorpionpickkit.ps1 : lignes 58625 a 59163
-build_mandelkraft_scorpion_scorpionplankkit.ps1 : lignes 59165 a 59703
-build_mandelkraft_scorpion_scorpionsealkit.ps1 : lignes 59705 a 60243
-build_mandelkraft_scratchkit.ps1 : lignes 60245 a 60639
-build_mandelkraft_scratchpadkit.ps1 : lignes 60641 a 60888 (v1.4 - SCRATCHPAD - 1 TOOL(s))
-build_mandelkraft_screenreadkit.ps1 : lignes 60890 a 61199
-build_mandelkraft_scriptattachkit.ps1 : lignes 61201 a 61539
-build_mandelkraft_scriptgadgetkit.ps1 : lignes 61541 a 62140
-build_mandelkraft_scrollfixkit.ps1 : lignes 62142 a 63387
-build_mandelkraft_scuffdrillkit.ps1 : lignes 63389 a 63825
-build_mandelkraft_scufffoldkit.ps1 : lignes 63827 a 64263
-build_mandelkraft_scuffgatekit.ps1 : lignes 64265 a 64701
-build_mandelkraft_scuffguardkit.ps1 : lignes 64703 a 65139
-build_mandelkraft_scuffledgerkit.ps1 : lignes 65141 a 65577
-build_mandelkraft_scufflogkit.ps1 : lignes 65579 a 66015
-build_mandelkraft_scuffmarkkit.ps1 : lignes 66017 a 66453
-build_mandelkraft_scuffpickkit.ps1 : lignes 66455 a 66891
-build_mandelkraft_scuffplankkit.ps1 : lignes 66893 a 67329
-build_mandelkraft_scuffsealkit.ps1 : lignes 67331 a 67767
-build_mandelkraft_sculpteurdrillkit.ps1 : lignes 67769 a 68278
-build_mandelkraft_sculpteurfoldkit.ps1 : lignes 68280 a 68789
-build_mandelkraft_sculpteurgatekit.ps1 : lignes 68791 a 69300
-build_mandelkraft_sculpteurguardkit.ps1 : lignes 69302 a 69811
-build_mandelkraft_sculpteurledgerkit.ps1 : lignes 69813 a 70322
-build_mandelkraft_sculpteurlogkit.ps1 : lignes 70324 a 70833
-build_mandelkraft_sculpteurmarkkit.ps1 : lignes 70835 a 71344
-build_mandelkraft_sculpteurpickkit.ps1 : lignes 71346 a 71855
-build_mandelkraft_sculpteurplankkit.ps1 : lignes 71857 a 72366
-build_mandelkraft_sculpteursealkit.ps1 : lignes 72368 a 72877
-build_mandelkraft_sdf2dkit.ps1 : lignes 72879 a 73265
-build_mandelkraft_sealbadgekit.ps1 : lignes 73267 a 73866
-build_mandelkraft_sealdriftkit.ps1 : lignes 73868 a 74467
-build_mandelkraft_seallogkit.ps1 : lignes 74469 a 74792
-build_mandelkraft_searchdrillkit.ps1 : lignes 74794 a 75184
-build_mandelkraft_searchhubkit.ps1 : lignes 75186 a 75576
-build_mandelkraft_searchpanelkit.ps1 : lignes 75578 a 75839
-build_mandelkraft_searchperfkit.ps1 : lignes 75841 a 76231
-build_mandelkraft_searchsavekit.ps1 : lignes 76233 a 76623
-build_mandelkraft_searchsynkit.ps1 : lignes 76625 a 77015
-build_mandelkraft_seasonwheelkit.ps1 : lignes 77017 a 77407
-build_mandelkraft_secalarmkit.ps1 : lignes 77409 a 77842
-build_mandelkraft_secateurdrillkit.ps1 : lignes 77844 a 78280
-build_mandelkraft_secateurfoldkit.ps1 : lignes 78282 a 78718
-build_mandelkraft_secateurgatekit.ps1 : lignes 78720 a 79156
-build_mandelkraft_secateurguardkit.ps1 : lignes 79158 a 79594
-build_mandelkraft_secateurledgerkit.ps1 : lignes 79596 a 80032
-build_mandelkraft_secateurlogkit.ps1 : lignes 80034 a 80470
-build_mandelkraft_secateurmarkkit.ps1 : lignes 80472 a 80908
-build_mandelkraft_secateurpickkit.ps1 : lignes 80910 a 81346
-build_mandelkraft_secateurplankkit.ps1 : lignes 81348 a 81784
-build_mandelkraft_secateursealkit.ps1 : lignes 81786 a 82222
-build_mandelkraft_secauditkit.ps1 : lignes 82224 a 82404
-build_mandelkraft_secdiffkit.ps1 : lignes 82406 a 82839
-build_mandelkraft_secdrillkit.ps1 : lignes 82841 a 83274
-build_mandelkraft_secfinalkit.ps1 : lignes 83276 a 83709
-build_mandelkraft_secledgerkit.ps1 : lignes 83711 a 84144
-build_mandelkraft_secmapkit.ps1 : lignes 84146 a 84579
-build_mandelkraft_secproofkit.ps1 : lignes 84581 a 85014
-build_mandelkraft_secquantkit.ps1 : lignes 85016 a 85449
-build_mandelkraft_secseedkit.ps1 : lignes 85451 a 85884
-build_mandelkraft_secstorykit.ps1 : lignes 85886 a 86319
-build_mandelkraft_securdrillkit.ps1 : lignes 86321 a 86920
-build_mandelkraft_securewipekit.ps1 : lignes 86922 a 87208
-build_mandelkraft_seedbankkit.ps1 : lignes 87210 a 87600
+build_mandelkraft_savoircheckkit.ps1 : lignes 8410 a 8986
+build_mandelkraft_savoirdiffkit.ps1 : lignes 8988 a 9421
+build_mandelkraft_savoirfinalkit.ps1 : lignes 9423 a 9856
+build_mandelkraft_savoirmapkit.ps1 : lignes 9858 a 10278
+build_mandelkraft_savoirpickkit.ps1 : lignes 10280 a 10713
+build_mandelkraft_savoirringkit.ps1 : lignes 10715 a 11148
+build_mandelkraft_savoirwellkit.ps1 : lignes 11150 a 11583
+build_mandelkraft_savon_savondrillkit.ps1 : lignes 11585 a 12093
+build_mandelkraft_savon_savonfoldkit.ps1 : lignes 12095 a 12603
+build_mandelkraft_savon_savongatekit.ps1 : lignes 12605 a 13113
+build_mandelkraft_savon_savonguardkit.ps1 : lignes 13115 a 13623
+build_mandelkraft_savon_savonledgerkit.ps1 : lignes 13625 a 14133
+build_mandelkraft_savon_savonlogkit.ps1 : lignes 14135 a 14643
+build_mandelkraft_savon_savonmarkkit.ps1 : lignes 14645 a 15153
+build_mandelkraft_savon_savonpickkit.ps1 : lignes 15155 a 15663
+build_mandelkraft_savon_savonplankkit.ps1 : lignes 15665 a 16173
+build_mandelkraft_savon_savonsealkit.ps1 : lignes 16175 a 16683
+build_mandelkraft_sbomkit.ps1 : lignes 16685 a 17075
+build_mandelkraft_scaffold.ps1 : lignes 17077 a 17981 (v6.19 - GENERATEUR DE GABARITS - 7 TOOL(s))
+build_mandelkraft_scaffoldkit.ps1 : lignes 17983 a 18845
+build_mandelkraft_scarabeedrillkit.ps1 : lignes 18847 a 19356
+build_mandelkraft_scarabeefoldkit.ps1 : lignes 19358 a 19867
+build_mandelkraft_scarabeegatekit.ps1 : lignes 19869 a 20378
+build_mandelkraft_scarabeeguardkit.ps1 : lignes 20380 a 20889
+build_mandelkraft_scarabeeledgerkit.ps1 : lignes 20891 a 21400
+build_mandelkraft_scarabeelogkit.ps1 : lignes 21402 a 21911
+build_mandelkraft_scarabeemarkkit.ps1 : lignes 21913 a 22422
+build_mandelkraft_scarabeepickkit.ps1 : lignes 22424 a 22933
+build_mandelkraft_scarabeeplankkit.ps1 : lignes 22935 a 23444
+build_mandelkraft_scarabeesealkit.ps1 : lignes 23446 a 23955
+build_mandelkraft_scatterkit.ps1 : lignes 23957 a 24390
+build_mandelkraft_scenebudgetkit.ps1 : lignes 24392 a 24818 (v1.5 - SceneBudget - 1 TOOL(s))
+build_mandelkraft_scenecomparekit.ps1 : lignes 24820 a 25210
+build_mandelkraft_scenedocskit.ps1 : lignes 25212 a 25811
+build_mandelkraft_scenedrillkit.ps1 : lignes 25813 a 26412
+build_mandelkraft_scenegridkit.ps1 : lignes 26414 a 27013
+build_mandelkraft_scenehealthkit.ps1 : lignes 27015 a 27614
+build_mandelkraft_scenekit.ps1 : lignes 27616 a 28057
+build_mandelkraft_sceneloadkit.ps1 : lignes 28059 a 28485 (v1.5 - SceneLoad - 1 TOOL(s))
+build_mandelkraft_scenemetricskit.ps1 : lignes 28487 a 28823
+build_mandelkraft_sceneparitykit.ps1 : lignes 28825 a 29161
+build_mandelkraft_scenepoolkit.ps1 : lignes 29163 a 29480
+build_mandelkraft_scenesnipkit.ps1 : lignes 29482 a 30081
+build_mandelkraft_sceneunloadkit.ps1 : lignes 30083 a 30322
+build_mandelkraft_scheddrillkit.ps1 : lignes 30324 a 30917
+build_mandelkraft_schedkit.ps1 : lignes 30919 a 32293 (v6.19 - ORDONNANCEUR DE TACHES - 12 TOOL(s))
+build_mandelkraft_schedreportkit.ps1 : lignes 32295 a 32903
+build_mandelkraft_schemacheckkit.ps1 : lignes 32905 a 33167 (v1.4 - SCHEMACHECK - 1 TOOL(s))
+build_mandelkraft_schemadocskit.ps1 : lignes 33169 a 33585
+build_mandelkraft_schemaevolkit.ps1 : lignes 33587 a 33980
+build_mandelkraft_schemafrozekit.ps1 : lignes 33982 a 34376
+build_mandelkraft_schemakit.ps1 : lignes 34378 a 34704
+build_mandelkraft_schemaoutkit.ps1 : lignes 34706 a 35139
+build_mandelkraft_schisteboussolekit.ps1 : lignes 35141 a 35575
+build_mandelkraft_schistecannekit.ps1 : lignes 35577 a 36011
+build_mandelkraft_schistecarpekit.ps1 : lignes 36013 a 36447
+build_mandelkraft_schisteetuikit.ps1 : lignes 36449 a 36883
+build_mandelkraft_schisteferkit.ps1 : lignes 36885 a 37319
+build_mandelkraft_schistemoulinetkit.ps1 : lignes 37321 a 37755
+build_mandelkraft_schistesondekit.ps1 : lignes 37757 a 38191
+build_mandelkraft_schistetamiskit.ps1 : lignes 38193 a 38627
+build_mandelkraft_scilledrillkit.ps1 : lignes 38629 a 39138
+build_mandelkraft_scillefoldkit.ps1 : lignes 39140 a 39649
+build_mandelkraft_scillegatekit.ps1 : lignes 39651 a 40160
+build_mandelkraft_scilleguardkit.ps1 : lignes 40162 a 40671
+build_mandelkraft_scilleledgerkit.ps1 : lignes 40673 a 41182
+build_mandelkraft_scillelogkit.ps1 : lignes 41184 a 41693
+build_mandelkraft_scillemarkkit.ps1 : lignes 41695 a 42204
+build_mandelkraft_scillepickkit.ps1 : lignes 42206 a 42715
+build_mandelkraft_scilleplankkit.ps1 : lignes 42717 a 43226
+build_mandelkraft_scillesealkit.ps1 : lignes 43228 a 43737
+build_mandelkraft_scnegen10kit.ps1 : lignes 43739 a 44125
+build_mandelkraft_scnegen1kit.ps1 : lignes 44127 a 44513
+build_mandelkraft_scnegen2kit.ps1 : lignes 44515 a 44901
+build_mandelkraft_scnegen3kit.ps1 : lignes 44903 a 45289
+build_mandelkraft_scnegen4kit.ps1 : lignes 45291 a 45677
+build_mandelkraft_scnegen5kit.ps1 : lignes 45679 a 46065
+build_mandelkraft_scnegen6kit.ps1 : lignes 46067 a 46453
+build_mandelkraft_scnegen7kit.ps1 : lignes 46455 a 46841
+build_mandelkraft_scnegen8kit.ps1 : lignes 46843 a 47229
+build_mandelkraft_scnegen9kit.ps1 : lignes 47231 a 47617
+build_mandelkraft_scopefoldkit.ps1 : lignes 47619 a 48218
+build_mandelkraft_scopeguardkit.ps1 : lignes 48220 a 48610
+build_mandelkraft_scopekit.ps1 : lignes 48612 a 48901 (v1.4 - SCOPE - 3 TOOL(s))
+build_mandelkraft_scopesearchkit.ps1 : lignes 48903 a 49293
+build_mandelkraft_scorecardkit.ps1 : lignes 49295 a 49626
+build_mandelkraft_scorie_scoriedrillkit.ps1 : lignes 49628 a 50136
+build_mandelkraft_scorie_scoriefoldkit.ps1 : lignes 50138 a 50676
+build_mandelkraft_scorie_scoriegatekit.ps1 : lignes 50678 a 51216
+build_mandelkraft_scorie_scorieguardkit.ps1 : lignes 51218 a 51726
+build_mandelkraft_scorie_scorieledgerkit.ps1 : lignes 51728 a 52236
+build_mandelkraft_scorie_scorielogkit.ps1 : lignes 52238 a 52776
+build_mandelkraft_scorie_scoriemarkkit.ps1 : lignes 52778 a 53286
+build_mandelkraft_scorie_scoriepickkit.ps1 : lignes 53288 a 53826
+build_mandelkraft_scorie_scorieplankkit.ps1 : lignes 53828 a 54336
+build_mandelkraft_scorie_scoriesealkit.ps1 : lignes 54338 a 54846
+build_mandelkraft_scorpion_scorpiondrillkit.ps1 : lignes 54848 a 55386
+build_mandelkraft_scorpion_scorpionfoldkit.ps1 : lignes 55388 a 55926
+build_mandelkraft_scorpion_scorpiongatekit.ps1 : lignes 55928 a 56466
+build_mandelkraft_scorpion_scorpionguardkit.ps1 : lignes 56468 a 57006
+build_mandelkraft_scorpion_scorpionledgerkit.ps1 : lignes 57008 a 57546
+build_mandelkraft_scorpion_scorpionlogkit.ps1 : lignes 57548 a 58086
+build_mandelkraft_scorpion_scorpionmarkkit.ps1 : lignes 58088 a 58626
+build_mandelkraft_scorpion_scorpionpickkit.ps1 : lignes 58628 a 59166
+build_mandelkraft_scorpion_scorpionplankkit.ps1 : lignes 59168 a 59706
+build_mandelkraft_scorpion_scorpionsealkit.ps1 : lignes 59708 a 60246
+build_mandelkraft_scratchkit.ps1 : lignes 60248 a 60642
+build_mandelkraft_scratchpadkit.ps1 : lignes 60644 a 60891 (v1.4 - SCRATCHPAD - 1 TOOL(s))
+build_mandelkraft_screenreadkit.ps1 : lignes 60893 a 61202
+build_mandelkraft_scriptattachkit.ps1 : lignes 61204 a 61542
+build_mandelkraft_scriptgadgetkit.ps1 : lignes 61544 a 62143
+build_mandelkraft_scrollfixkit.ps1 : lignes 62145 a 63390
+build_mandelkraft_scuffdrillkit.ps1 : lignes 63392 a 63828
+build_mandelkraft_scufffoldkit.ps1 : lignes 63830 a 64266
+build_mandelkraft_scuffgatekit.ps1 : lignes 64268 a 64704
+build_mandelkraft_scuffguardkit.ps1 : lignes 64706 a 65142
+build_mandelkraft_scuffledgerkit.ps1 : lignes 65144 a 65580
+build_mandelkraft_scufflogkit.ps1 : lignes 65582 a 66018
+build_mandelkraft_scuffmarkkit.ps1 : lignes 66020 a 66456
+build_mandelkraft_scuffpickkit.ps1 : lignes 66458 a 66894
+build_mandelkraft_scuffplankkit.ps1 : lignes 66896 a 67332
+build_mandelkraft_scuffsealkit.ps1 : lignes 67334 a 67770
+build_mandelkraft_sculpteurdrillkit.ps1 : lignes 67772 a 68281
+build_mandelkraft_sculpteurfoldkit.ps1 : lignes 68283 a 68792
+build_mandelkraft_sculpteurgatekit.ps1 : lignes 68794 a 69303
+build_mandelkraft_sculpteurguardkit.ps1 : lignes 69305 a 69814
+build_mandelkraft_sculpteurledgerkit.ps1 : lignes 69816 a 70325
+build_mandelkraft_sculpteurlogkit.ps1 : lignes 70327 a 70836
+build_mandelkraft_sculpteurmarkkit.ps1 : lignes 70838 a 71347
+build_mandelkraft_sculpteurpickkit.ps1 : lignes 71349 a 71858
+build_mandelkraft_sculpteurplankkit.ps1 : lignes 71860 a 72369
+build_mandelkraft_sculpteursealkit.ps1 : lignes 72371 a 72880
+build_mandelkraft_sdf2dkit.ps1 : lignes 72882 a 73268
+build_mandelkraft_sealbadgekit.ps1 : lignes 73270 a 73869
+build_mandelkraft_sealdriftkit.ps1 : lignes 73871 a 74470
+build_mandelkraft_seallogkit.ps1 : lignes 74472 a 74795
+build_mandelkraft_searchdrillkit.ps1 : lignes 74797 a 75187
+build_mandelkraft_searchhubkit.ps1 : lignes 75189 a 75579
+build_mandelkraft_searchpanelkit.ps1 : lignes 75581 a 75842
+build_mandelkraft_searchperfkit.ps1 : lignes 75844 a 76234
+build_mandelkraft_searchsavekit.ps1 : lignes 76236 a 76626
+build_mandelkraft_searchsynkit.ps1 : lignes 76628 a 77018
+build_mandelkraft_seasonwheelkit.ps1 : lignes 77020 a 77410
+build_mandelkraft_secalarmkit.ps1 : lignes 77412 a 77845
+build_mandelkraft_secateurdrillkit.ps1 : lignes 77847 a 78283
+build_mandelkraft_secateurfoldkit.ps1 : lignes 78285 a 78721
+build_mandelkraft_secateurgatekit.ps1 : lignes 78723 a 79159
+build_mandelkraft_secateurguardkit.ps1 : lignes 79161 a 79597
+build_mandelkraft_secateurledgerkit.ps1 : lignes 79599 a 80035
+build_mandelkraft_secateurlogkit.ps1 : lignes 80037 a 80473
+build_mandelkraft_secateurmarkkit.ps1 : lignes 80475 a 80911
+build_mandelkraft_secateurpickkit.ps1 : lignes 80913 a 81349
+build_mandelkraft_secateurplankkit.ps1 : lignes 81351 a 81787
+build_mandelkraft_secateursealkit.ps1 : lignes 81789 a 82225
+build_mandelkraft_secauditkit.ps1 : lignes 82227 a 82408
+build_mandelkraft_secdiffkit.ps1 : lignes 82410 a 82843
+build_mandelkraft_secdrillkit.ps1 : lignes 82845 a 83278
+build_mandelkraft_secfinalkit.ps1 : lignes 83280 a 83713
+build_mandelkraft_secledgerkit.ps1 : lignes 83715 a 84148
+build_mandelkraft_secmapkit.ps1 : lignes 84150 a 84583
+build_mandelkraft_secproofkit.ps1 : lignes 84585 a 85018
+build_mandelkraft_secquantkit.ps1 : lignes 85020 a 85453
+build_mandelkraft_secseedkit.ps1 : lignes 85455 a 85888
+build_mandelkraft_secstorykit.ps1 : lignes 85890 a 86323
+build_mandelkraft_securdrillkit.ps1 : lignes 86325 a 86924
+build_mandelkraft_securewipekit.ps1 : lignes 86926 a 87212
+build_mandelkraft_seedbankkit.ps1 : lignes 87214 a 87604
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -8673,6 +8673,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -30601,6 +30602,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -32586,6 +32588,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -82291,6 +82294,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

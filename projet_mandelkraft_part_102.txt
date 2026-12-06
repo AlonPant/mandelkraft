@@ -41,152 +41,152 @@ build_mandelkraft_teinture_teintureguardkit.ps1 : lignes 14433 a 14941
 build_mandelkraft_teinture_teintureledgerkit.ps1 : lignes 14943 a 15451
 build_mandelkraft_teinture_teinturemarkkit.ps1 : lignes 15453 a 15961
 build_mandelkraft_teinture_teintureplankkit.ps1 : lignes 15963 a 16471
-build_mandelkraft_teledrillkit.ps1 : lignes 16473 a 17072
-build_mandelkraft_telemetrykit.ps1 : lignes 17074 a 17681
-build_mandelkraft_telemkit.ps1 : lignes 17683 a 19262 (v6.36 - OBSERVABILITE - 18 TOOL(s))
-build_mandelkraft_temperaturekit.ps1 : lignes 19264 a 19571
-build_mandelkraft_templatelibkit.ps1 : lignes 19573 a 20433
-build_mandelkraft_tempokit.ps1 : lignes 20435 a 20858
-build_mandelkraft_tepui_tepuidrillkit.ps1 : lignes 20860 a 21368
-build_mandelkraft_tepui_tepuifoldkit.ps1 : lignes 21370 a 21878
-build_mandelkraft_tepui_tepuigatekit.ps1 : lignes 21880 a 22388
-build_mandelkraft_tepui_tepuiguardkit.ps1 : lignes 22390 a 22898
-build_mandelkraft_tepui_tepuiledgerkit.ps1 : lignes 22900 a 23408
-build_mandelkraft_tepui_tepuilogkit.ps1 : lignes 23410 a 23918
-build_mandelkraft_tepui_tepuimarkkit.ps1 : lignes 23920 a 24428
-build_mandelkraft_tepui_tepuipickkit.ps1 : lignes 24430 a 24938
-build_mandelkraft_tepui_tepuiplankkit.ps1 : lignes 24940 a 25448
-build_mandelkraft_tepui_tepuisealkit.ps1 : lignes 25450 a 25958
-build_mandelkraft_termbasekit.ps1 : lignes 25960 a 26822
-build_mandelkraft_terrainsculptkit.ps1 : lignes 26824 a 27651
-build_mandelkraft_terrasse_terrassedrillkit.ps1 : lignes 27653 a 28161
-build_mandelkraft_terrasse_terrassefoldkit.ps1 : lignes 28163 a 28671
-build_mandelkraft_terrasse_terrassegatekit.ps1 : lignes 28673 a 29181
-build_mandelkraft_terrasse_terrasseguardkit.ps1 : lignes 29183 a 29691
-build_mandelkraft_terrasse_terrasseledgerkit.ps1 : lignes 29693 a 30201
-build_mandelkraft_terrasse_terrasselogkit.ps1 : lignes 30203 a 30711
-build_mandelkraft_terrasse_terrassemarkkit.ps1 : lignes 30713 a 31221
-build_mandelkraft_terrasse_terrassepickkit.ps1 : lignes 31223 a 31731
-build_mandelkraft_terrasse_terrasseplankkit.ps1 : lignes 31733 a 32241
-build_mandelkraft_terrasse_terrassesealkit.ps1 : lignes 32243 a 32751
-build_mandelkraft_terrier_terrierdrillkit.ps1 : lignes 32753 a 33261
-build_mandelkraft_terrier_terrierfoldkit.ps1 : lignes 33263 a 33771
-build_mandelkraft_terrier_terriergatekit.ps1 : lignes 33773 a 34281
-build_mandelkraft_terrier_terrierguardkit.ps1 : lignes 34283 a 34791
-build_mandelkraft_terrier_terrierledgerkit.ps1 : lignes 34793 a 35301
-build_mandelkraft_terrier_terrierlogkit.ps1 : lignes 35303 a 35811
-build_mandelkraft_terrier_terriermarkkit.ps1 : lignes 35813 a 36321
-build_mandelkraft_terrier_terrierpickkit.ps1 : lignes 36323 a 36831
-build_mandelkraft_terrier_terrierplankkit.ps1 : lignes 36833 a 37341
-build_mandelkraft_terrier_terriersealkit.ps1 : lignes 37343 a 37851
-build_mandelkraft_terrinedrillkit.ps1 : lignes 37853 a 38289
-build_mandelkraft_terrinefoldkit.ps1 : lignes 38291 a 38727
-build_mandelkraft_terrinegatekit.ps1 : lignes 38729 a 39165
-build_mandelkraft_terrineguardkit.ps1 : lignes 39167 a 39603
-build_mandelkraft_terrineledgerkit.ps1 : lignes 39605 a 40041
-build_mandelkraft_terrinelogkit.ps1 : lignes 40043 a 40479
-build_mandelkraft_terrinemarkkit.ps1 : lignes 40481 a 40917
-build_mandelkraft_terrinepickkit.ps1 : lignes 40919 a 41355
-build_mandelkraft_terrineplankkit.ps1 : lignes 41357 a 41793
-build_mandelkraft_terrinesealkit.ps1 : lignes 41795 a 42231
-build_mandelkraft_tertre_tertredrillkit.ps1 : lignes 42233 a 42741
-build_mandelkraft_tertre_tertrefoldkit.ps1 : lignes 42743 a 43251
-build_mandelkraft_tertre_tertregatekit.ps1 : lignes 43253 a 43761
-build_mandelkraft_tertre_tertreguardkit.ps1 : lignes 43763 a 44271
-build_mandelkraft_tertre_tertreledgerkit.ps1 : lignes 44273 a 44781
-build_mandelkraft_tertre_tertrelogkit.ps1 : lignes 44783 a 45291
-build_mandelkraft_tertre_tertremarkkit.ps1 : lignes 45293 a 45801
-build_mandelkraft_tertre_tertrepickkit.ps1 : lignes 45803 a 46311
-build_mandelkraft_tertre_tertreplankkit.ps1 : lignes 46313 a 46821
-build_mandelkraft_tertre_tertresealkit.ps1 : lignes 46823 a 47331
-build_mandelkraft_testbudgetkit.ps1 : lignes 47333 a 47723
-build_mandelkraft_testcleanupkit.ps1 : lignes 47725 a 47980
-build_mandelkraft_testdrillkit.ps1 : lignes 47982 a 48372
-build_mandelkraft_testfirstkit.ps1 : lignes 48374 a 48686
-build_mandelkraft_testfreezekit.ps1 : lignes 48688 a 48987
-build_mandelkraft_testfuzzkit.ps1 : lignes 48989 a 49375
-build_mandelkraft_testgenkit.ps1 : lignes 49377 a 49747
-build_mandelkraft_testkit.ps1 : lignes 49749 a 50174
-build_mandelkraft_testmapkit.ps1 : lignes 50176 a 50566
-build_mandelkraft_testmatrixkit.ps1 : lignes 50568 a 50982
-build_mandelkraft_testoraclekit.ps1 : lignes 50984 a 51374
-build_mandelkraft_testorderkit.ps1 : lignes 51376 a 51644
-build_mandelkraft_testprioritykit.ps1 : lignes 51646 a 52036
-build_mandelkraft_testquotakit.ps1 : lignes 52038 a 52428
-build_mandelkraft_testreportkit.ps1 : lignes 52430 a 52737
-build_mandelkraft_testseedkit.ps1 : lignes 52739 a 52984 (v1.4 - TESTSEED - 1 TOOL(s))
-build_mandelkraft_testshardkit.ps1 : lignes 52986 a 53263
-build_mandelkraft_texcompkit.ps1 : lignes 53265 a 53658
-build_mandelkraft_texmemkit.ps1 : lignes 53660 a 54050
-build_mandelkraft_texstreamkit.ps1 : lignes 54052 a 54358
-build_mandelkraft_textfoldkit.ps1 : lignes 54360 a 54786 (v1.5 - TextFold - 1 TOOL(s))
-build_mandelkraft_textkit.ps1 : lignes 54788 a 54969 (v1.0 - MISE EN FORME TEXTE - 2 TOOL(s))
-build_mandelkraft_textmeterkit.ps1 : lignes 54971 a 55404
-build_mandelkraft_textnormkit.ps1 : lignes 55406 a 55792
-build_mandelkraft_textsizerkit.ps1 : lignes 55794 a 56369
-build_mandelkraft_texturememkit.ps1 : lignes 56371 a 56604
-build_mandelkraft_textwrapkit.ps1 : lignes 56606 a 56992
-build_mandelkraft_themekit.ps1 : lignes 56994 a 57974 (v6.22 - THEMES DE L INTERFACE - 7 TOOL(s))
-build_mandelkraft_thememixkit.ps1 : lignes 57976 a 58366
-build_mandelkraft_themeswapkit.ps1 : lignes 58368 a 58758
-build_mandelkraft_thermalbudgetkit.ps1 : lignes 58760 a 59057
-build_mandelkraft_thermalwatchkit.ps1 : lignes 59059 a 59449
-build_mandelkraft_thimbledrillkit.ps1 : lignes 59451 a 59887
-build_mandelkraft_thimblefoldkit.ps1 : lignes 59889 a 60325
-build_mandelkraft_thimblegatekit.ps1 : lignes 60327 a 60763
-build_mandelkraft_thimbleguardkit.ps1 : lignes 60765 a 61201
-build_mandelkraft_thimbleledgerkit.ps1 : lignes 61203 a 61639
-build_mandelkraft_thimblelogkit.ps1 : lignes 61641 a 62077
-build_mandelkraft_thimblemarkkit.ps1 : lignes 62079 a 62515
-build_mandelkraft_thimblepickkit.ps1 : lignes 62517 a 62953
-build_mandelkraft_thimbleplankkit.ps1 : lignes 62955 a 63391
-build_mandelkraft_thimblesealkit.ps1 : lignes 63393 a 63829
-build_mandelkraft_thinkbookkit.ps1 : lignes 63831 a 64430
-build_mandelkraft_thinkmodeskit.ps1 : lignes 64432 a 64822
-build_mandelkraft_threadparkkit.ps1 : lignes 64824 a 65636
-build_mandelkraft_throtbudgetkit.ps1 : lignes 65638 a 66071
-build_mandelkraft_throttlekit.ps1 : lignes 66073 a 66499 (v1.5 - Throttle - 1 TOOL(s))
-build_mandelkraft_thrustmodelkit.ps1 : lignes 66501 a 67313
-build_mandelkraft_thumbgridkit.ps1 : lignes 67315 a 68560
-build_mandelkraft_thuyadrillkit.ps1 : lignes 68562 a 69071
-build_mandelkraft_thuyafoldkit.ps1 : lignes 69073 a 69582
-build_mandelkraft_thuyagatekit.ps1 : lignes 69584 a 70093
-build_mandelkraft_thuyaguardkit.ps1 : lignes 70095 a 70604
-build_mandelkraft_thuyaledgerkit.ps1 : lignes 70606 a 71115
-build_mandelkraft_thuyalogkit.ps1 : lignes 71117 a 71626
-build_mandelkraft_thuyamarkkit.ps1 : lignes 71628 a 72137
-build_mandelkraft_thuyapickkit.ps1 : lignes 72139 a 72648
-build_mandelkraft_thuyaplankkit.ps1 : lignes 72650 a 73159
-build_mandelkraft_thuyasealkit.ps1 : lignes 73161 a 73670
-build_mandelkraft_thymdrillkit.ps1 : lignes 73672 a 74184
-build_mandelkraft_thymfoldkit.ps1 : lignes 74186 a 74698
-build_mandelkraft_thymgatekit.ps1 : lignes 74700 a 75212
-build_mandelkraft_thymguardkit.ps1 : lignes 75214 a 75726
-build_mandelkraft_thymledgerkit.ps1 : lignes 75728 a 76240
-build_mandelkraft_thymlogkit.ps1 : lignes 76242 a 76754
-build_mandelkraft_thymmarkkit.ps1 : lignes 76756 a 77268
-build_mandelkraft_thympickkit.ps1 : lignes 77270 a 77782
-build_mandelkraft_thymplankkit.ps1 : lignes 77784 a 78296
-build_mandelkraft_thymsealkit.ps1 : lignes 78298 a 78810
-build_mandelkraft_tickbudgetkit.ps1 : lignes 78812 a 79208
-build_mandelkraft_tickkit.ps1 : lignes 79210 a 79528 (v6.50 - TICKKIT - 2 TOOL(s))
-build_mandelkraft_tickledgerkit.ps1 : lignes 79530 a 80820
-build_mandelkraft_tickreplankit.ps1 : lignes 80822 a 82112
-build_mandelkraft_tickscalekit.ps1 : lignes 82114 a 82713
-build_mandelkraft_ticksharekit.ps1 : lignes 82715 a 83135
-build_mandelkraft_tidalforcekit.ps1 : lignes 83137 a 83949
-build_mandelkraft_tidybinkit.ps1 : lignes 83951 a 84384
-build_mandelkraft_tidyboxkit.ps1 : lignes 84386 a 84819
-build_mandelkraft_tidydrillkit.ps1 : lignes 84821 a 85254
-build_mandelkraft_tidyfoldkit.ps1 : lignes 85256 a 85689
-build_mandelkraft_tidylabelkit.ps1 : lignes 85691 a 86124
-build_mandelkraft_tidylinekit.ps1 : lignes 86126 a 86559
-build_mandelkraft_tidyrackkit.ps1 : lignes 86561 a 86994
-build_mandelkraft_tidysortkit.ps1 : lignes 86996 a 87429
-build_mandelkraft_tidystowkit.ps1 : lignes 87431 a 87864
-build_mandelkraft_tidytrackkit.ps1 : lignes 87866 a 88299
-build_mandelkraft_tiermemkit.ps1 : lignes 88301 a 88656 (v1.4 - MEMOIRE TIERS - 2 TOOL(s))
-build_mandelkraft_tileautokit.ps1 : lignes 88658 a 89044
+build_mandelkraft_teledrillkit.ps1 : lignes 16473 a 17073
+build_mandelkraft_telemetrykit.ps1 : lignes 17075 a 17683
+build_mandelkraft_telemkit.ps1 : lignes 17685 a 19264 (v6.36 - OBSERVABILITE - 18 TOOL(s))
+build_mandelkraft_temperaturekit.ps1 : lignes 19266 a 19573
+build_mandelkraft_templatelibkit.ps1 : lignes 19575 a 20435
+build_mandelkraft_tempokit.ps1 : lignes 20437 a 20860
+build_mandelkraft_tepui_tepuidrillkit.ps1 : lignes 20862 a 21370
+build_mandelkraft_tepui_tepuifoldkit.ps1 : lignes 21372 a 21880
+build_mandelkraft_tepui_tepuigatekit.ps1 : lignes 21882 a 22390
+build_mandelkraft_tepui_tepuiguardkit.ps1 : lignes 22392 a 22900
+build_mandelkraft_tepui_tepuiledgerkit.ps1 : lignes 22902 a 23410
+build_mandelkraft_tepui_tepuilogkit.ps1 : lignes 23412 a 23920
+build_mandelkraft_tepui_tepuimarkkit.ps1 : lignes 23922 a 24430
+build_mandelkraft_tepui_tepuipickkit.ps1 : lignes 24432 a 24940
+build_mandelkraft_tepui_tepuiplankkit.ps1 : lignes 24942 a 25450
+build_mandelkraft_tepui_tepuisealkit.ps1 : lignes 25452 a 25960
+build_mandelkraft_termbasekit.ps1 : lignes 25962 a 26824
+build_mandelkraft_terrainsculptkit.ps1 : lignes 26826 a 27653
+build_mandelkraft_terrasse_terrassedrillkit.ps1 : lignes 27655 a 28163
+build_mandelkraft_terrasse_terrassefoldkit.ps1 : lignes 28165 a 28673
+build_mandelkraft_terrasse_terrassegatekit.ps1 : lignes 28675 a 29183
+build_mandelkraft_terrasse_terrasseguardkit.ps1 : lignes 29185 a 29693
+build_mandelkraft_terrasse_terrasseledgerkit.ps1 : lignes 29695 a 30203
+build_mandelkraft_terrasse_terrasselogkit.ps1 : lignes 30205 a 30713
+build_mandelkraft_terrasse_terrassemarkkit.ps1 : lignes 30715 a 31223
+build_mandelkraft_terrasse_terrassepickkit.ps1 : lignes 31225 a 31733
+build_mandelkraft_terrasse_terrasseplankkit.ps1 : lignes 31735 a 32243
+build_mandelkraft_terrasse_terrassesealkit.ps1 : lignes 32245 a 32753
+build_mandelkraft_terrier_terrierdrillkit.ps1 : lignes 32755 a 33263
+build_mandelkraft_terrier_terrierfoldkit.ps1 : lignes 33265 a 33773
+build_mandelkraft_terrier_terriergatekit.ps1 : lignes 33775 a 34283
+build_mandelkraft_terrier_terrierguardkit.ps1 : lignes 34285 a 34793
+build_mandelkraft_terrier_terrierledgerkit.ps1 : lignes 34795 a 35303
+build_mandelkraft_terrier_terrierlogkit.ps1 : lignes 35305 a 35813
+build_mandelkraft_terrier_terriermarkkit.ps1 : lignes 35815 a 36323
+build_mandelkraft_terrier_terrierpickkit.ps1 : lignes 36325 a 36833
+build_mandelkraft_terrier_terrierplankkit.ps1 : lignes 36835 a 37343
+build_mandelkraft_terrier_terriersealkit.ps1 : lignes 37345 a 37853
+build_mandelkraft_terrinedrillkit.ps1 : lignes 37855 a 38291
+build_mandelkraft_terrinefoldkit.ps1 : lignes 38293 a 38729
+build_mandelkraft_terrinegatekit.ps1 : lignes 38731 a 39167
+build_mandelkraft_terrineguardkit.ps1 : lignes 39169 a 39605
+build_mandelkraft_terrineledgerkit.ps1 : lignes 39607 a 40043
+build_mandelkraft_terrinelogkit.ps1 : lignes 40045 a 40481
+build_mandelkraft_terrinemarkkit.ps1 : lignes 40483 a 40919
+build_mandelkraft_terrinepickkit.ps1 : lignes 40921 a 41357
+build_mandelkraft_terrineplankkit.ps1 : lignes 41359 a 41795
+build_mandelkraft_terrinesealkit.ps1 : lignes 41797 a 42233
+build_mandelkraft_tertre_tertredrillkit.ps1 : lignes 42235 a 42743
+build_mandelkraft_tertre_tertrefoldkit.ps1 : lignes 42745 a 43253
+build_mandelkraft_tertre_tertregatekit.ps1 : lignes 43255 a 43763
+build_mandelkraft_tertre_tertreguardkit.ps1 : lignes 43765 a 44273
+build_mandelkraft_tertre_tertreledgerkit.ps1 : lignes 44275 a 44783
+build_mandelkraft_tertre_tertrelogkit.ps1 : lignes 44785 a 45293
+build_mandelkraft_tertre_tertremarkkit.ps1 : lignes 45295 a 45803
+build_mandelkraft_tertre_tertrepickkit.ps1 : lignes 45805 a 46313
+build_mandelkraft_tertre_tertreplankkit.ps1 : lignes 46315 a 46823
+build_mandelkraft_tertre_tertresealkit.ps1 : lignes 46825 a 47333
+build_mandelkraft_testbudgetkit.ps1 : lignes 47335 a 47725
+build_mandelkraft_testcleanupkit.ps1 : lignes 47727 a 47982
+build_mandelkraft_testdrillkit.ps1 : lignes 47984 a 48374
+build_mandelkraft_testfirstkit.ps1 : lignes 48376 a 48688
+build_mandelkraft_testfreezekit.ps1 : lignes 48690 a 48989
+build_mandelkraft_testfuzzkit.ps1 : lignes 48991 a 49377
+build_mandelkraft_testgenkit.ps1 : lignes 49379 a 49749
+build_mandelkraft_testkit.ps1 : lignes 49751 a 50176
+build_mandelkraft_testmapkit.ps1 : lignes 50178 a 50568
+build_mandelkraft_testmatrixkit.ps1 : lignes 50570 a 50984
+build_mandelkraft_testoraclekit.ps1 : lignes 50986 a 51376
+build_mandelkraft_testorderkit.ps1 : lignes 51378 a 51646
+build_mandelkraft_testprioritykit.ps1 : lignes 51648 a 52038
+build_mandelkraft_testquotakit.ps1 : lignes 52040 a 52430
+build_mandelkraft_testreportkit.ps1 : lignes 52432 a 52739
+build_mandelkraft_testseedkit.ps1 : lignes 52741 a 52986 (v1.4 - TESTSEED - 1 TOOL(s))
+build_mandelkraft_testshardkit.ps1 : lignes 52988 a 53265
+build_mandelkraft_texcompkit.ps1 : lignes 53267 a 53660
+build_mandelkraft_texmemkit.ps1 : lignes 53662 a 54052
+build_mandelkraft_texstreamkit.ps1 : lignes 54054 a 54360
+build_mandelkraft_textfoldkit.ps1 : lignes 54362 a 54788 (v1.5 - TextFold - 1 TOOL(s))
+build_mandelkraft_textkit.ps1 : lignes 54790 a 54971 (v1.0 - MISE EN FORME TEXTE - 2 TOOL(s))
+build_mandelkraft_textmeterkit.ps1 : lignes 54973 a 55406
+build_mandelkraft_textnormkit.ps1 : lignes 55408 a 55794
+build_mandelkraft_textsizerkit.ps1 : lignes 55796 a 56372
+build_mandelkraft_texturememkit.ps1 : lignes 56374 a 56607
+build_mandelkraft_textwrapkit.ps1 : lignes 56609 a 56995
+build_mandelkraft_themekit.ps1 : lignes 56997 a 57977 (v6.22 - THEMES DE L INTERFACE - 7 TOOL(s))
+build_mandelkraft_thememixkit.ps1 : lignes 57979 a 58369
+build_mandelkraft_themeswapkit.ps1 : lignes 58371 a 58761
+build_mandelkraft_thermalbudgetkit.ps1 : lignes 58763 a 59060
+build_mandelkraft_thermalwatchkit.ps1 : lignes 59062 a 59452
+build_mandelkraft_thimbledrillkit.ps1 : lignes 59454 a 59890
+build_mandelkraft_thimblefoldkit.ps1 : lignes 59892 a 60328
+build_mandelkraft_thimblegatekit.ps1 : lignes 60330 a 60766
+build_mandelkraft_thimbleguardkit.ps1 : lignes 60768 a 61204
+build_mandelkraft_thimbleledgerkit.ps1 : lignes 61206 a 61642
+build_mandelkraft_thimblelogkit.ps1 : lignes 61644 a 62080
+build_mandelkraft_thimblemarkkit.ps1 : lignes 62082 a 62518
+build_mandelkraft_thimblepickkit.ps1 : lignes 62520 a 62956
+build_mandelkraft_thimbleplankkit.ps1 : lignes 62958 a 63394
+build_mandelkraft_thimblesealkit.ps1 : lignes 63396 a 63832
+build_mandelkraft_thinkbookkit.ps1 : lignes 63834 a 64433
+build_mandelkraft_thinkmodeskit.ps1 : lignes 64435 a 64825
+build_mandelkraft_threadparkkit.ps1 : lignes 64827 a 65639
+build_mandelkraft_throtbudgetkit.ps1 : lignes 65641 a 66074
+build_mandelkraft_throttlekit.ps1 : lignes 66076 a 66502 (v1.5 - Throttle - 1 TOOL(s))
+build_mandelkraft_thrustmodelkit.ps1 : lignes 66504 a 67316
+build_mandelkraft_thumbgridkit.ps1 : lignes 67318 a 68563
+build_mandelkraft_thuyadrillkit.ps1 : lignes 68565 a 69074
+build_mandelkraft_thuyafoldkit.ps1 : lignes 69076 a 69585
+build_mandelkraft_thuyagatekit.ps1 : lignes 69587 a 70096
+build_mandelkraft_thuyaguardkit.ps1 : lignes 70098 a 70607
+build_mandelkraft_thuyaledgerkit.ps1 : lignes 70609 a 71118
+build_mandelkraft_thuyalogkit.ps1 : lignes 71120 a 71629
+build_mandelkraft_thuyamarkkit.ps1 : lignes 71631 a 72140
+build_mandelkraft_thuyapickkit.ps1 : lignes 72142 a 72651
+build_mandelkraft_thuyaplankkit.ps1 : lignes 72653 a 73162
+build_mandelkraft_thuyasealkit.ps1 : lignes 73164 a 73673
+build_mandelkraft_thymdrillkit.ps1 : lignes 73675 a 74187
+build_mandelkraft_thymfoldkit.ps1 : lignes 74189 a 74701
+build_mandelkraft_thymgatekit.ps1 : lignes 74703 a 75215
+build_mandelkraft_thymguardkit.ps1 : lignes 75217 a 75729
+build_mandelkraft_thymledgerkit.ps1 : lignes 75731 a 76243
+build_mandelkraft_thymlogkit.ps1 : lignes 76245 a 76757
+build_mandelkraft_thymmarkkit.ps1 : lignes 76759 a 77271
+build_mandelkraft_thympickkit.ps1 : lignes 77273 a 77785
+build_mandelkraft_thymplankkit.ps1 : lignes 77787 a 78299
+build_mandelkraft_thymsealkit.ps1 : lignes 78301 a 78813
+build_mandelkraft_tickbudgetkit.ps1 : lignes 78815 a 79211
+build_mandelkraft_tickkit.ps1 : lignes 79213 a 79531 (v6.50 - TICKKIT - 2 TOOL(s))
+build_mandelkraft_tickledgerkit.ps1 : lignes 79533 a 80823
+build_mandelkraft_tickreplankit.ps1 : lignes 80825 a 82115
+build_mandelkraft_tickscalekit.ps1 : lignes 82117 a 82716
+build_mandelkraft_ticksharekit.ps1 : lignes 82718 a 83138
+build_mandelkraft_tidalforcekit.ps1 : lignes 83140 a 83952
+build_mandelkraft_tidybinkit.ps1 : lignes 83954 a 84387
+build_mandelkraft_tidyboxkit.ps1 : lignes 84389 a 84822
+build_mandelkraft_tidydrillkit.ps1 : lignes 84824 a 85257
+build_mandelkraft_tidyfoldkit.ps1 : lignes 85259 a 85692
+build_mandelkraft_tidylabelkit.ps1 : lignes 85694 a 86127
+build_mandelkraft_tidylinekit.ps1 : lignes 86129 a 86562
+build_mandelkraft_tidyrackkit.ps1 : lignes 86564 a 86997
+build_mandelkraft_tidysortkit.ps1 : lignes 86999 a 87432
+build_mandelkraft_tidystowkit.ps1 : lignes 87434 a 87867
+build_mandelkraft_tidytrackkit.ps1 : lignes 87869 a 88302
+build_mandelkraft_tiermemkit.ps1 : lignes 88304 a 88659 (v1.4 - MEMOIRE TIERS - 2 TOOL(s))
+build_mandelkraft_tileautokit.ps1 : lignes 88661 a 89047
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -16758,6 +16758,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -17367,6 +17368,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -56057,6 +56059,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

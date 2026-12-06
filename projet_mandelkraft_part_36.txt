@@ -167,25 +167,25 @@ build_mandelkraft_clepsydresealkit.ps1 : lignes 78681 a 79117
 build_mandelkraft_clickauditkit.ps1 : lignes 79119 a 80409
 build_mandelkraft_clickseqkit.ps1 : lignes 80411 a 81010
 build_mandelkraft_clickstreakkit.ps1 : lignes 81012 a 82302
-build_mandelkraft_climaxkit.ps1 : lignes 82304 a 82911
-build_mandelkraft_climbguardkit.ps1 : lignes 82913 a 83346
-build_mandelkraft_clipboardkit.ps1 : lignes 83348 a 83989
-build_mandelkraft_cliptrimkit.ps1 : lignes 83991 a 84424
-build_mandelkraft_cloaquedrillkit.ps1 : lignes 84426 a 84935
-build_mandelkraft_cloaquefoldkit.ps1 : lignes 84937 a 85446
-build_mandelkraft_cloaquegatekit.ps1 : lignes 85448 a 85957
-build_mandelkraft_cloaqueguardkit.ps1 : lignes 85959 a 86468
-build_mandelkraft_cloaqueledgerkit.ps1 : lignes 86470 a 86979
-build_mandelkraft_cloaquelogkit.ps1 : lignes 86981 a 87490
-build_mandelkraft_cloaquemarkkit.ps1 : lignes 87492 a 88001
-build_mandelkraft_cloaquepickkit.ps1 : lignes 88003 a 88512
-build_mandelkraft_cloaqueplankkit.ps1 : lignes 88514 a 89023
-build_mandelkraft_cloaquesealkit.ps1 : lignes 89025 a 89534
-build_mandelkraft_clocherkit.ps1 : lignes 89536 a 89969
-build_mandelkraft_clochetdrillkit.ps1 : lignes 89971 a 90407
-build_mandelkraft_clochetfoldkit.ps1 : lignes 90409 a 90845
-build_mandelkraft_clochetgatekit.ps1 : lignes 90847 a 91283
-build_mandelkraft_clochetguardkit.ps1 : lignes 91285 a 91721
+build_mandelkraft_climaxkit.ps1 : lignes 82304 a 82912
+build_mandelkraft_climbguardkit.ps1 : lignes 82914 a 83347
+build_mandelkraft_clipboardkit.ps1 : lignes 83349 a 83990
+build_mandelkraft_cliptrimkit.ps1 : lignes 83992 a 84425
+build_mandelkraft_cloaquedrillkit.ps1 : lignes 84427 a 84936
+build_mandelkraft_cloaquefoldkit.ps1 : lignes 84938 a 85447
+build_mandelkraft_cloaquegatekit.ps1 : lignes 85449 a 85958
+build_mandelkraft_cloaqueguardkit.ps1 : lignes 85960 a 86469
+build_mandelkraft_cloaqueledgerkit.ps1 : lignes 86471 a 86980
+build_mandelkraft_cloaquelogkit.ps1 : lignes 86982 a 87491
+build_mandelkraft_cloaquemarkkit.ps1 : lignes 87493 a 88002
+build_mandelkraft_cloaquepickkit.ps1 : lignes 88004 a 88513
+build_mandelkraft_cloaqueplankkit.ps1 : lignes 88515 a 89024
+build_mandelkraft_cloaquesealkit.ps1 : lignes 89026 a 89535
+build_mandelkraft_clocherkit.ps1 : lignes 89537 a 89970
+build_mandelkraft_clochetdrillkit.ps1 : lignes 89972 a 90408
+build_mandelkraft_clochetfoldkit.ps1 : lignes 90410 a 90846
+build_mandelkraft_clochetgatekit.ps1 : lignes 90848 a 91284
+build_mandelkraft_clochetguardkit.ps1 : lignes 91286 a 91722
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -82599,6 +82599,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

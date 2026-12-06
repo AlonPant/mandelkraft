@@ -169,29 +169,29 @@ build_mandelkraft_planboardkit.ps1 : lignes 77765 a 78037 (v1.4 - PLANBOARD - 1 
 build_mandelkraft_plancostkit.ps1 : lignes 78039 a 78638
 build_mandelkraft_plandriftkit.ps1 : lignes 78640 a 78957
 build_mandelkraft_plandrillkit.ps1 : lignes 78959 a 79558
-build_mandelkraft_planhorizonkit.ps1 : lignes 79560 a 80102
-build_mandelkraft_planlintkit.ps1 : lignes 80104 a 80703
-build_mandelkraft_planmergekit.ps1 : lignes 80705 a 81304
-build_mandelkraft_planmockkit.ps1 : lignes 81306 a 81905
-build_mandelkraft_planrankkit.ps1 : lignes 81907 a 82340
-build_mandelkraft_planreviewkit.ps1 : lignes 82342 a 82651
-build_mandelkraft_plansagkit.ps1 : lignes 82653 a 83252
-build_mandelkraft_plantaindrillkit.ps1 : lignes 83254 a 83766
-build_mandelkraft_plantainfoldkit.ps1 : lignes 83768 a 84280
-build_mandelkraft_plantaingatekit.ps1 : lignes 84282 a 84794
-build_mandelkraft_plantainguardkit.ps1 : lignes 84796 a 85308
-build_mandelkraft_plantainledgerkit.ps1 : lignes 85310 a 85822
-build_mandelkraft_plantainlogkit.ps1 : lignes 85824 a 86336
-build_mandelkraft_plantainmarkkit.ps1 : lignes 86338 a 86850
-build_mandelkraft_plantainpickkit.ps1 : lignes 86852 a 87364
-build_mandelkraft_plantainplankkit.ps1 : lignes 87366 a 87878
-build_mandelkraft_plantainsealkit.ps1 : lignes 87880 a 88392
-build_mandelkraft_plastrondrillkit.ps1 : lignes 88394 a 88903
-build_mandelkraft_plastronfoldkit.ps1 : lignes 88905 a 89414
-build_mandelkraft_plastrongatekit.ps1 : lignes 89416 a 89925
-build_mandelkraft_plastronguardkit.ps1 : lignes 89927 a 90436
-build_mandelkraft_plastronledgerkit.ps1 : lignes 90438 a 90947
-build_mandelkraft_plastronlogkit.ps1 : lignes 90949 a 91458
+build_mandelkraft_planhorizonkit.ps1 : lignes 79560 a 80103
+build_mandelkraft_planlintkit.ps1 : lignes 80105 a 80704
+build_mandelkraft_planmergekit.ps1 : lignes 80706 a 81305
+build_mandelkraft_planmockkit.ps1 : lignes 81307 a 81906
+build_mandelkraft_planrankkit.ps1 : lignes 81908 a 82341
+build_mandelkraft_planreviewkit.ps1 : lignes 82343 a 82653
+build_mandelkraft_plansagkit.ps1 : lignes 82655 a 83254
+build_mandelkraft_plantaindrillkit.ps1 : lignes 83256 a 83768
+build_mandelkraft_plantainfoldkit.ps1 : lignes 83770 a 84282
+build_mandelkraft_plantaingatekit.ps1 : lignes 84284 a 84796
+build_mandelkraft_plantainguardkit.ps1 : lignes 84798 a 85310
+build_mandelkraft_plantainledgerkit.ps1 : lignes 85312 a 85824
+build_mandelkraft_plantainlogkit.ps1 : lignes 85826 a 86338
+build_mandelkraft_plantainmarkkit.ps1 : lignes 86340 a 86852
+build_mandelkraft_plantainpickkit.ps1 : lignes 86854 a 87366
+build_mandelkraft_plantainplankkit.ps1 : lignes 87368 a 87880
+build_mandelkraft_plantainsealkit.ps1 : lignes 87882 a 88394
+build_mandelkraft_plastrondrillkit.ps1 : lignes 88396 a 88905
+build_mandelkraft_plastronfoldkit.ps1 : lignes 88907 a 89416
+build_mandelkraft_plastrongatekit.ps1 : lignes 89418 a 89927
+build_mandelkraft_plastronguardkit.ps1 : lignes 89929 a 90438
+build_mandelkraft_plastronledgerkit.ps1 : lignes 90440 a 90949
+build_mandelkraft_plastronlogkit.ps1 : lignes 90951 a 91460
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -79786,6 +79786,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -82468,6 +82469,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

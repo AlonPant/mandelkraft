@@ -99,94 +99,94 @@ build_mandelkraft_croquetsealkit.ps1 : lignes 45157 a 45669
 build_mandelkraft_crossfilekit.ps1 : lignes 45671 a 46961
 build_mandelkraft_crossjoinlitekit.ps1 : lignes 46963 a 47562
 build_mandelkraft_crowdflowkit.ps1 : lignes 47564 a 47954
-build_mandelkraft_crumblekit.ps1 : lignes 47956 a 48509
-build_mandelkraft_cryptdrillkit.ps1 : lignes 48511 a 48934
-build_mandelkraft_cryptkit.ps1 : lignes 48936 a 50020
-build_mandelkraft_cryptlogkit.ps1 : lignes 50022 a 50442
-build_mandelkraft_cryptmeterkit.ps1 : lignes 50444 a 50864
-build_mandelkraft_cryptomeriadrillkit.ps1 : lignes 50866 a 51378
-build_mandelkraft_cryptomeriafoldkit.ps1 : lignes 51380 a 51892
-build_mandelkraft_cryptomeriagatekit.ps1 : lignes 51894 a 52406
-build_mandelkraft_cryptomeriaguardkit.ps1 : lignes 52408 a 52920
-build_mandelkraft_cryptomerialedgerkit.ps1 : lignes 52922 a 53434
-build_mandelkraft_cryptomerialogkit.ps1 : lignes 53436 a 53948
-build_mandelkraft_cryptomeriamarkkit.ps1 : lignes 53950 a 54462
-build_mandelkraft_cryptomeriapickkit.ps1 : lignes 54464 a 54976
-build_mandelkraft_cryptomeriaplankkit.ps1 : lignes 54978 a 55490
-build_mandelkraft_cryptomeriasealkit.ps1 : lignes 55492 a 56004
-build_mandelkraft_cryptplankit.ps1 : lignes 56006 a 56426
-build_mandelkraft_csvdiffkit.ps1 : lignes 56428 a 57085
-build_mandelkraft_csvflowkit.ps1 : lignes 57087 a 57385 (v1.4 - CSVFLOW - 1 TOOL(s))
-build_mandelkraft_csvimportkit.ps1 : lignes 57387 a 57777
-build_mandelkraft_csvstreamkit.ps1 : lignes 57779 a 58057
-build_mandelkraft_ctxauditkit.ps1 : lignes 58059 a 58491 (v1.5 - CtxAudit - 1 TOOL(s))
-build_mandelkraft_ctxbudgetkit.ps1 : lignes 58493 a 58919 (v1.5 - CtxBudget - 1 TOOL(s))
-build_mandelkraft_ctxcarverkit.ps1 : lignes 58921 a 59314
-build_mandelkraft_ctxcompkit.ps1 : lignes 59316 a 59706
-build_mandelkraft_ctxdiffkit.ps1 : lignes 59708 a 60134 (v1.5 - CtxDiff - 1 TOOL(s))
-build_mandelkraft_ctxfocuskit.ps1 : lignes 60136 a 60529
-build_mandelkraft_ctxmapkit.ps1 : lignes 60531 a 60957 (v1.5 - CtxMap - 1 TOOL(s))
-build_mandelkraft_ctxrankkit.ps1 : lignes 60959 a 61385 (v1.5 - CtxRank - 1 TOOL(s))
-build_mandelkraft_ctxreplaykit.ps1 : lignes 61387 a 61813 (v1.5 - CtxReplay - 1 TOOL(s))
-build_mandelkraft_ctxselectkit.ps1 : lignes 61815 a 62409
-build_mandelkraft_ctxshrinkkit.ps1 : lignes 62411 a 63068
-build_mandelkraft_ctxslimkit.ps1 : lignes 63070 a 63496 (v1.5 - CtxSlim - 1 TOOL(s))
-build_mandelkraft_ctxstitchkit.ps1 : lignes 63498 a 63924 (v1.5 - CtxStitch - 1 TOOL(s))
-build_mandelkraft_cuirassierdrillkit.ps1 : lignes 63926 a 64438
-build_mandelkraft_cuirassierfoldkit.ps1 : lignes 64440 a 64952
-build_mandelkraft_cuirassiergatekit.ps1 : lignes 64954 a 65466
-build_mandelkraft_cuirassierguardkit.ps1 : lignes 65468 a 65980
-build_mandelkraft_cuirassierledgerkit.ps1 : lignes 65982 a 66494
-build_mandelkraft_cuirassierlogkit.ps1 : lignes 66496 a 67008
-build_mandelkraft_cuirassiermarkkit.ps1 : lignes 67010 a 67522
-build_mandelkraft_cuirassierpickkit.ps1 : lignes 67524 a 68036
-build_mandelkraft_cuirassierplankkit.ps1 : lignes 68038 a 68550
-build_mandelkraft_cuirassiersealkit.ps1 : lignes 68552 a 69064
-build_mandelkraft_cuirbaguekit.ps1 : lignes 69066 a 69500
-build_mandelkraft_cuircabanekit.ps1 : lignes 69502 a 69936
-build_mandelkraft_cuirchainekit.ps1 : lignes 69938 a 70372
-build_mandelkraft_cuirliserekit.ps1 : lignes 70374 a 70808
-build_mandelkraft_cuirmangeoirekit.ps1 : lignes 70810 a 71244
-build_mandelkraft_cuirourletkit.ps1 : lignes 71246 a 71680
-build_mandelkraft_cuirperchoirkit.ps1 : lignes 71682 a 72116
-build_mandelkraft_cuirtramekit.ps1 : lignes 72118 a 72552
-build_mandelkraft_cullauditkit.ps1 : lignes 72554 a 72944
-build_mandelkraft_culminkit.ps1 : lignes 72946 a 73336
-build_mandelkraft_cumindrillkit.ps1 : lignes 73338 a 73847
-build_mandelkraft_cuminfoldkit.ps1 : lignes 73849 a 74358
-build_mandelkraft_cumingatekit.ps1 : lignes 74360 a 74869
-build_mandelkraft_cuminguardkit.ps1 : lignes 74871 a 75380
-build_mandelkraft_cuminledgerkit.ps1 : lignes 75382 a 75891
-build_mandelkraft_cuminlogkit.ps1 : lignes 75893 a 76402
-build_mandelkraft_cuminmarkkit.ps1 : lignes 76404 a 76913
-build_mandelkraft_cuminpickkit.ps1 : lignes 76915 a 77424
-build_mandelkraft_cuminplankkit.ps1 : lignes 77426 a 77935
-build_mandelkraft_cuminsealkit.ps1 : lignes 77937 a 78446
-build_mandelkraft_cupuledrillkit.ps1 : lignes 78448 a 78957
-build_mandelkraft_cupulefoldkit.ps1 : lignes 78959 a 79468
-build_mandelkraft_cupulegatekit.ps1 : lignes 79470 a 79979
-build_mandelkraft_cupuleguardkit.ps1 : lignes 79981 a 80490
-build_mandelkraft_cupuleledgerkit.ps1 : lignes 80492 a 81001
-build_mandelkraft_cupulelogkit.ps1 : lignes 81003 a 81512
-build_mandelkraft_cupulemarkkit.ps1 : lignes 81514 a 82023
-build_mandelkraft_cupulepickkit.ps1 : lignes 82025 a 82534
-build_mandelkraft_cupuleplankkit.ps1 : lignes 82536 a 83045
-build_mandelkraft_cupulesealkit.ps1 : lignes 83047 a 83556
-build_mandelkraft_curcumadrillkit.ps1 : lignes 83558 a 84067
-build_mandelkraft_curcumafoldkit.ps1 : lignes 84069 a 84578
-build_mandelkraft_curcumagatekit.ps1 : lignes 84580 a 85089
-build_mandelkraft_curcumaguardkit.ps1 : lignes 85091 a 85600
-build_mandelkraft_curcumaledgerkit.ps1 : lignes 85602 a 86111
-build_mandelkraft_curcumalogkit.ps1 : lignes 86113 a 86622
-build_mandelkraft_curcumamarkkit.ps1 : lignes 86624 a 87133
-build_mandelkraft_curcumapickkit.ps1 : lignes 87135 a 87644
-build_mandelkraft_curcumaplankkit.ps1 : lignes 87646 a 88155
-build_mandelkraft_curcumasealkit.ps1 : lignes 88157 a 88666
-build_mandelkraft_curiositykit.ps1 : lignes 88668 a 89325
-build_mandelkraft_cursorkit.ps1 : lignes 89327 a 89753 (v1.5 - Cursor - 1 TOOL(s))
-build_mandelkraft_cursorrevealkit.ps1 : lignes 89755 a 91000
-build_mandelkraft_curvekit.ps1 : lignes 91002 a 91632
-build_mandelkraft_cuvettedrillkit.ps1 : lignes 91634 a 92070
+build_mandelkraft_crumblekit.ps1 : lignes 47956 a 48510
+build_mandelkraft_cryptdrillkit.ps1 : lignes 48512 a 48935
+build_mandelkraft_cryptkit.ps1 : lignes 48937 a 50021
+build_mandelkraft_cryptlogkit.ps1 : lignes 50023 a 50443
+build_mandelkraft_cryptmeterkit.ps1 : lignes 50445 a 50865
+build_mandelkraft_cryptomeriadrillkit.ps1 : lignes 50867 a 51379
+build_mandelkraft_cryptomeriafoldkit.ps1 : lignes 51381 a 51893
+build_mandelkraft_cryptomeriagatekit.ps1 : lignes 51895 a 52407
+build_mandelkraft_cryptomeriaguardkit.ps1 : lignes 52409 a 52921
+build_mandelkraft_cryptomerialedgerkit.ps1 : lignes 52923 a 53435
+build_mandelkraft_cryptomerialogkit.ps1 : lignes 53437 a 53949
+build_mandelkraft_cryptomeriamarkkit.ps1 : lignes 53951 a 54463
+build_mandelkraft_cryptomeriapickkit.ps1 : lignes 54465 a 54977
+build_mandelkraft_cryptomeriaplankkit.ps1 : lignes 54979 a 55491
+build_mandelkraft_cryptomeriasealkit.ps1 : lignes 55493 a 56005
+build_mandelkraft_cryptplankit.ps1 : lignes 56007 a 56427
+build_mandelkraft_csvdiffkit.ps1 : lignes 56429 a 57086
+build_mandelkraft_csvflowkit.ps1 : lignes 57088 a 57386 (v1.4 - CSVFLOW - 1 TOOL(s))
+build_mandelkraft_csvimportkit.ps1 : lignes 57388 a 57778
+build_mandelkraft_csvstreamkit.ps1 : lignes 57780 a 58058
+build_mandelkraft_ctxauditkit.ps1 : lignes 58060 a 58492 (v1.5 - CtxAudit - 1 TOOL(s))
+build_mandelkraft_ctxbudgetkit.ps1 : lignes 58494 a 58920 (v1.5 - CtxBudget - 1 TOOL(s))
+build_mandelkraft_ctxcarverkit.ps1 : lignes 58922 a 59315
+build_mandelkraft_ctxcompkit.ps1 : lignes 59317 a 59707
+build_mandelkraft_ctxdiffkit.ps1 : lignes 59709 a 60135 (v1.5 - CtxDiff - 1 TOOL(s))
+build_mandelkraft_ctxfocuskit.ps1 : lignes 60137 a 60530
+build_mandelkraft_ctxmapkit.ps1 : lignes 60532 a 60958 (v1.5 - CtxMap - 1 TOOL(s))
+build_mandelkraft_ctxrankkit.ps1 : lignes 60960 a 61386 (v1.5 - CtxRank - 1 TOOL(s))
+build_mandelkraft_ctxreplaykit.ps1 : lignes 61388 a 61814 (v1.5 - CtxReplay - 1 TOOL(s))
+build_mandelkraft_ctxselectkit.ps1 : lignes 61816 a 62410
+build_mandelkraft_ctxshrinkkit.ps1 : lignes 62412 a 63069
+build_mandelkraft_ctxslimkit.ps1 : lignes 63071 a 63497 (v1.5 - CtxSlim - 1 TOOL(s))
+build_mandelkraft_ctxstitchkit.ps1 : lignes 63499 a 63925 (v1.5 - CtxStitch - 1 TOOL(s))
+build_mandelkraft_cuirassierdrillkit.ps1 : lignes 63927 a 64439
+build_mandelkraft_cuirassierfoldkit.ps1 : lignes 64441 a 64953
+build_mandelkraft_cuirassiergatekit.ps1 : lignes 64955 a 65467
+build_mandelkraft_cuirassierguardkit.ps1 : lignes 65469 a 65981
+build_mandelkraft_cuirassierledgerkit.ps1 : lignes 65983 a 66495
+build_mandelkraft_cuirassierlogkit.ps1 : lignes 66497 a 67009
+build_mandelkraft_cuirassiermarkkit.ps1 : lignes 67011 a 67523
+build_mandelkraft_cuirassierpickkit.ps1 : lignes 67525 a 68037
+build_mandelkraft_cuirassierplankkit.ps1 : lignes 68039 a 68551
+build_mandelkraft_cuirassiersealkit.ps1 : lignes 68553 a 69065
+build_mandelkraft_cuirbaguekit.ps1 : lignes 69067 a 69501
+build_mandelkraft_cuircabanekit.ps1 : lignes 69503 a 69937
+build_mandelkraft_cuirchainekit.ps1 : lignes 69939 a 70373
+build_mandelkraft_cuirliserekit.ps1 : lignes 70375 a 70809
+build_mandelkraft_cuirmangeoirekit.ps1 : lignes 70811 a 71245
+build_mandelkraft_cuirourletkit.ps1 : lignes 71247 a 71681
+build_mandelkraft_cuirperchoirkit.ps1 : lignes 71683 a 72117
+build_mandelkraft_cuirtramekit.ps1 : lignes 72119 a 72553
+build_mandelkraft_cullauditkit.ps1 : lignes 72555 a 72945
+build_mandelkraft_culminkit.ps1 : lignes 72947 a 73337
+build_mandelkraft_cumindrillkit.ps1 : lignes 73339 a 73848
+build_mandelkraft_cuminfoldkit.ps1 : lignes 73850 a 74359
+build_mandelkraft_cumingatekit.ps1 : lignes 74361 a 74870
+build_mandelkraft_cuminguardkit.ps1 : lignes 74872 a 75381
+build_mandelkraft_cuminledgerkit.ps1 : lignes 75383 a 75892
+build_mandelkraft_cuminlogkit.ps1 : lignes 75894 a 76403
+build_mandelkraft_cuminmarkkit.ps1 : lignes 76405 a 76914
+build_mandelkraft_cuminpickkit.ps1 : lignes 76916 a 77425
+build_mandelkraft_cuminplankkit.ps1 : lignes 77427 a 77936
+build_mandelkraft_cuminsealkit.ps1 : lignes 77938 a 78447
+build_mandelkraft_cupuledrillkit.ps1 : lignes 78449 a 78958
+build_mandelkraft_cupulefoldkit.ps1 : lignes 78960 a 79469
+build_mandelkraft_cupulegatekit.ps1 : lignes 79471 a 79980
+build_mandelkraft_cupuleguardkit.ps1 : lignes 79982 a 80491
+build_mandelkraft_cupuleledgerkit.ps1 : lignes 80493 a 81002
+build_mandelkraft_cupulelogkit.ps1 : lignes 81004 a 81513
+build_mandelkraft_cupulemarkkit.ps1 : lignes 81515 a 82024
+build_mandelkraft_cupulepickkit.ps1 : lignes 82026 a 82535
+build_mandelkraft_cupuleplankkit.ps1 : lignes 82537 a 83046
+build_mandelkraft_cupulesealkit.ps1 : lignes 83048 a 83557
+build_mandelkraft_curcumadrillkit.ps1 : lignes 83559 a 84068
+build_mandelkraft_curcumafoldkit.ps1 : lignes 84070 a 84579
+build_mandelkraft_curcumagatekit.ps1 : lignes 84581 a 85090
+build_mandelkraft_curcumaguardkit.ps1 : lignes 85092 a 85601
+build_mandelkraft_curcumaledgerkit.ps1 : lignes 85603 a 86112
+build_mandelkraft_curcumalogkit.ps1 : lignes 86114 a 86623
+build_mandelkraft_curcumamarkkit.ps1 : lignes 86625 a 87134
+build_mandelkraft_curcumapickkit.ps1 : lignes 87136 a 87645
+build_mandelkraft_curcumaplankkit.ps1 : lignes 87647 a 88156
+build_mandelkraft_curcumasealkit.ps1 : lignes 88158 a 88667
+build_mandelkraft_curiositykit.ps1 : lignes 88669 a 89326
+build_mandelkraft_cursorkit.ps1 : lignes 89328 a 89754 (v1.5 - Cursor - 1 TOOL(s))
+build_mandelkraft_cursorrevealkit.ps1 : lignes 89756 a 91001
+build_mandelkraft_curvekit.ps1 : lignes 91003 a 91633
+build_mandelkraft_cuvettedrillkit.ps1 : lignes 91635 a 92071
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -48195,6 +48195,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

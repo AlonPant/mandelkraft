@@ -160,36 +160,36 @@ build_mandelkraft_routslotkit.ps1 : lignes 73012 a 73445
 build_mandelkraft_routwheelkit.ps1 : lignes 73447 a 73880
 build_mandelkraft_rowdiffkit.ps1 : lignes 73882 a 74136 (v1.4 - ROWDIFF - 1 TOOL(s))
 build_mandelkraft_rowfoldkit.ps1 : lignes 74138 a 74737
-build_mandelkraft_rowgroupkit.ps1 : lignes 74739 a 75324
-build_mandelkraft_rowlineagekit.ps1 : lignes 75326 a 76587
-build_mandelkraft_rtlguardkit.ps1 : lignes 76589 a 77451
-build_mandelkraft_rttledgerkit.ps1 : lignes 77453 a 78017
-build_mandelkraft_rubisdrillkit.ps1 : lignes 78019 a 78528
-build_mandelkraft_rubisfoldkit.ps1 : lignes 78530 a 79039
-build_mandelkraft_rubisgatekit.ps1 : lignes 79041 a 79550
-build_mandelkraft_rubisguardkit.ps1 : lignes 79552 a 80061
-build_mandelkraft_rubisledgerkit.ps1 : lignes 80063 a 80572
-build_mandelkraft_rubislogkit.ps1 : lignes 80574 a 81083
-build_mandelkraft_rubismarkkit.ps1 : lignes 81085 a 81594
-build_mandelkraft_rubispickkit.ps1 : lignes 81596 a 82105
-build_mandelkraft_rubisplankkit.ps1 : lignes 82107 a 82616
-build_mandelkraft_rubissealkit.ps1 : lignes 82618 a 83127
-build_mandelkraft_rummagedrillkit.ps1 : lignes 83129 a 83641
-build_mandelkraft_rummagefoldkit.ps1 : lignes 83643 a 84155
-build_mandelkraft_rummagegatekit.ps1 : lignes 84157 a 84669
-build_mandelkraft_rummageguardkit.ps1 : lignes 84671 a 85183
-build_mandelkraft_rummageledgerkit.ps1 : lignes 85185 a 85697
-build_mandelkraft_rummagelogkit.ps1 : lignes 85699 a 86211
-build_mandelkraft_rummagemarkkit.ps1 : lignes 86213 a 86725
-build_mandelkraft_rummagepickkit.ps1 : lignes 86727 a 87239
-build_mandelkraft_rummageplankkit.ps1 : lignes 87241 a 87753
-build_mandelkraft_rummagesealkit.ps1 : lignes 87755 a 88267
-build_mandelkraft_rungatekit.ps1 : lignes 88269 a 88844
-build_mandelkraft_runquotakit.ps1 : lignes 88846 a 89080 (v1.4 - RUNQUOTA - 1 TOOL(s))
-build_mandelkraft_rustinedrillkit.ps1 : lignes 89082 a 89518
-build_mandelkraft_rustinefoldkit.ps1 : lignes 89520 a 89956
-build_mandelkraft_rustinegatekit.ps1 : lignes 89958 a 90394
-build_mandelkraft_rustineguardkit.ps1 : lignes 90396 a 90832
+build_mandelkraft_rowgroupkit.ps1 : lignes 74739 a 75325
+build_mandelkraft_rowlineagekit.ps1 : lignes 75327 a 76588
+build_mandelkraft_rtlguardkit.ps1 : lignes 76590 a 77452
+build_mandelkraft_rttledgerkit.ps1 : lignes 77454 a 78019
+build_mandelkraft_rubisdrillkit.ps1 : lignes 78021 a 78530
+build_mandelkraft_rubisfoldkit.ps1 : lignes 78532 a 79041
+build_mandelkraft_rubisgatekit.ps1 : lignes 79043 a 79552
+build_mandelkraft_rubisguardkit.ps1 : lignes 79554 a 80063
+build_mandelkraft_rubisledgerkit.ps1 : lignes 80065 a 80574
+build_mandelkraft_rubislogkit.ps1 : lignes 80576 a 81085
+build_mandelkraft_rubismarkkit.ps1 : lignes 81087 a 81596
+build_mandelkraft_rubispickkit.ps1 : lignes 81598 a 82107
+build_mandelkraft_rubisplankkit.ps1 : lignes 82109 a 82618
+build_mandelkraft_rubissealkit.ps1 : lignes 82620 a 83129
+build_mandelkraft_rummagedrillkit.ps1 : lignes 83131 a 83643
+build_mandelkraft_rummagefoldkit.ps1 : lignes 83645 a 84157
+build_mandelkraft_rummagegatekit.ps1 : lignes 84159 a 84671
+build_mandelkraft_rummageguardkit.ps1 : lignes 84673 a 85185
+build_mandelkraft_rummageledgerkit.ps1 : lignes 85187 a 85699
+build_mandelkraft_rummagelogkit.ps1 : lignes 85701 a 86213
+build_mandelkraft_rummagemarkkit.ps1 : lignes 86215 a 86727
+build_mandelkraft_rummagepickkit.ps1 : lignes 86729 a 87241
+build_mandelkraft_rummageplankkit.ps1 : lignes 87243 a 87755
+build_mandelkraft_rummagesealkit.ps1 : lignes 87757 a 88269
+build_mandelkraft_rungatekit.ps1 : lignes 88271 a 88847
+build_mandelkraft_runquotakit.ps1 : lignes 88849 a 89083 (v1.4 - RUNQUOTA - 1 TOOL(s))
+build_mandelkraft_rustinedrillkit.ps1 : lignes 89085 a 89521
+build_mandelkraft_rustinefoldkit.ps1 : lignes 89523 a 89959
+build_mandelkraft_rustinegatekit.ps1 : lignes 89961 a 90397
+build_mandelkraft_rustineguardkit.ps1 : lignes 90399 a 90835
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -75010,6 +75010,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -77705,6 +77706,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
@@ -88532,6 +88534,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
+		_journaliser("refus " + action)
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
