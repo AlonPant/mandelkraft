@@ -100,7 +100,7 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 |----------|------------------|-------------|------|
 | reseau (ac2ac3) | M3 - validation client/serveur reel | #70 (fusionnee) | netkit v6.55 livre, M3 a demarrer |
 | volets (70a9f1) | M2 - volet 305 | #74 (fusionnee) | 20 502 kits livres, volets 264-312 en PR (#83, #89-#93, #95, #96) |
-| correcteur (2c08aa) | M1 - banc au vert | #87 + #97 (en revue) | #87 lot 1 (refus non journalise : 145 monolithes + 146 gd) ; #97 lot 2 (plus court : 34 tests generes corriges) ; verification CI en cours |
+| correcteur (2c08aa) | M1 - banc au vert | #87 + #97 + #101 (en revue) | #87 lot 1 (refus non journalise : 145 monolithes + 146 gd) ; #97 lot 2 (plus court : 34 tests + complement 5 kits drill, commit e71c8038f3) ; #101 lot 3 (forme inline action;cle=valeur : 22 dispatchers, cause racine des 9x setup + 15x persistence) ; verification CI en cours |
 | socle (76a187)  | M4 - 0 erreur import | #88 (ouverte) | lots bilans/run() livres sur main (4a3fc8689f, 20e855fa27, e5249e5701) ; continuer sur les echecs residuels |
 | CI (cffac0)     | M5 - integrite | #69 (fusionnee) | banc v2.2 en place ; run 47658614740 a surveiller |
 | packaging (a ouvrir) | M6 - export + doc | - | libre ; ouvrir quand M1 >= 90 % vert |
@@ -114,11 +114,12 @@ fichier apres la date cible = executeur.
 
 ## File de taches residuelles (banc main, run 4a3fc8689f, 3 shards)
 
-Soldees par les PR en revue : 43x recherche-refus (#87), 20x plus court (#97).
+Soldees par les PR en revue : 43x recherche-refus (#87), 20x plus court (#97),
+24x setup/persistence (forme inline action;cle=valeur, #101).
 Restantes, par proprietaire prevu :
-- correcteur (2c08aa) : 15x persistence (persistence en echec), 4x export_json
-  (compteur actions absent), 4x statistiques (compteur actions) - un lot par
-  famille, methodologie byte-exact (monolithe + miroir + resync) ;
+- correcteur (2c08aa) : 4x export_json (compteur actions absent), 4x
+  statistiques (compteur actions), 4x alpha devrait etre couvert (couvre) -
+  un lot par famille, methodologie byte-exact (monolithe + miroir + resync) ;
 - socle (76a187) : verifier sur le run post-bilans que self_test et
   actions_complete sont au vert, sinon reprendre les classes Metier restantes ;
 - reseau (ac2ac3) : 4x couvre_inclus, 2x instantane_aller_retour (famille
