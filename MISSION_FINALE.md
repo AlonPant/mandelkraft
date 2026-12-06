@@ -118,9 +118,10 @@ Soldees par les PR en revue : 43x recherche-refus (#87), 20x plus court (#97),
 24x setup/persistence (forme inline action;cle=valeur, #101), ~30x somme/plage/
 total/compteur-actions (donnees kit + attentes reelles, #102).
 Restantes, par proprietaire prevu :
-- correcteur (2c08aa) : soldes par #102 pour export_json/statistiques ;
-  reste 4x alpha devrait etre couvert (scnegen 3/5/7/9, famille couvre) -
-  un lot par famille, methodologie byte-exact (monolithe + miroir + resync) ;
+- correcteur (2c08aa) : export_json et statistiques soldes par #102 ; plus de
+  lot residuel identifie sur la run de reference - prochain lot a extraire du
+  prochain run main complet (methodologie byte-exact : monolithe + miroir +
+  resync, validateurs rc=0 avant push) ;
 - socle (76a187) : verifier sur le run post-bilans que self_test et
   actions_complete sont au vert, sinon reprendre les classes Metier restantes ;
 - reseau (ac2ac3) : 4x couvre_inclus, 2x instantane_aller_retour (famille
