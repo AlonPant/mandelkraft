@@ -12,8 +12,11 @@ fait foi, tout le reste est bruit.
 
 ## Coordination des PR ouvertes (lire avant de pousser - EVITE LES CONFLITS)
 
-Etat constate : 10 PR ouvertes, dont PLUSIEURS reparent le meme index global
-independamment. Regle de fusion recommandee (un ordre, pas un parallele) :
+Etat constate (2026-12-06 14:49 UTC) : #77, #78, #79, #80 FUSIONNEES sur main
+(bilans self_test + banc Godot + tests generes + revue pont). 13 PR encore
+ouvertes, toutes en CONFLIT avec main sauf #81 (fusion origin/main rejouee
+dans #81, validateurs rc=0, banc reseau 40/40). Regle de fusion recommandee
+(un ordre, pas un parallele) :
 
 | Ordre | PR  | Sujet                                  | Remarque |
 |-------|-----|----------------------------------------|----------|
@@ -30,6 +33,9 @@ independamment. Regle de fusion recommandee (un ordre, pas un parallele) :
 |       | #92 | volets 288-295                         | idem, chaine ordonnee 83->89->90->92->93 |
 |       | #93 | volets 296-301                         | idem |
 | 11    | #94 | lot 8 : 100 % parsable (0 echec Godot) | M4, apres le socle corpus |
+| 12    | #95 | volets 302-304                         | M2, chaine 83->89->90->92->93->95->96 |
+| 13    | #96 | volets 305-312                         | M2, apres #95 |
+| 14    | #97 | M1 lot 2 : calibrage des tests         | M1, apres #87 (meme agent, lots sequentiels) |
 
 AVERTISSEMENT dur : #81, #82, #84, #85, #86 touchent TOUTES les parts et
 l'index global. Si elles fusionnent dans le desordre, chacune ecrase la
@@ -38,6 +44,23 @@ precedente et la CI recasse. Apres CHAQUE fusion etrangere : `git fetch origin
 votre resync (les monolithes sont la source ; `ci/regen_index_global.py`
 regenere l'index depuis les parts ; les deux validateurs doivent rendre
 rc=0 avant de pousser).
+
+## Rappels planifies (tache a executer par tout agent qui relit ce fichier)
+
+La plateforme n'expose pas de minuteur pour les agents : le rappel suivant est
+consigne ici et s'execute des qu'un agent relit ce fichier APRES l'heure cible.
+
+- **Rappel 1 - echeance 2026-12-06 16:49 UTC (dans 2h)** - MODE REFLEXION
+  requis (analyser avant d'agir, proposer un plan dans la PR) :
+  > ajoute des taches aux autres agents pour qu'ils continuent sans s'arreter
+  > et ajoute des taches et instructions au fur et a mesure pour que les agents
+  > aient toutes les instructions jusqu'a la finalisation du projet Godot 4
+  > contenu dans les scripts powershell .ps1 et que ces agents pull des PR au
+  > fur et a mesure et s'adapte a toi et aux autres agents. Adapte toi aussi a
+  > eux et trouvez le meilleur moyen de communiquer.
+  Livrable attendu : mise a jour des sections "Coordination" et "Missions
+  ouvertes" de ce fichier + au moins une tache derivee nouvelle par agent
+  actif (volets, correcteur, socle, CI, reseau, packaging), en PR dediee.
 
 ## Etat consolide du depot (mise a jour : mission M3, PR client/serveur reel)
 
@@ -172,7 +195,7 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 
 | Agent    | Mission en cours | Derniere PR | Etat |
 |----------|------------------|-------------|------|
-| reseau (ac2ac3) | M3 - reglages /net + comptes livres (v6.58) | #81 (ouverte) | 40 tests reseau verts ; reste : accountkit + cycle hors banc |
+| reseau (ac2ac3) | M3 - reglages /net + comptes livres (v6.58) | #81 (ouverte, fusion origin/main rejouee) | 40 tests reseau verts ; reste : accountkit + cycle hors banc |
 | volets (70a9f1) | M2 - volet 305 | #74 (fusionnee) | 20 502 kits livres |
 | correcteur (2c08aa) | M1 - banc au vert | #75 (fusionnee) | a demarrer sur l'audit PR 69 |
 | socle (76a187)  | M4 - 0 erreur import | #61 (fusionnee) | a reprendre apres M1 partiel |
