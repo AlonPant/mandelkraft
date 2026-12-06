@@ -99,98 +99,98 @@ build_mandelkraft_packbuildkit.ps1 : lignes 43411 a 43954
 build_mandelkraft_packcheckkit.ps1 : lignes 43956 a 44531
 build_mandelkraft_packdiffkit.ps1 : lignes 44533 a 45108
 build_mandelkraft_packdrillkit.ps1 : lignes 45110 a 45697
-build_mandelkraft_packedopkit.ps1 : lignes 45699 a 45912
-build_mandelkraft_packextractkit.ps1 : lignes 45914 a 46490
-build_mandelkraft_packindexkit.ps1 : lignes 46492 a 47078
-build_mandelkraft_packledgerkit.ps1 : lignes 47080 a 47688
-build_mandelkraft_packlistkit.ps1 : lignes 47690 a 48279
-build_mandelkraft_packmigrakit.ps1 : lignes 48281 a 48824
-build_mandelkraft_packstagingkit.ps1 : lignes 48826 a 49389
-build_mandelkraft_pageclaimkit.ps1 : lignes 49391 a 49824
-build_mandelkraft_pagedraftkit.ps1 : lignes 49826 a 50259
-build_mandelkraft_pagedrillkit.ps1 : lignes 50261 a 50694
-build_mandelkraft_pageflowkit.ps1 : lignes 50696 a 51129
-build_mandelkraft_pageguardkit.ps1 : lignes 51131 a 51435
-build_mandelkraft_pagelinkkit.ps1 : lignes 51437 a 51870
-build_mandelkraft_pagerkit.ps1 : lignes 51872 a 52237
-build_mandelkraft_pageseekkit.ps1 : lignes 52239 a 52672
-build_mandelkraft_pageshellkit.ps1 : lignes 52674 a 53107
-build_mandelkraft_pagestackkit.ps1 : lignes 53109 a 53542
-build_mandelkraft_pagetagkit.ps1 : lignes 53544 a 53977
-build_mandelkraft_pagewatchkit.ps1 : lignes 53979 a 54412
-build_mandelkraft_pagodadrillkit.ps1 : lignes 54414 a 54926
-build_mandelkraft_pagodafoldkit.ps1 : lignes 54928 a 55440
-build_mandelkraft_pagodagatekit.ps1 : lignes 55442 a 55954
-build_mandelkraft_pagodaguardkit.ps1 : lignes 55956 a 56468
-build_mandelkraft_pagodaledgerkit.ps1 : lignes 56470 a 56982
-build_mandelkraft_pagodalogkit.ps1 : lignes 56984 a 57496
-build_mandelkraft_pagodamarkkit.ps1 : lignes 57498 a 58010
-build_mandelkraft_pagodapickkit.ps1 : lignes 58012 a 58524
-build_mandelkraft_pagodaplankkit.ps1 : lignes 58526 a 59038
-build_mandelkraft_pagodasealkit.ps1 : lignes 59040 a 59552
-build_mandelkraft_pagodedrillkit.ps1 : lignes 59554 a 60063
-build_mandelkraft_pagodefoldkit.ps1 : lignes 60065 a 60574
-build_mandelkraft_pagodegatekit.ps1 : lignes 60576 a 61085
-build_mandelkraft_pagodeguardkit.ps1 : lignes 61087 a 61596
-build_mandelkraft_pagodeledgerkit.ps1 : lignes 61598 a 62107
-build_mandelkraft_pagodelogkit.ps1 : lignes 62109 a 62618
-build_mandelkraft_pagodemarkkit.ps1 : lignes 62620 a 63129
-build_mandelkraft_pagodepickkit.ps1 : lignes 63131 a 63640
-build_mandelkraft_pagodeplankkit.ps1 : lignes 63642 a 64151
-build_mandelkraft_pagodesealkit.ps1 : lignes 64153 a 64662
-build_mandelkraft_paletkit.ps1 : lignes 64664 a 64880 (v1.0 - PALETTES - 2 TOOL(s))
-build_mandelkraft_paletotdrillkit.ps1 : lignes 64882 a 65394
-build_mandelkraft_paletotfoldkit.ps1 : lignes 65396 a 65908
-build_mandelkraft_paletotgatekit.ps1 : lignes 65910 a 66422
-build_mandelkraft_paletotguardkit.ps1 : lignes 66424 a 66936
-build_mandelkraft_paletotledgerkit.ps1 : lignes 66938 a 67450
-build_mandelkraft_paletotlogkit.ps1 : lignes 67452 a 67964
-build_mandelkraft_paletotmarkkit.ps1 : lignes 67966 a 68478
-build_mandelkraft_paletotpickkit.ps1 : lignes 68480 a 68992
-build_mandelkraft_paletotplankkit.ps1 : lignes 68994 a 69506
-build_mandelkraft_paletotsealkit.ps1 : lignes 69508 a 70020
-build_mandelkraft_palettedrillkit.ps1 : lignes 70022 a 70458
-build_mandelkraft_paletteextractkit.ps1 : lignes 70460 a 70846
-build_mandelkraft_palettefoldkit.ps1 : lignes 70848 a 71284
-build_mandelkraft_palettegatekit.ps1 : lignes 71286 a 71722
-build_mandelkraft_palettegenkit.ps1 : lignes 71724 a 71894
-build_mandelkraft_paletteguardkit.ps1 : lignes 71896 a 72332
-build_mandelkraft_paletteledgerkit.ps1 : lignes 72334 a 72770
-build_mandelkraft_palettelogkit.ps1 : lignes 72772 a 73208
-build_mandelkraft_palettemarkkit.ps1 : lignes 73210 a 73646
-build_mandelkraft_palettepickkit.ps1 : lignes 73648 a 74084
-build_mandelkraft_paletteplankkit.ps1 : lignes 74086 a 74522
-build_mandelkraft_palettesealkit.ps1 : lignes 74524 a 74960
-build_mandelkraft_palfilterkit.ps1 : lignes 74962 a 75385
-build_mandelkraft_palier_palierdrillkit.ps1 : lignes 75387 a 75895
-build_mandelkraft_palier_palierfoldkit.ps1 : lignes 75897 a 76405
-build_mandelkraft_palier_paliergatekit.ps1 : lignes 76407 a 76915
-build_mandelkraft_palier_palierguardkit.ps1 : lignes 76917 a 77425
-build_mandelkraft_palier_palierledgerkit.ps1 : lignes 77427 a 77935
-build_mandelkraft_palier_palierlogkit.ps1 : lignes 77937 a 78445
-build_mandelkraft_palier_paliermarkkit.ps1 : lignes 78447 a 78955
-build_mandelkraft_palier_palierpickkit.ps1 : lignes 78957 a 79465
-build_mandelkraft_palier_palierplankkit.ps1 : lignes 79467 a 79975
-build_mandelkraft_palier_paliersealkit.ps1 : lignes 79977 a 80485
-build_mandelkraft_palissadedrillkit.ps1 : lignes 80487 a 80923
-build_mandelkraft_palissadefoldkit.ps1 : lignes 80925 a 81361
-build_mandelkraft_palissadegatekit.ps1 : lignes 81363 a 81799
-build_mandelkraft_palissadeguardkit.ps1 : lignes 81801 a 82237
-build_mandelkraft_palissadeledgerkit.ps1 : lignes 82239 a 82675
-build_mandelkraft_palissadelogkit.ps1 : lignes 82677 a 83113
-build_mandelkraft_palissademarkkit.ps1 : lignes 83115 a 83551
-build_mandelkraft_palissadepickkit.ps1 : lignes 83553 a 83989
-build_mandelkraft_palissadeplankkit.ps1 : lignes 83991 a 84427
-build_mandelkraft_palissadesealkit.ps1 : lignes 84429 a 84865
-build_mandelkraft_palmierdrillkit.ps1 : lignes 84867 a 85379
-build_mandelkraft_palmierfoldkit.ps1 : lignes 85381 a 85893
-build_mandelkraft_palmiergatekit.ps1 : lignes 85895 a 86407
-build_mandelkraft_palmierguardkit.ps1 : lignes 86409 a 86921
-build_mandelkraft_palmierledgerkit.ps1 : lignes 86923 a 87435
-build_mandelkraft_palmierlogkit.ps1 : lignes 87437 a 87949
-build_mandelkraft_palmiermarkkit.ps1 : lignes 87951 a 88463
-build_mandelkraft_palmierpickkit.ps1 : lignes 88465 a 88977
-build_mandelkraft_palmierplankkit.ps1 : lignes 88979 a 89491
+build_mandelkraft_packedopkit.ps1 : lignes 45699 a 45917
+build_mandelkraft_packextractkit.ps1 : lignes 45919 a 46495
+build_mandelkraft_packindexkit.ps1 : lignes 46497 a 47083
+build_mandelkraft_packledgerkit.ps1 : lignes 47085 a 47693
+build_mandelkraft_packlistkit.ps1 : lignes 47695 a 48284
+build_mandelkraft_packmigrakit.ps1 : lignes 48286 a 48829
+build_mandelkraft_packstagingkit.ps1 : lignes 48831 a 49394
+build_mandelkraft_pageclaimkit.ps1 : lignes 49396 a 49829
+build_mandelkraft_pagedraftkit.ps1 : lignes 49831 a 50264
+build_mandelkraft_pagedrillkit.ps1 : lignes 50266 a 50699
+build_mandelkraft_pageflowkit.ps1 : lignes 50701 a 51134
+build_mandelkraft_pageguardkit.ps1 : lignes 51136 a 51440
+build_mandelkraft_pagelinkkit.ps1 : lignes 51442 a 51875
+build_mandelkraft_pagerkit.ps1 : lignes 51877 a 52242
+build_mandelkraft_pageseekkit.ps1 : lignes 52244 a 52677
+build_mandelkraft_pageshellkit.ps1 : lignes 52679 a 53112
+build_mandelkraft_pagestackkit.ps1 : lignes 53114 a 53547
+build_mandelkraft_pagetagkit.ps1 : lignes 53549 a 53982
+build_mandelkraft_pagewatchkit.ps1 : lignes 53984 a 54417
+build_mandelkraft_pagodadrillkit.ps1 : lignes 54419 a 54931
+build_mandelkraft_pagodafoldkit.ps1 : lignes 54933 a 55445
+build_mandelkraft_pagodagatekit.ps1 : lignes 55447 a 55959
+build_mandelkraft_pagodaguardkit.ps1 : lignes 55961 a 56473
+build_mandelkraft_pagodaledgerkit.ps1 : lignes 56475 a 56987
+build_mandelkraft_pagodalogkit.ps1 : lignes 56989 a 57501
+build_mandelkraft_pagodamarkkit.ps1 : lignes 57503 a 58015
+build_mandelkraft_pagodapickkit.ps1 : lignes 58017 a 58529
+build_mandelkraft_pagodaplankkit.ps1 : lignes 58531 a 59043
+build_mandelkraft_pagodasealkit.ps1 : lignes 59045 a 59557
+build_mandelkraft_pagodedrillkit.ps1 : lignes 59559 a 60068
+build_mandelkraft_pagodefoldkit.ps1 : lignes 60070 a 60579
+build_mandelkraft_pagodegatekit.ps1 : lignes 60581 a 61090
+build_mandelkraft_pagodeguardkit.ps1 : lignes 61092 a 61601
+build_mandelkraft_pagodeledgerkit.ps1 : lignes 61603 a 62112
+build_mandelkraft_pagodelogkit.ps1 : lignes 62114 a 62623
+build_mandelkraft_pagodemarkkit.ps1 : lignes 62625 a 63134
+build_mandelkraft_pagodepickkit.ps1 : lignes 63136 a 63645
+build_mandelkraft_pagodeplankkit.ps1 : lignes 63647 a 64156
+build_mandelkraft_pagodesealkit.ps1 : lignes 64158 a 64667
+build_mandelkraft_paletkit.ps1 : lignes 64669 a 64885 (v1.0 - PALETTES - 2 TOOL(s))
+build_mandelkraft_paletotdrillkit.ps1 : lignes 64887 a 65399
+build_mandelkraft_paletotfoldkit.ps1 : lignes 65401 a 65913
+build_mandelkraft_paletotgatekit.ps1 : lignes 65915 a 66427
+build_mandelkraft_paletotguardkit.ps1 : lignes 66429 a 66941
+build_mandelkraft_paletotledgerkit.ps1 : lignes 66943 a 67455
+build_mandelkraft_paletotlogkit.ps1 : lignes 67457 a 67969
+build_mandelkraft_paletotmarkkit.ps1 : lignes 67971 a 68483
+build_mandelkraft_paletotpickkit.ps1 : lignes 68485 a 68997
+build_mandelkraft_paletotplankkit.ps1 : lignes 68999 a 69511
+build_mandelkraft_paletotsealkit.ps1 : lignes 69513 a 70025
+build_mandelkraft_palettedrillkit.ps1 : lignes 70027 a 70463
+build_mandelkraft_paletteextractkit.ps1 : lignes 70465 a 70851
+build_mandelkraft_palettefoldkit.ps1 : lignes 70853 a 71289
+build_mandelkraft_palettegatekit.ps1 : lignes 71291 a 71727
+build_mandelkraft_palettegenkit.ps1 : lignes 71729 a 71904
+build_mandelkraft_paletteguardkit.ps1 : lignes 71906 a 72342
+build_mandelkraft_paletteledgerkit.ps1 : lignes 72344 a 72780
+build_mandelkraft_palettelogkit.ps1 : lignes 72782 a 73218
+build_mandelkraft_palettemarkkit.ps1 : lignes 73220 a 73656
+build_mandelkraft_palettepickkit.ps1 : lignes 73658 a 74094
+build_mandelkraft_paletteplankkit.ps1 : lignes 74096 a 74532
+build_mandelkraft_palettesealkit.ps1 : lignes 74534 a 74970
+build_mandelkraft_palfilterkit.ps1 : lignes 74972 a 75395
+build_mandelkraft_palier_palierdrillkit.ps1 : lignes 75397 a 75905
+build_mandelkraft_palier_palierfoldkit.ps1 : lignes 75907 a 76415
+build_mandelkraft_palier_paliergatekit.ps1 : lignes 76417 a 76925
+build_mandelkraft_palier_palierguardkit.ps1 : lignes 76927 a 77435
+build_mandelkraft_palier_palierledgerkit.ps1 : lignes 77437 a 77945
+build_mandelkraft_palier_palierlogkit.ps1 : lignes 77947 a 78455
+build_mandelkraft_palier_paliermarkkit.ps1 : lignes 78457 a 78965
+build_mandelkraft_palier_palierpickkit.ps1 : lignes 78967 a 79475
+build_mandelkraft_palier_palierplankkit.ps1 : lignes 79477 a 79985
+build_mandelkraft_palier_paliersealkit.ps1 : lignes 79987 a 80495
+build_mandelkraft_palissadedrillkit.ps1 : lignes 80497 a 80933
+build_mandelkraft_palissadefoldkit.ps1 : lignes 80935 a 81371
+build_mandelkraft_palissadegatekit.ps1 : lignes 81373 a 81809
+build_mandelkraft_palissadeguardkit.ps1 : lignes 81811 a 82247
+build_mandelkraft_palissadeledgerkit.ps1 : lignes 82249 a 82685
+build_mandelkraft_palissadelogkit.ps1 : lignes 82687 a 83123
+build_mandelkraft_palissademarkkit.ps1 : lignes 83125 a 83561
+build_mandelkraft_palissadepickkit.ps1 : lignes 83563 a 83999
+build_mandelkraft_palissadeplankkit.ps1 : lignes 84001 a 84437
+build_mandelkraft_palissadesealkit.ps1 : lignes 84439 a 84875
+build_mandelkraft_palmierdrillkit.ps1 : lignes 84877 a 85389
+build_mandelkraft_palmierfoldkit.ps1 : lignes 85391 a 85903
+build_mandelkraft_palmiergatekit.ps1 : lignes 85905 a 86417
+build_mandelkraft_palmierguardkit.ps1 : lignes 86419 a 86931
+build_mandelkraft_palmierledgerkit.ps1 : lignes 86933 a 87445
+build_mandelkraft_palmierlogkit.ps1 : lignes 87447 a 87959
+build_mandelkraft_palmiermarkkit.ps1 : lignes 87961 a 88473
+build_mandelkraft_palmierpickkit.ps1 : lignes 88475 a 88987
+build_mandelkraft_palmierplankkit.ps1 : lignes 88989 a 89501
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -45711,6 +45711,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 func _t_packedop_ops(args: Dictionary) -> Dictionary:
 	var op: String = str(args.get("op", "")).strip_edges().to_lower()
 	var valeurs: Array = []
@@ -45818,6 +45819,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
@@ -71736,6 +71741,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 func _luminance(c: Color) -> float:
 	return 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
 func _t_palette_make(args: Dictionary) -> Dictionary:
@@ -71800,6 +71806,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)

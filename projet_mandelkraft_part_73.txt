@@ -124,72 +124,72 @@ build_mandelkraft_memprofilekit.ps1 : lignes 55447 a 56104
 build_mandelkraft_memprunekit.ps1 : lignes 56106 a 56532 (v1.5 - MemPrune - 1 TOOL(s))
 build_mandelkraft_memquerykit.ps1 : lignes 56534 a 56847
 build_mandelkraft_memquotakit.ps1 : lignes 56849 a 57206 (v1.4 - MEMQUOTA - 1 TOOL(s))
-build_mandelkraft_memregresskit.ps1 : lignes 57208 a 57616
-build_mandelkraft_memreplaykit.ps1 : lignes 57618 a 57882
-build_mandelkraft_memreportkit.ps1 : lignes 57884 a 58541
-build_mandelkraft_memrestorekit.ps1 : lignes 58543 a 58936
-build_mandelkraft_memringkit.ps1 : lignes 58938 a 59537
-build_mandelkraft_memscorekit.ps1 : lignes 59539 a 59823
-build_mandelkraft_memsentrykit.ps1 : lignes 59825 a 60482
-build_mandelkraft_memsharekit.ps1 : lignes 60484 a 60910 (v1.5 - MemShare - 1 TOOL(s))
-build_mandelkraft_memsnapshotkit.ps1 : lignes 60912 a 61305
-build_mandelkraft_memstatskit.ps1 : lignes 61307 a 61700
-build_mandelkraft_memstorykit.ps1 : lignes 61702 a 61993
-build_mandelkraft_memtagkit.ps1 : lignes 61995 a 62309
-build_mandelkraft_memtimelinekit.ps1 : lignes 62311 a 62704
-build_mandelkraft_memtrimkit.ps1 : lignes 62706 a 63139
-build_mandelkraft_memverskit.ps1 : lignes 63141 a 63567 (v1.5 - MemVers - 1 TOOL(s))
-build_mandelkraft_memzoneskit.ps1 : lignes 63569 a 63871
-build_mandelkraft_menhirkit.ps1 : lignes 63873 a 64306
-build_mandelkraft_menhir_menhirdrillkit.ps1 : lignes 64308 a 64816
-build_mandelkraft_menhir_menhirfoldkit.ps1 : lignes 64818 a 65326
-build_mandelkraft_menhir_menhirgatekit.ps1 : lignes 65328 a 65836
-build_mandelkraft_menhir_menhirguardkit.ps1 : lignes 65838 a 66346
-build_mandelkraft_menhir_menhirledgerkit.ps1 : lignes 66348 a 66856
-build_mandelkraft_menhir_menhirlogkit.ps1 : lignes 66858 a 67366
-build_mandelkraft_menhir_menhirmarkkit.ps1 : lignes 67368 a 67876
-build_mandelkraft_menhir_menhirpickkit.ps1 : lignes 67878 a 68386
-build_mandelkraft_menhir_menhirplankkit.ps1 : lignes 68388 a 68896
-build_mandelkraft_menhir_menhirsealkit.ps1 : lignes 68898 a 69406
-build_mandelkraft_menthedrillkit.ps1 : lignes 69408 a 69920
-build_mandelkraft_menthefoldkit.ps1 : lignes 69922 a 70434
-build_mandelkraft_menthegatekit.ps1 : lignes 70436 a 70948
-build_mandelkraft_mentheguardkit.ps1 : lignes 70950 a 71462
-build_mandelkraft_mentheledgerkit.ps1 : lignes 71464 a 71976
-build_mandelkraft_menthelogkit.ps1 : lignes 71978 a 72490
-build_mandelkraft_menthemarkkit.ps1 : lignes 72492 a 73004
-build_mandelkraft_menthepickkit.ps1 : lignes 73006 a 73518
-build_mandelkraft_mentheplankkit.ps1 : lignes 73520 a 74032
-build_mandelkraft_menthesealkit.ps1 : lignes 74034 a 74546
-build_mandelkraft_menubarkit.ps1 : lignes 74548 a 75189
-build_mandelkraft_menucastkit.ps1 : lignes 75191 a 75624
-build_mandelkraft_menuctxkit.ps1 : lignes 75626 a 76019
-build_mandelkraft_menudrillkit.ps1 : lignes 76021 a 76454
-build_mandelkraft_menufernkit.ps1 : lignes 76456 a 76889
-build_mandelkraft_menufoldkit.ps1 : lignes 76891 a 77324
-build_mandelkraft_menugleamkit.ps1 : lignes 77326 a 77759
-build_mandelkraft_menugravekit.ps1 : lignes 77761 a 78194
-build_mandelkraft_menuhivekit.ps1 : lignes 78196 a 78629
-build_mandelkraft_menulatchkit.ps1 : lignes 78631 a 79064
-build_mandelkraft_menumistkit.ps1 : lignes 79066 a 79499
-build_mandelkraft_menutorekit.ps1 : lignes 79501 a 79934
-build_mandelkraft_merge3kit.ps1 : lignes 79936 a 80204
-build_mandelkraft_mergeconfkit.ps1 : lignes 80206 a 81496
-build_mandelkraft_mergekit.ps1 : lignes 81498 a 82173
-build_mandelkraft_merisierdrillkit.ps1 : lignes 82175 a 82687
-build_mandelkraft_merisierfoldkit.ps1 : lignes 82689 a 83201
-build_mandelkraft_merisiergatekit.ps1 : lignes 83203 a 83715
-build_mandelkraft_merisierguardkit.ps1 : lignes 83717 a 84229
-build_mandelkraft_merisierledgerkit.ps1 : lignes 84231 a 84743
-build_mandelkraft_merisierlogkit.ps1 : lignes 84745 a 85257
-build_mandelkraft_merisiermarkkit.ps1 : lignes 85259 a 85771
-build_mandelkraft_merisierpickkit.ps1 : lignes 85773 a 86285
-build_mandelkraft_merisierplankkit.ps1 : lignes 86287 a 86799
-build_mandelkraft_merisiersealkit.ps1 : lignes 86801 a 87313
-build_mandelkraft_merlandrillkit.ps1 : lignes 87315 a 87751
-build_mandelkraft_merlanfoldkit.ps1 : lignes 87753 a 88189
-build_mandelkraft_merlangatekit.ps1 : lignes 88191 a 88627
-build_mandelkraft_merlanguardkit.ps1 : lignes 88629 a 89065
+build_mandelkraft_memregresskit.ps1 : lignes 57208 a 57617
+build_mandelkraft_memreplaykit.ps1 : lignes 57619 a 57883
+build_mandelkraft_memreportkit.ps1 : lignes 57885 a 58542
+build_mandelkraft_memrestorekit.ps1 : lignes 58544 a 58937
+build_mandelkraft_memringkit.ps1 : lignes 58939 a 59538
+build_mandelkraft_memscorekit.ps1 : lignes 59540 a 59824
+build_mandelkraft_memsentrykit.ps1 : lignes 59826 a 60483
+build_mandelkraft_memsharekit.ps1 : lignes 60485 a 60911 (v1.5 - MemShare - 1 TOOL(s))
+build_mandelkraft_memsnapshotkit.ps1 : lignes 60913 a 61306
+build_mandelkraft_memstatskit.ps1 : lignes 61308 a 61701
+build_mandelkraft_memstorykit.ps1 : lignes 61703 a 61994
+build_mandelkraft_memtagkit.ps1 : lignes 61996 a 62310
+build_mandelkraft_memtimelinekit.ps1 : lignes 62312 a 62705
+build_mandelkraft_memtrimkit.ps1 : lignes 62707 a 63140
+build_mandelkraft_memverskit.ps1 : lignes 63142 a 63568 (v1.5 - MemVers - 1 TOOL(s))
+build_mandelkraft_memzoneskit.ps1 : lignes 63570 a 63872
+build_mandelkraft_menhirkit.ps1 : lignes 63874 a 64307
+build_mandelkraft_menhir_menhirdrillkit.ps1 : lignes 64309 a 64817
+build_mandelkraft_menhir_menhirfoldkit.ps1 : lignes 64819 a 65327
+build_mandelkraft_menhir_menhirgatekit.ps1 : lignes 65329 a 65837
+build_mandelkraft_menhir_menhirguardkit.ps1 : lignes 65839 a 66347
+build_mandelkraft_menhir_menhirledgerkit.ps1 : lignes 66349 a 66857
+build_mandelkraft_menhir_menhirlogkit.ps1 : lignes 66859 a 67367
+build_mandelkraft_menhir_menhirmarkkit.ps1 : lignes 67369 a 67877
+build_mandelkraft_menhir_menhirpickkit.ps1 : lignes 67879 a 68387
+build_mandelkraft_menhir_menhirplankkit.ps1 : lignes 68389 a 68897
+build_mandelkraft_menhir_menhirsealkit.ps1 : lignes 68899 a 69407
+build_mandelkraft_menthedrillkit.ps1 : lignes 69409 a 69921
+build_mandelkraft_menthefoldkit.ps1 : lignes 69923 a 70435
+build_mandelkraft_menthegatekit.ps1 : lignes 70437 a 70949
+build_mandelkraft_mentheguardkit.ps1 : lignes 70951 a 71463
+build_mandelkraft_mentheledgerkit.ps1 : lignes 71465 a 71977
+build_mandelkraft_menthelogkit.ps1 : lignes 71979 a 72491
+build_mandelkraft_menthemarkkit.ps1 : lignes 72493 a 73005
+build_mandelkraft_menthepickkit.ps1 : lignes 73007 a 73519
+build_mandelkraft_mentheplankkit.ps1 : lignes 73521 a 74033
+build_mandelkraft_menthesealkit.ps1 : lignes 74035 a 74547
+build_mandelkraft_menubarkit.ps1 : lignes 74549 a 75190
+build_mandelkraft_menucastkit.ps1 : lignes 75192 a 75625
+build_mandelkraft_menuctxkit.ps1 : lignes 75627 a 76020
+build_mandelkraft_menudrillkit.ps1 : lignes 76022 a 76455
+build_mandelkraft_menufernkit.ps1 : lignes 76457 a 76890
+build_mandelkraft_menufoldkit.ps1 : lignes 76892 a 77325
+build_mandelkraft_menugleamkit.ps1 : lignes 77327 a 77760
+build_mandelkraft_menugravekit.ps1 : lignes 77762 a 78195
+build_mandelkraft_menuhivekit.ps1 : lignes 78197 a 78630
+build_mandelkraft_menulatchkit.ps1 : lignes 78632 a 79065
+build_mandelkraft_menumistkit.ps1 : lignes 79067 a 79500
+build_mandelkraft_menutorekit.ps1 : lignes 79502 a 79935
+build_mandelkraft_merge3kit.ps1 : lignes 79937 a 80205
+build_mandelkraft_mergeconfkit.ps1 : lignes 80207 a 81497
+build_mandelkraft_mergekit.ps1 : lignes 81499 a 82174
+build_mandelkraft_merisierdrillkit.ps1 : lignes 82176 a 82688
+build_mandelkraft_merisierfoldkit.ps1 : lignes 82690 a 83202
+build_mandelkraft_merisiergatekit.ps1 : lignes 83204 a 83716
+build_mandelkraft_merisierguardkit.ps1 : lignes 83718 a 84230
+build_mandelkraft_merisierledgerkit.ps1 : lignes 84232 a 84744
+build_mandelkraft_merisierlogkit.ps1 : lignes 84746 a 85258
+build_mandelkraft_merisiermarkkit.ps1 : lignes 85260 a 85772
+build_mandelkraft_merisierpickkit.ps1 : lignes 85774 a 86286
+build_mandelkraft_merisierplankkit.ps1 : lignes 86288 a 86800
+build_mandelkraft_merisiersealkit.ps1 : lignes 86802 a 87314
+build_mandelkraft_merlandrillkit.ps1 : lignes 87316 a 87752
+build_mandelkraft_merlanfoldkit.ps1 : lignes 87754 a 88190
+build_mandelkraft_merlangatekit.ps1 : lignes 88192 a 88628
+build_mandelkraft_merlanguardkit.ps1 : lignes 88630 a 89066
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -57252,6 +57252,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var instantanes: Dictionary = {}
 
 func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callable()) -> void:
@@ -57404,7 +57405,7 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
+		_journaliser("refus " + action, "")
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):

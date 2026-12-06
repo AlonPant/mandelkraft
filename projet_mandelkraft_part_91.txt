@@ -136,55 +136,55 @@ build_mandelkraft_relaycastkit.ps1 : lignes 61851 a 62284
 build_mandelkraft_relayplankit.ps1 : lignes 62286 a 62709
 build_mandelkraft_releasecertkit.ps1 : lignes 62711 a 63100
 build_mandelkraft_releasecheckkit.ps1 : lignes 63102 a 63369 (v1.4 - RELEASECHECK - 1 TOOL(s))
-build_mandelkraft_releasekit.ps1 : lignes 63371 a 63592
-build_mandelkraft_releasenoteskit.ps1 : lignes 63594 a 63838 (v1.4 - RELEASENOTES - 1 TOOL(s))
-build_mandelkraft_relevekit.ps1 : lignes 63840 a 64394
-build_mandelkraft_relguardkit.ps1 : lignes 64396 a 64829
-build_mandelkraft_reliquekit.ps1 : lignes 64831 a 65264
-build_mandelkraft_reliure_reliuredrillkit.ps1 : lignes 65266 a 65774
-build_mandelkraft_reliure_reliurefoldkit.ps1 : lignes 65776 a 66284
-build_mandelkraft_reliure_reliuregatekit.ps1 : lignes 66286 a 66794
-build_mandelkraft_reliure_reliureguardkit.ps1 : lignes 66796 a 67304
-build_mandelkraft_reliure_reliureledgerkit.ps1 : lignes 67306 a 67814
-build_mandelkraft_reliure_reliurelogkit.ps1 : lignes 67816 a 68324
-build_mandelkraft_reliure_reliuremarkkit.ps1 : lignes 68326 a 68834
-build_mandelkraft_reliure_reliurepickkit.ps1 : lignes 68836 a 69344
-build_mandelkraft_reliure_reliureplankkit.ps1 : lignes 69346 a 69854
-build_mandelkraft_reliure_reliuresealkit.ps1 : lignes 69856 a 70364
-build_mandelkraft_rellessonskit.ps1 : lignes 70366 a 70759
-build_mandelkraft_relpathkit.ps1 : lignes 70761 a 70964 (v1.0 - CHEMINS RELATIFS - 2 TOOL(s))
-build_mandelkraft_remorque_remorquedrillkit.ps1 : lignes 70966 a 71474
-build_mandelkraft_remorque_remorquefoldkit.ps1 : lignes 71476 a 71984
-build_mandelkraft_remorque_remorquegatekit.ps1 : lignes 71986 a 72494
-build_mandelkraft_remorque_remorqueguardkit.ps1 : lignes 72496 a 73004
-build_mandelkraft_remorque_remorqueledgerkit.ps1 : lignes 73006 a 73514
-build_mandelkraft_remorque_remorquelogkit.ps1 : lignes 73516 a 74024
-build_mandelkraft_remorque_remorquemarkkit.ps1 : lignes 74026 a 74534
-build_mandelkraft_remorque_remorquepickkit.ps1 : lignes 74536 a 75044
-build_mandelkraft_remorque_remorqueplankkit.ps1 : lignes 75046 a 75554
-build_mandelkraft_remorque_remorquesealkit.ps1 : lignes 75556 a 76064
-build_mandelkraft_rempart_rempartdrillkit.ps1 : lignes 76066 a 76574
-build_mandelkraft_rempart_rempartfoldkit.ps1 : lignes 76576 a 77084
-build_mandelkraft_rempart_rempartgatekit.ps1 : lignes 77086 a 77594
-build_mandelkraft_rempart_rempartguardkit.ps1 : lignes 77596 a 78104
-build_mandelkraft_rempart_rempartledgerkit.ps1 : lignes 78106 a 78614
-build_mandelkraft_rempart_rempartlogkit.ps1 : lignes 78616 a 79124
-build_mandelkraft_rempart_rempartmarkkit.ps1 : lignes 79126 a 79634
-build_mandelkraft_rempart_rempartpickkit.ps1 : lignes 79636 a 80144
-build_mandelkraft_rempart_rempartplankkit.ps1 : lignes 80146 a 80654
-build_mandelkraft_rempart_rempartsealkit.ps1 : lignes 80656 a 81164
-build_mandelkraft_renamebatchkit.ps1 : lignes 81166 a 82491
-build_mandelkraft_renamevarkit.ps1 : lignes 82493 a 82883
-build_mandelkraft_renderrankkit.ps1 : lignes 82885 a 83305
-build_mandelkraft_renewalkit.ps1 : lignes 83307 a 83697
-build_mandelkraft_renonculedrillkit.ps1 : lignes 83699 a 84211
-build_mandelkraft_renonculefoldkit.ps1 : lignes 84213 a 84725
-build_mandelkraft_renonculegatekit.ps1 : lignes 84727 a 85239
-build_mandelkraft_renonculeguardkit.ps1 : lignes 85241 a 85753
-build_mandelkraft_renonculeledgerkit.ps1 : lignes 85755 a 86267
-build_mandelkraft_renonculelogkit.ps1 : lignes 86269 a 86781
-build_mandelkraft_renonculemarkkit.ps1 : lignes 86783 a 87295
-build_mandelkraft_renonculepickkit.ps1 : lignes 87297 a 87809
+build_mandelkraft_releasekit.ps1 : lignes 63371 a 63597
+build_mandelkraft_releasenoteskit.ps1 : lignes 63599 a 63843 (v1.4 - RELEASENOTES - 1 TOOL(s))
+build_mandelkraft_relevekit.ps1 : lignes 63845 a 64399
+build_mandelkraft_relguardkit.ps1 : lignes 64401 a 64834
+build_mandelkraft_reliquekit.ps1 : lignes 64836 a 65269
+build_mandelkraft_reliure_reliuredrillkit.ps1 : lignes 65271 a 65779
+build_mandelkraft_reliure_reliurefoldkit.ps1 : lignes 65781 a 66289
+build_mandelkraft_reliure_reliuregatekit.ps1 : lignes 66291 a 66799
+build_mandelkraft_reliure_reliureguardkit.ps1 : lignes 66801 a 67309
+build_mandelkraft_reliure_reliureledgerkit.ps1 : lignes 67311 a 67819
+build_mandelkraft_reliure_reliurelogkit.ps1 : lignes 67821 a 68329
+build_mandelkraft_reliure_reliuremarkkit.ps1 : lignes 68331 a 68839
+build_mandelkraft_reliure_reliurepickkit.ps1 : lignes 68841 a 69349
+build_mandelkraft_reliure_reliureplankkit.ps1 : lignes 69351 a 69859
+build_mandelkraft_reliure_reliuresealkit.ps1 : lignes 69861 a 70369
+build_mandelkraft_rellessonskit.ps1 : lignes 70371 a 70764
+build_mandelkraft_relpathkit.ps1 : lignes 70766 a 70969 (v1.0 - CHEMINS RELATIFS - 2 TOOL(s))
+build_mandelkraft_remorque_remorquedrillkit.ps1 : lignes 70971 a 71479
+build_mandelkraft_remorque_remorquefoldkit.ps1 : lignes 71481 a 71989
+build_mandelkraft_remorque_remorquegatekit.ps1 : lignes 71991 a 72499
+build_mandelkraft_remorque_remorqueguardkit.ps1 : lignes 72501 a 73009
+build_mandelkraft_remorque_remorqueledgerkit.ps1 : lignes 73011 a 73519
+build_mandelkraft_remorque_remorquelogkit.ps1 : lignes 73521 a 74029
+build_mandelkraft_remorque_remorquemarkkit.ps1 : lignes 74031 a 74539
+build_mandelkraft_remorque_remorquepickkit.ps1 : lignes 74541 a 75049
+build_mandelkraft_remorque_remorqueplankkit.ps1 : lignes 75051 a 75559
+build_mandelkraft_remorque_remorquesealkit.ps1 : lignes 75561 a 76069
+build_mandelkraft_rempart_rempartdrillkit.ps1 : lignes 76071 a 76579
+build_mandelkraft_rempart_rempartfoldkit.ps1 : lignes 76581 a 77089
+build_mandelkraft_rempart_rempartgatekit.ps1 : lignes 77091 a 77599
+build_mandelkraft_rempart_rempartguardkit.ps1 : lignes 77601 a 78109
+build_mandelkraft_rempart_rempartledgerkit.ps1 : lignes 78111 a 78619
+build_mandelkraft_rempart_rempartlogkit.ps1 : lignes 78621 a 79129
+build_mandelkraft_rempart_rempartmarkkit.ps1 : lignes 79131 a 79639
+build_mandelkraft_rempart_rempartpickkit.ps1 : lignes 79641 a 80149
+build_mandelkraft_rempart_rempartplankkit.ps1 : lignes 80151 a 80659
+build_mandelkraft_rempart_rempartsealkit.ps1 : lignes 80661 a 81169
+build_mandelkraft_renamebatchkit.ps1 : lignes 81171 a 82496
+build_mandelkraft_renamevarkit.ps1 : lignes 82498 a 82888
+build_mandelkraft_renderrankkit.ps1 : lignes 82890 a 83310
+build_mandelkraft_renewalkit.ps1 : lignes 83312 a 83702
+build_mandelkraft_renonculedrillkit.ps1 : lignes 83704 a 84216
+build_mandelkraft_renonculefoldkit.ps1 : lignes 84218 a 84730
+build_mandelkraft_renonculegatekit.ps1 : lignes 84732 a 85244
+build_mandelkraft_renonculeguardkit.ps1 : lignes 85246 a 85758
+build_mandelkraft_renonculeledgerkit.ps1 : lignes 85760 a 86272
+build_mandelkraft_renonculelogkit.ps1 : lignes 86274 a 86786
+build_mandelkraft_renonculemarkkit.ps1 : lignes 86788 a 87300
+build_mandelkraft_renonculepickkit.ps1 : lignes 87302 a 87814
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -63383,6 +63383,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 const ETAPES: Array = ["stamp", "changelog", "exports", "audits", "manifest", "archive"]
 func _t_release_check(args: Dictionary) -> Dictionary:
 	var etape: String = str(args.get("etape", "")).strip_edges().to_lower()
@@ -63450,6 +63451,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)

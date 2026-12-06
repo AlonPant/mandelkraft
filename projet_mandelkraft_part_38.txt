@@ -100,94 +100,94 @@ build_mandelkraft_compasskit.ps1 : lignes 45362 a 45678
 build_mandelkraft_compatgodotkit.ps1 : lignes 45680 a 46069
 build_mandelkraft_complexmapkit.ps1 : lignes 46071 a 46461
 build_mandelkraft_compliancekit.ps1 : lignes 46463 a 46856
-build_mandelkraft_compressmemkit.ps1 : lignes 46858 a 47313
-build_mandelkraft_conchedrillkit.ps1 : lignes 47315 a 47827
-build_mandelkraft_conchefoldkit.ps1 : lignes 47829 a 48341
-build_mandelkraft_conchegatekit.ps1 : lignes 48343 a 48855
-build_mandelkraft_concheguardkit.ps1 : lignes 48857 a 49369
-build_mandelkraft_concheledgerkit.ps1 : lignes 49371 a 49883
-build_mandelkraft_conchelogkit.ps1 : lignes 49885 a 50397
-build_mandelkraft_conchemarkkit.ps1 : lignes 50399 a 50911
-build_mandelkraft_conchepickkit.ps1 : lignes 50913 a 51425
-build_mandelkraft_concheplankkit.ps1 : lignes 51427 a 51939
-build_mandelkraft_conchesealkit.ps1 : lignes 51941 a 52453
-build_mandelkraft_condbreakkit.ps1 : lignes 52455 a 52845
-build_mandelkraft_condenskit.ps1 : lignes 52847 a 53434
-build_mandelkraft_condordrillkit.ps1 : lignes 53436 a 53945
-build_mandelkraft_condorfoldkit.ps1 : lignes 53947 a 54456
-build_mandelkraft_condorgatekit.ps1 : lignes 54458 a 54967
-build_mandelkraft_condorguardkit.ps1 : lignes 54969 a 55478
-build_mandelkraft_condorledgerkit.ps1 : lignes 55480 a 55989
-build_mandelkraft_condorlogkit.ps1 : lignes 55991 a 56500
-build_mandelkraft_condormarkkit.ps1 : lignes 56502 a 57011
-build_mandelkraft_condorpickkit.ps1 : lignes 57013 a 57522
-build_mandelkraft_condorplankkit.ps1 : lignes 57524 a 58033
-build_mandelkraft_condorsealkit.ps1 : lignes 58035 a 58544
-build_mandelkraft_conductkit.ps1 : lignes 58546 a 58936
-build_mandelkraft_confinekit.ps1 : lignes 58938 a 59192 (v1.4 - CONFINE - 1 TOOL(s))
-build_mandelkraft_confirmgatekit.ps1 : lignes 59194 a 59588
-build_mandelkraft_conflictmapkit.ps1 : lignes 59590 a 60010
-build_mandelkraft_conformkit.ps1 : lignes 60012 a 60405
-build_mandelkraft_confusionkit.ps1 : lignes 60407 a 60762
-build_mandelkraft_connlogkit.ps1 : lignes 60764 a 61190 (v1.5 - ConnLog - 1 TOOL(s))
-build_mandelkraft_connpoolkit.ps1 : lignes 61192 a 61555
-build_mandelkraft_consensuskit.ps1 : lignes 61557 a 61983 (v1.5 - Consensus - 1 TOOL(s))
-build_mandelkraft_consentkit.ps1 : lignes 61985 a 62246 (v1.4 - CONSENT - 1 TOOL(s))
-build_mandelkraft_consolidkit.ps1 : lignes 62248 a 62497 (v1.4 - CONSOLID - 1 TOOL(s))
-build_mandelkraft_consoudedrillkit.ps1 : lignes 62499 a 63008
-build_mandelkraft_consoudefoldkit.ps1 : lignes 63010 a 63519
-build_mandelkraft_consoudegatekit.ps1 : lignes 63521 a 64030
-build_mandelkraft_consoudeguardkit.ps1 : lignes 64032 a 64541
-build_mandelkraft_consoudeledgerkit.ps1 : lignes 64543 a 65052
-build_mandelkraft_consoudelogkit.ps1 : lignes 65054 a 65563
-build_mandelkraft_consoudemarkkit.ps1 : lignes 65565 a 66074
-build_mandelkraft_consoudepickkit.ps1 : lignes 66076 a 66585
-build_mandelkraft_consoudeplankkit.ps1 : lignes 66587 a 67096
-build_mandelkraft_consoudesealkit.ps1 : lignes 67098 a 67607
-build_mandelkraft_constantkit.ps1 : lignes 67609 a 68042
-build_mandelkraft_constpoolkit.ps1 : lignes 68044 a 68476 (v1.5 - ConstPool - 1 TOOL(s))
-build_mandelkraft_consuldrillkit.ps1 : lignes 68478 a 68990
-build_mandelkraft_consulfoldkit.ps1 : lignes 68992 a 69504
-build_mandelkraft_consulgatekit.ps1 : lignes 69506 a 70018
-build_mandelkraft_consulguardkit.ps1 : lignes 70020 a 70532
-build_mandelkraft_consulledgerkit.ps1 : lignes 70534 a 71046
-build_mandelkraft_consullogkit.ps1 : lignes 71048 a 71560
-build_mandelkraft_consulmarkkit.ps1 : lignes 71562 a 72074
-build_mandelkraft_consulpickkit.ps1 : lignes 72076 a 72588
-build_mandelkraft_consulplankkit.ps1 : lignes 72590 a 73102
-build_mandelkraft_consulsealkit.ps1 : lignes 73104 a 73616
-build_mandelkraft_contentdiffkit.ps1 : lignes 73618 a 74217
-build_mandelkraft_contentidxkit.ps1 : lignes 74219 a 74818
-build_mandelkraft_contextmenukit.ps1 : lignes 74820 a 75130
-build_mandelkraft_contextreusekit.ps1 : lignes 75132 a 75492
-build_mandelkraft_continuumkit.ps1 : lignes 75494 a 75908
-build_mandelkraft_contractkit.ps1 : lignes 75910 a 76567
-build_mandelkraft_contrastkit.ps1 : lignes 76569 a 76809 (v1.4 - CONTRAST - 1 TOOL(s))
-build_mandelkraft_contribguidekit.ps1 : lignes 76811 a 77204
-build_mandelkraft_convbloomkit.ps1 : lignes 77206 a 77639
-build_mandelkraft_convcheckkit.ps1 : lignes 77641 a 78074
-build_mandelkraft_convdocskit.ps1 : lignes 78076 a 78509
-build_mandelkraft_convdrillkit.ps1 : lignes 78511 a 78944
-build_mandelkraft_convertdrillkit.ps1 : lignes 78946 a 79336
-build_mandelkraft_convfixkit.ps1 : lignes 79338 a 79771
-build_mandelkraft_convlintkit.ps1 : lignes 79773 a 80368
-build_mandelkraft_convothreadkit.ps1 : lignes 80370 a 81609
-build_mandelkraft_convquillkit.ps1 : lignes 81611 a 82044
-build_mandelkraft_convrulekit.ps1 : lignes 82046 a 82479
-build_mandelkraft_convseedkit.ps1 : lignes 82481 a 82914
-build_mandelkraft_convstatskit.ps1 : lignes 82916 a 84206
-build_mandelkraft_convtonekit.ps1 : lignes 84208 a 84641
-build_mandelkraft_convwarnkit.ps1 : lignes 84643 a 85076
-build_mandelkraft_cooldownkit.ps1 : lignes 85078 a 85735
-build_mandelkraft_cooloffkit.ps1 : lignes 85737 a 86040
-build_mandelkraft_copaldrillkit.ps1 : lignes 86042 a 86554
-build_mandelkraft_copalfoldkit.ps1 : lignes 86556 a 87068
-build_mandelkraft_copalgatekit.ps1 : lignes 87070 a 87582
-build_mandelkraft_copalguardkit.ps1 : lignes 87584 a 88096
-build_mandelkraft_copalledgerkit.ps1 : lignes 88098 a 88610
-build_mandelkraft_copallogkit.ps1 : lignes 88612 a 89124
-build_mandelkraft_copalmarkkit.ps1 : lignes 89126 a 89638
-build_mandelkraft_copalpickkit.ps1 : lignes 89640 a 90152
+build_mandelkraft_compressmemkit.ps1 : lignes 46858 a 47314
+build_mandelkraft_conchedrillkit.ps1 : lignes 47316 a 47828
+build_mandelkraft_conchefoldkit.ps1 : lignes 47830 a 48342
+build_mandelkraft_conchegatekit.ps1 : lignes 48344 a 48856
+build_mandelkraft_concheguardkit.ps1 : lignes 48858 a 49370
+build_mandelkraft_concheledgerkit.ps1 : lignes 49372 a 49884
+build_mandelkraft_conchelogkit.ps1 : lignes 49886 a 50398
+build_mandelkraft_conchemarkkit.ps1 : lignes 50400 a 50912
+build_mandelkraft_conchepickkit.ps1 : lignes 50914 a 51426
+build_mandelkraft_concheplankkit.ps1 : lignes 51428 a 51940
+build_mandelkraft_conchesealkit.ps1 : lignes 51942 a 52454
+build_mandelkraft_condbreakkit.ps1 : lignes 52456 a 52846
+build_mandelkraft_condenskit.ps1 : lignes 52848 a 53435
+build_mandelkraft_condordrillkit.ps1 : lignes 53437 a 53946
+build_mandelkraft_condorfoldkit.ps1 : lignes 53948 a 54457
+build_mandelkraft_condorgatekit.ps1 : lignes 54459 a 54968
+build_mandelkraft_condorguardkit.ps1 : lignes 54970 a 55479
+build_mandelkraft_condorledgerkit.ps1 : lignes 55481 a 55990
+build_mandelkraft_condorlogkit.ps1 : lignes 55992 a 56501
+build_mandelkraft_condormarkkit.ps1 : lignes 56503 a 57012
+build_mandelkraft_condorpickkit.ps1 : lignes 57014 a 57523
+build_mandelkraft_condorplankkit.ps1 : lignes 57525 a 58034
+build_mandelkraft_condorsealkit.ps1 : lignes 58036 a 58545
+build_mandelkraft_conductkit.ps1 : lignes 58547 a 58937
+build_mandelkraft_confinekit.ps1 : lignes 58939 a 59193 (v1.4 - CONFINE - 1 TOOL(s))
+build_mandelkraft_confirmgatekit.ps1 : lignes 59195 a 59589
+build_mandelkraft_conflictmapkit.ps1 : lignes 59591 a 60011
+build_mandelkraft_conformkit.ps1 : lignes 60013 a 60406
+build_mandelkraft_confusionkit.ps1 : lignes 60408 a 60763
+build_mandelkraft_connlogkit.ps1 : lignes 60765 a 61191 (v1.5 - ConnLog - 1 TOOL(s))
+build_mandelkraft_connpoolkit.ps1 : lignes 61193 a 61556
+build_mandelkraft_consensuskit.ps1 : lignes 61558 a 61984 (v1.5 - Consensus - 1 TOOL(s))
+build_mandelkraft_consentkit.ps1 : lignes 61986 a 62247 (v1.4 - CONSENT - 1 TOOL(s))
+build_mandelkraft_consolidkit.ps1 : lignes 62249 a 62498 (v1.4 - CONSOLID - 1 TOOL(s))
+build_mandelkraft_consoudedrillkit.ps1 : lignes 62500 a 63009
+build_mandelkraft_consoudefoldkit.ps1 : lignes 63011 a 63520
+build_mandelkraft_consoudegatekit.ps1 : lignes 63522 a 64031
+build_mandelkraft_consoudeguardkit.ps1 : lignes 64033 a 64542
+build_mandelkraft_consoudeledgerkit.ps1 : lignes 64544 a 65053
+build_mandelkraft_consoudelogkit.ps1 : lignes 65055 a 65564
+build_mandelkraft_consoudemarkkit.ps1 : lignes 65566 a 66075
+build_mandelkraft_consoudepickkit.ps1 : lignes 66077 a 66586
+build_mandelkraft_consoudeplankkit.ps1 : lignes 66588 a 67097
+build_mandelkraft_consoudesealkit.ps1 : lignes 67099 a 67608
+build_mandelkraft_constantkit.ps1 : lignes 67610 a 68043
+build_mandelkraft_constpoolkit.ps1 : lignes 68045 a 68477 (v1.5 - ConstPool - 1 TOOL(s))
+build_mandelkraft_consuldrillkit.ps1 : lignes 68479 a 68991
+build_mandelkraft_consulfoldkit.ps1 : lignes 68993 a 69505
+build_mandelkraft_consulgatekit.ps1 : lignes 69507 a 70019
+build_mandelkraft_consulguardkit.ps1 : lignes 70021 a 70533
+build_mandelkraft_consulledgerkit.ps1 : lignes 70535 a 71047
+build_mandelkraft_consullogkit.ps1 : lignes 71049 a 71561
+build_mandelkraft_consulmarkkit.ps1 : lignes 71563 a 72075
+build_mandelkraft_consulpickkit.ps1 : lignes 72077 a 72589
+build_mandelkraft_consulplankkit.ps1 : lignes 72591 a 73103
+build_mandelkraft_consulsealkit.ps1 : lignes 73105 a 73617
+build_mandelkraft_contentdiffkit.ps1 : lignes 73619 a 74218
+build_mandelkraft_contentidxkit.ps1 : lignes 74220 a 74819
+build_mandelkraft_contextmenukit.ps1 : lignes 74821 a 75131
+build_mandelkraft_contextreusekit.ps1 : lignes 75133 a 75493
+build_mandelkraft_continuumkit.ps1 : lignes 75495 a 75909
+build_mandelkraft_contractkit.ps1 : lignes 75911 a 76568
+build_mandelkraft_contrastkit.ps1 : lignes 76570 a 76810 (v1.4 - CONTRAST - 1 TOOL(s))
+build_mandelkraft_contribguidekit.ps1 : lignes 76812 a 77205
+build_mandelkraft_convbloomkit.ps1 : lignes 77207 a 77640
+build_mandelkraft_convcheckkit.ps1 : lignes 77642 a 78075
+build_mandelkraft_convdocskit.ps1 : lignes 78077 a 78510
+build_mandelkraft_convdrillkit.ps1 : lignes 78512 a 78945
+build_mandelkraft_convertdrillkit.ps1 : lignes 78947 a 79337
+build_mandelkraft_convfixkit.ps1 : lignes 79339 a 79772
+build_mandelkraft_convlintkit.ps1 : lignes 79774 a 80369
+build_mandelkraft_convothreadkit.ps1 : lignes 80371 a 81610
+build_mandelkraft_convquillkit.ps1 : lignes 81612 a 82045
+build_mandelkraft_convrulekit.ps1 : lignes 82047 a 82480
+build_mandelkraft_convseedkit.ps1 : lignes 82482 a 82915
+build_mandelkraft_convstatskit.ps1 : lignes 82917 a 84207
+build_mandelkraft_convtonekit.ps1 : lignes 84209 a 84642
+build_mandelkraft_convwarnkit.ps1 : lignes 84644 a 85077
+build_mandelkraft_cooldownkit.ps1 : lignes 85079 a 85736
+build_mandelkraft_cooloffkit.ps1 : lignes 85738 a 86041
+build_mandelkraft_copaldrillkit.ps1 : lignes 86043 a 86555
+build_mandelkraft_copalfoldkit.ps1 : lignes 86557 a 87069
+build_mandelkraft_copalgatekit.ps1 : lignes 87071 a 87583
+build_mandelkraft_copalguardkit.ps1 : lignes 87585 a 88097
+build_mandelkraft_copalledgerkit.ps1 : lignes 88099 a 88611
+build_mandelkraft_copallogkit.ps1 : lignes 88613 a 89125
+build_mandelkraft_copalmarkkit.ps1 : lignes 89127 a 89639
+build_mandelkraft_copalpickkit.ps1 : lignes 89641 a 90153
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -46903,6 +46903,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var buffers: Dictionary = {}
 var octets_bruts: int = 0
 var octets_compresses: int = 0
@@ -47096,14 +47097,14 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
+		_journaliser("refus " + action, "")
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
+		_journaliser(action, "")
 	else:
-		_journaliser("refus " + action)
+		_journaliser("refus " + action, "")
 	return r
 
 func rapport() -> String:

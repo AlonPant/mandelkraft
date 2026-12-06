@@ -45,6 +45,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var buffers: Dictionary = {}
 var octets_bruts: int = 0
 var octets_compresses: int = 0
@@ -238,14 +239,14 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
+		_journaliser("refus " + action, "")
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
+		_journaliser(action, "")
 	else:
-		_journaliser("refus " + action)
+		_journaliser("refus " + action, "")
 	return r
 
 func rapport() -> String:

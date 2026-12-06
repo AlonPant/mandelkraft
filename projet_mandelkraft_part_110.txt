@@ -192,31 +192,31 @@ build_mandelkraft_zenithhumuskit.ps1 : lignes 82611 a 83045
 build_mandelkraft_zenithjacherekit.ps1 : lignes 83047 a 83481
 build_mandelkraft_zenithkit.ps1 : lignes 83483 a 83872
 build_mandelkraft_zenithlevantekit.ps1 : lignes 83874 a 84308
-build_mandelkraft_zenmodekit.ps1 : lignes 84310 a 84536
-build_mandelkraft_zeolitheburinkit.ps1 : lignes 84538 a 84972
-build_mandelkraft_zeolithecarnetkit.ps1 : lignes 84974 a 85408
-build_mandelkraft_zeolitheeschekit.ps1 : lignes 85410 a 85844
-build_mandelkraft_zeolithehameconkit.ps1 : lignes 85846 a 86280
-build_mandelkraft_zeolitheloupekit.ps1 : lignes 86282 a 86716
-build_mandelkraft_zeolithemarteaukit.ps1 : lignes 86718 a 87152
-build_mandelkraft_zeolithepanierkit.ps1 : lignes 87154 a 87588
-build_mandelkraft_zeolitheplombeekit.ps1 : lignes 87590 a 88024
-build_mandelkraft_zephyrinedrillkit.ps1 : lignes 88026 a 88538
-build_mandelkraft_zephyrinefoldkit.ps1 : lignes 88540 a 89052
-build_mandelkraft_zephyrinegatekit.ps1 : lignes 89054 a 89566
-build_mandelkraft_zephyrineguardkit.ps1 : lignes 89568 a 90080
-build_mandelkraft_zephyrineledgerkit.ps1 : lignes 90082 a 90594
-build_mandelkraft_zephyrinelogkit.ps1 : lignes 90596 a 91108
-build_mandelkraft_zephyrinemarkkit.ps1 : lignes 91110 a 91622
-build_mandelkraft_zephyrinepickkit.ps1 : lignes 91624 a 92136
-build_mandelkraft_zephyrineplankkit.ps1 : lignes 92138 a 92650
-build_mandelkraft_zephyrinesealkit.ps1 : lignes 92652 a 93164
-build_mandelkraft_zerocopykit.ps1 : lignes 93166 a 93340
-build_mandelkraft_zerokit.ps1 : lignes 93342 a 94085
-build_mandelkraft_zestdrillkit.ps1 : lignes 94087 a 94523
-build_mandelkraft_zesteedrillkit.ps1 : lignes 94525 a 94961
-build_mandelkraft_zesteefoldkit.ps1 : lignes 94963 a 95399
-build_mandelkraft_zesteegatekit.ps1 : lignes 95401 a 95837
+build_mandelkraft_zenmodekit.ps1 : lignes 84310 a 84541
+build_mandelkraft_zeolitheburinkit.ps1 : lignes 84543 a 84977
+build_mandelkraft_zeolithecarnetkit.ps1 : lignes 84979 a 85413
+build_mandelkraft_zeolitheeschekit.ps1 : lignes 85415 a 85849
+build_mandelkraft_zeolithehameconkit.ps1 : lignes 85851 a 86285
+build_mandelkraft_zeolitheloupekit.ps1 : lignes 86287 a 86721
+build_mandelkraft_zeolithemarteaukit.ps1 : lignes 86723 a 87157
+build_mandelkraft_zeolithepanierkit.ps1 : lignes 87159 a 87593
+build_mandelkraft_zeolitheplombeekit.ps1 : lignes 87595 a 88029
+build_mandelkraft_zephyrinedrillkit.ps1 : lignes 88031 a 88543
+build_mandelkraft_zephyrinefoldkit.ps1 : lignes 88545 a 89057
+build_mandelkraft_zephyrinegatekit.ps1 : lignes 89059 a 89571
+build_mandelkraft_zephyrineguardkit.ps1 : lignes 89573 a 90085
+build_mandelkraft_zephyrineledgerkit.ps1 : lignes 90087 a 90599
+build_mandelkraft_zephyrinelogkit.ps1 : lignes 90601 a 91113
+build_mandelkraft_zephyrinemarkkit.ps1 : lignes 91115 a 91627
+build_mandelkraft_zephyrinepickkit.ps1 : lignes 91629 a 92141
+build_mandelkraft_zephyrineplankkit.ps1 : lignes 92143 a 92655
+build_mandelkraft_zephyrinesealkit.ps1 : lignes 92657 a 93169
+build_mandelkraft_zerocopykit.ps1 : lignes 93171 a 93350
+build_mandelkraft_zerokit.ps1 : lignes 93352 a 94095
+build_mandelkraft_zestdrillkit.ps1 : lignes 94097 a 94533
+build_mandelkraft_zesteedrillkit.ps1 : lignes 94535 a 94971
+build_mandelkraft_zesteefoldkit.ps1 : lignes 94973 a 95409
+build_mandelkraft_zesteegatekit.ps1 : lignes 95411 a 95847
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -84322,6 +84322,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 func _t_zen_toggle(args: Dictionary) -> Dictionary:
 	var panneau: String = str(args.get("panneau", "")).strip_edges()
 	if panneau == "":
@@ -84394,6 +84395,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
@@ -93178,6 +93183,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var operations: Array = []
 func _t_zerocopy_check(args: Dictionary) -> Dictionary:
 	var charge: String = str(args.get("charge", "")).strip_edges()
@@ -93240,6 +93246,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)

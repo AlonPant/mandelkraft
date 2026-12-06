@@ -6,195 +6,195 @@ Nombre total de fichiers .ps1 parses dans cette partie : 190
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
 build_mandelkraft_signalmapkit.ps1 : lignes 209 a 641 (v1.5 - SignalMap - 1 TOOL(s))
-build_mandelkraft_signcheckkit.ps1 : lignes 643 a 872
-build_mandelkraft_silagedrillkit.ps1 : lignes 874 a 1310
-build_mandelkraft_silagefoldkit.ps1 : lignes 1312 a 1748
-build_mandelkraft_silagegatekit.ps1 : lignes 1750 a 2186
-build_mandelkraft_silageguardkit.ps1 : lignes 2188 a 2624
-build_mandelkraft_silageledgerkit.ps1 : lignes 2626 a 3062
-build_mandelkraft_silagelogkit.ps1 : lignes 3064 a 3500
-build_mandelkraft_silagemarkkit.ps1 : lignes 3502 a 3938
-build_mandelkraft_silagepickkit.ps1 : lignes 3940 a 4376
-build_mandelkraft_silageplankkit.ps1 : lignes 4378 a 4814
-build_mandelkraft_silagesealkit.ps1 : lignes 4816 a 5252
-build_mandelkraft_silex_silexdrillkit.ps1 : lignes 5254 a 5762
-build_mandelkraft_silex_silexfoldkit.ps1 : lignes 5764 a 6272
-build_mandelkraft_silex_silexgatekit.ps1 : lignes 6274 a 6782
-build_mandelkraft_silex_silexguardkit.ps1 : lignes 6784 a 7292
-build_mandelkraft_silex_silexledgerkit.ps1 : lignes 7294 a 7802
-build_mandelkraft_silex_silexlogkit.ps1 : lignes 7804 a 8312
-build_mandelkraft_silex_silexmarkkit.ps1 : lignes 8314 a 8822
-build_mandelkraft_silex_silexpickkit.ps1 : lignes 8824 a 9332
-build_mandelkraft_silex_silexplankkit.ps1 : lignes 9334 a 9842
-build_mandelkraft_silex_silexsealkit.ps1 : lignes 9844 a 10352
-build_mandelkraft_sillagefoehnkit.ps1 : lignes 10354 a 10788
-build_mandelkraft_sillagefourchekit.ps1 : lignes 10790 a 11224
-build_mandelkraft_sillagegauliskit.ps1 : lignes 11226 a 11660
-build_mandelkraft_sillagegrelekit.ps1 : lignes 11662 a 12096
-build_mandelkraft_sillageharmattankit.ps1 : lignes 12098 a 12532
-build_mandelkraft_sillagehumuskit.ps1 : lignes 12534 a 12968
-build_mandelkraft_sillagejacherekit.ps1 : lignes 12970 a 13404
-build_mandelkraft_sillagekit.ps1 : lignes 13406 a 14696
-build_mandelkraft_sillagelevantekit.ps1 : lignes 14698 a 15132
-build_mandelkraft_sillage_sillagedrillkit.ps1 : lignes 15134 a 15642
-build_mandelkraft_sillage_sillagefoldkit.ps1 : lignes 15644 a 16152
-build_mandelkraft_sillage_sillagegatekit.ps1 : lignes 16154 a 16662
-build_mandelkraft_sillage_sillageguardkit.ps1 : lignes 16664 a 17172
-build_mandelkraft_sillage_sillageledgerkit.ps1 : lignes 17174 a 17682
-build_mandelkraft_sillage_sillagelogkit.ps1 : lignes 17684 a 18192
-build_mandelkraft_sillage_sillagemarkkit.ps1 : lignes 18194 a 18702
-build_mandelkraft_sillage_sillagepickkit.ps1 : lignes 18704 a 19212
-build_mandelkraft_sillage_sillageplankkit.ps1 : lignes 19214 a 19722
-build_mandelkraft_sillage_sillagesealkit.ps1 : lignes 19724 a 20232
-build_mandelkraft_sillonnerdrillkit.ps1 : lignes 20234 a 20670
-build_mandelkraft_sillonnerfoldkit.ps1 : lignes 20672 a 21108
-build_mandelkraft_sillonnergatekit.ps1 : lignes 21110 a 21546
-build_mandelkraft_sillonnerguardkit.ps1 : lignes 21548 a 21984
-build_mandelkraft_sillonnerledgerkit.ps1 : lignes 21986 a 22422
-build_mandelkraft_sillonnerlogkit.ps1 : lignes 22424 a 22860
-build_mandelkraft_sillonnermarkkit.ps1 : lignes 22862 a 23298
-build_mandelkraft_sillonnerpickkit.ps1 : lignes 23300 a 23736
-build_mandelkraft_sillonnerplankkit.ps1 : lignes 23738 a 24174
-build_mandelkraft_sillonnersealkit.ps1 : lignes 24176 a 24612
-build_mandelkraft_sillon_sillondrillkit.ps1 : lignes 24614 a 25122
-build_mandelkraft_sillon_sillonfoldkit.ps1 : lignes 25124 a 25632
-build_mandelkraft_sillon_sillongatekit.ps1 : lignes 25634 a 26142
-build_mandelkraft_sillon_sillonguardkit.ps1 : lignes 26144 a 26652
-build_mandelkraft_sillon_sillonledgerkit.ps1 : lignes 26654 a 27162
-build_mandelkraft_sillon_sillonlogkit.ps1 : lignes 27164 a 27672
-build_mandelkraft_sillon_sillonmarkkit.ps1 : lignes 27674 a 28182
-build_mandelkraft_sillon_sillonpickkit.ps1 : lignes 28184 a 28692
-build_mandelkraft_sillon_sillonplankkit.ps1 : lignes 28694 a 29202
-build_mandelkraft_sillon_sillonsealkit.ps1 : lignes 29204 a 29712
-build_mandelkraft_silodomekit.ps1 : lignes 29714 a 30147
-build_mandelkraft_silodrillkit.ps1 : lignes 30149 a 30582
-build_mandelkraft_silodumpkit.ps1 : lignes 30584 a 31017
-build_mandelkraft_silofillkit.ps1 : lignes 31019 a 31452
-build_mandelkraft_silolatchkit.ps1 : lignes 31454 a 31887
-build_mandelkraft_silopackkit.ps1 : lignes 31889 a 32322
-build_mandelkraft_silosealkit.ps1 : lignes 32324 a 32757
-build_mandelkraft_silosievekit.ps1 : lignes 32759 a 33192
-build_mandelkraft_siloventkit.ps1 : lignes 33194 a 33627
-build_mandelkraft_silowardkit.ps1 : lignes 33629 a 34062
-build_mandelkraft_simdrillkit.ps1 : lignes 34064 a 34454
-build_mandelkraft_simpldrillkit.ps1 : lignes 34456 a 34846
-build_mandelkraft_simplifykit.ps1 : lignes 34848 a 35238
-build_mandelkraft_singleinstkit.ps1 : lignes 35240 a 35626
-build_mandelkraft_siphondrillkit.ps1 : lignes 35628 a 36064
-build_mandelkraft_siphonfoldkit.ps1 : lignes 36066 a 36502
-build_mandelkraft_siphongatekit.ps1 : lignes 36504 a 36940
-build_mandelkraft_siphonguardkit.ps1 : lignes 36942 a 37378
-build_mandelkraft_siphonledgerkit.ps1 : lignes 37380 a 37816
-build_mandelkraft_siphonlogkit.ps1 : lignes 37818 a 38254
-build_mandelkraft_siphonmarkkit.ps1 : lignes 38256 a 38692
-build_mandelkraft_siphonpickkit.ps1 : lignes 38694 a 39130
-build_mandelkraft_siphonplankkit.ps1 : lignes 39132 a 39568
-build_mandelkraft_siphonsealkit.ps1 : lignes 39570 a 40006
-build_mandelkraft_sirenekit.ps1 : lignes 40008 a 40441
-build_mandelkraft_sirop_siropdrillkit.ps1 : lignes 40443 a 40951
-build_mandelkraft_sirop_siropfoldkit.ps1 : lignes 40953 a 41461
-build_mandelkraft_sirop_siropgatekit.ps1 : lignes 41463 a 41971
-build_mandelkraft_sirop_siropguardkit.ps1 : lignes 41973 a 42481
-build_mandelkraft_sirop_siropledgerkit.ps1 : lignes 42483 a 42991
-build_mandelkraft_sirop_siroplogkit.ps1 : lignes 42993 a 43501
-build_mandelkraft_sirop_siropmarkkit.ps1 : lignes 43503 a 44011
-build_mandelkraft_sirop_siroppickkit.ps1 : lignes 44013 a 44521
-build_mandelkraft_sirop_siropplankkit.ps1 : lignes 44523 a 45031
-build_mandelkraft_sirop_siropsealkit.ps1 : lignes 45033 a 45541
-build_mandelkraft_sisaldrillkit.ps1 : lignes 45543 a 46052
-build_mandelkraft_sisalfoldkit.ps1 : lignes 46054 a 46563
-build_mandelkraft_sisalgatekit.ps1 : lignes 46565 a 47074
-build_mandelkraft_sisalguardkit.ps1 : lignes 47076 a 47585
-build_mandelkraft_sisalledgerkit.ps1 : lignes 47587 a 48096
-build_mandelkraft_sisallogkit.ps1 : lignes 48098 a 48607
-build_mandelkraft_sisalmarkkit.ps1 : lignes 48609 a 49118
-build_mandelkraft_sisalpickkit.ps1 : lignes 49120 a 49629
-build_mandelkraft_sisalplankkit.ps1 : lignes 49631 a 50140
-build_mandelkraft_sisalsealkit.ps1 : lignes 50142 a 50651
-build_mandelkraft_sisokit.ps1 : lignes 50653 a 51087
-build_mandelkraft_sitelledrillkit.ps1 : lignes 51089 a 51601
-build_mandelkraft_sitellefoldkit.ps1 : lignes 51603 a 52115
-build_mandelkraft_sitellegatekit.ps1 : lignes 52117 a 52629
-build_mandelkraft_sitelleguardkit.ps1 : lignes 52631 a 53143
-build_mandelkraft_sitelleledgerkit.ps1 : lignes 53145 a 53657
-build_mandelkraft_sitellelogkit.ps1 : lignes 53659 a 54171
-build_mandelkraft_sitellemarkkit.ps1 : lignes 54173 a 54685
-build_mandelkraft_sitellepickkit.ps1 : lignes 54687 a 55199
-build_mandelkraft_sitelleplankkit.ps1 : lignes 55201 a 55713
-build_mandelkraft_sitellesealkit.ps1 : lignes 55715 a 56227
-build_mandelkraft_siteportkit.ps1 : lignes 56229 a 56662
-build_mandelkraft_skillgapkit.ps1 : lignes 56664 a 56961
-build_mandelkraft_skillmapkit.ps1 : lignes 56963 a 57389 (v1.5 - SkillMap - 1 TOOL(s))
-build_mandelkraft_skilltreekit.ps1 : lignes 57391 a 57781
-build_mandelkraft_skylightkit.ps1 : lignes 57783 a 58176
-build_mandelkraft_slabkit.ps1 : lignes 58178 a 58604
-build_mandelkraft_slashdrillkit.ps1 : lignes 58606 a 59042
-build_mandelkraft_slashfoldkit.ps1 : lignes 59044 a 59480
-build_mandelkraft_slashgatekit.ps1 : lignes 59482 a 59918
-build_mandelkraft_slashguardkit.ps1 : lignes 59920 a 60356
-build_mandelkraft_slashledgerkit.ps1 : lignes 60358 a 60794
-build_mandelkraft_slashlogkit.ps1 : lignes 60796 a 61232
-build_mandelkraft_slashmarkkit.ps1 : lignes 61234 a 61670
-build_mandelkraft_slashpickkit.ps1 : lignes 61672 a 62108
-build_mandelkraft_slashplankkit.ps1 : lignes 62110 a 62546
-build_mandelkraft_slashsealkit.ps1 : lignes 62548 a 62984
-build_mandelkraft_sledgedrillkit.ps1 : lignes 62986 a 63498
-build_mandelkraft_sledgefoldkit.ps1 : lignes 63500 a 64012
-build_mandelkraft_sledgegatekit.ps1 : lignes 64014 a 64526
-build_mandelkraft_sledgeguardkit.ps1 : lignes 64528 a 65040
-build_mandelkraft_sledgeledgerkit.ps1 : lignes 65042 a 65554
-build_mandelkraft_sledgelogkit.ps1 : lignes 65556 a 66068
-build_mandelkraft_sledgemarkkit.ps1 : lignes 66070 a 66582
-build_mandelkraft_sledgepickkit.ps1 : lignes 66584 a 67096
-build_mandelkraft_sledgeplankkit.ps1 : lignes 67098 a 67610
-build_mandelkraft_sledgesealkit.ps1 : lignes 67612 a 68124
-build_mandelkraft_sliceplankit.ps1 : lignes 68126 a 68546
-build_mandelkraft_slideclickkit.ps1 : lignes 68548 a 68981
-build_mandelkraft_slidedeckkit.ps1 : lignes 68983 a 69416
-build_mandelkraft_slidedrillkit.ps1 : lignes 69418 a 69851
-build_mandelkraft_slidefadekit.ps1 : lignes 69853 a 70286
-build_mandelkraft_slideglasskit.ps1 : lignes 70288 a 70721
-build_mandelkraft_slidelatchkit.ps1 : lignes 70723 a 71156
-build_mandelkraft_slideshadekit.ps1 : lignes 71158 a 71591
-build_mandelkraft_slideshelvekit.ps1 : lignes 71593 a 72026
-build_mandelkraft_slidesketchkit.ps1 : lignes 72028 a 72461
-build_mandelkraft_slidespinkit.ps1 : lignes 72463 a 72896
-build_mandelkraft_slippagekit.ps1 : lignes 72898 a 73210
-build_mandelkraft_sloopaffalerkit.ps1 : lignes 73212 a 73646
-build_mandelkraft_sloopbanchekit.ps1 : lignes 73648 a 74082
-build_mandelkraft_sloopcapelerkit.ps1 : lignes 74084 a 74518
-build_mandelkraft_sloopcontrescarpekit.ps1 : lignes 74520 a 74954
-build_mandelkraft_sloopfilerkit.ps1 : lignes 74956 a 75390
-build_mandelkraft_sloopgorgettekit.ps1 : lignes 75392 a 75826
-build_mandelkraft_sloopmouillerkit.ps1 : lignes 75828 a 76262
-build_mandelkraft_slooptalutkit.ps1 : lignes 76264 a 76698
-build_mandelkraft_slotfairkit.ps1 : lignes 76700 a 77299
-build_mandelkraft_slotplankit.ps1 : lignes 77301 a 77890
-build_mandelkraft_slotpoolkit.ps1 : lignes 77892 a 78075
-build_mandelkraft_slowcasekit.ps1 : lignes 78077 a 78500
-build_mandelkraft_slowfitkit.ps1 : lignes 78502 a 79747
-build_mandelkraft_slowleakkit.ps1 : lignes 79749 a 80056
-build_mandelkraft_slowmokit.ps1 : lignes 80058 a 80454
-build_mandelkraft_slowuikit.ps1 : lignes 80456 a 81032
-build_mandelkraft_slugkit.ps1 : lignes 81034 a 81301 (v3.0 - SLUGS - 2 TOOL(s))
-build_mandelkraft_smokefullkit.ps1 : lignes 81303 a 81692
-build_mandelkraft_smokepuffkit.ps1 : lignes 81694 a 82955
-build_mandelkraft_smokeregkit.ps1 : lignes 82957 a 83347
-build_mandelkraft_smokesimkit.ps1 : lignes 83349 a 83739
-build_mandelkraft_smoketestkit.ps1 : lignes 83741 a 83996
-build_mandelkraft_snapgridkit.ps1 : lignes 83998 a 84391
-build_mandelkraft_snapshotdiffkit.ps1 : lignes 84393 a 84783
-build_mandelkraft_snapshotkit.ps1 : lignes 84785 a 85028
-build_mandelkraft_snapshotringkit.ps1 : lignes 85030 a 86291
-build_mandelkraft_snapshottestkit.ps1 : lignes 86293 a 86683
-build_mandelkraft_snippetextractkit.ps1 : lignes 86685 a 87071
-build_mandelkraft_snippetkit.ps1 : lignes 87073 a 87331 (v1.4 - SNIPPET - 1 TOOL(s))
-build_mandelkraft_soakit.ps1 : lignes 87333 a 87558
-build_mandelkraft_soakkit.ps1 : lignes 87560 a 87858
-build_mandelkraft_soaklitekit.ps1 : lignes 87860 a 88085 (v1.4 - SOAKLITE - 1 TOOL(s))
-build_mandelkraft_socketleakkit.ps1 : lignes 88087 a 88477
-build_mandelkraft_soclekit.ps1 : lignes 88479 a 88959
-build_mandelkraft_socle_autoloads.ps1 : lignes 88961 a 89411
+build_mandelkraft_signcheckkit.ps1 : lignes 643 a 877
+build_mandelkraft_silagedrillkit.ps1 : lignes 879 a 1315
+build_mandelkraft_silagefoldkit.ps1 : lignes 1317 a 1753
+build_mandelkraft_silagegatekit.ps1 : lignes 1755 a 2191
+build_mandelkraft_silageguardkit.ps1 : lignes 2193 a 2629
+build_mandelkraft_silageledgerkit.ps1 : lignes 2631 a 3067
+build_mandelkraft_silagelogkit.ps1 : lignes 3069 a 3505
+build_mandelkraft_silagemarkkit.ps1 : lignes 3507 a 3943
+build_mandelkraft_silagepickkit.ps1 : lignes 3945 a 4381
+build_mandelkraft_silageplankkit.ps1 : lignes 4383 a 4819
+build_mandelkraft_silagesealkit.ps1 : lignes 4821 a 5257
+build_mandelkraft_silex_silexdrillkit.ps1 : lignes 5259 a 5767
+build_mandelkraft_silex_silexfoldkit.ps1 : lignes 5769 a 6277
+build_mandelkraft_silex_silexgatekit.ps1 : lignes 6279 a 6787
+build_mandelkraft_silex_silexguardkit.ps1 : lignes 6789 a 7297
+build_mandelkraft_silex_silexledgerkit.ps1 : lignes 7299 a 7807
+build_mandelkraft_silex_silexlogkit.ps1 : lignes 7809 a 8317
+build_mandelkraft_silex_silexmarkkit.ps1 : lignes 8319 a 8827
+build_mandelkraft_silex_silexpickkit.ps1 : lignes 8829 a 9337
+build_mandelkraft_silex_silexplankkit.ps1 : lignes 9339 a 9847
+build_mandelkraft_silex_silexsealkit.ps1 : lignes 9849 a 10357
+build_mandelkraft_sillagefoehnkit.ps1 : lignes 10359 a 10793
+build_mandelkraft_sillagefourchekit.ps1 : lignes 10795 a 11229
+build_mandelkraft_sillagegauliskit.ps1 : lignes 11231 a 11665
+build_mandelkraft_sillagegrelekit.ps1 : lignes 11667 a 12101
+build_mandelkraft_sillageharmattankit.ps1 : lignes 12103 a 12537
+build_mandelkraft_sillagehumuskit.ps1 : lignes 12539 a 12973
+build_mandelkraft_sillagejacherekit.ps1 : lignes 12975 a 13409
+build_mandelkraft_sillagekit.ps1 : lignes 13411 a 14701
+build_mandelkraft_sillagelevantekit.ps1 : lignes 14703 a 15137
+build_mandelkraft_sillage_sillagedrillkit.ps1 : lignes 15139 a 15647
+build_mandelkraft_sillage_sillagefoldkit.ps1 : lignes 15649 a 16157
+build_mandelkraft_sillage_sillagegatekit.ps1 : lignes 16159 a 16667
+build_mandelkraft_sillage_sillageguardkit.ps1 : lignes 16669 a 17177
+build_mandelkraft_sillage_sillageledgerkit.ps1 : lignes 17179 a 17687
+build_mandelkraft_sillage_sillagelogkit.ps1 : lignes 17689 a 18197
+build_mandelkraft_sillage_sillagemarkkit.ps1 : lignes 18199 a 18707
+build_mandelkraft_sillage_sillagepickkit.ps1 : lignes 18709 a 19217
+build_mandelkraft_sillage_sillageplankkit.ps1 : lignes 19219 a 19727
+build_mandelkraft_sillage_sillagesealkit.ps1 : lignes 19729 a 20237
+build_mandelkraft_sillonnerdrillkit.ps1 : lignes 20239 a 20675
+build_mandelkraft_sillonnerfoldkit.ps1 : lignes 20677 a 21113
+build_mandelkraft_sillonnergatekit.ps1 : lignes 21115 a 21551
+build_mandelkraft_sillonnerguardkit.ps1 : lignes 21553 a 21989
+build_mandelkraft_sillonnerledgerkit.ps1 : lignes 21991 a 22427
+build_mandelkraft_sillonnerlogkit.ps1 : lignes 22429 a 22865
+build_mandelkraft_sillonnermarkkit.ps1 : lignes 22867 a 23303
+build_mandelkraft_sillonnerpickkit.ps1 : lignes 23305 a 23741
+build_mandelkraft_sillonnerplankkit.ps1 : lignes 23743 a 24179
+build_mandelkraft_sillonnersealkit.ps1 : lignes 24181 a 24617
+build_mandelkraft_sillon_sillondrillkit.ps1 : lignes 24619 a 25127
+build_mandelkraft_sillon_sillonfoldkit.ps1 : lignes 25129 a 25637
+build_mandelkraft_sillon_sillongatekit.ps1 : lignes 25639 a 26147
+build_mandelkraft_sillon_sillonguardkit.ps1 : lignes 26149 a 26657
+build_mandelkraft_sillon_sillonledgerkit.ps1 : lignes 26659 a 27167
+build_mandelkraft_sillon_sillonlogkit.ps1 : lignes 27169 a 27677
+build_mandelkraft_sillon_sillonmarkkit.ps1 : lignes 27679 a 28187
+build_mandelkraft_sillon_sillonpickkit.ps1 : lignes 28189 a 28697
+build_mandelkraft_sillon_sillonplankkit.ps1 : lignes 28699 a 29207
+build_mandelkraft_sillon_sillonsealkit.ps1 : lignes 29209 a 29717
+build_mandelkraft_silodomekit.ps1 : lignes 29719 a 30152
+build_mandelkraft_silodrillkit.ps1 : lignes 30154 a 30587
+build_mandelkraft_silodumpkit.ps1 : lignes 30589 a 31022
+build_mandelkraft_silofillkit.ps1 : lignes 31024 a 31457
+build_mandelkraft_silolatchkit.ps1 : lignes 31459 a 31892
+build_mandelkraft_silopackkit.ps1 : lignes 31894 a 32327
+build_mandelkraft_silosealkit.ps1 : lignes 32329 a 32762
+build_mandelkraft_silosievekit.ps1 : lignes 32764 a 33197
+build_mandelkraft_siloventkit.ps1 : lignes 33199 a 33632
+build_mandelkraft_silowardkit.ps1 : lignes 33634 a 34067
+build_mandelkraft_simdrillkit.ps1 : lignes 34069 a 34459
+build_mandelkraft_simpldrillkit.ps1 : lignes 34461 a 34851
+build_mandelkraft_simplifykit.ps1 : lignes 34853 a 35243
+build_mandelkraft_singleinstkit.ps1 : lignes 35245 a 35631
+build_mandelkraft_siphondrillkit.ps1 : lignes 35633 a 36069
+build_mandelkraft_siphonfoldkit.ps1 : lignes 36071 a 36507
+build_mandelkraft_siphongatekit.ps1 : lignes 36509 a 36945
+build_mandelkraft_siphonguardkit.ps1 : lignes 36947 a 37383
+build_mandelkraft_siphonledgerkit.ps1 : lignes 37385 a 37821
+build_mandelkraft_siphonlogkit.ps1 : lignes 37823 a 38259
+build_mandelkraft_siphonmarkkit.ps1 : lignes 38261 a 38697
+build_mandelkraft_siphonpickkit.ps1 : lignes 38699 a 39135
+build_mandelkraft_siphonplankkit.ps1 : lignes 39137 a 39573
+build_mandelkraft_siphonsealkit.ps1 : lignes 39575 a 40011
+build_mandelkraft_sirenekit.ps1 : lignes 40013 a 40446
+build_mandelkraft_sirop_siropdrillkit.ps1 : lignes 40448 a 40956
+build_mandelkraft_sirop_siropfoldkit.ps1 : lignes 40958 a 41466
+build_mandelkraft_sirop_siropgatekit.ps1 : lignes 41468 a 41976
+build_mandelkraft_sirop_siropguardkit.ps1 : lignes 41978 a 42486
+build_mandelkraft_sirop_siropledgerkit.ps1 : lignes 42488 a 42996
+build_mandelkraft_sirop_siroplogkit.ps1 : lignes 42998 a 43506
+build_mandelkraft_sirop_siropmarkkit.ps1 : lignes 43508 a 44016
+build_mandelkraft_sirop_siroppickkit.ps1 : lignes 44018 a 44526
+build_mandelkraft_sirop_siropplankkit.ps1 : lignes 44528 a 45036
+build_mandelkraft_sirop_siropsealkit.ps1 : lignes 45038 a 45546
+build_mandelkraft_sisaldrillkit.ps1 : lignes 45548 a 46057
+build_mandelkraft_sisalfoldkit.ps1 : lignes 46059 a 46568
+build_mandelkraft_sisalgatekit.ps1 : lignes 46570 a 47079
+build_mandelkraft_sisalguardkit.ps1 : lignes 47081 a 47590
+build_mandelkraft_sisalledgerkit.ps1 : lignes 47592 a 48101
+build_mandelkraft_sisallogkit.ps1 : lignes 48103 a 48612
+build_mandelkraft_sisalmarkkit.ps1 : lignes 48614 a 49123
+build_mandelkraft_sisalpickkit.ps1 : lignes 49125 a 49634
+build_mandelkraft_sisalplankkit.ps1 : lignes 49636 a 50145
+build_mandelkraft_sisalsealkit.ps1 : lignes 50147 a 50656
+build_mandelkraft_sisokit.ps1 : lignes 50658 a 51092
+build_mandelkraft_sitelledrillkit.ps1 : lignes 51094 a 51606
+build_mandelkraft_sitellefoldkit.ps1 : lignes 51608 a 52120
+build_mandelkraft_sitellegatekit.ps1 : lignes 52122 a 52634
+build_mandelkraft_sitelleguardkit.ps1 : lignes 52636 a 53148
+build_mandelkraft_sitelleledgerkit.ps1 : lignes 53150 a 53662
+build_mandelkraft_sitellelogkit.ps1 : lignes 53664 a 54176
+build_mandelkraft_sitellemarkkit.ps1 : lignes 54178 a 54690
+build_mandelkraft_sitellepickkit.ps1 : lignes 54692 a 55204
+build_mandelkraft_sitelleplankkit.ps1 : lignes 55206 a 55718
+build_mandelkraft_sitellesealkit.ps1 : lignes 55720 a 56232
+build_mandelkraft_siteportkit.ps1 : lignes 56234 a 56667
+build_mandelkraft_skillgapkit.ps1 : lignes 56669 a 56966
+build_mandelkraft_skillmapkit.ps1 : lignes 56968 a 57394 (v1.5 - SkillMap - 1 TOOL(s))
+build_mandelkraft_skilltreekit.ps1 : lignes 57396 a 57786
+build_mandelkraft_skylightkit.ps1 : lignes 57788 a 58181
+build_mandelkraft_slabkit.ps1 : lignes 58183 a 58610
+build_mandelkraft_slashdrillkit.ps1 : lignes 58612 a 59048
+build_mandelkraft_slashfoldkit.ps1 : lignes 59050 a 59486
+build_mandelkraft_slashgatekit.ps1 : lignes 59488 a 59924
+build_mandelkraft_slashguardkit.ps1 : lignes 59926 a 60362
+build_mandelkraft_slashledgerkit.ps1 : lignes 60364 a 60800
+build_mandelkraft_slashlogkit.ps1 : lignes 60802 a 61238
+build_mandelkraft_slashmarkkit.ps1 : lignes 61240 a 61676
+build_mandelkraft_slashpickkit.ps1 : lignes 61678 a 62114
+build_mandelkraft_slashplankkit.ps1 : lignes 62116 a 62552
+build_mandelkraft_slashsealkit.ps1 : lignes 62554 a 62990
+build_mandelkraft_sledgedrillkit.ps1 : lignes 62992 a 63504
+build_mandelkraft_sledgefoldkit.ps1 : lignes 63506 a 64018
+build_mandelkraft_sledgegatekit.ps1 : lignes 64020 a 64532
+build_mandelkraft_sledgeguardkit.ps1 : lignes 64534 a 65046
+build_mandelkraft_sledgeledgerkit.ps1 : lignes 65048 a 65560
+build_mandelkraft_sledgelogkit.ps1 : lignes 65562 a 66074
+build_mandelkraft_sledgemarkkit.ps1 : lignes 66076 a 66588
+build_mandelkraft_sledgepickkit.ps1 : lignes 66590 a 67102
+build_mandelkraft_sledgeplankkit.ps1 : lignes 67104 a 67616
+build_mandelkraft_sledgesealkit.ps1 : lignes 67618 a 68130
+build_mandelkraft_sliceplankit.ps1 : lignes 68132 a 68552
+build_mandelkraft_slideclickkit.ps1 : lignes 68554 a 68987
+build_mandelkraft_slidedeckkit.ps1 : lignes 68989 a 69422
+build_mandelkraft_slidedrillkit.ps1 : lignes 69424 a 69857
+build_mandelkraft_slidefadekit.ps1 : lignes 69859 a 70292
+build_mandelkraft_slideglasskit.ps1 : lignes 70294 a 70727
+build_mandelkraft_slidelatchkit.ps1 : lignes 70729 a 71162
+build_mandelkraft_slideshadekit.ps1 : lignes 71164 a 71597
+build_mandelkraft_slideshelvekit.ps1 : lignes 71599 a 72032
+build_mandelkraft_slidesketchkit.ps1 : lignes 72034 a 72467
+build_mandelkraft_slidespinkit.ps1 : lignes 72469 a 72902
+build_mandelkraft_slippagekit.ps1 : lignes 72904 a 73216
+build_mandelkraft_sloopaffalerkit.ps1 : lignes 73218 a 73652
+build_mandelkraft_sloopbanchekit.ps1 : lignes 73654 a 74088
+build_mandelkraft_sloopcapelerkit.ps1 : lignes 74090 a 74524
+build_mandelkraft_sloopcontrescarpekit.ps1 : lignes 74526 a 74960
+build_mandelkraft_sloopfilerkit.ps1 : lignes 74962 a 75396
+build_mandelkraft_sloopgorgettekit.ps1 : lignes 75398 a 75832
+build_mandelkraft_sloopmouillerkit.ps1 : lignes 75834 a 76268
+build_mandelkraft_slooptalutkit.ps1 : lignes 76270 a 76704
+build_mandelkraft_slotfairkit.ps1 : lignes 76706 a 77305
+build_mandelkraft_slotplankit.ps1 : lignes 77307 a 77896
+build_mandelkraft_slotpoolkit.ps1 : lignes 77898 a 78086
+build_mandelkraft_slowcasekit.ps1 : lignes 78088 a 78511
+build_mandelkraft_slowfitkit.ps1 : lignes 78513 a 79758
+build_mandelkraft_slowleakkit.ps1 : lignes 79760 a 80067
+build_mandelkraft_slowmokit.ps1 : lignes 80069 a 80465
+build_mandelkraft_slowuikit.ps1 : lignes 80467 a 81043
+build_mandelkraft_slugkit.ps1 : lignes 81045 a 81312 (v3.0 - SLUGS - 2 TOOL(s))
+build_mandelkraft_smokefullkit.ps1 : lignes 81314 a 81703
+build_mandelkraft_smokepuffkit.ps1 : lignes 81705 a 82966
+build_mandelkraft_smokeregkit.ps1 : lignes 82968 a 83358
+build_mandelkraft_smokesimkit.ps1 : lignes 83360 a 83750
+build_mandelkraft_smoketestkit.ps1 : lignes 83752 a 84007
+build_mandelkraft_snapgridkit.ps1 : lignes 84009 a 84402
+build_mandelkraft_snapshotdiffkit.ps1 : lignes 84404 a 84794
+build_mandelkraft_snapshotkit.ps1 : lignes 84796 a 85044
+build_mandelkraft_snapshotringkit.ps1 : lignes 85046 a 86307
+build_mandelkraft_snapshottestkit.ps1 : lignes 86309 a 86699
+build_mandelkraft_snippetextractkit.ps1 : lignes 86701 a 87087
+build_mandelkraft_snippetkit.ps1 : lignes 87089 a 87347 (v1.4 - SNIPPET - 1 TOOL(s))
+build_mandelkraft_soakit.ps1 : lignes 87349 a 87579
+build_mandelkraft_soakkit.ps1 : lignes 87581 a 87879
+build_mandelkraft_soaklitekit.ps1 : lignes 87881 a 88106 (v1.4 - SOAKLITE - 1 TOOL(s))
+build_mandelkraft_socketleakkit.ps1 : lignes 88108 a 88498
+build_mandelkraft_soclekit.ps1 : lignes 88500 a 88980
+build_mandelkraft_socle_autoloads.ps1 : lignes 88982 a 89432
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -665,6 +665,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 func _empreinte_globale(contenu: String) -> String:
 	return str(contenu.hash())
 func _t_signcheck_make(args: Dictionary) -> Dictionary:
@@ -730,6 +731,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
@@ -58224,6 +58229,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var allocations: Dictionary = {}
 var occupation: Dictionary = {"petit": 0, "moyen": 0, "gros": 0}
 var defrags: int = 0
@@ -58384,14 +58390,14 @@ func run(args: Dictionary) -> Dictionary:
 	var action: String = str(args.get("action", "")).strip_edges()
 	if not ACTIONS.has(action):
 		stats["refus"] = int(stats["refus"]) + 1
-		_journaliser("refus " + action)
+		_journaliser("refus " + action, "")
 		return {"ok": false, "resultat": "", "error": "action inconnue : " + action + " (actions : " + ", ".join(ACTIONS) + ")"}
 	var r: Dictionary = call(str(METHODS[action]), args)
 	if bool(r.get("ok", false)):
 		stats["actions"] = int(stats["actions"]) + 1
-		_journaliser(action)
+		_journaliser(action, "")
 	else:
-		_journaliser("refus " + action)
+		_journaliser("refus " + action, "")
 	return r
 
 func rapport() -> String:
@@ -77904,6 +77910,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var slots: Dictionary = {}
 var generation: int = 1
 var acquisitions: int = 0
@@ -77972,6 +77979,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
@@ -84806,6 +84817,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var compteur: int = 0
 func _t_snapshot_make(args: Dictionary) -> Dictionary:
 	var description: String = str(args.get("description", "")).strip_edges()
@@ -84882,6 +84894,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
@@ -87345,6 +87361,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var mesures: Array = []
 func _t_soak_note(args: Dictionary) -> Dictionary:
 	var ram_mo: float = float(args.get("ram_mo", 0.0))
@@ -87415,6 +87432,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)

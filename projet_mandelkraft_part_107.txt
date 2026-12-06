@@ -187,22 +187,22 @@ build_mandelkraft_vergerpickkit.ps1 : lignes 83763 a 84275
 build_mandelkraft_vergerplankkit.ps1 : lignes 84277 a 84789
 build_mandelkraft_vergersealkit.ps1 : lignes 84791 a 85303
 build_mandelkraft_verifierkit.ps1 : lignes 85305 a 85691
-build_mandelkraft_verifychainkit.ps1 : lignes 85693 a 85922
-build_mandelkraft_verreburinkit.ps1 : lignes 85924 a 86358
-build_mandelkraft_verrecarnetkit.ps1 : lignes 86360 a 86794
-build_mandelkraft_verreeschekit.ps1 : lignes 86796 a 87230
-build_mandelkraft_verrehameconkit.ps1 : lignes 87232 a 87666
-build_mandelkraft_verreloupekit.ps1 : lignes 87668 a 88102
-build_mandelkraft_verremarteaukit.ps1 : lignes 88104 a 88538
-build_mandelkraft_verrepanierkit.ps1 : lignes 88540 a 88974
-build_mandelkraft_verreplombeekit.ps1 : lignes 88976 a 89410
-build_mandelkraft_verroudrillkit.ps1 : lignes 89412 a 89848
-build_mandelkraft_verroufoldkit.ps1 : lignes 89850 a 90286
-build_mandelkraft_verrougatekit.ps1 : lignes 90288 a 90724
-build_mandelkraft_verrouguardkit.ps1 : lignes 90726 a 91162
-build_mandelkraft_verrouledgerkit.ps1 : lignes 91164 a 91600
-build_mandelkraft_verroulogkit.ps1 : lignes 91602 a 92038
-build_mandelkraft_verroumarkkit.ps1 : lignes 92040 a 92476
+build_mandelkraft_verifychainkit.ps1 : lignes 85693 a 85927
+build_mandelkraft_verreburinkit.ps1 : lignes 85929 a 86363
+build_mandelkraft_verrecarnetkit.ps1 : lignes 86365 a 86799
+build_mandelkraft_verreeschekit.ps1 : lignes 86801 a 87235
+build_mandelkraft_verrehameconkit.ps1 : lignes 87237 a 87671
+build_mandelkraft_verreloupekit.ps1 : lignes 87673 a 88107
+build_mandelkraft_verremarteaukit.ps1 : lignes 88109 a 88543
+build_mandelkraft_verrepanierkit.ps1 : lignes 88545 a 88979
+build_mandelkraft_verreplombeekit.ps1 : lignes 88981 a 89415
+build_mandelkraft_verroudrillkit.ps1 : lignes 89417 a 89853
+build_mandelkraft_verroufoldkit.ps1 : lignes 89855 a 90291
+build_mandelkraft_verrougatekit.ps1 : lignes 90293 a 90729
+build_mandelkraft_verrouguardkit.ps1 : lignes 90731 a 91167
+build_mandelkraft_verrouledgerkit.ps1 : lignes 91169 a 91605
+build_mandelkraft_verroulogkit.ps1 : lignes 91607 a 92043
+build_mandelkraft_verroumarkkit.ps1 : lignes 92045 a 92481
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -85715,6 +85715,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 func _t_verifychain_link(args: Dictionary) -> Dictionary:
 	var etape: String = str(args.get("etape", "")).strip_edges()
 	var empreinte: String = str(args.get("empreinte", "")).strip_edges()
@@ -85781,6 +85782,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)

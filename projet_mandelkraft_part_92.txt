@@ -95,105 +95,105 @@ build_mandelkraft_retroskit.ps1 : lignes 41348 a 41657
 build_mandelkraft_retrycapkit.ps1 : lignes 41659 a 42049
 build_mandelkraft_retrydiverskit.ps1 : lignes 42051 a 42318 (v1.4 - RETRYDIVERS - 1 TOOL(s))
 build_mandelkraft_retryplankit.ps1 : lignes 42320 a 42570 (v1.4 - RETRYPLAN - 1 TOOL(s))
-build_mandelkraft_retrystratkit.ps1 : lignes 42572 a 42759
-build_mandelkraft_reverbkit.ps1 : lignes 42761 a 43194
-build_mandelkraft_reviewcadencekit.ps1 : lignes 43196 a 43622 (v1.5 - ReviewCadence - 1 TOOL(s))
-build_mandelkraft_reviewkit.ps1 : lignes 43624 a 44014
-build_mandelkraft_rhapontiquedrillkit.ps1 : lignes 44016 a 44525
-build_mandelkraft_rhapontiquefoldkit.ps1 : lignes 44527 a 45036
-build_mandelkraft_rhapontiquegatekit.ps1 : lignes 45038 a 45547
-build_mandelkraft_rhapontiqueguardkit.ps1 : lignes 45549 a 46058
-build_mandelkraft_rhapontiqueledgerkit.ps1 : lignes 46060 a 46569
-build_mandelkraft_rhapontiquelogkit.ps1 : lignes 46571 a 47080
-build_mandelkraft_rhapontiquemarkkit.ps1 : lignes 47082 a 47591
-build_mandelkraft_rhapontiquepickkit.ps1 : lignes 47593 a 48102
-build_mandelkraft_rhapontiqueplankkit.ps1 : lignes 48104 a 48613
-build_mandelkraft_rhapontiquesealkit.ps1 : lignes 48615 a 49124
-build_mandelkraft_rhubarbdrillkit.ps1 : lignes 49126 a 49638
-build_mandelkraft_rhubarbfoldkit.ps1 : lignes 49640 a 50152
-build_mandelkraft_rhubarbgatekit.ps1 : lignes 50154 a 50666
-build_mandelkraft_rhubarbguardkit.ps1 : lignes 50668 a 51180
-build_mandelkraft_rhubarbledgerkit.ps1 : lignes 51182 a 51694
-build_mandelkraft_rhubarblogkit.ps1 : lignes 51696 a 52208
-build_mandelkraft_rhubarbmarkkit.ps1 : lignes 52210 a 52722
-build_mandelkraft_rhubarbpickkit.ps1 : lignes 52724 a 53236
-build_mandelkraft_rhubarbplankkit.ps1 : lignes 53238 a 53750
-build_mandelkraft_rhubarbsealkit.ps1 : lignes 53752 a 54264
-build_mandelkraft_rhumb_rhumbdrillkit.ps1 : lignes 54266 a 54804
-build_mandelkraft_rhumb_rhumbfoldkit.ps1 : lignes 54806 a 55344
-build_mandelkraft_rhumb_rhumbgatekit.ps1 : lignes 55346 a 55884
-build_mandelkraft_rhumb_rhumbguardkit.ps1 : lignes 55886 a 56424
-build_mandelkraft_rhumb_rhumbledgerkit.ps1 : lignes 56426 a 56964
-build_mandelkraft_rhumb_rhumblogkit.ps1 : lignes 56966 a 57504
-build_mandelkraft_rhumb_rhumbmarkkit.ps1 : lignes 57506 a 58044
-build_mandelkraft_rhumb_rhumbpickkit.ps1 : lignes 58046 a 58584
-build_mandelkraft_rhumb_rhumbplankkit.ps1 : lignes 58586 a 59124
-build_mandelkraft_rhumb_rhumbsealkit.ps1 : lignes 59126 a 59664
-build_mandelkraft_rhyoliteburinkit.ps1 : lignes 59666 a 60100
-build_mandelkraft_rhyolitecarnetkit.ps1 : lignes 60102 a 60536
-build_mandelkraft_rhyoliteeschekit.ps1 : lignes 60538 a 60972
-build_mandelkraft_rhyolitehameconkit.ps1 : lignes 60974 a 61408
-build_mandelkraft_rhyoliteloupekit.ps1 : lignes 61410 a 61844
-build_mandelkraft_rhyolitemarteaukit.ps1 : lignes 61846 a 62280
-build_mandelkraft_rhyolitepanierkit.ps1 : lignes 62282 a 62716
-build_mandelkraft_rhyoliteplombeekit.ps1 : lignes 62718 a 63152
-build_mandelkraft_richspankit.ps1 : lignes 63154 a 63587
-build_mandelkraft_rideau_rideaudrillkit.ps1 : lignes 63589 a 64127
-build_mandelkraft_rideau_rideaufoldkit.ps1 : lignes 64129 a 64667
-build_mandelkraft_rideau_rideaugatekit.ps1 : lignes 64669 a 65207
-build_mandelkraft_rideau_rideauguardkit.ps1 : lignes 65209 a 65747
-build_mandelkraft_rideau_rideauledgerkit.ps1 : lignes 65749 a 66287
-build_mandelkraft_rideau_rideaulogkit.ps1 : lignes 66289 a 66827
-build_mandelkraft_rideau_rideaumarkkit.ps1 : lignes 66829 a 67367
-build_mandelkraft_rideau_rideaupickkit.ps1 : lignes 67369 a 67907
-build_mandelkraft_rideau_rideauplankkit.ps1 : lignes 67909 a 68447
-build_mandelkraft_rideau_rideausealkit.ps1 : lignes 68449 a 68987
-build_mandelkraft_riffdrillkit.ps1 : lignes 68989 a 69422
-build_mandelkraft_riffmarkkit.ps1 : lignes 69424 a 69857
-build_mandelkraft_riffslidekit.ps1 : lignes 69859 a 70292
-build_mandelkraft_rinceau_rinceaudrillkit.ps1 : lignes 70294 a 70832
-build_mandelkraft_rinceau_rinceaufoldkit.ps1 : lignes 70834 a 71372
-build_mandelkraft_rinceau_rinceaugatekit.ps1 : lignes 71374 a 71912
-build_mandelkraft_rinceau_rinceauguardkit.ps1 : lignes 71914 a 72452
-build_mandelkraft_rinceau_rinceauledgerkit.ps1 : lignes 72454 a 72992
-build_mandelkraft_rinceau_rinceaulogkit.ps1 : lignes 72994 a 73532
-build_mandelkraft_rinceau_rinceaumarkkit.ps1 : lignes 73534 a 74072
-build_mandelkraft_rinceau_rinceaupickkit.ps1 : lignes 74074 a 74612
-build_mandelkraft_rinceau_rinceauplankkit.ps1 : lignes 74614 a 75152
-build_mandelkraft_rinceau_rinceausealkit.ps1 : lignes 75154 a 75692
-build_mandelkraft_ringkit.ps1 : lignes 75694 a 75958 (v6.50 - RINGKIT - 2 TOOL(s))
-build_mandelkraft_ripplepoolkit.ps1 : lignes 75960 a 76393
-build_mandelkraft_risborderkit.ps1 : lignes 76395 a 76829
-build_mandelkraft_rischoquerkit.ps1 : lignes 76831 a 77265
-build_mandelkraft_risempankit.ps1 : lignes 77267 a 77701
-build_mandelkraft_risgrevekit.ps1 : lignes 77703 a 78137
-build_mandelkraft_riskboardkit.ps1 : lignes 78139 a 78529
-build_mandelkraft_riskmapkit.ps1 : lignes 78531 a 78921
-build_mandelkraft_riskopenkit.ps1 : lignes 78923 a 80180
-build_mandelkraft_riskregkit.ps1 : lignes 80182 a 80608 (v1.5 - RiskReg - 1 TOOL(s))
-build_mandelkraft_risktrendkit.ps1 : lignes 80610 a 81024
-build_mandelkraft_rislissekit.ps1 : lignes 81026 a 81460
-build_mandelkraft_risridekit.ps1 : lignes 81462 a 81896
-build_mandelkraft_rissablonkit.ps1 : lignes 81898 a 82332
-build_mandelkraft_risvirekit.ps1 : lignes 82334 a 82768
-build_mandelkraft_ritualsetkit.ps1 : lignes 82770 a 83203
-build_mandelkraft_rngkit.ps1 : lignes 83205 a 83474 (v6.50 - RNGKIT - 2 TOOL(s))
-build_mandelkraft_roadballastkit.ps1 : lignes 83476 a 83909
-build_mandelkraft_roadbedkit.ps1 : lignes 83911 a 84344
-build_mandelkraft_roadbendkit.ps1 : lignes 84346 a 84779
-build_mandelkraft_roadbroomkit.ps1 : lignes 84781 a 85214
-build_mandelkraft_roadcairkit.ps1 : lignes 85216 a 85649
-build_mandelkraft_roadcapkit.ps1 : lignes 85651 a 86074
-build_mandelkraft_roadchoicekit.ps1 : lignes 86076 a 86509
-build_mandelkraft_roaddrillkit.ps1 : lignes 86511 a 86944
-build_mandelkraft_roadfinalkit.ps1 : lignes 86946 a 87379
-build_mandelkraft_roadgatekit.ps1 : lignes 87381 a 87814
-build_mandelkraft_roadmaparchivekit.ps1 : lignes 87816 a 88113
-build_mandelkraft_roadmapkit.ps1 : lignes 88115 a 88513
-build_mandelkraft_roadmapperkit.ps1 : lignes 88515 a 88813 (v1.4 - ROADMAPPER - 1 TOOL(s))
-build_mandelkraft_roadmarekit.ps1 : lignes 88815 a 89248
-build_mandelkraft_roadmeterkit.ps1 : lignes 89250 a 89683
-build_mandelkraft_roadrailkit.ps1 : lignes 89685 a 90118
+build_mandelkraft_retrystratkit.ps1 : lignes 42572 a 42764
+build_mandelkraft_reverbkit.ps1 : lignes 42766 a 43199
+build_mandelkraft_reviewcadencekit.ps1 : lignes 43201 a 43627 (v1.5 - ReviewCadence - 1 TOOL(s))
+build_mandelkraft_reviewkit.ps1 : lignes 43629 a 44019
+build_mandelkraft_rhapontiquedrillkit.ps1 : lignes 44021 a 44530
+build_mandelkraft_rhapontiquefoldkit.ps1 : lignes 44532 a 45041
+build_mandelkraft_rhapontiquegatekit.ps1 : lignes 45043 a 45552
+build_mandelkraft_rhapontiqueguardkit.ps1 : lignes 45554 a 46063
+build_mandelkraft_rhapontiqueledgerkit.ps1 : lignes 46065 a 46574
+build_mandelkraft_rhapontiquelogkit.ps1 : lignes 46576 a 47085
+build_mandelkraft_rhapontiquemarkkit.ps1 : lignes 47087 a 47596
+build_mandelkraft_rhapontiquepickkit.ps1 : lignes 47598 a 48107
+build_mandelkraft_rhapontiqueplankkit.ps1 : lignes 48109 a 48618
+build_mandelkraft_rhapontiquesealkit.ps1 : lignes 48620 a 49129
+build_mandelkraft_rhubarbdrillkit.ps1 : lignes 49131 a 49643
+build_mandelkraft_rhubarbfoldkit.ps1 : lignes 49645 a 50157
+build_mandelkraft_rhubarbgatekit.ps1 : lignes 50159 a 50671
+build_mandelkraft_rhubarbguardkit.ps1 : lignes 50673 a 51185
+build_mandelkraft_rhubarbledgerkit.ps1 : lignes 51187 a 51699
+build_mandelkraft_rhubarblogkit.ps1 : lignes 51701 a 52213
+build_mandelkraft_rhubarbmarkkit.ps1 : lignes 52215 a 52727
+build_mandelkraft_rhubarbpickkit.ps1 : lignes 52729 a 53241
+build_mandelkraft_rhubarbplankkit.ps1 : lignes 53243 a 53755
+build_mandelkraft_rhubarbsealkit.ps1 : lignes 53757 a 54269
+build_mandelkraft_rhumb_rhumbdrillkit.ps1 : lignes 54271 a 54809
+build_mandelkraft_rhumb_rhumbfoldkit.ps1 : lignes 54811 a 55349
+build_mandelkraft_rhumb_rhumbgatekit.ps1 : lignes 55351 a 55889
+build_mandelkraft_rhumb_rhumbguardkit.ps1 : lignes 55891 a 56429
+build_mandelkraft_rhumb_rhumbledgerkit.ps1 : lignes 56431 a 56969
+build_mandelkraft_rhumb_rhumblogkit.ps1 : lignes 56971 a 57509
+build_mandelkraft_rhumb_rhumbmarkkit.ps1 : lignes 57511 a 58049
+build_mandelkraft_rhumb_rhumbpickkit.ps1 : lignes 58051 a 58589
+build_mandelkraft_rhumb_rhumbplankkit.ps1 : lignes 58591 a 59129
+build_mandelkraft_rhumb_rhumbsealkit.ps1 : lignes 59131 a 59669
+build_mandelkraft_rhyoliteburinkit.ps1 : lignes 59671 a 60105
+build_mandelkraft_rhyolitecarnetkit.ps1 : lignes 60107 a 60541
+build_mandelkraft_rhyoliteeschekit.ps1 : lignes 60543 a 60977
+build_mandelkraft_rhyolitehameconkit.ps1 : lignes 60979 a 61413
+build_mandelkraft_rhyoliteloupekit.ps1 : lignes 61415 a 61849
+build_mandelkraft_rhyolitemarteaukit.ps1 : lignes 61851 a 62285
+build_mandelkraft_rhyolitepanierkit.ps1 : lignes 62287 a 62721
+build_mandelkraft_rhyoliteplombeekit.ps1 : lignes 62723 a 63157
+build_mandelkraft_richspankit.ps1 : lignes 63159 a 63592
+build_mandelkraft_rideau_rideaudrillkit.ps1 : lignes 63594 a 64132
+build_mandelkraft_rideau_rideaufoldkit.ps1 : lignes 64134 a 64672
+build_mandelkraft_rideau_rideaugatekit.ps1 : lignes 64674 a 65212
+build_mandelkraft_rideau_rideauguardkit.ps1 : lignes 65214 a 65752
+build_mandelkraft_rideau_rideauledgerkit.ps1 : lignes 65754 a 66292
+build_mandelkraft_rideau_rideaulogkit.ps1 : lignes 66294 a 66832
+build_mandelkraft_rideau_rideaumarkkit.ps1 : lignes 66834 a 67372
+build_mandelkraft_rideau_rideaupickkit.ps1 : lignes 67374 a 67912
+build_mandelkraft_rideau_rideauplankkit.ps1 : lignes 67914 a 68452
+build_mandelkraft_rideau_rideausealkit.ps1 : lignes 68454 a 68992
+build_mandelkraft_riffdrillkit.ps1 : lignes 68994 a 69427
+build_mandelkraft_riffmarkkit.ps1 : lignes 69429 a 69862
+build_mandelkraft_riffslidekit.ps1 : lignes 69864 a 70297
+build_mandelkraft_rinceau_rinceaudrillkit.ps1 : lignes 70299 a 70837
+build_mandelkraft_rinceau_rinceaufoldkit.ps1 : lignes 70839 a 71377
+build_mandelkraft_rinceau_rinceaugatekit.ps1 : lignes 71379 a 71917
+build_mandelkraft_rinceau_rinceauguardkit.ps1 : lignes 71919 a 72457
+build_mandelkraft_rinceau_rinceauledgerkit.ps1 : lignes 72459 a 72997
+build_mandelkraft_rinceau_rinceaulogkit.ps1 : lignes 72999 a 73537
+build_mandelkraft_rinceau_rinceaumarkkit.ps1 : lignes 73539 a 74077
+build_mandelkraft_rinceau_rinceaupickkit.ps1 : lignes 74079 a 74617
+build_mandelkraft_rinceau_rinceauplankkit.ps1 : lignes 74619 a 75157
+build_mandelkraft_rinceau_rinceausealkit.ps1 : lignes 75159 a 75697
+build_mandelkraft_ringkit.ps1 : lignes 75699 a 75963 (v6.50 - RINGKIT - 2 TOOL(s))
+build_mandelkraft_ripplepoolkit.ps1 : lignes 75965 a 76398
+build_mandelkraft_risborderkit.ps1 : lignes 76400 a 76834
+build_mandelkraft_rischoquerkit.ps1 : lignes 76836 a 77270
+build_mandelkraft_risempankit.ps1 : lignes 77272 a 77706
+build_mandelkraft_risgrevekit.ps1 : lignes 77708 a 78142
+build_mandelkraft_riskboardkit.ps1 : lignes 78144 a 78534
+build_mandelkraft_riskmapkit.ps1 : lignes 78536 a 78926
+build_mandelkraft_riskopenkit.ps1 : lignes 78928 a 80185
+build_mandelkraft_riskregkit.ps1 : lignes 80187 a 80613 (v1.5 - RiskReg - 1 TOOL(s))
+build_mandelkraft_risktrendkit.ps1 : lignes 80615 a 81029
+build_mandelkraft_rislissekit.ps1 : lignes 81031 a 81465
+build_mandelkraft_risridekit.ps1 : lignes 81467 a 81901
+build_mandelkraft_rissablonkit.ps1 : lignes 81903 a 82337
+build_mandelkraft_risvirekit.ps1 : lignes 82339 a 82773
+build_mandelkraft_ritualsetkit.ps1 : lignes 82775 a 83208
+build_mandelkraft_rngkit.ps1 : lignes 83210 a 83479 (v6.50 - RNGKIT - 2 TOOL(s))
+build_mandelkraft_roadballastkit.ps1 : lignes 83481 a 83914
+build_mandelkraft_roadbedkit.ps1 : lignes 83916 a 84349
+build_mandelkraft_roadbendkit.ps1 : lignes 84351 a 84784
+build_mandelkraft_roadbroomkit.ps1 : lignes 84786 a 85219
+build_mandelkraft_roadcairkit.ps1 : lignes 85221 a 85654
+build_mandelkraft_roadcapkit.ps1 : lignes 85656 a 86079
+build_mandelkraft_roadchoicekit.ps1 : lignes 86081 a 86514
+build_mandelkraft_roaddrillkit.ps1 : lignes 86516 a 86949
+build_mandelkraft_roadfinalkit.ps1 : lignes 86951 a 87384
+build_mandelkraft_roadgatekit.ps1 : lignes 87386 a 87819
+build_mandelkraft_roadmaparchivekit.ps1 : lignes 87821 a 88118
+build_mandelkraft_roadmapkit.ps1 : lignes 88120 a 88518
+build_mandelkraft_roadmapperkit.ps1 : lignes 88520 a 88818 (v1.4 - ROADMAPPER - 1 TOOL(s))
+build_mandelkraft_roadmarekit.ps1 : lignes 88820 a 89253
+build_mandelkraft_roadmeterkit.ps1 : lignes 89255 a 89688
+build_mandelkraft_roadrailkit.ps1 : lignes 89690 a 90123
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -42594,6 +42594,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 var bases: Dictionary = {"reseau": 500, "format": 200, "semantique": 1000, "budget": 0}
 var relances: Dictionary = {}
 func _t_retrystrat_decide(args: Dictionary) -> Dictionary:
@@ -42662,6 +42663,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)

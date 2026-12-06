@@ -166,28 +166,28 @@ build_mandelkraft_patchbuildkit.ps1 : lignes 79066 a 79499
 build_mandelkraft_patchcheckkit.ps1 : lignes 79501 a 79934
 build_mandelkraft_patchdiffkit.ps1 : lignes 79936 a 80369
 build_mandelkraft_patchdrillkit.ps1 : lignes 80371 a 80804
-build_mandelkraft_patcherkit.ps1 : lignes 80806 a 81057
-build_mandelkraft_patchledgerkit.ps1 : lignes 81059 a 81492
-build_mandelkraft_patchserieskit.ps1 : lignes 81494 a 81810
-build_mandelkraft_patchundokit.ps1 : lignes 81812 a 82245
-build_mandelkraft_pathfindkit.ps1 : lignes 82247 a 82600
-build_mandelkraft_pathjailkit.ps1 : lignes 82602 a 83035
-build_mandelkraft_pathledgerkit.ps1 : lignes 83037 a 83470
-build_mandelkraft_pathnormkit.ps1 : lignes 83472 a 83886
-build_mandelkraft_pathscankit.ps1 : lignes 83888 a 84321
-build_mandelkraft_pathtightkit.ps1 : lignes 84323 a 84756
-build_mandelkraft_patindrillkit.ps1 : lignes 84758 a 85270
-build_mandelkraft_patinfoldkit.ps1 : lignes 85272 a 85784
-build_mandelkraft_patingatekit.ps1 : lignes 85786 a 86298
-build_mandelkraft_patinguardkit.ps1 : lignes 86300 a 86812
-build_mandelkraft_patinledgerkit.ps1 : lignes 86814 a 87326
-build_mandelkraft_patinlogkit.ps1 : lignes 87328 a 87840
-build_mandelkraft_patinmarkkit.ps1 : lignes 87842 a 88354
-build_mandelkraft_patinpickkit.ps1 : lignes 88356 a 88868
-build_mandelkraft_patinplankkit.ps1 : lignes 88870 a 89382
-build_mandelkraft_patinsealkit.ps1 : lignes 89384 a 89896
-build_mandelkraft_patio_patiodrillkit.ps1 : lignes 89898 a 90406
-build_mandelkraft_patio_patiofoldkit.ps1 : lignes 90408 a 90916
+build_mandelkraft_patcherkit.ps1 : lignes 80806 a 81062
+build_mandelkraft_patchledgerkit.ps1 : lignes 81064 a 81497
+build_mandelkraft_patchserieskit.ps1 : lignes 81499 a 81815
+build_mandelkraft_patchundokit.ps1 : lignes 81817 a 82250
+build_mandelkraft_pathfindkit.ps1 : lignes 82252 a 82605
+build_mandelkraft_pathjailkit.ps1 : lignes 82607 a 83040
+build_mandelkraft_pathledgerkit.ps1 : lignes 83042 a 83475
+build_mandelkraft_pathnormkit.ps1 : lignes 83477 a 83891
+build_mandelkraft_pathscankit.ps1 : lignes 83893 a 84326
+build_mandelkraft_pathtightkit.ps1 : lignes 84328 a 84761
+build_mandelkraft_patindrillkit.ps1 : lignes 84763 a 85275
+build_mandelkraft_patinfoldkit.ps1 : lignes 85277 a 85789
+build_mandelkraft_patingatekit.ps1 : lignes 85791 a 86303
+build_mandelkraft_patinguardkit.ps1 : lignes 86305 a 86817
+build_mandelkraft_patinledgerkit.ps1 : lignes 86819 a 87331
+build_mandelkraft_patinlogkit.ps1 : lignes 87333 a 87845
+build_mandelkraft_patinmarkkit.ps1 : lignes 87847 a 88359
+build_mandelkraft_patinpickkit.ps1 : lignes 88361 a 88873
+build_mandelkraft_patinplankkit.ps1 : lignes 88875 a 89387
+build_mandelkraft_patinsealkit.ps1 : lignes 89389 a 89901
+build_mandelkraft_patio_patiodrillkit.ps1 : lignes 89903 a 90411
+build_mandelkraft_patio_patiofoldkit.ps1 : lignes 90413 a 90921
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -80828,6 +80828,7 @@ var horloge: Callable = Callable()
 var config: Dictionary = {}
 var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
+var journal: Array = []
 func _parse_empreintes(txt: String) -> Dictionary:
 	var ajoutes: Array = []
 	var modifies: Array = []
@@ -80917,6 +80918,10 @@ func _init(chemin_surcharge: String = "", horloge_surchargee: Callable = Callabl
 	if horloge_surchargee.is_valid():
 		horloge = horloge_surchargee
 	_charger()
+func _journaliser(action: String) -> void:
+	journal.append(_horodatage() + " " + action)
+	if journal.size() > 64:
+		journal = journal.slice(journal.size() - 64)
 func _horodatage() -> String:
 	if horloge.is_valid(): return str(horloge.call())
 	return Time.get_datetime_string_from_system(false, true)
