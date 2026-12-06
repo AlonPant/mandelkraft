@@ -1,4 +1,4 @@
-# Mandelkraft - volet 263 - kit 26283/27000 - lot 2629
+﻿# Mandelkraft - volet 263 - kit 26283/27000 - lot 2629
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : Selvas de canopee : registre canonique signe pour la famille selva, acteur direct du volet 263.
 # CheminGD : ia/selva/selvaseal.gd
@@ -204,23 +204,16 @@ func aide() -> String:
 	lignes.append("actions : liste des 11 actions")
 	return joindre(lignes)
 
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cahute/cahutelog.gd
-func _h_cahutelog_run(entree: String) -> String:
-	var tampon: String = str(entree)
-========
+
 func _h_selvaseal_run(entree: String) -> String:
 	var tampon: String = String(entree)
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_selva_selvasealkit.ps1
 	if tampon.is_empty():
 		journaliser("action:selvaseal_run:vide")
 		return ""
 	var empreinte: int = hash_probe(tampon)
 	var seau: int = empreinte % 3
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cahute/cahutelog.gd
-	var clef: String = "cahutelog_run_" + str(seau)
-========
+
 	var clef: String = "selvaseal_run_" + String(seau)
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_selva_selvasealkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
 	journaliser("action:selvaseal_run:" + clef)
@@ -230,22 +223,7 @@ func _h_selvaseal_run(entree: String) -> String:
 		return "B:" + str(empreinte % 1000)
 	return "C:" + str(tampon.length())
 
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cahute/cahutelog.gd
-func _h_cahutelog_report(entree: String) -> String:
-	var empreinte: int = hash_probe(str(entree))
-	etat["cahutelog_report"] = empreinte
-	tronquer_etat()
-	journaliser("action:cahutelog_report")
-	return "report:" + str(empreinte) + ":" + str(etat.size())
 
-func run(entree: Dictionary) -> String:
-	var action: String = str(entree.get("action", "run"))
-	var charge: String = str(entree.get("charge", ""))
-	if action == "cahutelog_run":
-		return _h_cahutelog_run(charge)
-	if action == "cahutelog_report":
-		return _h_cahutelog_report(charge)
-========
 func _h_selvaseal_report(entree: String) -> String:
 	var empreinte: int = hash_probe(String(entree))
 	etat["selvaseal_report"] = empreinte
@@ -260,7 +238,6 @@ func run(entree: Dictionary) -> String:
 		return _h_selvaseal_run(charge)
 	if action == "selvaseal_report":
 		return _h_selvaseal_report(charge)
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_selva_selvasealkit.ps1
 	if action == "journal":
 		return joindre(journal)
 	if action == "statistiques":
@@ -481,9 +458,7 @@ func test_extension_18() -> String:
 
 func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/cahute/cahutelog.gd
-	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
-========
+
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/selva/selvaseal.gd"
@@ -513,7 +488,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
@@ -534,4 +509,3 @@ Write-Host ("verification OK - 2 fichiers - kit 26283 lot 2629 volet 263 : " + $
 # endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
 # endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
 # endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_selva_selvasealkit.ps1

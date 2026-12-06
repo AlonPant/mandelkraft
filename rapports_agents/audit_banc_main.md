@@ -1,4 +1,4 @@
-# Audit du banc de tests sur main - bugs trouves et instructions de correction
+﻿# Audit du banc de tests sur main - bugs trouves et instructions de correction
 
 Date : 2026-12-05 (apres les merges des volets 259 a 262 et des PR 52-54).
 Auteur : agent CI (vibe). Etat du banc sur la tete de main au moment de l'audit
@@ -134,3 +134,70 @@ pushes main s'accumulent en file (jamais annules).
 4. (agent CI, apres 2-3) bascule `valider_projet.py --strict` ;
 5. (tous) aucun merge ne doit laisser un `cancelled` sur main : en cas de
    doute, verifier `gh run list --branch main` avant/apres chaque merge.
+
+## 9. Ajout (06-12) : etat apres le Lot A et correction de l installateur
+
+Etat apres les PR fusionnees (Lot A, reparation gabarits) :
+- banc : passe de 1476 a environ 470 echecs (TOP restant : self_test, pe..., statistiques compteur, calibrage) ;
+- coherence parts / index / kit : l index global etait perime apres le resync
+  Lot A (13 660 plages inexactes) : REGLE par regeneration complete de
+  `projet_mandelkraft_index_global.txt` (ordre des entrees conserve, format
+  fusion v3.4 identique, BOM + CRLF conserves) ;
+- restent 67 classes globales non compilables (doclint, ageoutkit, ...) :
+  cause racine confirmee dans le gabarit d'enrichissement : les dictionnaires
+  `defauts` de niveau classe reference des variables LOCALES de
+  `self_test()` de la classe interne (ex : `var defauts: Dictionary =
+  {"path": tmp}` alors que `tmp` est declare dans
+  `MetierDoclint.self_test()`). Corriger le gabarit pour ecrire une valeur
+  litterale (ou une constante de la classe interne) ; corriger ensuite les
+  kits concernes + resync parts + projet versionne.
+
+Installateur (`_install_mandelkraft.ps1`, racine + copie kit) :
+- bug multiplateforme corrige : `$env:TEMP` est indefini sous Linux/pwsh
+  (TMP/TMPDIR), ce qui rendait `$Vide` null et faisait echouer CHAQUE
+  lancement de monolithe (`RedirectStandardInput` null). Le script utilise
+  desormais TEMP, puis TMPDIR, puis `[System.IO.Path]::GetTempPath()`.
+- installation complete relancee en bac a sable avec pwsh 7.4.6 : socle OK,
+  monolithes en chaine OK (0 echec au moment du present ajout).
+
+## 10. Ajout (06-12, suite) : 264 monolithes repares, corpus regenere officiellement
+
+Sondage parallele complet des 20 498 monolithes (pwsh 7.4.6, exit codes) :
+- 170 codes non nuls ; re-verification standalone : 38 faux positifs SIGSEGV
+  (exit 139 sous charge 8-way, exit 0 en standalone) et 132 VRAIS echecs (exit 1).
+- Cause racine des 132 : marqueurs de conflit Git (8 caracteres, etiquette
+  `HEAD:.../cageot/cageotmark.gd` vs `origin/main:<monolithe>`) figes DANS
+  129 monolithes (familles rente, rhumb, rideau, rinceau, sanglier, sapin,
+  sarcophage, sardine, sarments, scorie, scorpion, sellerie, selva, sentier,
+  viande) et dans 6 parties compactes. Fusion botchee propagee aux parts.
+- Deuxieme defaut associe : `return $Defauts` sans virgule dans
+  `Verifier-MonoKraft` (le tableau vide est deplie en `$null` ; sous
+  `Set-StrictMode -Version Latest`, `$DefautsMono.Count` leve
+  `ParentContainsErrorRecordException`). 264 monolithes touches au total ;
+  les 132 restants passaient seulement grace a l'enveloppe
+  `@($DefautsMono).Count` au point d'appel.
+
+Corrections appliquees (PR #86, commit 899ff95862) :
+1. resolution des conflits : le cote `origin/main` (contenu propre du
+   monolithe) est conserve, le cote HEAD (`cageotmark.gd`, fichier etranger)
+   est supprime ; 129 monolithes repares, 0 marqueur restant ;
+2. `return $Defauts` -> `return ,$Defauts` dans 264 monolithes (motif canonique
+   des monolithes sains, ex : abattis*, abside*) ;
+3. corpus REGENERE officiellement par `_mandelkraft_fusion.ps1` v3.4
+   (`-MonolithesDir mandelkraft -Forcer`) : 111 parties + index global, 20 498
+   monolithes, aucune exclusion ni copie perdue ;
+4. validation locale : `valider_corpus` SUCCES + `valider_roundtrip` SUCCES ;
+5. les 132 monolithes re-testes standalone : 0 echec.
+
+Triage des 132 vrais echecs du sondage : se reporter a
+`/tmp/mk_par/res/standalone.txt` (bac a sable, hors depot).
+
+Regles pour les autres agents :
+- INTERDICTION de resoudre un conflit Git par concatenation de marqueurs dans
+  les monolithes : tout `<<<<<<<` present dans un monolithe casse l'installateur
+  ET le corpus ; la bonne resolution garde le cote main du monolithe ;
+- tout monolithe avec `Set-StrictMode` doit retourner les tableaux avec
+  `return ,$Var` (ou envelopper l'appel avec `@(...)`) ;
+- apres toute modification de monolithe, regenerer le corpus avec
+  `_mandelkraft_fusion.ps1 -MonolithesDir mandelkraft -Forcer` puis valider
+  `valider_corpus` + `valider_roundtrip` AVANT de pousser.

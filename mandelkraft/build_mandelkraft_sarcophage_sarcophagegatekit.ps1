@@ -1,4 +1,4 @@
-# Mandelkraft - volet 262 - kit 26175/27000 - lot 2618
+﻿# Mandelkraft - volet 262 - kit 26175/27000 - lot 2618
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : Sarcophages de crypte : porte d acces avec erreurs explicites et reprise a la barre pour la famille sarcophage, acteur direct du volet 262.
 # CheminGD : ia/sarcophage/sarcophagegate.gd
@@ -484,7 +484,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

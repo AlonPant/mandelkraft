@@ -1,4 +1,4 @@
-# Mandelkraft - volet 259 - kit 25884/26000 - lot 2589
+﻿# Mandelkraft - volet 259 - kit 25884/26000 - lot 2589
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : Quenouilles de fileuse : porte d acces avec erreurs explicites et reprise a la barre pour la famille quenouille, acteur direct du volet 259.
 # CheminGD : ia/quenouille/quenouillegate.gd
@@ -484,7 +484,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu

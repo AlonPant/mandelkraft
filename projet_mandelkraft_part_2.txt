@@ -1,187 +1,188 @@
 ﻿[START/PROJECT_CONTEXT]
 Projet : Godot 4.7 Mandelkrafter (clone Antigravity de Google)
-Nombre total de fichiers .ps1 parses dans cette partie : 177
+Nombre total de fichiers .ps1 parses dans cette partie : 178
 [PROJECT_CONTEXT/END]
 
 [START/INDEX_SUMMARY]
 === INDEX DES FICHIERS ET PLAGES DE LIGNES (valable pour cette partie) ===
-build_mandelkraft_agentshiftkit.ps1 : lignes 196 a 588
-build_mandelkraft_agenttaskboardkit.ps1 : lignes 590 a 944
-build_mandelkraft_agenttracekit.ps1 : lignes 946 a 1758
-build_mandelkraft_agentundokit.ps1 : lignes 1760 a 2174
-build_mandelkraft_agentxraykit.ps1 : lignes 2176 a 2756
-build_mandelkraft_ageoutkit.ps1 : lignes 2758 a 4007
-build_mandelkraft_agraphedrillkit.ps1 : lignes 4009 a 4518
-build_mandelkraft_agraphefoldkit.ps1 : lignes 4520 a 5029
-build_mandelkraft_agraphegatekit.ps1 : lignes 5031 a 5540
-build_mandelkraft_agrapheguardkit.ps1 : lignes 5542 a 6051
-build_mandelkraft_agrapheledgerkit.ps1 : lignes 6053 a 6562
-build_mandelkraft_agraphelogkit.ps1 : lignes 6564 a 7073
-build_mandelkraft_agraphemarkkit.ps1 : lignes 7075 a 7584
-build_mandelkraft_agraphepickkit.ps1 : lignes 7586 a 8095
-build_mandelkraft_agrapheplankkit.ps1 : lignes 8097 a 8606
-build_mandelkraft_agraphesealkit.ps1 : lignes 8608 a 9117
-build_mandelkraft_aigremoinedrillkit.ps1 : lignes 9119 a 9628
-build_mandelkraft_aigremoinefoldkit.ps1 : lignes 9630 a 10139
-build_mandelkraft_aigremoinegatekit.ps1 : lignes 10141 a 10650
-build_mandelkraft_aigremoineguardkit.ps1 : lignes 10652 a 11161
-build_mandelkraft_aigremoineledgerkit.ps1 : lignes 11163 a 11672
-build_mandelkraft_aigremoinelogkit.ps1 : lignes 11674 a 12183
-build_mandelkraft_aigremoinemarkkit.ps1 : lignes 12185 a 12694
-build_mandelkraft_aigremoinepickkit.ps1 : lignes 12696 a 13205
-build_mandelkraft_aigremoineplankkit.ps1 : lignes 13207 a 13716
-build_mandelkraft_aigremoinesealkit.ps1 : lignes 13718 a 14227
-build_mandelkraft_aiguilleurdrillkit.ps1 : lignes 14229 a 14741
-build_mandelkraft_aiguilleurfoldkit.ps1 : lignes 14743 a 15255
-build_mandelkraft_aiguilleurgatekit.ps1 : lignes 15257 a 15769
-build_mandelkraft_aiguilleurguardkit.ps1 : lignes 15771 a 16283
-build_mandelkraft_aiguilleurledgerkit.ps1 : lignes 16285 a 16797
-build_mandelkraft_aiguilleurlogkit.ps1 : lignes 16799 a 17311
-build_mandelkraft_aiguilleurmarkkit.ps1 : lignes 17313 a 17825
-build_mandelkraft_aiguilleurpickkit.ps1 : lignes 17827 a 18339
-build_mandelkraft_aiguilleurplankkit.ps1 : lignes 18341 a 18853
-build_mandelkraft_aiguilleursealkit.ps1 : lignes 18855 a 19367
-build_mandelkraft_airbudgetkit.ps1 : lignes 19369 a 19802
-build_mandelkraft_airdrillkit.ps1 : lignes 19804 a 20237
-build_mandelkraft_aireportkit.ps1 : lignes 20239 a 20932
-build_mandelkraft_airfoilkit.ps1 : lignes 20934 a 21367
-build_mandelkraft_airotator.ps1 : lignes 21369 a 22132
-build_mandelkraft_ajoncdrillkit.ps1 : lignes 22134 a 22643
-build_mandelkraft_ajoncfoldkit.ps1 : lignes 22645 a 23154
-build_mandelkraft_ajoncgatekit.ps1 : lignes 23156 a 23665
-build_mandelkraft_ajoncguardkit.ps1 : lignes 23667 a 24176
-build_mandelkraft_ajoncledgerkit.ps1 : lignes 24178 a 24687
-build_mandelkraft_ajonclogkit.ps1 : lignes 24689 a 25198
-build_mandelkraft_ajoncmarkkit.ps1 : lignes 25200 a 25709
-build_mandelkraft_ajoncpickkit.ps1 : lignes 25711 a 26220
-build_mandelkraft_ajoncplankkit.ps1 : lignes 26222 a 26731
-build_mandelkraft_ajoncsealkit.ps1 : lignes 26733 a 27242
-build_mandelkraft_alambicdrillkit.ps1 : lignes 27244 a 27753
-build_mandelkraft_alambicfoldkit.ps1 : lignes 27755 a 28264
-build_mandelkraft_alambicgatekit.ps1 : lignes 28266 a 28775
-build_mandelkraft_alambicguardkit.ps1 : lignes 28777 a 29286
-build_mandelkraft_alambicledgerkit.ps1 : lignes 29288 a 29797
-build_mandelkraft_alambiclogkit.ps1 : lignes 29799 a 30308
-build_mandelkraft_alambicmarkkit.ps1 : lignes 30310 a 30819
-build_mandelkraft_alambicpickkit.ps1 : lignes 30821 a 31330
-build_mandelkraft_alambicplankkit.ps1 : lignes 31332 a 31841
-build_mandelkraft_alambicsealkit.ps1 : lignes 31843 a 32352
-build_mandelkraft_alandierdrillkit.ps1 : lignes 32354 a 32866
-build_mandelkraft_alandierfoldkit.ps1 : lignes 32868 a 33380
-build_mandelkraft_alandiergatekit.ps1 : lignes 33382 a 33894
-build_mandelkraft_alandierguardkit.ps1 : lignes 33896 a 34408
-build_mandelkraft_alandierledgerkit.ps1 : lignes 34410 a 34922
-build_mandelkraft_alandierlogkit.ps1 : lignes 34924 a 35436
-build_mandelkraft_alandiermarkkit.ps1 : lignes 35438 a 35950
-build_mandelkraft_alandierpickkit.ps1 : lignes 35952 a 36464
-build_mandelkraft_alandierplankkit.ps1 : lignes 36466 a 36978
-build_mandelkraft_alandiersealkit.ps1 : lignes 36980 a 37492
-build_mandelkraft_alarmcadencekit.ps1 : lignes 37494 a 37927
-build_mandelkraft_alarmdigestkit.ps1 : lignes 37929 a 38362
-build_mandelkraft_alarmfocuskit.ps1 : lignes 38364 a 38797
-build_mandelkraft_alarmkit.ps1 : lignes 38799 a 39456
-build_mandelkraft_albarelodrillkit.ps1 : lignes 39458 a 39970
-build_mandelkraft_albarelofoldkit.ps1 : lignes 39972 a 40484
-build_mandelkraft_albarelogatekit.ps1 : lignes 40486 a 40998
-build_mandelkraft_albareloguardkit.ps1 : lignes 41000 a 41512
-build_mandelkraft_albareloledgerkit.ps1 : lignes 41514 a 42026
-build_mandelkraft_albarelologkit.ps1 : lignes 42028 a 42540
-build_mandelkraft_albarelomarkkit.ps1 : lignes 42542 a 43054
-build_mandelkraft_albarelopickkit.ps1 : lignes 43056 a 43568
-build_mandelkraft_albareloplankkit.ps1 : lignes 43570 a 44082
-build_mandelkraft_albarelosealkit.ps1 : lignes 44084 a 44596
-build_mandelkraft_albatredrillkit.ps1 : lignes 44598 a 45107
-build_mandelkraft_albatrefoldkit.ps1 : lignes 45109 a 45618
-build_mandelkraft_albatregatekit.ps1 : lignes 45620 a 46129
-build_mandelkraft_albatreguardkit.ps1 : lignes 46131 a 46640
-build_mandelkraft_albatreledgerkit.ps1 : lignes 46642 a 47151
-build_mandelkraft_albatrelogkit.ps1 : lignes 47153 a 47662
-build_mandelkraft_albatremarkkit.ps1 : lignes 47664 a 48173
-build_mandelkraft_albatrepickkit.ps1 : lignes 48175 a 48684
-build_mandelkraft_albatreplankkit.ps1 : lignes 48686 a 49195
-build_mandelkraft_albatresealkit.ps1 : lignes 49197 a 49706
-build_mandelkraft_albatrosdrillkit.ps1 : lignes 49708 a 50220
-build_mandelkraft_albatrosfoldkit.ps1 : lignes 50222 a 50734
-build_mandelkraft_albatrosgatekit.ps1 : lignes 50736 a 51248
-build_mandelkraft_albatrosguardkit.ps1 : lignes 51250 a 51762
-build_mandelkraft_albatrosledgerkit.ps1 : lignes 51764 a 52276
-build_mandelkraft_albatroslogkit.ps1 : lignes 52278 a 52790
-build_mandelkraft_albatrosmarkkit.ps1 : lignes 52792 a 53304
-build_mandelkraft_albatrospickkit.ps1 : lignes 53306 a 53818
-build_mandelkraft_albatrosplankkit.ps1 : lignes 53820 a 54332
-build_mandelkraft_albatrossealkit.ps1 : lignes 54334 a 54846
-build_mandelkraft_alchimiedrillkit.ps1 : lignes 54848 a 55357
-build_mandelkraft_alchimiefoldkit.ps1 : lignes 55359 a 55868
-build_mandelkraft_alchimiegatekit.ps1 : lignes 55870 a 56379
-build_mandelkraft_alchimieguardkit.ps1 : lignes 56381 a 56890
-build_mandelkraft_alchimieledgerkit.ps1 : lignes 56892 a 57401
-build_mandelkraft_alchimielogkit.ps1 : lignes 57403 a 57912
-build_mandelkraft_alchimiemarkkit.ps1 : lignes 57914 a 58423
-build_mandelkraft_alchimiepickkit.ps1 : lignes 58425 a 58934
-build_mandelkraft_alchimieplankkit.ps1 : lignes 58936 a 59445
-build_mandelkraft_alchimiesealkit.ps1 : lignes 59447 a 59956
-build_mandelkraft_alcovedrillkit.ps1 : lignes 59958 a 60467
-build_mandelkraft_alcovefoldkit.ps1 : lignes 60469 a 60978
-build_mandelkraft_alcovegatekit.ps1 : lignes 60980 a 61489
-build_mandelkraft_alcoveguardkit.ps1 : lignes 61491 a 62000
-build_mandelkraft_alcoveledgerkit.ps1 : lignes 62002 a 62511
-build_mandelkraft_alcovelogkit.ps1 : lignes 62513 a 63022
-build_mandelkraft_alcovemarkkit.ps1 : lignes 63024 a 63533
-build_mandelkraft_alcovepickkit.ps1 : lignes 63535 a 64044
-build_mandelkraft_alcoveplankkit.ps1 : lignes 64046 a 64555
-build_mandelkraft_alcovesealkit.ps1 : lignes 64557 a 65066
-build_mandelkraft_alertboardkit.ps1 : lignes 65068 a 65880
-build_mandelkraft_alezandrillkit.ps1 : lignes 65882 a 66394
-build_mandelkraft_alezanfoldkit.ps1 : lignes 66396 a 66908
-build_mandelkraft_alezangatekit.ps1 : lignes 66910 a 67422
-build_mandelkraft_alezanguardkit.ps1 : lignes 67424 a 67936
-build_mandelkraft_alezanledgerkit.ps1 : lignes 67938 a 68450
-build_mandelkraft_alezanlogkit.ps1 : lignes 68452 a 68964
-build_mandelkraft_alezanmarkkit.ps1 : lignes 68966 a 69478
-build_mandelkraft_alezanpickkit.ps1 : lignes 69480 a 69992
-build_mandelkraft_alezanplankkit.ps1 : lignes 69994 a 70506
-build_mandelkraft_alezansealkit.ps1 : lignes 70508 a 71020
-build_mandelkraft_aliasfindkit.ps1 : lignes 71022 a 71442
-build_mandelkraft_aliasindexkit.ps1 : lignes 71444 a 72101
-build_mandelkraft_alidadedrillkit.ps1 : lignes 72103 a 72612
-build_mandelkraft_alidadefoldkit.ps1 : lignes 72614 a 73123
-build_mandelkraft_alidadegatekit.ps1 : lignes 73125 a 73634
-build_mandelkraft_alidadeguardkit.ps1 : lignes 73636 a 74145
-build_mandelkraft_alidadeledgerkit.ps1 : lignes 74147 a 74656
-build_mandelkraft_alidadelogkit.ps1 : lignes 74658 a 75167
-build_mandelkraft_alidademarkkit.ps1 : lignes 75169 a 75678
-build_mandelkraft_alidadepickkit.ps1 : lignes 75680 a 76189
-build_mandelkraft_alidadeplankkit.ps1 : lignes 76191 a 76700
-build_mandelkraft_alidadesealkit.ps1 : lignes 76702 a 77211
-build_mandelkraft_aligntextkit.ps1 : lignes 77213 a 77646
-build_mandelkraft_aliosdrillkit.ps1 : lignes 77648 a 78157
-build_mandelkraft_aliosfoldkit.ps1 : lignes 78159 a 78668
-build_mandelkraft_aliosgatekit.ps1 : lignes 78670 a 79179
-build_mandelkraft_aliosguardkit.ps1 : lignes 79181 a 79690
-build_mandelkraft_aliosledgerkit.ps1 : lignes 79692 a 80201
-build_mandelkraft_alioslogkit.ps1 : lignes 80203 a 80712
-build_mandelkraft_aliosmarkkit.ps1 : lignes 80714 a 81223
-build_mandelkraft_aliospickkit.ps1 : lignes 81225 a 81734
-build_mandelkraft_aliosplankkit.ps1 : lignes 81736 a 82245
-build_mandelkraft_aliossealkit.ps1 : lignes 82247 a 82756
-build_mandelkraft_alisierdrillkit.ps1 : lignes 82758 a 83267
-build_mandelkraft_alisierfoldkit.ps1 : lignes 83269 a 83778
-build_mandelkraft_alisiergatekit.ps1 : lignes 83780 a 84289
-build_mandelkraft_alisierguardkit.ps1 : lignes 84291 a 84800
-build_mandelkraft_alisierledgerkit.ps1 : lignes 84802 a 85311
-build_mandelkraft_alisierlogkit.ps1 : lignes 85313 a 85822
-build_mandelkraft_alisiermarkkit.ps1 : lignes 85824 a 86333
-build_mandelkraft_alisierpickkit.ps1 : lignes 86335 a 86844
-build_mandelkraft_alisierplankkit.ps1 : lignes 86846 a 87355
-build_mandelkraft_alisiersealkit.ps1 : lignes 87357 a 87866
-build_mandelkraft_alizierdrillkit.ps1 : lignes 87868 a 88380
-build_mandelkraft_alizierfoldkit.ps1 : lignes 88382 a 88894
-build_mandelkraft_aliziergatekit.ps1 : lignes 88896 a 89408
-build_mandelkraft_alizierguardkit.ps1 : lignes 89410 a 89922
-build_mandelkraft_alizierledgerkit.ps1 : lignes 89924 a 90436
-build_mandelkraft_alizierlogkit.ps1 : lignes 90438 a 90950
-build_mandelkraft_aliziermarkkit.ps1 : lignes 90952 a 91464
-build_mandelkraft_alizierpickkit.ps1 : lignes 91466 a 91978
+build_mandelkraft_agentshiftkit.ps1 : lignes 197 a 589
+build_mandelkraft_agenttaskboardkit.ps1 : lignes 591 a 945
+build_mandelkraft_agenttracekit.ps1 : lignes 947 a 1759
+build_mandelkraft_agentundokit.ps1 : lignes 1761 a 2175
+build_mandelkraft_agentxraykit.ps1 : lignes 2177 a 2757
+build_mandelkraft_ageoutkit.ps1 : lignes 2759 a 4008
+build_mandelkraft_agraphedrillkit.ps1 : lignes 4010 a 4519
+build_mandelkraft_agraphefoldkit.ps1 : lignes 4521 a 5030
+build_mandelkraft_agraphegatekit.ps1 : lignes 5032 a 5541
+build_mandelkraft_agrapheguardkit.ps1 : lignes 5543 a 6052
+build_mandelkraft_agrapheledgerkit.ps1 : lignes 6054 a 6563
+build_mandelkraft_agraphelogkit.ps1 : lignes 6565 a 7074
+build_mandelkraft_agraphemarkkit.ps1 : lignes 7076 a 7585
+build_mandelkraft_agraphepickkit.ps1 : lignes 7587 a 8096
+build_mandelkraft_agrapheplankkit.ps1 : lignes 8098 a 8607
+build_mandelkraft_agraphesealkit.ps1 : lignes 8609 a 9118
+build_mandelkraft_aigremoinedrillkit.ps1 : lignes 9120 a 9629
+build_mandelkraft_aigremoinefoldkit.ps1 : lignes 9631 a 10140
+build_mandelkraft_aigremoinegatekit.ps1 : lignes 10142 a 10651
+build_mandelkraft_aigremoineguardkit.ps1 : lignes 10653 a 11162
+build_mandelkraft_aigremoineledgerkit.ps1 : lignes 11164 a 11673
+build_mandelkraft_aigremoinelogkit.ps1 : lignes 11675 a 12184
+build_mandelkraft_aigremoinemarkkit.ps1 : lignes 12186 a 12695
+build_mandelkraft_aigremoinepickkit.ps1 : lignes 12697 a 13206
+build_mandelkraft_aigremoineplankkit.ps1 : lignes 13208 a 13717
+build_mandelkraft_aigremoinesealkit.ps1 : lignes 13719 a 14228
+build_mandelkraft_aiguilleurdrillkit.ps1 : lignes 14230 a 14742
+build_mandelkraft_aiguilleurfoldkit.ps1 : lignes 14744 a 15256
+build_mandelkraft_aiguilleurgatekit.ps1 : lignes 15258 a 15770
+build_mandelkraft_aiguilleurguardkit.ps1 : lignes 15772 a 16284
+build_mandelkraft_aiguilleurledgerkit.ps1 : lignes 16286 a 16798
+build_mandelkraft_aiguilleurlogkit.ps1 : lignes 16800 a 17312
+build_mandelkraft_aiguilleurmarkkit.ps1 : lignes 17314 a 17826
+build_mandelkraft_aiguilleurpickkit.ps1 : lignes 17828 a 18340
+build_mandelkraft_aiguilleurplankkit.ps1 : lignes 18342 a 18854
+build_mandelkraft_aiguilleursealkit.ps1 : lignes 18856 a 19368
+build_mandelkraft_airbudgetkit.ps1 : lignes 19370 a 19803
+build_mandelkraft_airdrillkit.ps1 : lignes 19805 a 20238
+build_mandelkraft_aireportkit.ps1 : lignes 20240 a 20933
+build_mandelkraft_airfoilkit.ps1 : lignes 20935 a 21368
+build_mandelkraft_airotator.ps1 : lignes 21370 a 22133
+build_mandelkraft_ajoncdrillkit.ps1 : lignes 22135 a 22644
+build_mandelkraft_ajoncfoldkit.ps1 : lignes 22646 a 23155
+build_mandelkraft_ajoncgatekit.ps1 : lignes 23157 a 23666
+build_mandelkraft_ajoncguardkit.ps1 : lignes 23668 a 24177
+build_mandelkraft_ajoncledgerkit.ps1 : lignes 24179 a 24688
+build_mandelkraft_ajonclogkit.ps1 : lignes 24690 a 25199
+build_mandelkraft_ajoncmarkkit.ps1 : lignes 25201 a 25710
+build_mandelkraft_ajoncpickkit.ps1 : lignes 25712 a 26221
+build_mandelkraft_ajoncplankkit.ps1 : lignes 26223 a 26732
+build_mandelkraft_ajoncsealkit.ps1 : lignes 26734 a 27243
+build_mandelkraft_alambicdrillkit.ps1 : lignes 27245 a 27754
+build_mandelkraft_alambicfoldkit.ps1 : lignes 27756 a 28265
+build_mandelkraft_alambicgatekit.ps1 : lignes 28267 a 28776
+build_mandelkraft_alambicguardkit.ps1 : lignes 28778 a 29287
+build_mandelkraft_alambicledgerkit.ps1 : lignes 29289 a 29798
+build_mandelkraft_alambiclogkit.ps1 : lignes 29800 a 30309
+build_mandelkraft_alambicmarkkit.ps1 : lignes 30311 a 30820
+build_mandelkraft_alambicpickkit.ps1 : lignes 30822 a 31331
+build_mandelkraft_alambicplankkit.ps1 : lignes 31333 a 31842
+build_mandelkraft_alambicsealkit.ps1 : lignes 31844 a 32353
+build_mandelkraft_alandierdrillkit.ps1 : lignes 32355 a 32867
+build_mandelkraft_alandierfoldkit.ps1 : lignes 32869 a 33381
+build_mandelkraft_alandiergatekit.ps1 : lignes 33383 a 33895
+build_mandelkraft_alandierguardkit.ps1 : lignes 33897 a 34409
+build_mandelkraft_alandierledgerkit.ps1 : lignes 34411 a 34923
+build_mandelkraft_alandierlogkit.ps1 : lignes 34925 a 35437
+build_mandelkraft_alandiermarkkit.ps1 : lignes 35439 a 35951
+build_mandelkraft_alandierpickkit.ps1 : lignes 35953 a 36465
+build_mandelkraft_alandierplankkit.ps1 : lignes 36467 a 36979
+build_mandelkraft_alandiersealkit.ps1 : lignes 36981 a 37493
+build_mandelkraft_alarmcadencekit.ps1 : lignes 37495 a 37928
+build_mandelkraft_alarmdigestkit.ps1 : lignes 37930 a 38363
+build_mandelkraft_alarmfocuskit.ps1 : lignes 38365 a 38798
+build_mandelkraft_alarmkit.ps1 : lignes 38800 a 39457
+build_mandelkraft_albarelodrillkit.ps1 : lignes 39459 a 39971
+build_mandelkraft_albarelofoldkit.ps1 : lignes 39973 a 40485
+build_mandelkraft_albarelogatekit.ps1 : lignes 40487 a 40999
+build_mandelkraft_albareloguardkit.ps1 : lignes 41001 a 41513
+build_mandelkraft_albareloledgerkit.ps1 : lignes 41515 a 42027
+build_mandelkraft_albarelologkit.ps1 : lignes 42029 a 42541
+build_mandelkraft_albarelomarkkit.ps1 : lignes 42543 a 43055
+build_mandelkraft_albarelopickkit.ps1 : lignes 43057 a 43569
+build_mandelkraft_albareloplankkit.ps1 : lignes 43571 a 44083
+build_mandelkraft_albarelosealkit.ps1 : lignes 44085 a 44597
+build_mandelkraft_albatredrillkit.ps1 : lignes 44599 a 45108
+build_mandelkraft_albatrefoldkit.ps1 : lignes 45110 a 45619
+build_mandelkraft_albatregatekit.ps1 : lignes 45621 a 46130
+build_mandelkraft_albatreguardkit.ps1 : lignes 46132 a 46641
+build_mandelkraft_albatreledgerkit.ps1 : lignes 46643 a 47152
+build_mandelkraft_albatrelogkit.ps1 : lignes 47154 a 47663
+build_mandelkraft_albatremarkkit.ps1 : lignes 47665 a 48174
+build_mandelkraft_albatrepickkit.ps1 : lignes 48176 a 48685
+build_mandelkraft_albatreplankkit.ps1 : lignes 48687 a 49196
+build_mandelkraft_albatresealkit.ps1 : lignes 49198 a 49707
+build_mandelkraft_albatrosdrillkit.ps1 : lignes 49709 a 50221
+build_mandelkraft_albatrosfoldkit.ps1 : lignes 50223 a 50735
+build_mandelkraft_albatrosgatekit.ps1 : lignes 50737 a 51249
+build_mandelkraft_albatrosguardkit.ps1 : lignes 51251 a 51763
+build_mandelkraft_albatrosledgerkit.ps1 : lignes 51765 a 52277
+build_mandelkraft_albatroslogkit.ps1 : lignes 52279 a 52791
+build_mandelkraft_albatrosmarkkit.ps1 : lignes 52793 a 53305
+build_mandelkraft_albatrospickkit.ps1 : lignes 53307 a 53819
+build_mandelkraft_albatrosplankkit.ps1 : lignes 53821 a 54333
+build_mandelkraft_albatrossealkit.ps1 : lignes 54335 a 54847
+build_mandelkraft_alchimiedrillkit.ps1 : lignes 54849 a 55358
+build_mandelkraft_alchimiefoldkit.ps1 : lignes 55360 a 55869
+build_mandelkraft_alchimiegatekit.ps1 : lignes 55871 a 56380
+build_mandelkraft_alchimieguardkit.ps1 : lignes 56382 a 56891
+build_mandelkraft_alchimieledgerkit.ps1 : lignes 56893 a 57402
+build_mandelkraft_alchimielogkit.ps1 : lignes 57404 a 57913
+build_mandelkraft_alchimiemarkkit.ps1 : lignes 57915 a 58424
+build_mandelkraft_alchimiepickkit.ps1 : lignes 58426 a 58935
+build_mandelkraft_alchimieplankkit.ps1 : lignes 58937 a 59446
+build_mandelkraft_alchimiesealkit.ps1 : lignes 59448 a 59957
+build_mandelkraft_alcovedrillkit.ps1 : lignes 59959 a 60468
+build_mandelkraft_alcovefoldkit.ps1 : lignes 60470 a 60979
+build_mandelkraft_alcovegatekit.ps1 : lignes 60981 a 61490
+build_mandelkraft_alcoveguardkit.ps1 : lignes 61492 a 62001
+build_mandelkraft_alcoveledgerkit.ps1 : lignes 62003 a 62512
+build_mandelkraft_alcovelogkit.ps1 : lignes 62514 a 63023
+build_mandelkraft_alcovemarkkit.ps1 : lignes 63025 a 63534
+build_mandelkraft_alcovepickkit.ps1 : lignes 63536 a 64045
+build_mandelkraft_alcoveplankkit.ps1 : lignes 64047 a 64556
+build_mandelkraft_alcovesealkit.ps1 : lignes 64558 a 65067
+build_mandelkraft_alertboardkit.ps1 : lignes 65069 a 65881
+build_mandelkraft_alezandrillkit.ps1 : lignes 65883 a 66395
+build_mandelkraft_alezanfoldkit.ps1 : lignes 66397 a 66909
+build_mandelkraft_alezangatekit.ps1 : lignes 66911 a 67423
+build_mandelkraft_alezanguardkit.ps1 : lignes 67425 a 67937
+build_mandelkraft_alezanledgerkit.ps1 : lignes 67939 a 68451
+build_mandelkraft_alezanlogkit.ps1 : lignes 68453 a 68965
+build_mandelkraft_alezanmarkkit.ps1 : lignes 68967 a 69479
+build_mandelkraft_alezanpickkit.ps1 : lignes 69481 a 69993
+build_mandelkraft_alezanplankkit.ps1 : lignes 69995 a 70507
+build_mandelkraft_alezansealkit.ps1 : lignes 70509 a 71021
+build_mandelkraft_aliasfindkit.ps1 : lignes 71023 a 71443
+build_mandelkraft_aliasindexkit.ps1 : lignes 71445 a 72102
+build_mandelkraft_alidadedrillkit.ps1 : lignes 72104 a 72613
+build_mandelkraft_alidadefoldkit.ps1 : lignes 72615 a 73124
+build_mandelkraft_alidadegatekit.ps1 : lignes 73126 a 73635
+build_mandelkraft_alidadeguardkit.ps1 : lignes 73637 a 74146
+build_mandelkraft_alidadeledgerkit.ps1 : lignes 74148 a 74657
+build_mandelkraft_alidadelogkit.ps1 : lignes 74659 a 75168
+build_mandelkraft_alidademarkkit.ps1 : lignes 75170 a 75679
+build_mandelkraft_alidadepickkit.ps1 : lignes 75681 a 76190
+build_mandelkraft_alidadeplankkit.ps1 : lignes 76192 a 76701
+build_mandelkraft_alidadesealkit.ps1 : lignes 76703 a 77212
+build_mandelkraft_aligntextkit.ps1 : lignes 77214 a 77647 (v1.5 - AlignText - 1 TOOL(s))
+build_mandelkraft_aliosdrillkit.ps1 : lignes 77649 a 78158
+build_mandelkraft_aliosfoldkit.ps1 : lignes 78160 a 78669
+build_mandelkraft_aliosgatekit.ps1 : lignes 78671 a 79180
+build_mandelkraft_aliosguardkit.ps1 : lignes 79182 a 79691
+build_mandelkraft_aliosledgerkit.ps1 : lignes 79693 a 80202
+build_mandelkraft_alioslogkit.ps1 : lignes 80204 a 80713
+build_mandelkraft_aliosmarkkit.ps1 : lignes 80715 a 81224
+build_mandelkraft_aliospickkit.ps1 : lignes 81226 a 81735
+build_mandelkraft_aliosplankkit.ps1 : lignes 81737 a 82246
+build_mandelkraft_aliossealkit.ps1 : lignes 82248 a 82757
+build_mandelkraft_alisierdrillkit.ps1 : lignes 82759 a 83268
+build_mandelkraft_alisierfoldkit.ps1 : lignes 83270 a 83779
+build_mandelkraft_alisiergatekit.ps1 : lignes 83781 a 84290
+build_mandelkraft_alisierguardkit.ps1 : lignes 84292 a 84801
+build_mandelkraft_alisierledgerkit.ps1 : lignes 84803 a 85312
+build_mandelkraft_alisierlogkit.ps1 : lignes 85314 a 85823
+build_mandelkraft_alisiermarkkit.ps1 : lignes 85825 a 86334
+build_mandelkraft_alisierpickkit.ps1 : lignes 86336 a 86845
+build_mandelkraft_alisierplankkit.ps1 : lignes 86847 a 87356
+build_mandelkraft_alisiersealkit.ps1 : lignes 87358 a 87867
+build_mandelkraft_alizierdrillkit.ps1 : lignes 87869 a 88381
+build_mandelkraft_alizierfoldkit.ps1 : lignes 88383 a 88895
+build_mandelkraft_aliziergatekit.ps1 : lignes 88897 a 89409
+build_mandelkraft_alizierguardkit.ps1 : lignes 89411 a 89923
+build_mandelkraft_alizierledgerkit.ps1 : lignes 89925 a 90437
+build_mandelkraft_alizierlogkit.ps1 : lignes 90439 a 90951
+build_mandelkraft_aliziermarkkit.ps1 : lignes 90953 a 91465
+build_mandelkraft_alizierpickkit.ps1 : lignes 91467 a 91979
+build_mandelkraft_alizierplankkit.ps1 : lignes 91981 a 92493
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -91976,4 +91977,518 @@ Write-Host "monolithe alizierpickkit termine : alizierpickkit r3 11112 (kit 1011
 # endnote r3 2 : empreinte canvas : run/lot_w102.md5
 # endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles
 [build_mandelkraft_alizierpickkit.ps1/END]
+
+[START/build_mandelkraft_alizierplankkit.ps1]
+# Mandelkraft - volet 102 - kit 10119/11000 - lot 1012
+# Corrige r3 (2026-11-27) : outils process egalises, 25 tests egalises, garde D1 verifiee
+# CheminGD : addons/mandelkrafter/ai/kits/alizier/alizierplank.gd
+# Metier : metier alizierplank : Aliziers de talus : cadre de resultats planifies et revus pour la famille alizier, acteur direct du volet 102
+Set-StrictMode -Version Latest
+$ErrorActionPreference = "Stop"
+$Racine = Join-Path $PSScriptRoot "mandelkraft"
+if (-not (Test-Path -LiteralPath $Racine)) { New-Item -ItemType Directory -Path $Racine -Force | Out-Null }
+Set-Location -LiteralPath $Racine
+[System.IO.Directory]::SetCurrentDirectory($Racine)
+New-Item -ItemType Directory -Force -Path "addons/mandelkrafter/ai/kits/alizier", "tests", "docs/fiches" | Out-Null
+$CheminGd = "addons/mandelkrafter/ai/kits/alizier/alizierplank.gd"
+function Write-FileUtf8Kraft {
+    param([string]$Chemin, [string]$Contenu)
+    if ([string]::IsNullOrEmpty($Contenu)) {
+        throw "garde D1 : fichier vide refuse ($Chemin)"
+    }
+    if (-not $Contenu.EndsWith("`n")) {
+        $Contenu = $Contenu + "`n"
+    }
+    $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
+    $__DirE = Split-Path -Parent $Chemin; if ($__DirE -and -not (Test-Path -LiteralPath $__DirE)) { New-Item -ItemType Directory -Force -Path $__DirE | Out-Null }; if ($Contenu -and -not $Contenu.EndsWith("`n")) { $Contenu = $Contenu + "`n" }; [System.IO.File]::WriteAllText($Chemin, $Contenu, $Utf8NoBom)
+    $Relu = [System.IO.File]::ReadAllText($Chemin)
+    if (-not $Relu.EndsWith("`n")) {
+        throw "garde D1 : fin de ligne manquante apres ecriture ($Chemin)"
+    }
+    return $Relu.Length
+}
+$FicheTxt = "kit=10119`n"
+$FicheTxt = $FicheTxt + "nom=alizierplankkit`n"
+$FicheTxt = $FicheTxt + "cls=ALIZIERPLANKKIT`n"
+$FicheTxt = $FicheTxt + "chemin=addons/mandelkrafter/ai/kits/alizier/alizierplank.gd`n"
+$FicheTxt = $FicheTxt + "volet=102`n"
+$FicheTxt = $FicheTxt + "lot=1012`n"
+$FicheTxt = $FicheTxt + "den=11000`n"
+$FicheTxt = $FicheTxt + "ver=11118`n"
+$FicheTxt = $FicheTxt + "resume=metier alizierplank : Aliziers de talus : cadre de resultats planifies et revus pour la famille alizier, acteur direct du volet 102`n"
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/alizierplank.md" -Contenu ("fiche alizierplankkit`n" + $FicheTxt))
+$GdCode = @'
+extends Node
+
+const LOT_KIT: String = "1012"
+const VOLET_KIT: String = "102"
+const DEN_KIT: String = "11000"
+const KIT_TAG: String = "kit 10119"
+const NOM_KIT: String = "alizierplankkit"
+const MF_TAG: String = "ALIZIERPLANKKIT"
+const VER_TAG: String = "r3 11118"
+const GDB_NOM: String = "alizierplank"
+const CHEMIN_GD: String = "addons/mandelkrafter/ai/kits/alizier/alizierplank.gd"
+const PROBE_BOUCLE_ETAT: int = 3
+const MAX_JOURNAL: int = 64
+const MAX_ETAT: int = 128
+const MIN_EXPORT_CLEFS: int = 4
+const PALIER_A: int = 10
+const PALIER_B: int = 20
+const PALIER_C: int = 30
+const TESTS_TOTAL: int = 25
+
+enum EGlilogue { PAUSE, AVANCE, FREINE }
+enum EDetail { BRUT, FILTRE, COMPLET }
+
+var journal: Array = []
+var etat: Dictionary = {}
+var eglilogue: int = EGlilogue.PAUSE
+var detail: int = EDetail.BRUT
+var version: String = "11118"
+var sonde: int = 0
+
+func _horodatage() -> String:
+	var msec: int = Time.get_ticks_msec()
+	return "t" + str(msec)
+
+func journaliser(message: String) -> void:
+	journal.append(_horodatage() + " " + message)
+	if journal.size() > MAX_JOURNAL:
+		journal = journal.slice(journal.size() - MAX_JOURNAL, journal.size())
+
+func tronquer_etat(source: Dictionary) -> Dictionary:
+	var sortie: Dictionary = {}
+	var clefs: Array = source.keys()
+	clefs.sort()
+	var indice: int = 0
+	for clef in clefs:
+		if indice >= MAX_ETAT:
+			break
+		sortie[str(clef)] = source[clef]
+		indice += 1
+	return sortie
+
+func hash_probe(valeur: String) -> int:
+	var total: int = 0
+	var i: int = 0
+	while i < valeur.length():
+		total = (total * 31 + valeur.unicode_at(i)) % 1000003
+		i += 1
+	return total
+
+func plafond(valeur: int, borne: int) -> int:
+	if valeur < 0:
+		return 0
+	if valeur > borne:
+		return borne
+	return valeur
+
+func statistiques(valeurs: Array) -> Dictionary:
+	var n: int = valeurs.size()
+	if n == 0:
+		return {"n": 0, "somme": 0.0, "moyenne": 0.0, "min": 0.0, "max": 0.0}
+	var somme: float = 0.0
+	var mini: float = float(valeurs[0])
+	var maxi: float = float(valeurs[0])
+	for v in valeurs:
+		var f: float = float(v)
+		somme += f
+		if f < mini:
+			mini = f
+		if f > maxi:
+			maxi = f
+	var moyenne: float = somme / float(n)
+	return {"n": n, "somme": somme, "moyenne": moyenne, "min": mini, "max": maxi}
+
+func _eglilogue(score: float) -> int:
+	if score < float(PALIER_A):
+		return EGlilogue.PAUSE
+	if score < float(PALIER_B):
+		return EGlilogue.AVANCE
+	if score < float(PALIER_C):
+		return EGlilogue.FREINE
+	return EGlilogue.AVANCE
+
+func paliers(valeurs: Array) -> Dictionary:
+	var stats: Dictionary = statistiques(valeurs)
+	var moyenne: float = stats["moyenne"]
+	return {"a": moyenne < float(PALIER_A), "b": moyenne < float(PALIER_B), "c": moyenne < float(PALIER_C), "stats": stats}
+
+func calibrage(valeur: float, reference: float) -> Dictionary:
+	var ecart: float = valeur - reference
+	var ratio: float = 0.0
+	if reference != 0.0:
+		ratio = ecart / reference
+	return {"valeur": valeur, "reference": reference, "ecart": ecart, "ratio": ratio, "eglilogue": _eglilogue(absf(ecart))}
+
+func detail_rapport(niveau: int = EDetail.BRUT) -> String:
+	var saut: String = String.chr(10)
+	var lignes: Array = []
+	lignes.append("rapport kit " + KIT_TAG)
+	lignes.append("nom " + NOM_KIT + " gdb " + GDB_NOM + " mf " + MF_TAG)
+	lignes.append("volet " + VOLET_KIT + " lot " + LOT_KIT + " den " + DEN_KIT + " ver " + VER_TAG)
+	lignes.append("chemin " + CHEMIN_GD)
+	lignes.append("journal " + str(journal.size()) + " etat " + str(etat.size()))
+	if niveau == EDetail.BRUT:
+		return saut.join(lignes)
+	lignes.append("eglilogue " + str(eglilogue) + " detail " + str(detail))
+	lignes.append("sonde " + str(sonde))
+	return saut.join(lignes)
+
+func joindre(morceaux: Array, separateur: String) -> String:
+	return separateur.join(morceaux)
+
+func recherche_motif(texte: String, motif: String) -> Array:
+	if motif == "":
+		return []
+	var resultats: Array = []
+	var position: int = texte.find(motif)
+	while position >= 0:
+		resultats.append(position)
+		position = texte.find(motif, position + motif.length())
+	return resultats
+
+func export_etat() -> String:
+	if etat.size() < MIN_EXPORT_CLEFS:
+		return "export refuse : moins de " + str(MIN_EXPORT_CLEFS) + " clefs"
+	var saut: String = String.chr(10)
+	var morceaux: Array = []
+	var clefs: Array = etat.keys()
+	clefs.sort()
+	for clef in clefs:
+		morceaux.append(str(clef) + "=" + str(etat[clef]))
+	return saut.join(morceaux)
+
+func reset() -> void:
+	journal = []
+	etat = {}
+	eglilogue = EGlilogue.PAUSE
+	detail = EDetail.BRUT
+	sonde = 0
+
+func configurer(cle: String, valeur: String) -> bool:
+	if cle == "":
+		return false
+	etat[cle] = valeur
+	etat = tronquer_etat(etat)
+	return true
+
+func aide() -> String:
+	var saut: String = String.chr(10)
+	var lignes: Array = []
+	lignes.append("aide " + NOM_KIT + " (kit " + KIT_TAG + ")")
+	lignes.append("run(mode, entree) : 11 methodes d execution")
+	lignes.append("configurer(cle, valeur) : regle l etat local borne")
+	lignes.append("journaliser(message) : journal borne a 64")
+	lignes.append("statistiques(valeurs) : n, somme, moyenne, min, max")
+	lignes.append("paliers(valeurs) : verdicts a, b, c")
+	lignes.append("calibrage(valeur, reference) : ecart, ratio, verdict")
+	lignes.append("export_etat() : clefs=valeurs (minimum 4 clefs)")
+	lignes.append("recherche_motif(texte, motif) : positions trouvees")
+	lignes.append("reset() : remise a zero complete")
+	lignes.append("detail_rapport(niveau) : rapport du kit")
+	lignes.append("version : " + version)
+	lignes.append("tests : 25 egalises (6 base + test_extension_1..19)")
+	lignes.append("ascii pur, sans walrus, dependance zero")
+	return saut.join(lignes)
+
+func _h_alizierplank_run(entree: String) -> String:
+	if entree == "":
+		return "run vide : " + KIT_TAG
+	sonde = hash_probe(entree) % 1000
+	return "run " + NOM_KIT + " sonde " + str(sonde)
+
+func _h_alizierplank_report(entree: String) -> String:
+	var base: String = _h_alizierplank_run(entree)
+	return base + " report " + detail_rapport(EDetail.BRUT)
+
+func run(mode: String, entree: String = "") -> String:
+	var m: String = mode
+	if m == "run":
+		return _h_alizierplank_run(entree)
+	if m == "report":
+		return _h_alizierplank_report(entree)
+	if m == "stats":
+		var s: Dictionary = statistiques([1, 2, 3, 4])
+		return "stats " + str(s["n"]) + " " + str(s["moyenne"])
+	if m == "paliers":
+		var p: Dictionary = paliers([1, 2, 3, 4])
+		return "paliers " + str(p["a"]) + " " + str(p["b"]) + " " + str(p["c"])
+	if m == "calibrage":
+		var c: Dictionary = calibrage(12.0, 10.0)
+		return "calibrage " + str(c["ecart"]) + " " + str(c["ratio"])
+	if m == "export":
+		return export_etat()
+	if m == "recherche":
+		var r: Array = recherche_motif(entree, "kit")
+		return "recherche " + str(r.size())
+	if m == "config":
+		return "config " + str(configurer("sonde", entree))
+	if m == "journal":
+		journaliser("mode journal")
+		return "journal " + str(journal.size())
+	if m == "detail":
+		return detail_rapport(EDetail.COMPLET)
+	if m == "aide":
+		return aide()
+	return "mode inconnu : " + m
+
+func self_test() -> Dictionary:
+	var verdicts: Dictionary = {}
+	verdicts["test_run"] = test_run()
+	verdicts["test_report"] = test_report()
+	verdicts["test_plafond"] = test_plafond()
+	verdicts["test_journal_borne"] = test_journal_borne()
+	verdicts["test_recherche_vide"] = test_recherche_vide()
+	verdicts["test_reset_export"] = test_reset_export()
+	verdicts["test_extension_1"] = test_extension_1()
+	verdicts["test_extension_2"] = test_extension_2()
+	verdicts["test_extension_3"] = test_extension_3()
+	verdicts["test_extension_4"] = test_extension_4()
+	verdicts["test_extension_5"] = test_extension_5()
+	verdicts["test_extension_6"] = test_extension_6()
+	verdicts["test_extension_7"] = test_extension_7()
+	verdicts["test_extension_8"] = test_extension_8()
+	verdicts["test_extension_9"] = test_extension_9()
+	verdicts["test_extension_10"] = test_extension_10()
+	verdicts["test_extension_11"] = test_extension_11()
+	verdicts["test_extension_12"] = test_extension_12()
+	verdicts["test_extension_13"] = test_extension_13()
+	verdicts["test_extension_14"] = test_extension_14()
+	verdicts["test_extension_15"] = test_extension_15()
+	verdicts["test_extension_16"] = test_extension_16()
+	verdicts["test_extension_17"] = test_extension_17()
+	verdicts["test_extension_18"] = test_extension_18()
+	verdicts["test_extension_19"] = test_extension_19()
+	var score: int = 0
+	for clef in verdicts:
+		if verdicts[clef]:
+			score += 1
+	return {"score": score, "total": TESTS_TOTAL, "verdicts": verdicts}
+
+func test_run() -> bool:
+	var sortie: String = _h_alizierplank_run("sonde")
+	return sortie.begins_with("run " + NOM_KIT)
+
+func test_report() -> bool:
+	var sortie: String = _h_alizierplank_report("sonde")
+	return sortie.contains("report")
+
+func test_plafond() -> bool:
+	return plafond(-3, 10) == 0 and plafond(50, 10) == 10 and plafond(7, 10) == 7
+
+func test_journal_borne() -> bool:
+	reset()
+	var i: int = 0
+	while i < MAX_JOURNAL + 10:
+		journaliser("ligne " + str(i))
+		i += 1
+	return journal.size() == MAX_JOURNAL
+
+func test_recherche_vide() -> bool:
+	return recherche_motif("abc", "").is_empty() and recherche_motif("abc", "b").size() == 1
+
+func test_reset_export() -> bool:
+	reset()
+	configurer("clef1", "a")
+	configurer("clef2", "b")
+	configurer("clef3", "c")
+	configurer("clef4", "d")
+	var sortie: String = export_etat()
+	return sortie.contains("clef1=a") and sortie.contains("clef4=d")
+
+func test_extension_1() -> bool:
+	var marqueur: String = "ext_mark_1"
+	return marqueur.length() == 10 and KIT_TAG != ""
+
+func test_extension_2() -> bool:
+	var marqueur: String = "ext_mark_2"
+	return marqueur != "" and GDB_NOM == "alizierplank"
+
+func test_extension_3() -> bool:
+	var marqueur: String = "ext_mark_3"
+	return hash_probe(marqueur) > 0
+
+func test_extension_4() -> bool:
+	var marqueur: String = "ext_mark_4"
+	return plafond(marqueur.length(), 12) == 11
+
+func test_extension_5() -> bool:
+	var marqueur: String = "ext_mark_5"
+	return statistiques([1, 2, 3])["n"] == 3 and marqueur != ""
+
+func test_extension_6() -> bool:
+	var marqueur: String = "ext_mark_6"
+	return paliers([1, 2, 3])["a"] == true and marqueur != ""
+
+func test_extension_7() -> bool:
+	var marqueur: String = "ext_mark_7"
+	return calibrage(11.0, 10.0)["ecart"] == 1.0 and marqueur != ""
+
+func test_extension_8() -> bool:
+	var marqueur: String = "ext_mark_8"
+	return joindre([marqueur, "fin"], "-") == "ext_mark_8-fin"
+
+func test_extension_9() -> bool:
+	var marqueur: String = "ext_mark_9"
+	return recherche_motif(marqueur, "mark").size() == 1
+
+func test_extension_10() -> bool:
+	var marqueur: String = "ext_mark_10"
+	return tronquer_etat({"a": marqueur, "b": 2, "c": 3, "d": 4}).size() == 4
+
+func test_extension_11() -> bool:
+	var marqueur: String = "ext_mark_11"
+	configurer("marqueur", marqueur)
+	return str(etat["marqueur"]) == marqueur
+
+func test_extension_12() -> bool:
+	var marqueur: String = "ext_mark_12"
+	reset()
+	return marqueur != "" and etat.is_empty() and journal.is_empty()
+
+func test_extension_13() -> bool:
+	var marqueur: String = "ext_mark_13"
+	return detail_rapport(EDetail.BRUT).contains(KIT_TAG) and marqueur != ""
+
+func test_extension_14() -> bool:
+	var marqueur: String = "ext_mark_14"
+	return detail_rapport(EDetail.COMPLET).contains("sonde") and marqueur != ""
+
+func test_extension_15() -> bool:
+	var marqueur: String = "ext_mark_15"
+	return _eglilogue(5.0) == EGlilogue.PAUSE and marqueur != ""
+
+func test_extension_16() -> bool:
+	var marqueur: String = "ext_mark_16"
+	return _eglilogue(15.0) == EGlilogue.AVANCE and marqueur != ""
+
+func test_extension_17() -> bool:
+	var marqueur: String = "ext_mark_17"
+	return _eglilogue(35.0) == EGlilogue.AVANCE and marqueur != ""
+
+func test_extension_18() -> bool:
+	var marqueur: String = "ext_mark_18"
+	return statistiques([])["n"] == 0 and marqueur != ""
+
+func test_extension_19() -> bool:
+	var marqueur: String = "ext_mark_19"
+	return export_etat().begins_with("export refuse") and marqueur != ""
+
+# notes r3 : zone reservee de calage
+# note r3 1 : gabarit reconstruit de facon deterministic (2026-11-27), aucun canvas hydrate de reference
+# note r3 2 : 25 tests egalises (6 base + test_extension_1..19), marqueurs ext_mark_1..19
+# note r3 3 : garde D1 double : fichier vide refuse, fin de ligne relue apres ecriture
+# note r3 4 : CheminGD unique, jamais de double prefixe addons/mandelkrafter/ai/kits/
+# note r3 5 : journal borne 64, etat borne 128, export minimum 4 clefs
+# note r3 6 : paliers A/B/C a 10/20/30, eglilogue 3 etats
+# note r3 7 : run() expose 11 methodes : run report stats paliers calibrage export recherche config journal detail aide
+# note r3 8 : self_test retourne score/total avec 25 verdicts
+# note r3 9 : verificateur ps1 exige 25 tests, test_extension_19, ext_mark_1, KIT_TAG
+# note r3 10 : refus API Godot 3 : motifs historiques interdits
+# note r3 11 : ascii pur hors tabulation, pas de walrus, pas de nombre magique hors consts nommees
+# note r3 12 : fiche md ecrite dans docs/fiches/, verdicts dans docs/fiches/alizierplank_verdicts.txt
+# note r3 13 : volet 102, lot 1012, kit 10119, den 11000, ver 11118, mf ALIZIERPLANKKIT
+# note r3 14 : metier metier alizierplank : Aliziers de talus : cadre de resultats planifies et revus pour la famille alizier, acteur direct du volet 102
+# note r3 15 : zone reservee de calage, ne pas modifier
+# note r3 16 : zone reservee de calage, ne pas modifier
+# note r3 17 : zone reservee de calage, ne pas modifier
+# note r3 18 : zone reservee de calage, ne pas modifier
+# note r3 19 : zone reservee de calage, ne pas modifier
+# note r3 20 : zone reservee de calage, ne pas modifier
+# note r3 21 : zone reservee de calage, ne pas modifier
+# note r3 22 : zone reservee de calage, ne pas modifier
+# note r3 23 : zone reservee de calage, ne pas modifier
+# note r3 24 : zone reservee de calage, ne pas modifier
+# note r3 25 : zone reservee de calage, ne pas modifier
+# note r3 26 : zone reservee de calage, ne pas modifier
+# note r3 27 : zone reservee de calage, ne pas modifier
+# note r3 28 : zone reservee de calage, ne pas modifier
+# note r3 29 : zone reservee de calage, ne pas modifier
+# note r3 30 : zone reservee de calage, ne pas modifier
+# note r3 31 : zone reservee de calage, ne pas modifier
+# note r3 32 : zone reservee de calage, ne pas modifier
+# note r3 33 : zone reservee de calage, ne pas modifier
+# note r3 34 : zone reservee de calage, ne pas modifier
+# note r3 35 : zone reservee de calage, ne pas modifier
+# note r3 36 : zone reservee de calage, ne pas modifier
+# note r3 37 : zone reservee de calage, ne pas modifier
+# note r3 38 : zone reservee de calage, ne pas modifier
+# note r3 39 : zone reservee de calage, ne pas modifier
+# note r3 40 : zone reservee de calage, ne pas modifier
+# note r3 41 : zone reservee de calage, ne pas modifier
+# note r3 42 : zone reservee de calage, ne pas modifier
+# note r3 43 : zone reservee de calage, ne pas modifier
+# note r3 44 : zone reservee de calage, ne pas modifier
+# note r3 45 : zone reservee de calage, ne pas modifier
+# note r3 46 : zone reservee de calage, ne pas modifier
+# note r3 47 : zone reservee de calage, ne pas modifier
+# note r3 48 : zone reservee de calage, ne pas modifier
+# note r3 49 : zone reservee de calage, ne pas modifier
+# note r3 50 : zone reservee de calage, ne pas modifier
+# note r3 51 : zone reservee de calage, ne pas modifier
+# note r3 52 : zone reservee de calage, ne pas modifier
+# note r3 53 : zone reservee de calage, ne pas modifier
+# note r3 54 : zone reservee de calage, ne pas modifier
+# note r3 55 : zone reservee de calage, ne pas modifier
+# note r3 56 : zone reservee de calage, ne pas modifier
+# note r3 57 : zone reservee de calage, ne pas modifier
+# note r3 58 : zone reservee de calage, ne pas modifier
+# note r3 59 : zone reservee de calage, ne pas modifier
+# note r3 60 : zone reservee de calage, ne pas modifier
+# note r3 61 : zone reservee de calage, ne pas modifier
+# note r3 62 : zone reservee de calage, ne pas modifier
+# note r3 63 : zone reservee de calage, ne pas modifier
+# note r3 64 : zone reservee de calage, ne pas modifier
+# note r3 65 : zone reservee de calage, ne pas modifier
+# note r3 66 : zone reservee de calage, ne pas modifier
+# note r3 67 : zone reservee de calage, ne pas modifier
+# note r3 68 : zone reservee de calage, ne pas modifier
+# note r3 69 : zone reservee de calage, ne pas modifier
+# note r3 70 : zone reservee de calage, ne pas modifier
+# note r3 71 : zone reservee de calage, ne pas modifier
+# note r3 72 : zone reservee de calage, ne pas modifier
+# note r3 73 : zone reservee de calage, ne pas modifier
+# note r3 74 : zone reservee de calage, ne pas modifier
+# note r3 75 : zone reservee de calage, ne pas modifier
+# note r3 76 : zone reservee de calage, ne pas modifier
+'@
+$nbTests = ([regex]::Matches($GdCode, "(?m)^func test_")).Count
+if ($nbTests -ne 25) {
+    throw "verificateur r3 : $nbTests tests au lieu de 25"
+}
+if (-not $GdCode.Contains("test_extension_19")) {
+    throw "verificateur r3 : test_extension_19 absent"
+}
+if (-not $GdCode.Contains("ext_mark_1")) {
+    throw "verificateur r3 : marqueur ext_mark_1 absent"
+}
+if (-not $GdCode.Contains("KIT_TAG")) {
+    throw "verificateur r3 : KIT_TAG absent"
+}
+$GdCodeSansCommentaires = ($GdCode -split "\r?\n" | Where-Object { $_ -notmatch "^\s*#" }) -join "`n"
+if ($GdCodeSansCommentaires -match "OS\.get_ticks|instance\(|yield\(|export var|onready var|pop_front") {
+    throw "verificateur r3 : API Godot 3 refusee"
+}
+function statistiques-ps {
+    param([double[]]$Valeurs)
+    if ($Valeurs.Count -eq 0) {
+        return @{ n = 0; somme = 0.0; moyenne = 0.0 }
+    }
+    $Somme = ($Valeurs | Measure-Object -Sum).Sum
+    return @{ n = $Valeurs.Count; somme = $Somme; moyenne = $Somme / $Valeurs.Count }
+}
+$Verdicts = @()
+$Verdicts += "kit 10119 monolithe alizierplankkit : structure r3 verifiee"
+$Verdicts += "25 tests egalises : 6 base + test_extension_1..19"
+$Verdicts += "garde D1 : fichier vide ou sans fin de ligne corrige et relu"
+$Verdicts += "chemin unique : addons/mandelkrafter/ai/kits/alizier/alizierplank.gd"
+$Verdicts += "den 11000, ver 11118, volet 102, lot 1012"
+[void](Write-FileUtf8Kraft -Chemin "docs/fiches/alizierplank_verdicts.txt" -Contenu ($Verdicts -join "`n"))
+Write-Host "monolithe alizierplankkit termine : alizierplankkit r3 11118 (kit 10119, lot 1012, volet 102, den 11000)"
+# endnote r3 1 : monolithe autonome, dependance zero, ascii pur
+# endnote r3 2 : empreinte canvas : run/lot_w102.md5
+# endnote r3 3 : gabarit r3 deterministic 2026-11-27, docs/fiches roadmaps reelles
+[build_mandelkraft_alizierplankkit.ps1/END]
 

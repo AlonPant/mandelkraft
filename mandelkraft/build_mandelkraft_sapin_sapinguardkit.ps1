@@ -1,4 +1,4 @@
-# Mandelkraft - volet 262 - kit 26161/27000 - lot 2617
+﻿# Mandelkraft - volet 262 - kit 26161/27000 - lot 2617
 # Corrige r3 (2026-12-03) : garde D1 triple, 25 tests egalises, ascii pur, sans walrus.
 # Metier : Sapins de sapiniere : sentinelle a seuils avec reprise mesuree pour la famille sapin, acteur direct du volet 262.
 # CheminGD : ia/sapin/sapinguard.gd
@@ -204,23 +204,16 @@ func aide() -> String:
 	lignes.append("actions : liste des 11 actions")
 	return joindre(lignes)
 
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/chrome/chromegate.gd
-func _h_chromegate_run(entree: String) -> String:
-	var tampon: String = str(entree)
-========
+
 func _h_sapinguard_run(entree: String) -> String:
 	var tampon: String = String(entree)
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinguardkit.ps1
 	if tampon.is_empty():
 		journaliser("action:sapinguard_run:vide")
 		return ""
 	var empreinte: int = hash_probe(tampon)
 	var seau: int = empreinte % 3
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/chrome/chromegate.gd
-	var clef: String = "chromegate_run_" + str(seau)
-========
+
 	var clef: String = "sapinguard_run_" + String(seau)
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinguardkit.ps1
 	etat[clef] = tampon.length()
 	tronquer_etat()
 	journaliser("action:sapinguard_run:" + clef)
@@ -230,22 +223,7 @@ func _h_sapinguard_run(entree: String) -> String:
 		return "B:" + str(empreinte % 1000)
 	return "C:" + str(tampon.length())
 
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/chrome/chromegate.gd
-func _h_chromegate_report(entree: String) -> String:
-	var empreinte: int = hash_probe(str(entree))
-	etat["chromegate_report"] = empreinte
-	tronquer_etat()
-	journaliser("action:chromegate_report")
-	return "report:" + str(empreinte) + ":" + str(etat.size())
 
-func run(entree: Dictionary) -> String:
-	var action: String = str(entree.get("action", "run"))
-	var charge: String = str(entree.get("charge", ""))
-	if action == "chromegate_run":
-		return _h_chromegate_run(charge)
-	if action == "chromegate_report":
-		return _h_chromegate_report(charge)
-========
 func _h_sapinguard_report(entree: String) -> String:
 	var empreinte: int = hash_probe(String(entree))
 	etat["sapinguard_report"] = empreinte
@@ -260,7 +238,6 @@ func run(entree: Dictionary) -> String:
 		return _h_sapinguard_run(charge)
 	if action == "sapinguard_report":
 		return _h_sapinguard_report(charge)
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinguardkit.ps1
 	if action == "journal":
 		return joindre(journal)
 	if action == "statistiques":
@@ -481,9 +458,7 @@ func test_extension_18() -> String:
 
 func test_extension_19() -> String:
 	var marqueur: String = "ext_mark_19"
-<<<<<<<< HEAD:mandelkraft/mandelkraft/addons/mandelkrafter/ai/kits/chrome/chromegate.gd
-	return "OK ext_19:" + str(plafond(marqueur.length(), 11) == 11)
-========
+
 	return "OK ext_19:" + String(plafond(marqueur.length(), 11) == 11)
 '@
 $CheminGd = "ia/sapin/sapinguard.gd"
@@ -513,7 +488,7 @@ function Verifier-MonoKraft {
 	for ($i = 0; $i -lt $Contenu.Length; $i++) {
 		if ([int][char]$Contenu[$i] -gt 127) { $Defauts += "non_ascii_pos=$i"; break }
 	}
-	return $Defauts
+	return ,$Defauts
 }
 
 $DefautsMono = Verifier-MonoKraft $Relu
@@ -534,4 +509,3 @@ Write-Host ("verification OK - 2 fichiers - kit 26161 lot 2617 volet 262 : " + $
 # endnote 1 : garde D1 triple (vide refuse, fin de ligne assuree, relecture comparee)
 # endnote 2 : monolithe autonome ascii pur, sans walrus, compatible Godot 4.7, tabs obligatoires
 # endnote 3 : empreinte locale hash_probe, aucun acces reseau, aucune dependance externe
->>>>>>>> origin/main:mandelkraft/build_mandelkraft_sapin_sapinguardkit.ps1
