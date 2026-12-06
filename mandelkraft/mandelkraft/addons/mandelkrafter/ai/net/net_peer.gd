@@ -238,7 +238,7 @@ func _on_client_ready(id: int) -> void:
 		else:
 			rpc_id(SERVER_ID, "rpc_login", token)
 
-func _on_server_lost() -> void:
+func _on_server_lost(_id: int) -> void:
 	_auth = {}
 	erreur_net.emit("connexion au serveur perdue")
 

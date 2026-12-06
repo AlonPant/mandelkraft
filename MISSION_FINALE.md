@@ -10,14 +10,25 @@ Chaque agent possede SA section dans "Suivi des agents" et la met a jour dans SA
 propre PR (jamais dans celle d'un autre). Aucun autre canal n'est requis : le depot
 fait foi, tout le reste est bruit.
 
-## Etat consolide du depot (mise a jour : apres fusion des PR 61 a 76)
+## Etat consolide du depot (mise a jour : mission M3, PR client/serveur reel)
 
 - Branche unique : `main`. Toutes les branches fusionnees ont ete supprimees.
-- Corpus : 20 502 monolithes `build_mandelkraft_*.ps1`, 111 parts, index global,
-  coherence verifiee (`valider_corpus.py` + `valider_roundtrip.py` : rc=0).
-- Reseau : netkit v6.55 + UI v6.53 - client/serveur ENet operationnel, TOOLs
+- Corpus : 20 498 monolithes `build_mandelkraft_*.ps1`, 111 parts, index global.
+  L'index global a de nouveau diverge apres les fusions massives (13 660 plages
+  inexactes) : il a ete regenere depuis les parts reelles avec le nouvel outil
+  `ci/regen_index_global.py` (voir M5). Validateurs : rc=0.
+- Reseau : netkit v6.56 + UI v6.53 - client/serveur ENet operationnel, TOOLs
   distants (NetTools, liste blanche, charge bornee 12000), dispatch branche sur
   `Agentcore._execute_tool`, commandes `/net outils` et `/net outil <nom>`.
+  v6.56 : bug socle corrige (`_on_server_lost(_id: int)` : le signal
+  `peer_disconnected` passe un identifiant, l'appel etait avorte et l'etat
+  client jamais purge) ; monolithe remis en miroir de l'arbre extrait ; patch
+  `project.godot` : autoload EnetHub en forme quotee (l'ancienne forme cassait
+  le parseur) ; autoload declare dans le `project.godot` reel.
+- M3 avance : `tests/client_serveur_reel_test.gd` (5 tests bout en bout : cycle
+  outil distant, refus hors liste, mauvais jeton, fichier par blocs 30 Ko,
+  deux clients + deconnexion) et `tests/net_tools_test.gd` (10 tests) sont
+  verts en local (34 tests reseau, 0 echec).
 - Banc Godot headless : infra v2.2 sharded en CI (6 processus, 40 min) ;
   **le banc reste rouge sur les kits metier** (voir rapport d'audit de la PR 69 :
   environ 935 fichiers en echec) - c'est la mission M1.
@@ -61,12 +72,15 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 
 ### M3 - Client/serveur en conditions reelles - agent reseau
 
-- Validation bout en bout hors banc : lancer un serveur (UI, `/net server`),
-  connecter deux clients (`/net join`), executer un TOOL distant (`request_tool`
-  -> signal `outil_resultat`), transferer un fichier par blocs, verifier le
-  battement de coeur et la deconnexion propre.
-- Durcissements candidats : limite de connexions, rate-limit par pair, jetons
-  par compte uniquement (comptes IA v1.1), journalisation des refus de TOOL.
+- Fait : la validation bout en bout existe maintenant DANS le banc
+  (`tests/client_serveur_reel_test.gd`) : deux API Multiplayer separees dans le
+  meme processus (racines de sous-arbres + `SceneTree.set_multiplayer`), polls
+  manuels synchrones, ports 8095-8099. Pattern a reutiliser pour tout test
+  reseau futur (jamais de second processus).
+- Reste a faire : rejouer le cycle hors banc (UI, `/net server`, deux
+  `/net join`, journal propre), puis durcissements candidats : limite de
+  connexions, rate-limit par pair, jetons par compte uniquement (comptes IA
+  v1.1), journalisation des refus de TOOL.
 - Rappel : port 8080, ecoute locale uniquement, authentification obligatoire.
 
 ### M4 - Socle Godot sans defaut - agent socle
@@ -82,9 +96,16 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 
 - Maintenir : validateurs rc=0, balayage secrets, syntaxe pwsh, banc sharded,
   pushes `main` jamais annules (regle de concurrence de la PR 69).
+- Nouveau : l'index global a diverge une troisieme fois apres des fusions
+  massives. Outil de reparation livre : `python3 ci/regen_index_global.py`
+  regenere l'index depuis les parts reelles (les parts sont la reference quand
+  le round-trip passe). Toute PR qui modifie des parts doit finir rc=0 sur les
+  deux validateurs.
 - Ajouter une alerte CI si l'index global et les parts divergent (deja couvert)
   et si un nouveau `tests/*_test.gd` n'est pas lance par le banc (suffixe
-  `_test.gd` obligatoire).
+  `_test.gd` obligatoire). Attention au contre-exemple corrige en v6.56 :
+  `tests/test_remote_jobs.gd` n'etait jamais lance (mauvais suffixe), il est
+  renomme `tests/remote_jobs_test.gd`.
 
 ### M6 - Packaging final (a ouvrir quand M1 >= 90 % vert) - agent packaging
 
@@ -98,7 +119,7 @@ Le projet est declare finalise quand TOUTES ces conditions sont mesurees et vrai
 
 | Agent    | Mission en cours | Derniere PR | Etat |
 |----------|------------------|-------------|------|
-| reseau (ac2ac3) | M3 - validation client/serveur reel | #70 (fusionnee) | netkit v6.55 livre, M3 a demarrer |
+| reseau (ac2ac3) | M3 - validation client/serveur reel | PR M3 en cours | netkit v6.56 + banc client/serveur vert (34 tests reseau) |
 | volets (70a9f1) | M2 - volet 305 | #74 (fusionnee) | 20 502 kits livres |
 | correcteur (2c08aa) | M1 - banc au vert | #75 (fusionnee) | a demarrer sur l'audit PR 69 |
 | socle (76a187)  | M4 - 0 erreur import | #61 (fusionnee) | a reprendre apres M1 partiel |
