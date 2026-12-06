@@ -1,4 +1,4 @@
-# Audit du banc de tests sur main - bugs trouves et instructions de correction
+﻿# Audit du banc de tests sur main - bugs trouves et instructions de correction
 
 Date : 2026-12-05 (apres les merges des volets 259 a 262 et des PR 52-54).
 Auteur : agent CI (vibe). Etat du banc sur la tete de main au moment de l'audit
@@ -160,7 +160,7 @@ Installateur (`_install_mandelkraft.ps1`, racine + copie kit) :
 - installation complete relancee en bac a sable avec pwsh 7.4.6 : socle OK,
   monolithes en chaine OK (0 echec au moment du present ajout).
 
-## 10. Ajout (06-12, suite) : 264 monolithes reparés, corpus regenere officiellement
+## 10. Ajout (06-12, suite) : 264 monolithes repares, corpus regenere officiellement
 
 Sondage parallele complet des 20 498 monolithes (pwsh 7.4.6, exit codes) :
 - 170 codes non nuls ; re-verification standalone : 38 faux positifs SIGSEGV
@@ -171,7 +171,7 @@ Sondage parallele complet des 20 498 monolithes (pwsh 7.4.6, exit codes) :
   sarcophage, sardine, sarments, scorie, scorpion, sellerie, selva, sentier,
   viande) et dans 6 parties compactes. Fusion botchee propagee aux parts.
 - Deuxieme defaut associe : `return $Defauts` sans virgule dans
-  `Verifier-MonoKraft` (le tableau vide est deplié en `$null` ; sous
+  `Verifier-MonoKraft` (le tableau vide est deplie en `$null` ; sous
   `Set-StrictMode -Version Latest`, `$DefautsMono.Count` leve
   `ParentContainsErrorRecordException`). 264 monolithes touches au total ;
   les 132 restants passaient seulement grace a l'enveloppe
@@ -180,7 +180,7 @@ Sondage parallele complet des 20 498 monolithes (pwsh 7.4.6, exit codes) :
 Corrections appliquees (PR #86, commit 899ff95862) :
 1. resolution des conflits : le cote `origin/main` (contenu propre du
    monolithe) est conserve, le cote HEAD (`cageotmark.gd`, fichier etranger)
-   est supprime ; 129 monolithes reparés, 0 marqueur restant ;
+   est supprime ; 129 monolithes repares, 0 marqueur restant ;
 2. `return $Defauts` -> `return ,$Defauts` dans 264 monolithes (motif canonique
    des monolithes sains, ex : abattis*, abside*) ;
 3. corpus REGENERE officiellement par `_mandelkraft_fusion.ps1` v3.4
