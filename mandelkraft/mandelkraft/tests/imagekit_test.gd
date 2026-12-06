@@ -1,4 +1,7 @@
 extends RefCounted
+
+var chemin_t: String = "user://t_imagekit/gen.png"
+
 func test_image_run() -> String:
 	var k: ImageKitGen = ImageKitGen.new()
 	var r: Dictionary = k.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
@@ -8,7 +11,7 @@ func test_image_run() -> String:
 	return ""
 func test_image_bilan() -> String:
 	var k: ImageKitGen = ImageKitGen.new()
-	var r: Dictionary = k.run({"action": "image_bilan", "type": String(type_v), "taille": 32, "chemin": chemin_t})
+	var r: Dictionary = k.run({"action": "image_bilan", "type": "grille", "taille": 32, "chemin": chemin_t})
 	if not bool(r.get("ok", false)): return "image_bilan : " + String(r.get("error", ""))
 	if String(r.get("resultat", "")).strip_edges() == "":
 		return "image_bilan : resultat vide"
@@ -111,9 +114,9 @@ func test_self_test() -> String:
 		return "self_test : " + rep
 	return ""
 func test_determinisme() -> String:
-	var k1: Image = Image.new()
+	var k1: ImageKitGen = ImageKitGen.new()
 	var r1: Dictionary = k1.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
-	var k2: Image = Image.new()
+	var k2: ImageKitGen = ImageKitGen.new()
 	var r2: Dictionary = k2.run({"action": "image_run", "width": 32, "height": 32, "type": "damier", "couleur1": "#000000", "couleur2": "#ffffff", "path": chemin_t})
 	if not bool(r1.get("ok", false)) or not bool(r2.get("ok", false)):
 		return "determinisme : appel en echec"

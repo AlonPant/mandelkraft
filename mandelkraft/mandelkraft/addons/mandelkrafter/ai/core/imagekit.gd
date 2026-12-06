@@ -106,11 +106,12 @@ class MetierImage:
 		var data: PackedByteArray = _rendu(largeur, hauteur, type_img, pal[0], pal[1], graine)
 		var img: Image = Image.create(largeur, hauteur, false, Image.FORMAT_RGBA8)
 		img.set_data(largeur, hauteur, false, Image.FORMAT_RGBA8, data)
+		DirAccess.make_dir_recursive_absolute(chemin.get_base_dir())
 		var tmp: String = chemin + ".tmp"
 		var err: int = img.save_png(tmp)
 		if err != OK:
 			return {"ok": false, "error": "sauvegarde impossible : " + chemin + " (code " + str(err) + ")"}
-		if not DirAccess.rename_absolute(tmp, chemin):
+		if DirAccess.rename_absolute(tmp, chemin) != OK:
 			DirAccess.remove_absolute(tmp)
 			return {"ok": false, "error": "renommage atomique impossible : " + chemin}
 		return {"ok": true, "path": chemin, "width": largeur, "height": hauteur, "type": type_img, "seed": graine}
@@ -272,11 +273,12 @@ class MetierImage2:
 				var data: PackedByteArray = _genere_texture(taille, type_txt, fond, trait_c, graine)
 				var img: Image = Image.create(taille, taille, false, Image.FORMAT_RGBA8)
 				img.set_data(taille, taille, false, Image.FORMAT_RGBA8, data)
+				DirAccess.make_dir_recursive_absolute(chemin.get_base_dir())
 				var tmp: String = chemin + ".tmp"
 				var err: int = img.save_png(tmp)
 				if err != OK:
 					return {"ok": false, "error": "sauvegarde impossible : " + chemin + " (code " + str(err) + ")"}
-				if not DirAccess.rename_absolute(tmp, chemin):
+				if DirAccess.rename_absolute(tmp, chemin) != OK:
 					DirAccess.remove_absolute(tmp)
 					return {"ok": false, "error": "renommage atomique impossible : " + chemin}
 				return {"ok": true, "chemin": chemin, "taille": taille, "resultat": chemin + " (" + type_txt + " " + str(taille) + "x" + str(taille) + ", tuilable)"}
@@ -301,13 +303,14 @@ class MetierImage2:
 						return {"ok": false, "error": "frame " + str(i) + " illisible"}
 					atlas.blit_rect(img_f, Rect2i(0, 0, taille_frame, taille_frame), Vector2i(i * taille_frame, 0))
 					chemins_frames.append(chemin_frame)
+				DirAccess.make_dir_recursive_absolute(chemin.get_base_dir())
 				var tmp: String = chemin + ".tmp"
 				var err: int = atlas.save_png(tmp)
 				for cf in chemins_frames:
 					DirAccess.remove_absolute(String(cf))
 				if err != OK:
 					return {"ok": false, "error": "sauvegarde impossible : " + chemin + " (code " + str(err) + ")"}
-				if not DirAccess.rename_absolute(tmp, chemin):
+				if DirAccess.rename_absolute(tmp, chemin) != OK:
 					DirAccess.remove_absolute(tmp)
 					return {"ok": false, "error": "renommage atomique impossible : " + chemin}
 				return {"ok": true, "chemin": chemin, "frames": n_frames, "resultat": chemin + " (atlas " + str(n_frames) + " frames de " + str(taille_frame) + "x" + str(taille_frame) + ")"}
