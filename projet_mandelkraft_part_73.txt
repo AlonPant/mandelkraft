@@ -91,20 +91,20 @@ build_mandelkraft_matricairemarkkit.ps1 : lignes 42460 a 42972
 build_mandelkraft_matricairepickkit.ps1 : lignes 42974 a 43486
 build_mandelkraft_matricaireplankkit.ps1 : lignes 43488 a 44000
 build_mandelkraft_matricairesealkit.ps1 : lignes 44002 a 44514
-build_mandelkraft_matrixkit.ps1 : lignes 44516 a 45152
-build_mandelkraft_mauvedrillkit.ps1 : lignes 45154 a 45666
-build_mandelkraft_mauvefoldkit.ps1 : lignes 45668 a 46180
-build_mandelkraft_mauvegatekit.ps1 : lignes 46182 a 46694
-build_mandelkraft_mauveguardkit.ps1 : lignes 46696 a 47208
-build_mandelkraft_mauveledgerkit.ps1 : lignes 47210 a 47722
-build_mandelkraft_mauvelogkit.ps1 : lignes 47724 a 48236
-build_mandelkraft_mauvemarkkit.ps1 : lignes 48238 a 48750
-build_mandelkraft_mauvepickkit.ps1 : lignes 48752 a 49264
-build_mandelkraft_mauveplankkit.ps1 : lignes 49266 a 49778
-build_mandelkraft_mauvesealkit.ps1 : lignes 49780 a 50292
-build_mandelkraft_mazekit.ps1 : lignes 50294 a 50962
-build_mandelkraft_mdcheck.ps1 : lignes 50964 a 51659
-build_mandelkraft_meanmedkit.ps1 : lignes 51661 a 52248
+build_mandelkraft_matrixkit.ps1 : lignes 44516 a 45153
+build_mandelkraft_mauvedrillkit.ps1 : lignes 45155 a 45667
+build_mandelkraft_mauvefoldkit.ps1 : lignes 45669 a 46181
+build_mandelkraft_mauvegatekit.ps1 : lignes 46183 a 46695
+build_mandelkraft_mauveguardkit.ps1 : lignes 46697 a 47209
+build_mandelkraft_mauveledgerkit.ps1 : lignes 47211 a 47723
+build_mandelkraft_mauvelogkit.ps1 : lignes 47725 a 48237
+build_mandelkraft_mauvemarkkit.ps1 : lignes 48239 a 48751
+build_mandelkraft_mauvepickkit.ps1 : lignes 48753 a 49265
+build_mandelkraft_mauveplankkit.ps1 : lignes 49267 a 49779
+build_mandelkraft_mauvesealkit.ps1 : lignes 49781 a 50293
+build_mandelkraft_mazekit.ps1 : lignes 50295 a 50963
+build_mandelkraft_mdcheck.ps1 : lignes 50965 a 51660
+build_mandelkraft_meanmedkit.ps1 : lignes 51662 a 52248
 build_mandelkraft_measurekit.ps1 : lignes 52250 a 52502
 build_mandelkraft_mediarotakit.ps1 : lignes 52504 a 52894
 build_mandelkraft_megaphonedrillkit.ps1 : lignes 52896 a 53408
@@ -178,15 +178,15 @@ build_mandelkraft_mempredictkit.ps1 : lignes 84445 a 84838
 build_mandelkraft_memprewarmkit.ps1 : lignes 84840 a 85233
 build_mandelkraft_memprofilekit.ps1 : lignes 85235 a 85892
 build_mandelkraft_memprunekit.ps1 : lignes 85894 a 86320
-build_mandelkraft_memquerykit.ps1 : lignes 86322 a 86635
-build_mandelkraft_memquotakit.ps1 : lignes 86637 a 86994
-build_mandelkraft_memregresskit.ps1 : lignes 86996 a 87404
-build_mandelkraft_memreplaykit.ps1 : lignes 87406 a 87670
-build_mandelkraft_memreportkit.ps1 : lignes 87672 a 88329
-build_mandelkraft_memrestorekit.ps1 : lignes 88331 a 88724
-build_mandelkraft_memringkit.ps1 : lignes 88726 a 89325
-build_mandelkraft_memscorekit.ps1 : lignes 89327 a 89611
-build_mandelkraft_memsentrykit.ps1 : lignes 89613 a 90270
+build_mandelkraft_memquerykit.ps1 : lignes 86322 a 86634
+build_mandelkraft_memquotakit.ps1 : lignes 86636 a 86993
+build_mandelkraft_memregresskit.ps1 : lignes 86995 a 87402
+build_mandelkraft_memreplaykit.ps1 : lignes 87404 a 87668
+build_mandelkraft_memreportkit.ps1 : lignes 87670 a 88327
+build_mandelkraft_memrestorekit.ps1 : lignes 88329 a 88722
+build_mandelkraft_memringkit.ps1 : lignes 88724 a 89323
+build_mandelkraft_memscorekit.ps1 : lignes 89325 a 89609
+build_mandelkraft_memsentrykit.ps1 : lignes 89611 a 90268
 [INDEX_SUMMARY/END]
 
 [START/AI_STRATEGY]
@@ -44670,6 +44670,12 @@ class MetierMatriceTool:
 	func run(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": "MetierMatriceTool : module interne operationnel (actions via le socle)", "error": ""}
 
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
@@ -44677,11 +44683,6 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 
-	func self_test() -> Dictionary:
-		var r: Dictionary = run({})
-		if bool(r.get("ok", false)):
-			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
-		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_matricetool_run(args: Dictionary) -> Dictionary:
 	var met: MetierMatriceTool = MetierMatriceTool.new()
 	var a: Dictionary = {}

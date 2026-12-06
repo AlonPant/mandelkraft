@@ -118,18 +118,18 @@ build_mandelkraft_maconplankkit.ps1 : lignes 53613 a 54049
 build_mandelkraft_maconsealkit.ps1 : lignes 54051 a 54487
 build_mandelkraft_macosprepkit.ps1 : lignes 54489 a 55146
 build_mandelkraft_macrobindkit.ps1 : lignes 55148 a 55571
-build_mandelkraft_macrokit.ps1 : lignes 55573 a 56160
-build_mandelkraft_magentadrillkit.ps1 : lignes 56162 a 56674
-build_mandelkraft_magentafoldkit.ps1 : lignes 56676 a 57188
-build_mandelkraft_magentagatekit.ps1 : lignes 57190 a 57702
-build_mandelkraft_magentaguardkit.ps1 : lignes 57704 a 58216
-build_mandelkraft_magentaledgerkit.ps1 : lignes 58218 a 58730
-build_mandelkraft_magentalogkit.ps1 : lignes 58732 a 59244
-build_mandelkraft_magentamarkkit.ps1 : lignes 59246 a 59758
-build_mandelkraft_magentapickkit.ps1 : lignes 59760 a 60272
-build_mandelkraft_magentaplankkit.ps1 : lignes 60274 a 60786
-build_mandelkraft_magentasealkit.ps1 : lignes 60788 a 61300
-build_mandelkraft_magnifocuskit.ps1 : lignes 61302 a 61892
+build_mandelkraft_macrokit.ps1 : lignes 55573 a 56161
+build_mandelkraft_magentadrillkit.ps1 : lignes 56163 a 56675
+build_mandelkraft_magentafoldkit.ps1 : lignes 56677 a 57189
+build_mandelkraft_magentagatekit.ps1 : lignes 57191 a 57703
+build_mandelkraft_magentaguardkit.ps1 : lignes 57705 a 58217
+build_mandelkraft_magentaledgerkit.ps1 : lignes 58219 a 58731
+build_mandelkraft_magentalogkit.ps1 : lignes 58733 a 59245
+build_mandelkraft_magentamarkkit.ps1 : lignes 59247 a 59759
+build_mandelkraft_magentapickkit.ps1 : lignes 59761 a 60273
+build_mandelkraft_magentaplankkit.ps1 : lignes 60275 a 60787
+build_mandelkraft_magentasealkit.ps1 : lignes 60789 a 61301
+build_mandelkraft_magnifocuskit.ps1 : lignes 61303 a 61892
 build_mandelkraft_magnoliadrillkit.ps1 : lignes 61894 a 62406
 build_mandelkraft_magnoliafoldkit.ps1 : lignes 62408 a 62920
 build_mandelkraft_magnoliagatekit.ps1 : lignes 62922 a 63434
@@ -55678,6 +55678,12 @@ class MetierMacroStore:
 	func run(args: Dictionary) -> Dictionary:
 		return {"ok": true, "resultat": "MetierMacroStore : module interne operationnel (actions via le socle)", "error": ""}
 
+	func self_test() -> Dictionary:
+		var r: Dictionary = run({})
+		if bool(r.get("ok", false)):
+			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
+		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
+
 var chemin_fichier: String = ""
 var horloge: Callable = Callable()
 var config: Dictionary = {}
@@ -55685,11 +55691,6 @@ var entrees: Array = []
 var stats: Dictionary = {"actions": 0, "refus": 0}
 var journal: Array = []
 
-	func self_test() -> Dictionary:
-		var r: Dictionary = run({})
-		if bool(r.get("ok", false)):
-			return {"ok": true, "resultat": str(r.get("resultat", "metier sain")), "error": ""}
-		return {"ok": false, "resultat": "", "error": str(r.get("error", ""))}
 func _t_macrostore_run(args: Dictionary) -> Dictionary:
 	var met: MetierMacroStore = MetierMacroStore.new()
 	var a: Dictionary = {}
